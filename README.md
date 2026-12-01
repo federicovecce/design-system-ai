@@ -1,2 +1,71 @@
-# design-system-ai
-Libro pratico e repository di esempio: come costruire un design system per sviluppare interfacce con l'AI
+# Design system per sviluppare con l'AI
+
+Un libro pratico e un repository di esempio per costruire un **design system** che guidi l'intelligenza artificiale nella scrittura di interfacce coerenti, accessibili e manutenibili.
+
+Il punto di partenza è semplice: se dai a un assistente AI una richiesta generica ("fammi una pagina di login"), ottieni un risultato generico. Se gli fornisci regole, componenti e token di design chiari, ottieni codice che somiglia al tuo prodotto. Questo progetto mostra come costruire quelle regole.
+
+## Cosa trovi qui
+
+- **Il libro**: una guida passo passo, dai token di design ai componenti, fino al lavoro quotidiano con un assistente AI.
+- **Il repository di esempio**: un'applicazione minima con un design system completo, usata come riferimento in ogni capitolo.
+- **File di istruzioni per l'AI** (es. `CLAUDE.md` o `AGENTS.md`): le regole che l'assistente legge prima di scrivere codice.
+
+## A chi è rivolto
+
+- Sviluppatori front-end che usano assistenti AI nel lavoro quotidiano.
+- Designer e product builder che vogliono rendere coerenti i prototipi generati con l'AI.
+- Chiunque voglia capire come "insegnare" un proprio stile a un modello.
+
+Non serve un'esperienza avanzata con i design system. Serve conoscere HTML, CSS e un po' di JavaScript o TypeScript.
+
+## Struttura del repository
+
+```
+design-system-ai/
+├── book/            # Capitoli del libro in Markdown
+├── example-app/     # Applicazione di esempio
+├── design-system/
+│   ├── tokens/      # Colori, spaziature, tipografia (formato JSON)
+│   ├── components/  # Componenti riutilizzabili
+│   └── docs/        # Regole d'uso e casi da evitare
+└── ai/              # Istruzioni per l'assistente AI e prompt di esempio
+```
+
+## Percorso di lettura
+
+1. **Perché un design system aiuta l'AI**: cosa succede senza regole e cosa cambia con esse.
+2. **Token di design**: definire colori, spaziature e font come dati, non come valori sparsi nel codice.
+3. **Componenti base**: bottoni, campi, card, con stati e varianti documentati.
+4. **Regole per l'AI**: scrivere il file di istruzioni, con esempi di cosa fare e cosa non fare.
+5. **Verifica**: come controllare che il codice generato rispetti il sistema (checklist, test visivi, lint).
+6. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
+
+## Come iniziare
+
+```bash
+git clone https://github.com/federicovecce/design-system-ai.git
+cd design-system-ai/example-app
+npm install
+npm run dev
+```
+
+Poi apri `book/01-perche-un-design-system.md` e segui i capitoli in ordine: ogni capitolo indica quale parte del repository è coinvolta.
+
+## Stato del progetto
+
+🚧 In lavorazione. Capitoli e codice vengono pubblicati in ordine.
+
+- [ ] Capitolo 1: perché un design system aiuta l'AI
+- [ ] Capitolo 2: token di design
+- [ ] Capitolo 3: componenti base
+- [ ] Capitolo 4: regole per l'AI
+- [ ] Capitolo 5: verifica
+- [ ] Capitolo 6: evoluzione
+
+## Contribuire
+
+Segnalazioni, correzioni e domande sono benvenute tramite *Issues*. Per modifiche al testo o al codice apri una *Pull Request* con una breve descrizione di cosa cambia e perché.
+
+## Licenza
+
+[Da definire: ad esempio MIT per il codice e CC BY 4.0 per il testo del libro]
