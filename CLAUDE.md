@@ -4,11 +4,11 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 
 ## Fonti di verità
 
-- **Versione attiva: `design-system/capitolo-06/`.** Usa solo questa cartella. Le versioni precedenti (`design-system/capitolo-01/`, `capitolo-02/`, `capitolo-03/`, `capitolo-04/` e `capitolo-05/`) sono storiche: non modificarle.
-- Colori, spaziature, font e raggi: `design-system/capitolo-06/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css` e `tokens/tokens.ts`.
-- Componenti disponibili: `design-system/capitolo-06/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
-- Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-06/docs/regole-d-uso.md`.
-- **File generati: `tokens/tokens.css` e `tokens/tokens.ts` non si modificano a mano.** Per cambiare un token modifica `tokens/tokens.json`, poi esegui `npm run build:tokens` dalla cartella `design-system/capitolo-06/`, e infine `npm run check`. Se un controllo fallisce, correggi `tokens.json` o il componente, mai i file generati.
+- **Versione attiva: `design-system/capitolo-07/`.** Usa solo questa cartella. Le versioni precedenti (`design-system/capitolo-01/` … `capitolo-06/`) sono storiche: non modificarle.
+- Colori, spaziature, font e raggi: `design-system/capitolo-07/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
+- Componenti disponibili: `design-system/capitolo-07/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
+- Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-07/docs/regole-d-uso.md`.
+- **File generati: `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css` non si modificano a mano.** Per cambiare un token modifica `tokens/tokens.json`, poi esegui `npm run build:tokens` dalla cartella `design-system/capitolo-07/`, e infine `npm run check`. Se un controllo fallisce, correggi `tokens.json` o il componente, mai i file generati.
 
 ## Regole da rispettare
 
@@ -19,6 +19,7 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 5. **Accessibilità.** Usa elementi semantici (`button`, `a`, `label`, `input`). Non rimuovere mai il focus visibile. Ogni pulsante con sola icona ha `aria-label`.
 6. **Testi chiari.** I pulsanti descrivono l'azione ("Salva", "Elimina"), non "OK" o "Clicca qui".
 7. **Niente dipendenze nuove** per stili o componenti senza confermarlo con l'utente.
+8. **Con Tailwind usa solo le utility del tema**: `bg-action-primary`, `text-text-danger`, `p-md`, `text-md`. Non scrivere valori arbitrari (`bg-[#1f6f78]`, `p-[13px]`) né spaziature numeriche (`p-4`, `gap-2`). Il controllo è `npm run lint:css`; dopo una modifica al CSS esegui `npm run build:css`.
 
 ## Come lavorare
 

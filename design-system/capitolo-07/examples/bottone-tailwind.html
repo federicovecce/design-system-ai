@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulsante con Tailwind</title>
+  <link rel="stylesheet" href="../dist/app.css">
+</head>
+<body class="bg-surface-default p-lg font-sans text-text-default">
+  <!-- Stesso aspetto del componente button, scritto con le utility del tema. -->
+  <button type="button"
+    class="inline-flex min-h-target-min items-center justify-center gap-sm rounded-md border border-transparent bg-action-primary px-md py-sm text-md font-medium text-text-on-action hover:bg-action-primary-hover focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-50">
+    Salva
+  </button>
+
+  <!-- Contenitore: la classe cambia in base alla larghezza del contenitore, non della finestra. -->
+  <div class="@container rounded-md border border-border-default p-md">
+    <p class="text-sm text-text-secondary @md:text-md">Testo che cambia con la larghezza del contenitore.</p>
+  </div>
+
+  <input class="rounded-sm border border-border-input p-sm aria-invalid:border-border-danger" aria-invalid="true" type="text">
+</body>
+</html>

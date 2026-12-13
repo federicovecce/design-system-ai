@@ -32,7 +32,8 @@ design-system-ai/
 │   ├── capitolo-03/ # Versione completa alla fine del capitolo 3
 │   ├── capitolo-04/ # Versione completa alla fine del capitolo 4
 │   ├── capitolo-05/ # Versione completa alla fine del capitolo 5
-│   └── capitolo-06/ # Versione completa alla fine del capitolo 6 (attiva)
+│   ├── capitolo-06/ # Versione completa alla fine del capitolo 6
+│   └── capitolo-07/ # Versione completa alla fine del capitolo 7 (attiva)
 └── ai/              # Prompt di esempio per l'assistente AI
 ```
 
@@ -79,6 +80,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Capitolo 4: componenti avanzati](book/04-componenti-avanzati.md) · design system: [`capitolo-04`](design-system/capitolo-04/)
 - [x] [Capitolo 5: design system responsive](book/05-responsive.md) · design system: [`capitolo-05`](design-system/capitolo-05/)
 - [x] [Capitolo 6: dai token al codice](book/06-dai-token-al-codice.md) · design system: [`capitolo-06`](design-system/capitolo-06/)
+- [ ] [Capitolo 7: Tailwind CSS](book/07-tailwind-css.md) · design system: [`capitolo-07`](design-system/capitolo-07/)
 - [ ] Capitolo 7: Tailwind CSS
 - [ ] Capitolo 8: componenti in React
 - [ ] Capitolo 9: Storybook

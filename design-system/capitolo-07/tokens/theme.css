@@ -1,0 +1,67 @@
+/*
+ * Generato da tokens/build.mjs a partire da tokens.json. Non modificare a mano.
+ * Tailwind legge questo blocco con @import in styles/app.css.
+ */
+@theme {
+  --color-*: initial;
+  --spacing-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --leading-*: initial;
+  --breakpoint-*: initial;
+  --container-*: initial;
+  --shadow-*: initial;
+
+  /* space */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --leading-body: 1.5;
+
+  /* semantic */
+  --color-action-primary: #1f6f78;
+  --color-action-primary-hover: #185a62;
+  --color-action-danger: #dc2626;
+  --color-action-danger-hover: #b91c1c;
+  --color-text-default: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748b;
+  --color-text-on-action: #ffffff;
+  --color-text-danger: #b91c1c;
+  --color-surface-default: #ffffff;
+  --color-surface-subtle: #f1f5f9;
+  --color-border-default: #cbd5e1;
+  --color-border-input: #64748b;
+  --color-border-danger: #dc2626;
+  --color-focus: #185a62;
+
+  /* layout */
+  --container-column-min: 16rem;
+  --container-list-max: 16rem;
+  --breakpoint-sm: 30rem;
+  --container-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --container-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --container-lg: 64rem;
+
+  /* target */
+  --spacing-target-min: 2.75rem;
+}

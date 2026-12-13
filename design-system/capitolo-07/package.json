@@ -1,0 +1,24 @@
+{
+  "name": "design-system-capitolo-07",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "description": "Design system del capitolo 7: token, tema Tailwind e utility controllate",
+  "scripts": {
+    "validate:tokens": "node tokens/validate.mjs",
+    "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
+    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check && node tokens/usage.mjs",
+    "build:css": "tailwindcss -i styles/app.css -o dist/app.css",
+    "lint:css": "node styles/lint.mjs",
+    "typecheck": "tsc",
+    "check": "npm run check:tokens && npm run lint:css && npm run typecheck"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}
