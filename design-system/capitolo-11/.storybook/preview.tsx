@@ -1,6 +1,7 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
 import '../styles/app.css';
 import '../tokens/tokens.css';
+import { LinguaProvider, lingue, type Lingua } from '../src';
 
 // Larghezze del selettore Viewport: una sotto la prima soglia e una per ogni soglia del capitolo 5
 // (30, 48 e 64 rem, cioè 480, 768 e 1024 px con il carattere predefinito di 16 px).
@@ -29,11 +30,39 @@ const decoratoreTema: Decorator = (Story, context) => {
   );
 };
 
+// La lingua scelta nella barra arriva ai componenti con LinguaProvider.
+const decoratoreLingua: Decorator = (Storia, contesto) => {
+  // Il valore può arrivare anche dall'indirizzo (?globals=lingua:de): se non è una lingua
+  // prevista, per esempio per un errore di battitura, vale l'italiano.
+  const scelta = lingue.find((l) => l.codice === contesto.globals.lingua);
+  const lingua: Lingua = scelta ? scelta.codice : 'it';
+  // L'attributo lang sul contenitore: il browser e lo screen reader sanno in che lingua è il testo.
+  return (
+    <LinguaProvider lingua={lingua}>
+      <div lang={lingua}>
+        <Storia />
+      </div>
+    </LinguaProvider>
+  );
+};
+
 // Stesso CSS dell'applicazione: ogni storia appare con i token reali.
 const preview: Preview = {
+  // Tre selettori nella barra degli strumenti: il valore arriva a ogni storia in context.globals.
   globalTypes: {
+    lingua: {
+      description: 'Lingua dei testi',
+      defaultValue: 'it',
+      toolbar: {
+        title: 'Lingua',
+        icon: 'globe',
+        dynamicTitle: true,
+        items: lingue.map((l) => ({ value: l.codice, title: l.nome })),
+      },
+    },
     tema: {
       description: 'Tema del design system',
+      defaultValue: 'chiaro',
       toolbar: {
         title: 'Tema',
         icon: 'mirror',
@@ -46,6 +75,7 @@ const preview: Preview = {
     },
     marchio: {
       description: 'Marchio del prodotto',
+      defaultValue: 'predefinito',
       toolbar: {
         title: 'Marchio',
         icon: 'component',
@@ -57,8 +87,8 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { tema: 'chiaro', marchio: 'predefinito' },
-  decorators: [decoratoreTema],
+  // Il primo decoratore sta più vicino alla storia: la lingua dentro, tema e marchio fuori.
+  decorators: [decoratoreLingua, decoratoreTema],
   parameters: {
     controls: { matchers: { date: /Date$/i } },
     viewport: {

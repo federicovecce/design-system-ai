@@ -235,7 +235,7 @@ Per aggiungerla servirebbero nuovi token di spaziatura, per esempio `space.compa
 
 Il tema si controlla su due livelli: la build dei token, che valida le sostituzioni, e il catalogo Storybook, che le mostra.
 
-Storybook ha due selettori nuovi nella barra degli strumenti: **Tema** (Chiaro o Scuro) e **Marchio** (Predefinito o Marchio 2). Sono due `globalTypes` in `.storybook/preview.tsx`, e un decoratore li trasforma in attributi sul contenitore di ogni storia:
+Accanto al selettore Lingua del capitolo 10, Storybook ha due selettori nuovi nella barra degli strumenti: **Tema** (Chiaro o Scuro) e **Marchio** (Predefinito o Marchio 2). Sono due `globalTypes` in `.storybook/preview.tsx`, e un decoratore li trasforma in attributi sul contenitore di ogni storia:
 
 ```tsx
 const decoratoreTema: Decorator = (Story, context) => {
@@ -263,6 +263,8 @@ export const TemaScuro: Story = { parameters: { tema: 'scuro' } };
 
 Così una storia scura resta scura anche quando la barra è su Chiaro, e il controllo di accessibilità la verifica sempre nel suo tema.
 
+Il decoratore del tema lavora insieme a quello della lingua: uno avvolge l'altro, e nessuno dei due sa dell'altro. Le storie di tema di `Button` e `Input` prendono i testi dalle chiavi, come chiede la regola 12, quindi ogni tema si vede in ogni lingua. Le storie di `Card`, `Grid`, `Table` e `ComboBox` hanno ancora i testi in italiano, come le loro storie del capitolo 10.
+
 Ogni componente ha almeno una storia nel tema scuro:
 
 - `Button/VariantiTemaChiaro` e `Button/VariantiTemaScuro`: le tre varianti e lo stato disabilitato;
@@ -277,7 +279,7 @@ Il controllo automatico ha dei limiti, e nel tema scuro pesano di più. Non misu
 
 ### Quante combinazioni
 
-Due temi, due marchi e due densità danno otto combinazioni per ogni storia. Le storie del catalogo sono una quarantina: oltre trecento schermate, e ogni asse nuovo raddoppia il conto. Non serve provarle tutte. Il criterio: si verifica una combinazione quando cambia un ruolo che il componente usa.
+Due temi, due marchi e due densità danno otto combinazioni per ogni storia. Con le tre lingue del capitolo 10 diventano ventiquattro. Le storie del catalogo sono una quarantina: quasi mille schermate, e ogni asse nuovo moltiplica il conto. Non serve provarle tutte. Il criterio: si verifica una combinazione quando cambia un ruolo che il componente usa.
 
 - Il tema scuro cambia superfici, testi e bordi, che tutti i componenti usano: una storia scura per componente, sugli stati più a rischio.
 - Il marchio 2 cambia `action.primary` e `focus`: basta il pulsante primario, più una storia con marchio e tema insieme per controllare chi vince.
@@ -288,9 +290,9 @@ Il test visivo, che confronta l'aspetto nel tempo, resta al capitolo 14.
 
 `CLAUDE.md` ha tre regole nuove:
 
-- **Regola 12, temi e marchi nei componenti.** Nei componenti non compare un colore legato a un tema o a un marchio, e nel codice non ci sono condizioni come `if (tema === 'scuro')`: il tema è un attributo che il CSS legge. Con Tailwind non si usa la variante `dark:`.
-- **Regola 13, temi e marchi nei token.** Un tema o un marchio sostituisce solo ruoli già presenti in `semantic`, con riferimenti a primitivi. Un marchio nuovo è una voce in `brands`, non una copia dei componenti. Se tema e marchio sostituiscono lo stesso ruolo, vince il tema.
-- **Regola 14, contrasto per tema.** Un colore cambiato nel tema scuro si verifica sul fondo scuro: 4,5 a 1 per il testo, 3 a 1 per bordi dei campi e focus. Un ruolo che non passa si corregge nel tema.
+- **Regola 13, temi e marchi nei componenti.** Nei componenti non compare un colore legato a un tema o a un marchio, e nel codice non ci sono condizioni come `if (tema === 'scuro')`: il tema è un attributo che il CSS legge. Con Tailwind non si usa la variante `dark:`.
+- **Regola 14, temi e marchi nei token.** Un tema o un marchio sostituisce solo ruoli già presenti in `semantic`, con riferimenti a primitivi. Un marchio nuovo è una voce in `brands`, non una copia dei componenti. Se tema e marchio sostituiscono lo stesso ruolo, vince il tema.
+- **Regola 15, contrasto per tema.** Un colore cambiato nel tema scuro si verifica sul fondo scuro: 4,5 a 1 per il testo, 3 a 1 per bordi dei campi e focus. Un ruolo che non passa si corregge nel tema.
 
 Le prime due hanno un controllo automatico: `lint:css` rifiuta `dark:`, e `validate.mjs` rifiuta un tema con un valore fisso o con un ruolo che non esiste. La terza no: il contrasto dei temi oggi si calcola a mano, ed è un controllo da automatizzare nel capitolo 14.
 
@@ -298,25 +300,25 @@ Un prompt di esempio per aggiungere un marchio è in `ai/prompt-di-esempio.md`. 
 
 ## Il repository dopo questo capitolo
 
-La versione attiva del design system è `design-system/capitolo-11/`. Parte dalla versione del capitolo 9: le traduzioni del capitolo 10 non sono ancora dentro, e i testi delle storie sono scritti in italiano nel codice. Unire le due versioni è un lavoro a parte.
+La versione attiva del design system è `design-system/capitolo-11/`. Parte dalla versione del capitolo 10, con i testi per chiave in `src/i18n/` e il controllo `check:i18n`.
 
-Rispetto al capitolo 9 cambiano:
+Rispetto al capitolo 10 cambiano:
 
 - `tokens/tokens.json`: tre primitivi nuovi (`color.danger.400`, `color.brand2.600` e `color.brand2.700`), i gruppi `themes` e `brands`, e la `$description` che li spiega;
 - `tokens/lib.mjs`, `tokens/build.mjs`, `tokens/validate.mjs`: la lettura, la generazione e la validazione dei temi e dei marchi;
 - `tokens/tokens.css` e `tokens/theme.css`: i blocchi `[data-brand="marchio-2"]` e `[data-theme="dark"]`, in quest'ordine, generati e non modificati a mano;
-- `.storybook/preview.tsx`: il selettore Tema e Marchio nella barra, e il contenitore che applica gli attributi;
+- `.storybook/preview.tsx`: i selettori Tema e Marchio nella barra, accanto a Lingua, e il decoratore che applica gli attributi;
 - `styles/app.css`: legge anche `.storybook/`, perché le classi del contenitore siano generate;
 - `styles/lint.mjs`: la regola che rifiuta la variante `dark:`;
 - `src/ui/*.stories.tsx`: le storie nel tema scuro per tutti e sei i componenti, e quelle del marchio 2 per `Button`;
 - `docs/regole-d-uso.md` e i `README.md` di `button` e `input`: la sezione su temi e marchi;
 - `package.json`: il nome e la versione del capitolo.
 
-Fuori dalla cartella cambiano `CLAUDE.md` (versione attiva e regole 12, 13 e 14), `ai/prompt-di-esempio.md` (il prompt per un marchio nuovo) e gli indici dei due `README.md`.
+Fuori dalla cartella cambiano `CLAUDE.md` (versione attiva e regole 13, 14 e 15), `ai/prompt-di-esempio.md` (il prompt per un marchio nuovo) e gli indici dei due `README.md`.
 
 Il CSS in `components/` e i componenti React in `src/ui/` non cambiano. Questo è il controllo più importante del capitolo: se un componente deve cambiare per il tema, il problema è nel componente, non nel tema.
 
-La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
+La cartella `design-system/capitolo-10/` non cambia: resta la versione storica.
 
 ## Prova
 
@@ -392,7 +394,7 @@ Il capitolo è completo quando:
 - `tokens/tokens.json` contiene `themes.dark` e `brands.marchio-2`, e ogni sostituzione punta a un primitivo;
 - `tokens/tokens.css` contiene il blocco `[data-brand="marchio-2"]` e, dopo, il blocco `[data-theme="dark"]`;
 - il selettore Tema e il selettore Marchio compaiono nella barra di Storybook;
-- ognuno dei sei componenti ha almeno una storia nel tema scuro, e nessun file in `components/` o `src/ui/*.tsx` (storie escluse) è cambiato rispetto al capitolo 9;
+- ognuno dei sei componenti ha almeno una storia nel tema scuro, e nessun file in `components/` o `src/ui/*.tsx` (storie escluse) è cambiato rispetto al capitolo 10;
 - tutte le storie mostrano zero violazioni nel pannello Accessibility;
 - una classe con `dark:` fa fallire `npm run lint:css`;
 - `npm run check` termina senza errori, compresa la build di Storybook.
