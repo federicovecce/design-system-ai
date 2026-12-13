@@ -1,0 +1,42 @@
+{
+  "name": "design-system-capitolo-13",
+  "version": "0.13.0",
+  "private": true,
+  "type": "module",
+  "description": "Design system del capitolo 13: date ISO, fusi orari, formati di visualizzazione e componente Data",
+  "scripts": {
+    "validate:tokens": "node tokens/validate.mjs",
+    "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
+    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check && node tokens/usage.mjs",
+    "build:css": "tailwindcss -i styles/app.css -o dist/app.css",
+    "lint:css": "npm run build:css && node styles/lint.mjs",
+    "dev": "vite",
+    "build:app": "vite build",
+    "storybook": "storybook dev -p 6006",
+    "build:storybook": "storybook build -o storybook-static",
+    "typecheck": "tsc",
+    "check": "npm run check:tokens && npm run check:i18n && npm run check:formati && npm run check:date && npm run check:fusi && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook",
+    "check:i18n": "node src/i18n/controlla.mjs",
+    "check:formati": "node src/i18n/controlla-formati.mjs && node --test src/i18n/formati.test.mjs",
+    "check:date": "node src/date/controlla-date.mjs && node --test src/date/iso.test.mjs",
+    "check:fusi": "node --test src/date/fusi.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/react-vite": "^11.0.5",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

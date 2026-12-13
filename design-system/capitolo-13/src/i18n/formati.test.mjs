@@ -1,0 +1,80 @@
+// Test dei formati: si eseguono con `npm run check:formati` (node --test). Node legge direttamente
+// il file TypeScript, come fa controlla.mjs con i dizionari.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { creaFormatori, leggiData, leggiNumero, normalizzaPerRicerca, preferenzeDi } from './formati.ts';
+
+// Intl separa il simbolo della valuta con uno spazio non separabile: lo confrontiamo come spazio normale.
+const sp = (testo) => testo.replace(/\s/g, ' ');
+
+const it = creaFormatori(preferenzeDi('it-IT'));
+const us = creaFormatori(preferenzeDi('en-US'));
+const gb = creaFormatori(preferenzeDi('en-GB'));
+
+test('numeri e importi seguono la regione, non la lingua dei testi', () => {
+  assert.equal(it.numero(1234567.891, 2), '1.234.567,89');
+  assert.equal(us.numero(1234567.891, 2), '1,234,567.89');
+  assert.equal(sp(it.importo(1120)), '1120,00 €', 'in italiano le migliaia compaiono da 10.000');
+  assert.equal(sp(it.importo(12500)), '12.500,00 €');
+  assert.equal(sp(gb.importo(1120, 'GBP')), '£1,120.00');
+  assert.equal(sp(us.importo(38.5)), '$38.50');
+});
+
+test('percentuali e notazione compatta', () => {
+  assert.equal(it.percentuale(0.125), '12,5%');
+  assert.equal(us.percentuale(0.125), '12.5%');
+  assert.equal(us.compatto(1200000), '1.2M');
+});
+
+test('ore: 24 o 12 ore dalle preferenze, indipendenti dalla regione', () => {
+  const d = new Date(2026, 11, 13, 17, 5);
+  assert.equal(it.ora(d), '17:05');
+  assert.equal(us.ora(d), '05:05 PM');
+  const usore24 = creaFormatori({ ...preferenzeDi('en-US'), ora: '24' });
+  assert.equal(usore24.ora(d), '17:05');
+});
+
+test('date nei tre stili, con il mese scritto per esteso o in breve', () => {
+  const d = new Date(2026, 11, 13);
+  assert.equal(it.data(d, 'corto'), '13/12/26');
+  assert.match(it.data(d, 'esteso'), /13 dicembre 2026/);
+  assert.equal(us.data(d, 'corto'), '12/13/26');
+});
+
+test('tempo relativo per le date vicine, data completa oltre una settimana', () => {
+  const oggi = new Date(2026, 11, 13, 17);
+  assert.equal(it.tempoRelativo(new Date(2026, 11, 12, 9), oggi), 'ieri');
+  assert.equal(us.tempoRelativo(new Date(2026, 11, 14, 9), oggi), 'tomorrow');
+  assert.equal(it.tempoRelativo(new Date(2026, 11, 1), oggi), '1 dic 2026');
+});
+
+test('leggiNumero: il separatore dipende dalla regione dell\'utente', () => {
+  assert.equal(leggiNumero('1.234,5', 'it-IT'), 1234.5);
+  assert.equal(leggiNumero('1,234.5', 'en-US'), 1234.5);
+  assert.equal(leggiNumero('1,234.5', 'it-IT'), null);
+  assert.equal(leggiNumero('1.234,5', 'en-US'), null);
+  assert.equal(leggiNumero('-12,5', 'it-IT'), -12.5);
+  assert.equal(leggiNumero('1234', 'it-IT'), 1234);
+  assert.equal(leggiNumero('1.5', 'it-IT'), null, 'un gruppo di migliaia ha tre cifre');
+  assert.equal(leggiNumero(' 1 234 ', 'it-IT'), 1234, 'gli spazi sono ammessi');
+  assert.equal(leggiNumero('abc', 'it-IT'), null);
+});
+
+test('leggiData: l\'ordine di giorno e mese viene dalla regione, e le date impossibili sono rifiutate', () => {
+  assert.deepEqual(leggiData('03/04/2026', 'it-IT'), new Date(2026, 3, 3));
+  assert.deepEqual(leggiData('03/04/2026', 'en-US'), new Date(2026, 2, 4));
+  assert.equal(leggiData('31/02/2026', 'it-IT'), null);
+  assert.equal(leggiData('13-12-2026', 'it-IT')?.getDate(), 13);
+  assert.equal(leggiData('ieri', 'it-IT'), null);
+});
+
+test('normalizzaPerRicerca ignora maiuscole e accenti', () => {
+  assert.equal(normalizzaPerRicerca('Perché'), normalizzaPerRicerca('perche'));
+  assert.equal(normalizzaPerRicerca('Müller'), 'muller');
+});
+
+test('confronta ordina numeri e date per valore e il testo come la regione', () => {
+  assert.ok(it.confronta('999', '1100') < 0, 'numeric: 999 prima di 1100');
+  assert.ok(it.confronta(new Date(2026, 0, 2), new Date(2026, 0, 1)) > 0);
+  assert.ok(it.confronta('è', 'f') < 0, 'la è si ordina con la e, non dopo la z');
+});
