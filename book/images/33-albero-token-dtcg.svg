@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 380" role="img" aria-labelledby="t33 d33">
+  <title id="t33">Un file di token come albero: gruppi senza valore, token con $value e $type</title>
+  <desc id="d33">A sinistra l'albero color, brand, 600: i primi due sono gruppi, senza $value; il terzo è un token con $value e $type. A destra il percorso color.brand.600 e due regole: un oggetto ha $value oppure figli, mai tutti e due.</desc>
+  <rect width="800" height="380" fill="#ffffff"/>
+  <rect x="30" y="30" width="360" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="58" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Il file come albero</text>
+  <path d="M 58 110 V 151 H 80" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M 88 168 V 209 H 110" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="50" y="76" width="170" height="34" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="66" y="98" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">color</text>
+  <text x="200" y="98" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">gruppo</text>
+  <rect x="80" y="134" width="170" height="34" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="96" y="156" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">brand</text>
+  <text x="230" y="156" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">gruppo</text>
+  <rect x="110" y="192" width="170" height="34" rx="6" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="126" y="214" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">600</text>
+  <text x="230" y="214" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1f6f78">token</text>
+  <text x="126" y="252" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#334155">$value: { colorSpace, components }</text>
+  <text x="126" y="274" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#334155">$type: "color"</text>
+  <text x="126" y="296" font-family="system-ui, sans-serif" font-size="12" fill="#475569">il token ha il valore, il gruppo no</text>
+  <rect x="410" y="30" width="360" height="320" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="58" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Il percorso e le regole</text>
+  <text x="430" y="94" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="600" fill="#1f6f78">color.brand.600</text>
+  <text x="430" y="122" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Il percorso è la catena dei nomi:</text>
+  <text x="430" y="140" font-family="system-ui, sans-serif" font-size="13" fill="#334155">è quello che si scrive nei riferimenti.</text>
+  <rect x="430" y="168" width="320" height="56" rx="6" fill="#e6f0f1" stroke="#1f6f78"/>
+  <text x="446" y="192" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Regola</text>
+  <text x="446" y="212" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Un oggetto ha $value oppure figli.</text>
+  <rect x="430" y="240" width="320" height="80" rx="6" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="446" y="264" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#7f1d1d">Sbagliato</text>
+  <text x="446" y="284" font-family="system-ui, sans-serif" font-size="13" fill="#7f1d1d">$value e figli nello stesso oggetto.</text>
+  <text x="446" y="304" font-family="system-ui, sans-serif" font-size="13" fill="#7f1d1d">Se un gruppo serve un valore: $root.</text>
+</svg>
