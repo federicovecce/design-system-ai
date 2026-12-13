@@ -1,6 +1,6 @@
 # Regole d'uso del design system
 
-Queste regole valgono per chiunque scriva interfacce in questo progetto, persone o assistenti AI. Le stesse regole, in forma sintetica e leggibile dall'AI, sono in `../../CLAUDE.md`.
+Queste regole valgono per chiunque scriva interfacce in questo progetto, persone o assistenti AI. Le stesse regole, in forma sintetica e leggibile dall'AI, sono in `../../../CLAUDE.md`.
 
 ## Regole generali
 

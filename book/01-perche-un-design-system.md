@@ -72,7 +72,7 @@ Confronta due richieste.
 
 **Con regole:**
 
-> Fammi una pagina di login. Usa il componente `button` di `design-system/components/button` con la variante `primary` per l'invio. Non usare colori o font fuori dai token in `design-system/tokens/`. Il focus da tastiera deve restare visibile.
+> Fammi una pagina di login. Usa il componente `button` di `design-system/capitolo-01/components/button` con la variante `primary` per l'invio. Non usare colori o font fuori dai token in `design-system/capitolo-01/tokens/`. Il focus da tastiera deve restare visibile.
 
 Nella seconda richiesta l'AI ha tre riferimenti precisi: un componente da riusare, una variante da usare, un insieme di valori da rispettare. Il risultato è più vicino al tuo prodotto, e le differenze rispetto alle altre schermate diventano più rare e più facili da notare.
 
@@ -167,13 +167,15 @@ design-system-ai/
 │   └── images/               # figure dei capitoli
 ├── example-app/              # applicazione di esempio (dal capitolo 5)
 ├── design-system/
-│   ├── tokens/
-│   │   ├── tokens.json       # fonte di verità: colori, spaziature, tipografia, raggi
-│   │   └── tokens.css        # copia degli stessi valori come variabili CSS
-│   ├── components/
-│   │   └── button/           # primo componente: CSS, esempio HTML, documentazione
-│   └── docs/
-│       └── regole-d-uso.md   # regole d'uso e casi da evitare
+│   ├── README.md             # versioni del design system, una per capitolo
+│   └── capitolo-01/          # versione completa alla fine del capitolo 1
+│       ├── tokens/
+│       │   ├── tokens.json   # fonte di verità: colori, spaziature, tipografia, raggi
+│       │   └── tokens.css    # copia degli stessi valori come variabili CSS
+│       ├── components/
+│       │   └── button/       # primo componente: CSS, esempio HTML, documentazione
+│       └── docs/
+│           └── regole-d-uso.md  # regole d'uso e casi da evitare
 └── ai/
     └── prompt-di-esempio.md  # prompt di esempio per l'assistente
 ```
@@ -183,9 +185,10 @@ Il repository cresce con il libro: per ora contiene il primo capitolo, il primo 
 Ogni cartella ha un ruolo preciso:
 
 - `book/`: i capitoli in Markdown, nell'ordine di lettura.
-- `design-system/tokens/`: i valori base. La fonte di verità è `tokens.json`; `tokens.css` ne è una copia che il browser può usare direttamente. Per ora la copia è tenuta a mano, e le due versioni vanno cambiate insieme. In un progetto più grande la seconda si genera dalla prima con uno script, così non possono divergere.
-- `design-system/components/`: i componenti riutilizzabili, ciascuno nella sua cartella con la documentazione accanto al codice.
-- `design-system/docs/`: le regole d'uso, che il capitolo 4 riprende in forma leggibile dall'AI.
+- `design-system/capitolo-01/tokens/`: i valori base. La fonte di verità è `tokens.json`; `tokens.css` ne è una copia che il browser può usare direttamente. Per ora la copia è tenuta a mano, e le due versioni vanno cambiate insieme. In un progetto più grande la seconda si genera dalla prima con uno script, così non possono divergere.
+- `design-system/capitolo-01/components/`: i componenti riutilizzabili, ciascuno nella sua cartella con la documentazione accanto al codice.
+- `design-system/capitolo-01/docs/`: le regole d'uso, che il capitolo 4 riprende in forma leggibile dall'AI.
+- `design-system/README.md`: il design system evolve con il libro. Ogni capitolo ha la sua versione completa in una cartella `capitolo-NN`, così puoi confrontare due capitoli e vedere cosa è cambiato. Le versioni successive arrivano con i capitoli che le introducono.
 - `ai/`: prompt di esempio da usare con l'assistente.
 - `CLAUDE.md`: le regole che l'assistente legge prima di lavorare su questo repository.
 - `example-app/`: l'applicazione di esempio che useremo dal capitolo 5.
@@ -194,8 +197,8 @@ Ogni cartella ha un ruolo preciso:
 
 Puoi vedere il design system in azione senza installare nulla.
 
-1. Apri `design-system/components/button/button.html` nel browser. Vedrai tutte le varianti del pulsante e i loro stati.
-2. Apri `design-system/tokens/tokens.css` con l'editor e cambia `--color-brand-600` da `#1f6f78` a `#7c3aed` (un viola). Modifichiamo il CSS e non il JSON solo perché è il file che il browser legge: è una prova, e alla fine la annulliamo.
+1. Apri `design-system/capitolo-01/components/button/button.html` nel browser. Vedrai tutte le varianti del pulsante e i loro stati.
+2. Apri `design-system/capitolo-01/tokens/tokens.css` con l'editor e cambia `--color-brand-600` da `#1f6f78` a `#7c3aed` (un viola). Modifichiamo il CSS e non il JSON solo perché è il file che il browser legge: è una prova, e alla fine la annulliamo.
 3. Ricarica la pagina. Il pulsante `primary` diventa viola, senza che tu tocchi il componente.
 4. Passa il mouse sul pulsante: l'hover resta del colore originale, perché usa un token separato, `--color-brand-700`. Ecco cosa intendevamo con "cambi i token del brand": un colore di marca è fatto di più token, e vanno modificati insieme. Nel capitolo 2 vedremo come organizzarli perché sia facile farlo.
 5. Rimetti il valore originale prima di passare oltre, così `tokens.css` torna uguale a `tokens.json`.
