@@ -13,6 +13,7 @@ Il design system evolve insieme al libro. Ogni capitolo ha la sua versione compl
 | [`capitolo-08/`](capitolo-08/) | 8: componenti in React | `src/ui/` con componenti tipizzati, applicazione di esempio con Vite |
 | [`capitolo-09/`](capitolo-09/) | 9: Storybook | Storie per ogni componente e stato in `src/ui/`, catalogo statico con controlli e test di accessibilità |
 | [`capitolo-07/`](capitolo-07/) | 7: Tailwind CSS | `theme.css` generato per `@theme`, utility dai token, controllo dei valori arbitrari |
+| [`capitolo-11/`](capitolo-11/) | 11: temi e multi-brand | Tema scuro (`[data-theme="dark"]`) e marchio 2 (`[data-brand="marchio-2"]`) come sostituzioni dei ruoli semantici, selettore di tema e marchio in Storybook, storie nei due temi |
 
 ## Come è organizzata ogni versione
 

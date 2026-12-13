@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t44 d44">
+  <title id="t44">Tre assi indipendenti: tema, marchio e densità</title>
+  <desc id="d44">Tre riquadri in alto, uno per asse: tema (chiaro o scuro), marchio (predefinito o marchio 2), densità (comoda o compatta). Tre frecce scendono verso un solo componente, il pulsante, che resta lo stesso. In basso, la verifica: una storia per ogni combinazione che conta.</desc>
+  <defs>
+    <marker id="f44" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <rect x="30" y="20" width="220" height="90" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="140" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Tema</text>
+  <text x="140" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">chiaro · scuro</text>
+  <text x="140" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">colori e superfici</text>
+  <rect x="290" y="20" width="220" height="90" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="400" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Marchio</text>
+  <text x="400" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">predefinito · marchio 2</text>
+  <text x="400" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">colore dell'azione principale</text>
+  <rect x="550" y="20" width="220" height="90" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="660" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Densità</text>
+  <text x="660" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">comoda · compatta</text>
+  <text x="660" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">spaziature, sempre sopra il minimo</text>
+  <line x1="140" y1="112" x2="330" y2="176" stroke="#64748b" stroke-width="1.5" marker-end="url(#f44)"/>
+  <line x1="400" y1="112" x2="400" y2="176" stroke="#64748b" stroke-width="1.5" marker-end="url(#f44)"/>
+  <line x1="660" y1="112" x2="470" y2="176" stroke="#64748b" stroke-width="1.5" marker-end="url(#f44)"/>
+  <rect x="250" y="178" width="300" height="62" rx="8" fill="#1f6f78"/>
+  <text x="400" y="204" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#ffffff">Button, Input, Table</text>
+  <text x="400" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">stesso codice, token diversi</text>
+  <line x1="400" y1="240" x2="400" y2="264" stroke="#64748b" stroke-width="1.5" marker-end="url(#f44)"/>
+  <rect x="150" y="266" width="500" height="54" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="400" y="289" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">Verifica: una storia per ogni combinazione che conta,</text>
+  <text x="400" y="309" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">non per tutte le combinazioni possibili</text>
+</svg>

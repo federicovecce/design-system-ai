@@ -1,0 +1,89 @@
+/*
+ * Generato da tokens/build.mjs a partire da tokens.json. Non modificare a mano.
+ * Per cambiare un valore, cambia tokens.json e rigenera: npm run build:tokens
+ */
+:root {
+  /* color */
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-500: #64748b;
+  --color-neutral-700: #334155;
+  --color-neutral-900: #0f172a;
+  --color-brand-600: #1f6f78;
+  --color-brand-700: #185a62;
+  --color-white: #ffffff;
+  --color-danger-400: #f87171;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+  --color-brand2-600: #6b3fa0;
+  --color-brand2-700: #553284;
+
+  /* space */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* typography */
+  --font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+
+  /* semantic */
+  --color-action-primary: var(--color-brand-600);
+  --color-action-primary-hover: var(--color-brand-700);
+  --color-action-danger: var(--color-danger-600);
+  --color-action-danger-hover: var(--color-danger-700);
+  --color-text-default: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-700);
+  --color-text-muted: var(--color-neutral-500);
+  --color-text-on-action: var(--color-white);
+  --color-text-danger: var(--color-danger-700);
+  --color-surface-default: var(--color-white);
+  --color-surface-subtle: var(--color-neutral-100);
+  --color-border-default: var(--color-neutral-300);
+  --color-border-input: var(--color-neutral-500);
+  --color-border-danger: var(--color-danger-600);
+  --color-focus: var(--color-brand-700);
+
+  /* layout */
+  --layout-column-min: 16rem;
+  --layout-list-max: 16rem;
+  --layout-breakpoint-sm: 30rem;
+  --layout-breakpoint-md: 48rem;
+  --layout-breakpoint-lg: 64rem;
+
+  /* target */
+  --target-min: 2.75rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface-default: var(--color-neutral-900);
+  --color-surface-subtle: var(--color-neutral-700);
+  --color-text-default: var(--color-neutral-50);
+  --color-text-secondary: var(--color-neutral-100);
+  --color-text-muted: var(--color-neutral-300);
+  --color-text-danger: var(--color-danger-400);
+  --color-border-default: var(--color-neutral-700);
+  --color-border-input: var(--color-neutral-500);
+  --color-border-danger: var(--color-danger-600);
+  --color-focus: var(--color-neutral-50);
+}
+
+[data-brand="marchio-2"] {
+  --color-action-primary: var(--color-brand2-600);
+  --color-action-primary-hover: var(--color-brand2-700);
+}
