@@ -47,3 +47,6 @@ export const AltezzeDiverse: Story = {
     ],
   },
 };
+
+// Tema scuro: bordi e superfici delle card nella griglia.
+export const TemaScuro: Story = { parameters: { tema: 'scuro' } };

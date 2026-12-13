@@ -41,3 +41,5 @@ Vedi `button.html` per tutte le varianti e gli stati.
 ## Storie
 
 Il componente React `Button` ha le sue storie in `src/ui/Button.stories.tsx`: una per variante e per stato, compresi i casi difficili. Si aprono con `npm run storybook`, nel gruppo `Componenti/Button`.
+
+Nei temi: `VariantiTemaChiaro` e `VariantiTemaScuro` mostrano le tre varianti nei due temi; `PrimarioMarchioDue` mostra il pulsante primario nel marchio 2.

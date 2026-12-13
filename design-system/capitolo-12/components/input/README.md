@@ -56,3 +56,5 @@ Vedi `input.html` per il campo in errore e quello disabilitato.
 ## Storie
 
 Il componente React `Input` ha le sue storie in `src/ui/Input.stories.tsx`: una per variante e per stato, compresi i casi difficili. Si aprono con `npm run storybook`, nel gruppo `Componenti/Input`.
+
+Nei temi: `StatiTemaChiaro` e `StatiTemaScuro` mostrano tutti gli stati del campo nei due temi.

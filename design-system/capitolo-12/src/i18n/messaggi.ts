@@ -1,0 +1,231 @@
+// Testi dell'interfaccia, una lista per lingua. La lingua di partenza è l'italiano:
+// tutte le altre lingue devono avere le stesse chiavi e le stesse variabili, altrimenti non compilano
+// (per le chiavi) o non passano `npm run check:i18n` (per le variabili).
+//
+// Convenzione dei nomi: `ruolo.nome`, come per i token. Il nome dice a cosa serve il testo,
+// non che cosa dice: `azione.salva`, non `pulsante.salva-ora`.
+//
+// Una variabile è scritta tra graffe: `{n}`. Il plurale usa due chiavi: `.one` e `.other`.
+//
+// Il commento sopra una chiave è il suo contesto: dove compare il testo, chi lo legge, quanto può
+// essere lungo. Lo legge chi traduce, persona o AI. I termini fissi stanno in `glossario.md`.
+
+export const it = {
+  // Pulsanti di azione. Verbo all'infinito, una o due parole.
+  'azione.salva': 'Salva',
+  // Pulsante secondario accanto a "Salva": abbandona le modifiche, non annulla un ordine.
+  'azione.annulla': 'Annulla',
+  // Pulsante di pericolo: cancella in modo definitivo l'elemento selezionato.
+  'azione.elimina': 'Elimina',
+  // Pulsante con sola icona: chiude un pannello o una finestra, non un ordine.
+  // Il testo diventa aria-label: lo legge lo screen reader. Massimo 12 caratteri.
+  'azione.chiudi': 'Chiudi',
+  // Testo di prova per il layout: il pulsante più lungo che il prodotto può avere.
+  'azione.testoLungo': 'Invia la richiesta di rimborso al servizio clienti',
+
+  // Etichette di un riepilogo: un sostantivo, senza due punti.
+  'formato.ordini': 'Ordini',
+  'formato.data': 'Data',
+  'formato.importo': 'Importo',
+
+  // Campo email del modulo d'ordine: etichetta, suggerimento sotto il campo, errore di formato.
+  'campo.email': 'Email',
+  'campo.emailAiuto': "Ti scriviamo solo per l'ordine.",
+  'campo.emailErrore': "Manca la @ nell'indirizzo.",
+
+  // Riepilogo degli ordini non ancora chiusi. {n} è il numero, già formattato.
+  'ordini.one': '{n} ordine aperto',
+  'ordini.other': '{n} ordini aperti',
+
+  // Casella di spunta nell'intestazione di una colonna o di un gruppo: sceglie tutte le voci visibili.
+  'selezione.tutti': 'Seleziona tutti',
+  // Casella di esempio nelle storie: un'opzione indipendente di un filtro.
+  'selezione.spediti': 'Includi gli ordini spediti',
+  // Titolo di un gruppo di caselle, una per cliente.
+  'selezione.clienti': 'Clienti da includere',
+
+  // Stati di un ordine: compaiono nella tabella, nel filtro e nel dettaglio. Una o due parole.
+  'stato.daConfermare': 'Da confermare',
+  'stato.inPreparazione': 'In preparazione',
+  'stato.spedito': 'Spedito',
+
+  // Schermata di elenco degli ordini (example-app/enterprise.tsx). Titolo di pagina e titoli di sezione.
+  'elenco.titolo': 'Ordini',
+  'elenco.filtri': 'Filtri',
+  'elenco.sezione': 'Elenco',
+  // Campo di ricerca sopra la tabella: etichetta e suggerimento sotto il campo.
+  'elenco.cerca': "Cerca per cliente o numero d'ordine",
+  'elenco.cercaAiuto': 'Scrivi il nome del cliente o le prime cifre del numero.',
+  // Filtro a scelta multipla sullo stato: etichetta, suggerimento, elenco senza risultati.
+  // "Stato" è anche l'intestazione della colonna.
+  'elenco.stato': 'Stato',
+  'elenco.statoAiuto': 'Nessuna scelta: mostra tutti gli stati.',
+  'elenco.statoVuoto': 'Nessuno stato trovato.',
+  // Didascalia della tabella: {n} è il numero di righe visibili.
+  'elenco.didascalia': 'Ordini ({n})',
+  // Intestazioni di colonna: un sostantivo.
+  'elenco.colonnaCliente': 'Cliente',
+  'elenco.colonnaTotale': 'Totale',
+  // Nome accessibile del pulsante che apre il dettaglio: comincia con il testo visibile, il cliente.
+  'elenco.apriDettaglio': "{cliente}: apri i dettagli dell'ordine {id}",
+  // Azioni di gruppo sulle righe selezionate: {n} è quante righe tocca l'azione.
+  'elenco.segnaSpediti': 'Segna come spediti ({n})',
+  'elenco.eliminaSelezionati': 'Elimina i selezionati ({n})',
+  // Card di conferma prima di eliminare: titolo, testo e pulsante che dice che cosa elimina.
+  'elenco.confermaTitolo': "Confermi l'eliminazione?",
+  'elenco.confermaTesto.one': "Verrà eliminato {n} ordine selezionato. L'azione non si può annullare.",
+  'elenco.confermaTesto.other': "Verranno eliminati {n} ordini selezionati. L'azione non si può annullare.",
+  'elenco.confermaElimina.one': 'Elimina {n} ordine',
+  'elenco.confermaElimina.other': 'Elimina {n} ordini',
+  // Messaggi di esito, letti dallo screen reader nella regione di stato. Una frase con il punto.
+  'elenco.spediti.one': '{n} ordine segnato come spedito.',
+  'elenco.spediti.other': '{n} ordini segnati come spediti.',
+  'elenco.eliminati.one': '{n} ordine eliminato.',
+  'elenco.eliminati.other': '{n} ordini eliminati.',
+  // Stato vuoto: i filtri non trovano ordini. Titolo della card, spiegazione, pulsante per uscirne.
+  'elenco.vuotoTitolo': 'Nessun ordine corrisponde ai filtri',
+  'elenco.vuotoTesto': 'Cambia la ricerca o rimuovi gli stati scelti.',
+  'elenco.rimuoviFiltri': 'Rimuovi i filtri',
+
+  // Pannello di dettaglio accanto all'elenco: titolo, righe con il valore, pulsante, testo senza scelta.
+  'dettaglio.titolo': 'Dettaglio ordine',
+  'dettaglio.ordine': 'Ordine {id}',
+  'dettaglio.cliente': 'Cliente: {cliente}',
+  'dettaglio.stato': 'Stato: {stato}',
+  'dettaglio.totale': 'Totale: {totale}',
+  'dettaglio.chiudi': 'Chiudi dettaglio',
+  'dettaglio.vuoto': 'Scegli un cliente dalla tabella per vederne il dettaglio.',
+};
+
+// Le chiavi le decide l'italiano.
+export type Testi = typeof it;
+
+// Il nome base di un plurale: ogni chiave `base.other` produce `base`.
+type BasePlurale = { [K in keyof Testi]: K extends `${infer Base}.other` ? Base : never }[keyof Testi];
+
+// Il tipo di ogni altra lingua: tutte le chiavi dell'italiano, obbligatorie, e nessun'altra.
+// L'unica eccezione sono le forme del plurale che l'italiano non scrive e altre lingue sì
+// (per esempio `ordini.few` e `ordini.many` in russo): sono ammesse, e facoltative.
+export type Dizionario = Testi & { [K in `${BasePlurale}.${'zero' | 'two' | 'few' | 'many'}`]?: string };
+
+export const en: Dizionario = {
+  'azione.salva': 'Save',
+  'azione.annulla': 'Cancel',
+  'azione.elimina': 'Delete',
+  'azione.chiudi': 'Close',
+  'azione.testoLungo': 'Send the refund request to customer service',
+  'formato.ordini': 'Orders',
+  'formato.data': 'Date',
+  'formato.importo': 'Amount',
+
+  'campo.email': 'Email',
+  'campo.emailAiuto': 'We only write to you about your order.',
+  'campo.emailErrore': 'The @ is missing from the address.',
+
+  'ordini.one': '{n} open order',
+  'ordini.other': '{n} open orders',
+
+  'selezione.tutti': 'Select all',
+  'selezione.spediti': 'Include shipped orders',
+  'selezione.clienti': 'Customers to include',
+
+  'stato.daConfermare': 'To be confirmed',
+  'stato.inPreparazione': 'In preparation',
+  'stato.spedito': 'Shipped',
+
+  'elenco.titolo': 'Orders',
+  'elenco.filtri': 'Filters',
+  'elenco.sezione': 'List',
+  'elenco.cerca': 'Search by customer or order number',
+  'elenco.cercaAiuto': 'Type the customer name or the first digits of the number.',
+  'elenco.stato': 'Status',
+  'elenco.statoAiuto': 'No selection: shows all statuses.',
+  'elenco.statoVuoto': 'No status found.',
+  'elenco.didascalia': 'Orders ({n})',
+  'elenco.colonnaCliente': 'Customer',
+  'elenco.colonnaTotale': 'Total',
+  'elenco.apriDettaglio': '{cliente}: open the details of order {id}',
+  'elenco.segnaSpediti': 'Mark as shipped ({n})',
+  'elenco.eliminaSelezionati': 'Delete selected ({n})',
+  'elenco.confermaTitolo': 'Confirm deletion?',
+  'elenco.confermaTesto.one': '{n} selected order will be deleted. This cannot be undone.',
+  'elenco.confermaTesto.other': '{n} selected orders will be deleted. This cannot be undone.',
+  'elenco.confermaElimina.one': 'Delete {n} order',
+  'elenco.confermaElimina.other': 'Delete {n} orders',
+  'elenco.spediti.one': '{n} order marked as shipped.',
+  'elenco.spediti.other': '{n} orders marked as shipped.',
+  'elenco.eliminati.one': '{n} order deleted.',
+  'elenco.eliminati.other': '{n} orders deleted.',
+  'elenco.vuotoTitolo': 'No orders match the filters',
+  'elenco.vuotoTesto': 'Change the search or remove the selected statuses.',
+  'elenco.rimuoviFiltri': 'Remove filters',
+
+  'dettaglio.titolo': 'Order details',
+  'dettaglio.ordine': 'Order {id}',
+  'dettaglio.cliente': 'Customer: {cliente}',
+  'dettaglio.stato': 'Status: {stato}',
+  'dettaglio.totale': 'Total: {totale}',
+  'dettaglio.chiudi': 'Close details',
+  'dettaglio.vuoto': 'Choose a customer from the table to see the details.',
+};
+
+export const de: Dizionario = {
+  'azione.salva': 'Speichern',
+  'azione.annulla': 'Abbrechen',
+  'azione.elimina': 'Löschen',
+  'azione.chiudi': 'Schließen',
+  'azione.testoLungo': 'Rückerstattungsantrag an den Kundenservice senden',
+  'formato.ordini': 'Bestellungen',
+  'formato.data': 'Datum',
+  'formato.importo': 'Betrag',
+
+  'campo.email': 'E-Mail',
+  'campo.emailAiuto': 'Wir schreiben Ihnen nur wegen der Bestellung.',
+  'campo.emailErrore': 'In der Adresse fehlt das @-Zeichen.',
+
+  'ordini.one': '{n} offene Bestellung',
+  'ordini.other': '{n} offene Bestellungen',
+
+  'selezione.tutti': 'Alle auswählen',
+  'selezione.spediti': 'Versandte Bestellungen einschließen',
+  'selezione.clienti': 'Einzubeziehende Kunden',
+
+  'stato.daConfermare': 'Zu bestätigen',
+  'stato.inPreparazione': 'In Vorbereitung',
+  'stato.spedito': 'Versandt',
+
+  'elenco.titolo': 'Bestellungen',
+  'elenco.filtri': 'Filter',
+  'elenco.sezione': 'Liste',
+  'elenco.cerca': 'Nach Kunde oder Bestellnummer suchen',
+  'elenco.cercaAiuto': 'Geben Sie den Kundennamen oder die ersten Ziffern der Nummer ein.',
+  'elenco.stato': 'Status',
+  'elenco.statoAiuto': 'Keine Auswahl: zeigt alle Status.',
+  'elenco.statoVuoto': 'Kein Status gefunden.',
+  'elenco.didascalia': 'Bestellungen ({n})',
+  'elenco.colonnaCliente': 'Kunde',
+  'elenco.colonnaTotale': 'Gesamt',
+  'elenco.apriDettaglio': '{cliente}: Details der Bestellung {id} öffnen',
+  'elenco.segnaSpediti': 'Als versandt markieren ({n})',
+  'elenco.eliminaSelezionati': 'Ausgewählte löschen ({n})',
+  'elenco.confermaTitolo': 'Löschen bestätigen?',
+  'elenco.confermaTesto.one': '{n} ausgewählte Bestellung wird gelöscht. Das lässt sich nicht rückgängig machen.',
+  'elenco.confermaTesto.other': '{n} ausgewählte Bestellungen werden gelöscht. Das lässt sich nicht rückgängig machen.',
+  'elenco.confermaElimina.one': '{n} Bestellung löschen',
+  'elenco.confermaElimina.other': '{n} Bestellungen löschen',
+  'elenco.spediti.one': '{n} Bestellung als versandt markiert.',
+  'elenco.spediti.other': '{n} Bestellungen als versandt markiert.',
+  'elenco.eliminati.one': '{n} Bestellung gelöscht.',
+  'elenco.eliminati.other': '{n} Bestellungen gelöscht.',
+  'elenco.vuotoTitolo': 'Keine Bestellung entspricht den Filtern',
+  'elenco.vuotoTesto': 'Ändern Sie die Suche oder entfernen Sie die gewählten Status.',
+  'elenco.rimuoviFiltri': 'Filter entfernen',
+
+  'dettaglio.titolo': 'Bestelldetails',
+  'dettaglio.ordine': 'Bestellung {id}',
+  'dettaglio.cliente': 'Kunde: {cliente}',
+  'dettaglio.stato': 'Status: {stato}',
+  'dettaglio.totale': 'Gesamt: {totale}',
+  'dettaglio.chiudi': 'Details schließen',
+  'dettaglio.vuoto': 'Wählen Sie einen Kunden in der Tabelle, um die Details zu sehen.',
+};

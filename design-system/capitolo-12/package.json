@@ -1,9 +1,9 @@
 {
-  "name": "design-system-capitolo-09",
-  "version": "0.9.0",
+  "name": "design-system-capitolo-12",
+  "version": "0.12.0",
   "private": true,
   "type": "module",
-  "description": "Design system del capitolo 9: componenti React tipizzati e applicazione di esempio",
+  "description": "Design system del capitolo 12: schermate enterprise, casella di spunta e selezione in tabella",
   "scripts": {
     "validate:tokens": "node tokens/validate.mjs",
     "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
@@ -15,7 +15,8 @@
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build -o storybook-static",
     "typecheck": "tsc",
-    "check": "npm run check:tokens && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook"
+    "check": "npm run check:tokens && npm run check:i18n && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook",
+    "check:i18n": "node src/i18n/controlla.mjs"
   },
   "engines": {
     "node": ">=22.18"

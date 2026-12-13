@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { cssName, collectTokens, refTarget, resolveValue, indexByPath, hexFromComponents } from './lib.mjs';
+import { cssName, collectTokens, collectOverrides, refTarget, resolveValue, indexByPath, hexFromComponents } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SOURCE = join(here, 'tokens.json');
@@ -15,6 +15,40 @@ const OUT_TS = join(here, 'tokens.ts');
 const tokensJson = JSON.parse(readFileSync(SOURCE, 'utf8'));
 const tokens = collectTokens(tokensJson);
 const byPath = indexByPath(tokens);
+
+// Temi e marchi: [data-theme="dark"] e [data-brand="marchio-2"] sostituiscono alcuni ruoli.
+// Il selettore è un attributo, non :root: così un tema si applica anche a un singolo contenitore.
+// I marchi vengono prima dei temi. I due selettori hanno la stessa specificità, quindi sullo stesso
+// elemento vince il blocco scritto dopo: se marchio e tema sostituiscono lo stesso ruolo (focus),
+// vale il tema, che ha il contrasto controllato sul proprio fondo.
+const brands = collectOverrides(tokensJson, 'brands');
+const themes = collectOverrides(tokensJson, 'themes');
+// Ruoli che almeno un marchio sostituisce.
+const brandRoles = new Set(brands.flatMap((b) => b.tokens.map((t) => t.path)));
+
+const overrides = [
+  ...brands.map((o) => ({ ...o, selector: `[data-brand="${o.name}"]` })),
+  ...themes.flatMap((o) => {
+    const block = { ...o, selector: `[data-theme="${o.name}"]`, scheme: o.colorScheme };
+    // Se il marchio sta su un elemento dentro quello del tema, la variabile più vicina sarebbe
+    // quella del marchio. Questo secondo blocco ripete, sull'elemento del marchio, i ruoli che
+    // tema e marchio sostituiscono entrambi: così il tema vince anche quando sono annidati.
+    const shared = o.tokens.filter((t) => brandRoles.has(t.path));
+    if (shared.length === 0) return [block];
+    return [block, { name: o.name, tokens: shared, selector: `[data-theme="${o.name}"] [data-brand]` }];
+  }),
+];
+
+// Un blocco CSS per tema o marchio. rows: coppie [nome della variabile, valore].
+function overrideBlock(o, rows) {
+  const lines = [`${o.selector} {`];
+  // color-scheme, perché i controlli nativi (barre di scorrimento, campi) seguano il tema.
+  // Il valore è quello dichiarato dal tema (light o dark), non il suo nome.
+  if (o.scheme) lines.push(`  color-scheme: ${o.scheme};`);
+  for (const [name, value] of rows) lines.push(`  ${name}: ${value};`);
+  lines.push('}', '');
+  return lines;
+}
 
 // Valore di un token senza riferimenti, nella forma che il CSS accetta.
 function formatValue(type, value) {
@@ -64,6 +98,9 @@ export function buildCss() {
     lines.push(`  ${cssName(token.path)}: ${cssValue(token)};`);
   }
   lines.push('}', '');
+  for (const o of overrides) {
+    lines.push(...overrideBlock(o, o.tokens.map((t) => [cssName(t.path), cssValue(t)])));
+  }
   return lines.join('\n');
 }
 
@@ -159,6 +196,14 @@ export function buildTheme() {
     for (const name of names) lines.push(`  ${name}: ${value};`);
   }
   lines.push('}', '');
+  // Lo stesso tema, con valori finali: Tailwind non carica tokens.css, e le utility leggono queste variabili.
+  for (const o of overrides) {
+    const rows = o.tokens.flatMap((t) => {
+      const value = formatValue(t.type, resolveValue(byPath, refTarget(t.value)));
+      return themeNames(t.path).map((name) => [name, value]);
+    });
+    if (rows.length) lines.push(...overrideBlock(o, rows));
+  }
   return lines.join('\n');
 }
 

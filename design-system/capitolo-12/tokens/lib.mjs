@@ -20,6 +20,12 @@ export function cssName(path) {
 // I gruppi hanno chiavi che non iniziano con $; le foglie hanno $value.
 // Il tipo segue la regola DTCG: quello del token, altrimenti quello del gruppo più vicino.
 // Un token senza tipo che è un riferimento prende il tipo del token a cui punta (vedi resolveTypes).
+// Gruppi di primo livello che non sono token di base: temi e marchi (vedi collectOverrides).
+export const OVERRIDE_GROUPS = ['themes', 'brands'];
+
+// Chiave di $extensions con cui un tema dice se è chiaro o scuro.
+export const COLOR_SCHEME_KEY = 'design-system-ai.color-scheme';
+
 export function collectTokens(root) {
   const out = [];
   (function walk(node, path, groupType) {
@@ -31,6 +37,7 @@ export function collectTokens(root) {
     const type = node.$type ?? groupType;
     for (const [key, child] of Object.entries(node)) {
       if (key.startsWith('$')) continue;
+      if (path === '' && OVERRIDE_GROUPS.includes(key)) continue;
       walk(child, path ? `${path}.${key}` : key, type);
     }
   })(root, '', undefined);
@@ -75,6 +82,20 @@ export function resolveValue(byPath, path, seen = new Set()) {
   if (target === null) return token.value;
   seen.add(path);
   return resolveValue(byPath, target, seen);
+}
+
+// Temi (themes) e marchi (brands): ogni voce sostituisce alcuni ruoli semantici di semantic.
+// Restituisce, per ogni voce, il nome e i suoi token con il percorso completo (semantic.color...).
+export function collectOverrides(root, group) {
+  const node = root[group] ?? {};
+  return Object.entries(node)
+    .filter(([name]) => !name.startsWith('$'))
+    .map(([name, body]) => ({
+      name,
+      tokens: collectTokens(body),
+      // Solo per i temi: 'light' o 'dark', dichiarato in $extensions. Diventa color-scheme nel CSS.
+      colorScheme: body.$extensions?.[COLOR_SCHEME_KEY],
+    }));
 }
 
 export function indexByPath(tokens) {

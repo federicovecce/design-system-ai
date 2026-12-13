@@ -94,3 +94,20 @@ export const SceltaDaTastiera: Story = {
     await expect(canvasElement.querySelector('input[name="paese"]')).toHaveValue('fr');
   },
 };
+
+// Tema scuro. La lista aperta è lo stato più a rischio: opzione attiva, bordi ed elenco sopra il fondo.
+export const ListaApertaTemaScuro: Story = {
+  parameters: { tema: 'scuro' },
+  play: ListaAperta.play,
+};
+
+export const SingoloErroreTemaScuro: Story = {
+  parameters: { tema: 'scuro' },
+  args: { required: true, error: 'Scegli un paese.' },
+};
+
+export const MultiploTemaScuro: Story = {
+  parameters: { tema: 'scuro' },
+  render: (args) => <ComboMultiplo {...args} />,
+  args: { label: 'Lingue' },
+};

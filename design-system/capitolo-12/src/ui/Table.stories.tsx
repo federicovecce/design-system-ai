@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Table, type Column } from './Table';
 import { Checkbox } from './Checkbox';
+import { useTraduttore } from '../i18n';
 
 type Ordine = { id: string; cliente: string; stato: string; totale: number };
 
@@ -49,9 +50,14 @@ export const MolteRighe: Story = {
   },
 };
 
+// Tema scuro: intestazioni, righe e bordi con i valori del tema.
+export const TemaScuro: Story = { parameters: { tema: 'scuro' } };
+
 // Colonna con casella nell'intestazione: sortable false, così nessun pulsante di ordinamento la avvolge.
 // La casella "seleziona tutti" è indeterminata quando solo alcune righe sono scelte.
+// I testi nuovi di questa storia passano dalle chiavi; il resto del file non è ancora convertito.
 function ElencoConSelezione() {
+  const { t } = useTraduttore();
   const [scelti, setScelti] = useState<string[]>(['1043']);
   const tutti = scelti.length === ordini.length;
   const alcuni = scelti.length > 0 && !tutti;
@@ -62,7 +68,7 @@ function ElencoConSelezione() {
       sortable: false,
       header: (
         <Checkbox
-          label="Seleziona tutti"
+          label={t('selezione.tutti')}
           checked={tutti}
           indeterminate={alcuni}
           onChange={(e) => setScelti(e.target.checked ? ordini.map((o) => o.id) : [])}
@@ -81,9 +87,21 @@ function ElencoConSelezione() {
     ...colonne.slice(1),
   ];
 
-  return <Table caption="Ordini con selezione" columns={colonneSelezione} rows={ordini} getRowKey={(o) => o.id} />;
+  return (
+    <Table
+      caption={t('elenco.didascalia', { n: ordini.length })}
+      columns={colonneSelezione}
+      rows={ordini}
+      getRowKey={(o) => o.id}
+    />
+  );
 }
 
 export const ConSelezione: Story = {
+  render: () => <ElencoConSelezione />,
+};
+
+export const ConSelezioneTemaScuro: Story = {
+  parameters: { tema: 'scuro' },
   render: () => <ElencoConSelezione />,
 };

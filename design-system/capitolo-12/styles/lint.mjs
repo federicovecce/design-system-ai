@@ -1,11 +1,13 @@
 // Controlla le classi usate nelle pagine e nei componenti.
-// Quattro regole:
+// Cinque regole:
 // 1. niente valori arbitrari (bg-[#1f6f78], p-[13px]): il valore non segue il token;
 // 2. niente scala numerica (p-4, gap-2, w-8): il tema ha solo i nomi dei token (p-md, gap-sm);
 // 3. niente dimensioni con i nomi della spaziatura (max-w-md vale 16px, non 48rem);
 // 4. ogni classe deve esistere: o è una utility generata in dist/app.css, o è una classe
 //    di un componente. Così cadono bg-blue-500, shadow-sm e i refusi, che Tailwind
 //    ignora in silenzio.
+// 5. niente variante dark: (dark:bg-surface-subtle): il tema cambia i ruoli da solo, e dark:
+//    riporterebbe la scelta del tema dentro ogni pagina, classe per classe.
 // La regola 4 legge dist/app.css: lo script npm run lint:css esegue prima build:css.
 // Uso: node styles/lint.mjs
 
@@ -63,6 +65,11 @@ const RULES = [
     // max-w-md vale 16px, non una larghezza di contenitore. Compila, ma quasi mai è voluto.
     test: (c) => /^(w|h|size|min-w|min-h|max-w|max-h)-(xs|sm|md|lg|xl)$/.test(c.split(':').pop()),
     msg: 'dimensione presa dalla scala di spaziatura: per una larghezza usa max-w-(--container-md)',
+  },
+  {
+    // dark:bg-..., md:dark:text-...: una variante tra i prefissi.
+    test: (c) => c.split(':').slice(0, -1).includes('dark'),
+    msg: 'variante dark: il tema scuro cambia i ruoli semantici, non servono classi per tema',
   },
   { test: (c) => !known.has(c), msg: 'classe che non esiste nel tema né nei componenti' },
 ];
