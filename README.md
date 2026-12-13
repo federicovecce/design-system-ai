@@ -78,7 +78,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Capitolo 3: componenti base](book/03-componenti-base.md) · design system: [`capitolo-03`](design-system/capitolo-03/)
 - [x] [Capitolo 4: componenti avanzati](book/04-componenti-avanzati.md) · design system: [`capitolo-04`](design-system/capitolo-04/)
 - [x] [Capitolo 5: design system responsive](book/05-responsive.md) · design system: [`capitolo-05`](design-system/capitolo-05/)
-- [ ] Capitolo 6: dai token al codice
+- [x] [Capitolo 6: dai token al codice](book/06-dai-token-al-codice.md) · design system: [`capitolo-06`](design-system/capitolo-06/)
 - [ ] Capitolo 7: Tailwind CSS
 - [ ] Capitolo 8: componenti in React
 - [ ] Capitolo 9: Storybook
