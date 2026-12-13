@@ -8,6 +8,8 @@ Il codice è in `design-system/capitolo-05/`. Rispetto al capitolo 4, cambiano i
 
 ## Lo stesso componente, in posti diversi
 
+![Stessa card in due contenitori: su un'area larga ha immagine e testo affiancati, in una colonna laterale stretta sono impilati](images/17-card-in-due-posti.svg)
+
 Una card può stare a tutta pagina su un portatile, oppure in una colonna laterale larga 280 px. Nel primo caso ha senso disporre immagine e testo affiancati. Nel secondo no. Lo schermo è lo stesso, ma lo spazio disponibile alla card è diverso.
 
 Le media query guardano la larghezza della finestra (`viewport`). Le **container query** guardano la larghezza del contenitore in cui il componente si trova. Per un componente riusabile sono la scelta giusta: il componente decide come cambiare in base allo spazio che ha, non in base allo schermo che lo ospita.
@@ -49,6 +51,8 @@ Qui il libro incontra un limite concreto. Nel capitolo 2 abbiamo detto che i val
 
 Non funziona. Le variabili CSS non si possono usare dentro `@media`: il browser valuta la condizione prima di sostituire i valori. È un limite del linguaggio, non un errore di scrittura, e l'assistente AI lo incontra spesso perché sembra logico.
 
+![Due strade per una soglia: nei componenti una container query con la soglia nel loro CSS, nelle pagine una media query con la soglia copiata da docs/breakpoint.md](images/18-soglie-componenti-pagine.svg)
+
 Il sistema ha quindi due strade, e il libro ne sceglie una per combinazione di casi.
 
 1. **Container query, nei componenti.** Le soglie dei componenti non sono media query: sono soglie di contenitore, scritte nel CSS del componente accanto al suo README. Il componente resta autonomo.
@@ -82,6 +86,8 @@ font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
 ```
 
 Lo standard DTCG (appendice A) non ha un tipo per questo. Una `dimension` ha un numero e un'unità, `px` o `rem`, e nient'altro. Una funzione come `clamp()` non è un valore del formato.
+
+![Grafico: la dimensione del testo cresce con una curva continua tratteggiata, oppure a gradini fissi che cambiano solo a una soglia](images/19-font-passi-contro-clamp.svg)
 
 Le strade sono tre, e nessuna è perfetta:
 
@@ -145,6 +151,8 @@ Qui la griglia non basta, e serve una media query, con la soglia del sistema:
 Il pulsante `Menu` è visibile solo sotto la soglia `layout.breakpoint.md`. Sopra, la navigazione è sempre visibile e il pulsante è nascosto. Il pulsante usa `aria-expanded` e `aria-controls`, come il pulsante del capitolo 3: lo screen reader sa se il menu è aperto. Il comportamento di apertura è codice della pagina, non del componente `button`.
 
 Lo stesso ragionamento vale per una tabella di dati che, su un telefono, diventa un elenco di schede. Il capitolo 4 ha scelto lo scorrimento in `.table-wrap`. È la soluzione più semplice e quella da preferire, perché la tabella resta una tabella per lo screen reader. La trasformazione in schede è possibile, ma diventa un componente nuovo, e va proposta con la forma vista nel capitolo 3.
+
+![Decisione: se cambia quanti elementi, griglia senza soglie; se cambia dove sta un elemento, soglia di layout; se cambia che cosa è, componente nuovo](images/20-decisione-griglia-soglia-componente.svg)
 
 Un criterio pratico per decidere:
 

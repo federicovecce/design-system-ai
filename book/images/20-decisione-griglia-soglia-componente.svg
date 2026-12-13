@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t20 d20">
+  <title id="t20">Quale soluzione scegliere quando cambia la larghezza</title>
+  <desc id="d20">Da una domanda in alto, "che cosa cambia?", partono tre strade. Se cambia quanti elementi stanno affiancati, basta una griglia o un flex-wrap, senza soglie. Se cambia dove sta un elemento, serve una soglia di layout in docs/breakpoint.md. Se cambia che cosa è l'elemento, serve un componente nuovo con il suo README.</desc>
+  <defs>
+    <marker id="freccia20" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="340" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Quale soluzione scegliere</text>
+
+  <rect x="250" y="50" width="300" height="50" rx="10" fill="#1f6f78"/>
+  <text x="400" y="81" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#ffffff">Che cosa cambia con lo spazio?</text>
+
+  <line x1="400" y1="100" x2="400" y2="130" stroke="#64748b" stroke-width="2"/>
+  <line x1="140" y1="130" x2="660" y2="130" stroke="#64748b" stroke-width="2"/>
+  <line x1="140" y1="130" x2="140" y2="158" stroke="#64748b" stroke-width="2" marker-end="url(#freccia20)"/>
+  <line x1="400" y1="130" x2="400" y2="158" stroke="#64748b" stroke-width="2" marker-end="url(#freccia20)"/>
+  <line x1="660" y1="130" x2="660" y2="158" stroke="#64748b" stroke-width="2" marker-end="url(#freccia20)"/>
+
+  <rect x="20" y="160" width="240" height="150" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="140" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Quanti elementi</text>
+  <text x="140" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">colonne, card, chip</text>
+  <text x="140" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#1f6f78">Griglia o flex-wrap</text>
+  <text x="140" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">nessuna soglia</text>
+
+  <rect x="280" y="160" width="240" height="150" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="400" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Dove sta un elemento</text>
+  <text x="400" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">menu, colonna laterale</text>
+  <text x="400" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#1f6f78">Soglia di layout</text>
+  <text x="400" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">da docs/breakpoint.md</text>
+
+  <rect x="540" y="160" width="240" height="150" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="660" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Che cosa è l'elemento</text>
+  <text x="660" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">tabella che diventa schede</text>
+  <text x="660" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#1f6f78">Componente nuovo</text>
+  <text x="660" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">con il suo README</text>
+
+  <text x="40" y="330" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Prima di una media query, controlla se basta una griglia o un flex-wrap.</text>
+</svg>
