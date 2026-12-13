@@ -4,9 +4,9 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 
 ## Fonti di verità
 
-- Colori, spaziature, font e raggi: `design-system/tokens/tokens.json` (e la copia CSS in `design-system/tokens/tokens.css`).
-- Componenti disponibili: `design-system/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
-- Regole d'uso dettagliate e casi da evitare: `design-system/docs/regole-d-uso.md`.
+- Colori, spaziature, font e raggi: `design-system/capitolo-01/tokens/tokens.json` (e la copia CSS in `design-system/capitolo-01/tokens/tokens.css`).
+- Componenti disponibili: `design-system/capitolo-01/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
+- Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-01/docs/regole-d-uso.md`.
 
 ## Regole da rispettare
 

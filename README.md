@@ -26,9 +26,8 @@ design-system-ai/
 ├── book/            # Capitoli del libro in Markdown (figure in book/images/)
 ├── example-app/     # Applicazione di esempio (dal capitolo 5)
 ├── design-system/
-│   ├── tokens/      # Colori, spaziature, tipografia (formato JSON)
-│   ├── components/  # Componenti riutilizzabili
-│   └── docs/        # Regole d'uso e casi da evitare
+│   ├── README.md    # Versioni del design system, una per capitolo
+│   └── capitolo-01/ # Versione completa alla fine del capitolo 1
 └── ai/              # Prompt di esempio per l'assistente AI
 ```
 
