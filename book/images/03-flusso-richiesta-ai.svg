@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 280" role="img" aria-labelledby="t3 d3">
+  <title id="t3">Flusso di una richiesta con regole</title>
+  <desc id="d3">Quattro passi in sequenza: la richiesta, la lettura di CLAUDE.md, l'uso di token e componenti, il codice coerente con il prodotto.</desc>
+  <defs>
+    <marker id="freccia3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="280" fill="#ffffff"/>
+
+  <rect x="22" y="50" width="170" height="180" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="107" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#0f172a">Richiesta</text>
+  <text x="107" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#475569">"Crea una pagina</text>
+  <text x="107" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#475569">di login"</text>
+
+  <rect x="217" y="50" width="170" height="180" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="302" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#1e3a8a">Legge</text>
+  <text x="302" y="126" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#1e3a8a">CLAUDE.md</text>
+  <text x="302" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#475569">regole e fonti</text>
+  <text x="302" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#475569">di verità</text>
+
+  <rect x="412" y="50" width="170" height="180" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="497" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#14532d">Token e</text>
+  <text x="497" y="126" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#14532d">componenti</text>
+  <text x="497" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#475569">button primary,</text>
+  <text x="497" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#475569">colori dai token</text>
+
+  <rect x="607" y="50" width="170" height="180" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="692" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#581c87">Codice</text>
+  <text x="692" y="126" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#581c87">coerente</text>
+  <text x="692" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#475569">simile al prodotto,</text>
+  <text x="692" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#475569">non generico</text>
+
+  <line x1="195" y1="140" x2="213" y2="140" stroke="#64748b" stroke-width="3" marker-end="url(#freccia3)"/>
+  <line x1="390" y1="140" x2="408" y2="140" stroke="#64748b" stroke-width="3" marker-end="url(#freccia3)"/>
+  <line x1="585" y1="140" x2="603" y2="140" stroke="#64748b" stroke-width="3" marker-end="url(#freccia3)"/>
+</svg>

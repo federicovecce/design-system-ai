@@ -22,13 +22,14 @@ Non serve un'esperienza avanzata con i design system. Serve conoscere HTML, CSS 
 
 ```
 design-system-ai/
-├── book/            # Capitoli del libro in Markdown
-├── example-app/     # Applicazione di esempio
+├── CLAUDE.md        # Istruzioni per l'assistente AI, lette prima di ogni modifica
+├── book/            # Capitoli del libro in Markdown (figure in book/images/)
+├── example-app/     # Applicazione di esempio (dal capitolo 5)
 ├── design-system/
 │   ├── tokens/      # Colori, spaziature, tipografia (formato JSON)
 │   ├── components/  # Componenti riutilizzabili
 │   └── docs/        # Regole d'uso e casi da evitare
-└── ai/              # Istruzioni per l'assistente AI e prompt di esempio
+└── ai/              # Prompt di esempio per l'assistente AI
 ```
 
 ## Percorso di lettura
@@ -41,6 +42,8 @@ design-system-ai/
 6. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
 
 ## Come iniziare
+
+Il primo comando scarica il repository. L'applicazione di esempio arriva con il capitolo 5: fino ad allora `npm install` e `npm run dev` non funzionano.
 
 ```bash
 git clone https://github.com/federicovecce/design-system-ai.git
