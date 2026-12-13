@@ -4,7 +4,7 @@ Nel capitolo 4 la griglia si è adattata da sola: le colonne hanno una larghezza
 
 Questo capitolo aggiunge il responsive al sistema. Non come una lista di media query, ma come un insieme di decisioni: dove vive la soglia, quali token cambiano, quando serve cambiare la struttura, e come verificare il risultato. Le regole che ne derivano entrano nel capitolo 13, insieme a quelle per l'AI.
 
-Il codice è in `design-system/capitolo-05/`. Rispetto al capitolo 4, cambiano i token di tipografia (da `px` a `rem`) e viene aggiunto il file `docs/breakpoint.md`. I componenti restano quelli del capitolo 4.
+Il codice è in `design-system/capitolo-05/`. Rispetto al capitolo 4, cambiano i token di tipografia (da `px` a `rem`), si aggiungono il token `target.min` e il file `docs/breakpoint.md`. I componenti restano quelli del capitolo 4, con una sola modifica: il pulsante ha un'altezza minima di 44 px invece di un'altezza che dipende solo dal testo.
 
 ## Lo stesso componente, in posti diversi
 
