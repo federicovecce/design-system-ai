@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ComboBox, type ComboOption } from './ComboBox';
 
@@ -52,4 +53,23 @@ export const SingoloErrore: Story = {
 export const Multiplo: Story = {
   render: (args) => <ComboMultiplo {...args} />,
   args: { label: 'Lingue' },
+};
+
+// La storia recita la scena da sola: scrive, sceglie con la tastiera e controlla il risultato.
+// Il pannello Interactions mostra ogni passo; se un'asserzione fallisce, la storia è rossa.
+export const SceltaDaTastiera: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const campo = canvas.getByRole('combobox', { name: 'Paese' });
+    await userEvent.click(campo);
+    // Il setter nativo scrive il valore come il browser: React lo riceve come una digitazione
+    const setValore = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+    setValore?.call(campo, 'fr');
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    await waitFor(() => expect(campo).toHaveAttribute('aria-expanded', 'true'));
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(campo).toHaveValue('Francia'));
+    // Il valore vero, quello che va nel form, è il campo nascosto con il codice
+    await expect(canvasElement.querySelector('input[name="paese"]')).toHaveValue('fr');
+  },
 };
