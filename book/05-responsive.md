@@ -168,7 +168,7 @@ Il sistema non è obbligato a 44 px, ma conviene scegliere in modo esplicito. La
 }
 ```
 
-Il pulsante prende `min-height: var(--size-target-min)`. Il valore diventa 44 px, il testo resta centrato, e il pulsante cresce solo se il contenuto lo richiede. Il cambio tocca tutti i pulsanti, quindi va verificato come ogni modifica ai token: cercare dove il componente è usato, e controllare le schermate con un pulsante primario.
+Il pulsante prende `min-height: var(--target-min)`. Il valore diventa 44 px, il testo resta centrato, e il pulsante cresce solo se il contenuto lo richiede. Il cambio tocca tutti i pulsanti, quindi va verificato come ogni modifica ai token: cercare dove il componente è usato, e controllare le schermate con un pulsante primario.
 
 ## Le regole che ne derivano
 
