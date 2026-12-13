@@ -37,6 +37,7 @@ design-system-ai/
 1. **Perché un design system aiuta l'AI**: cosa succede senza regole e cosa cambia con esse.
 2. **Token di design**: definire colori, spaziature e font come dati, non come valori sparsi nel codice.
 3. **Componenti base**: bottoni, campi, card, con stati e varianti documentati.
+4. **Componenti avanzati**: griglie e combo box, con la tastiera, i dati e le regole di accessibilità.
 4. **Regole per l'AI**: scrivere il file di istruzioni, con esempi di cosa fare e cosa non fare.
 5. **Verifica**: come controllare che il codice generato rispetti il sistema (checklist, test visivi, lint).
 6. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
@@ -62,6 +63,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Capitolo 1: perché un design system aiuta l'AI](book/01-perche-un-design-system.md) · design system: [`capitolo-01`](design-system/capitolo-01/)
 - [x] [Capitolo 2: token di design](book/02-token-di-design.md) · design system: [`capitolo-02`](design-system/capitolo-02/)
 - [ ] Capitolo 3: componenti base
+- [ ] Capitolo 4: componenti avanzati
 - [ ] Capitolo 5: regole per l'AI
 - [ ] Capitolo 6: verifica
 - [ ] Capitolo 7: evoluzione
