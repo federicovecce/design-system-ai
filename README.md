@@ -90,6 +90,16 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [ ] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
 - [ ] Appendice B: un design system da zero
 
+## Come viene usata l'intelligenza artificiale
+
+Il libro è scritto dall'autore. L'intelligenza artificiale viene usata per tre scopi:
+
+1. **Revisione delle bozze.** Per correggere i testi scritti a mano e renderli più semplici da leggere e grammaticalmente corretti.
+2. **Generazione del codice.** Per scrivere il codice degli esempi, come si farebbe nel lavoro quotidiano di uno sviluppatore software.
+3. **Ricerca delle fonti.** Per cercare le citazioni e i riferimenti, che poi vanno verificati.
+
+> **Disclaimer.** Tutto ciò che è prodotto con l'aiuto dell'intelligenza artificiale è riletto e approvato manualmente dall'autore. Possono comunque sfuggire degli errori.
+
 ## Contribuire
 
 Segnalazioni, correzioni e domande sono benvenute tramite *Issues*. Per modifiche al testo o al codice apri una *Pull Request* con una breve descrizione di cosa cambia e perché.
