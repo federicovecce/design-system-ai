@@ -2,7 +2,20 @@
 
 Questa appendice spiega il formato dei token usato nel repository, tipo per tipo. Non serve leggerla per seguire il libro: i capitoli 2 e 3 introducono i concetti che qui vengono approfonditi. È utile quando devi scrivere un token nuovo, controllare un file generato dall'AI o capire un errore di uno strumento di trasformazione.
 
-La fonte è la specifica del Design Tokens Community Group (DTCG), versione 2025.10, pubblicata dal W3C come Community Group Report. La versione aggiornata sta a `https://www.w3.org/community/reports/design-tokens/`. Se una regola qui non corrisponde alla specifica, vale la specifica.
+La fonte è la specifica del Design Tokens Community Group (DTCG), versione 2025.10. Il DTCG l'ha pubblicata il 28 ottobre 2025 come *Final Community Group Report*, e la specifica stessa si dichiara stabile. È ospitata dal W3C ma non è uno standard W3C, come spiega il capitolo 2. L'indirizzo è `https://www.designtokens.org/TR/2025.10/`, diviso in tre moduli: il formato (`/format/`), i colori (`/color/`) e il resolver per temi e modalità (`/resolver/`). Se una regola qui non corrisponde alla specifica, vale la specifica.
+
+## Riepilogo dei tipi
+
+| Tipo | Forma del valore | Esempio |
+|---|---|---|
+| `color` | oggetto con `colorSpace`, `components` e, facoltativi, `alpha` e `hex` | `{ "colorSpace": "srgb", "components": [0.121569, 0.435294, 0.470588], "hex": "#1f6f78" }` |
+| `dimension` | oggetto con `value` e `unit` (`px` o `rem`) | `{ "value": 16, "unit": "px" }` |
+| `fontFamily` | una stringa o un elenco di stringhe | `["system-ui", "sans-serif"]` |
+| `fontWeight` | un numero da 1 a 1000 o un nome fisso | `500` oppure `"medium"` |
+| `duration` | oggetto con `value` e `unit` (`ms` o `s`) | `{ "value": 200, "unit": "ms" }` |
+| `cubicBezier` | quattro numeri | `[0.4, 0, 0.2, 1]` |
+| `number` | un numero senza unità | `1.5` |
+| `strokeStyle`, `border`, `transition`, `shadow`, `gradient`, `typography` | tipi composti: un oggetto (o un elenco) di valori dei tipi sopra | vedi "I tipi composti" |
 
 ## Il file come albero
 
@@ -21,25 +34,55 @@ Un file di token è un oggetto JSON. Ogni nodo è un **gruppo**, cioè un oggett
 }
 ```
 
-Il percorso del token è la catena dei nomi: `color.brand.600`. Il percorso è anche il nome che si usa nei riferimenti e, con qualche trasformazione, nel CSS.
+Il percorso del token è la catena dei nomi: `color.brand.600`. Il percorso è anche il nome che si usa nei riferimenti e, con le trasformazioni descritte nel capitolo 2, nel CSS.
 
-Regole di base:
+### Regole sui nomi
 
-- Un token non può avere altri token dentro di sé. Se hai bisogno di un gruppo con un valore, usa un altro token figlio.
-- Le chiavi che iniziano con `$` sono riservate alla specifica. Non usarle per i nomi dei token.
-- Il tipo si può dichiarare sul token con `$type`, oppure su un gruppo, dove vale per tutti i figli che non lo sovrascrivono.
+- Un nome non può iniziare con `$`: le chiavi con `$` sono riservate alla specifica.
+- Un nome non può contenere `.`, `{` o `}`, perché sono i caratteri dei riferimenti. `1.5` come nome di un token è un errore: va scritto, per esempio, `1-5`.
+- I nomi distinguono maiuscole e minuscole: `primaryHover` e `primaryhover` sono due token diversi. È valido, ma è una fonte di errori, e alcuni strumenti lo segnalano.
+
+Queste regole sono le prime da controllare in un file generato dall'AI.
+
+### Gruppi e token
+
+Un oggetto non può avere sia `$value` sia dei figli: è un errore. Se un gruppo ha bisogno di un valore suo, la specifica prevede il nome riservato `$root`:
+
+```json
+"accent": {
+  "$root": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.121569, 0.435294, 0.470588] } },
+  "light": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.4, 0.6, 0.62] } }
+}
+```
+
+Il token base si richiama con `{accent.$root}`. Scrivere `{accent}` è un errore, perché `accent` è un gruppo e non un token.
+
+Un gruppo può anche ereditare i token di un altro gruppo con `$extends`, e poi aggiungere o sovrascrivere solo quello che cambia. `$extends` può puntare solo a un gruppo, mai a un token, e le catene circolari sono vietate. Nel repository non lo usiamo.
 
 ## Le proprietà riservate
 
 | Proprietà | Dove | A cosa serve |
 |---|---|---|
 | `$value` | token | Il valore. Obbligatorio. |
-| `$type` | token o gruppo | Il tipo del valore. Obbligatorio, a meno che non sia ereditato da un gruppo. |
+| `$type` | token o gruppo | Il tipo del valore. Su un gruppo vale per tutti i figli che non lo sovrascrivono. |
 | `$description` | token o gruppo | Testo leggibile su che cosa è e a che cosa serve. |
-| `$extensions` | token o gruppo | Dati specifici di uno strumento. Non li legge chi non li conosce. |
-| `$deprecated` | gruppo | Segnala un gruppo da non usare più. Si estende ai token figli, se non sovrascritti. |
+| `$deprecated` | token o gruppo | Segnala un token da non usare più: `true`, oppure una stringa che spiega cosa usare al suo posto. Il valore resta, così i riferimenti non si rompono. |
+| `$extensions` | token o gruppo | Dati specifici di uno strumento. Chi non li conosce li ignora. |
+| `$root` | dentro un gruppo | Il token base del gruppo. |
+| `$extends` | gruppo | Eredita i token da un altro gruppo. |
+| `$ref` | al posto di un valore | Riferimento in formato JSON Pointer (vedi "I riferimenti"). |
 
-Nel repository usiamo `$value`, `$type` e `$description`. Le altre due proprietà non servono per ora.
+Nel repository usiamo `$value`, `$type` e `$description`. `$deprecated` servirà quando rinomineremo un token, come descritto nel capitolo 5.
+
+### Come si stabilisce il tipo
+
+Il tipo di un token si stabilisce in quest'ordine:
+
+1. se il valore è un riferimento, il tipo è quello del token a cui punta;
+2. altrimenti vale il `$type` del token, o quello del gruppo più vicino che lo dichiara;
+3. altrimenti il token **non è valido**.
+
+La specifica vieta agli strumenti di indovinare il tipo guardando il valore: `{ "value": 16, "unit": "px" }` senza `$type` non diventa una dimensione per deduzione.
 
 ## I riferimenti
 
@@ -58,19 +101,36 @@ Un valore può essere il riferimento a un altro token, scritto come percorso tra
 }
 ```
 
-Il riferimento è un valore a tutti gli effetti: cambiando `color.brand.600`, cambia anche `semantic.color.action.primary`. Un riferimento che punta a un token inesistente è un errore, e uno strumento di verifica lo segnala.
+Il riferimento è un valore a tutti gli effetti: cambiando `color.brand.600`, cambia anche `semantic.color.action.primary`. Un riferimento che punta a un token inesistente è un errore, e così un riferimento circolare. Uno strumento di verifica li segnala entrambi.
 
-Nel repository un riferimento è sempre l'intero valore, come `"{color.brand.600}"`. Non mescolarlo con altro testo, come `"rgb({color.brand.600})"`: non è un formato previsto dalla specifica, e alcuni strumenti lo rifiutano.
+Le graffe hanno due limiti:
+
+- **Puntano solo a token interi.** `{color.brand.600}` dà tutto il colore; con le graffe non c'è modo di prendere solo una delle sue componenti.
+- **Occupano tutto il valore.** `"{color.brand.600}"` è valido. La specifica non prevede stringhe che mescolano un riferimento con altro testo, come `"rgba({color.brand.600}, 0.5)"` o `"{space.md} + 4px"`: non sono riferimenti, e gli strumenti non sono tenuti a risolverle.
+
+Per puntare a una parte di un valore la specifica usa un secondo formato, `$ref`, con un percorso JSON Pointer:
+
+```json
+"brand-red": {
+  "$type": "number",
+  "$value": { "$ref": "#/color/brand/600/$value/components/0" }
+}
+```
+
+Gli strumenti devono supportare entrambi i formati. Nel repository usiamo solo le graffe, che sono più leggibili e bastano per i nostri riferimenti a token interi.
+
+Dentro un tipo composto, ogni campo può essere un valore o un riferimento con le graffe: un'ombra può prendere il colore da `{color.neutral.900}` e lo spostamento da `{space.xs}`.
 
 ## I tipi semplici
 
 ### `color`
 
-Un colore è un oggetto con tre campi:
+Un colore è un oggetto con questi campi:
 
-- `colorSpace`: lo spazio colore, per esempio `"srgb"`.
-- `components`: un elenco di numeri, uno per canale. Nello spazio `srgb` sono tre valori tra 0 e 1.
-- `hex`: la rappresentazione esadecimale. È facoltativa, ma la usiamo perché rende il file leggibile.
+- `colorSpace` (obbligatorio): lo spazio colore. Oltre a `"srgb"`, la specifica ammette tra gli altri `"display-p3"`, `"oklch"`, `"oklab"`, `"hsl"`, `"lab"` e `"lch"`.
+- `components` (obbligatorio): un elenco di numeri, uno per canale. Nello spazio `srgb` sono tre valori tra 0 e 1. Un canale può valere anche `"none"`, come in CSS, quando non ha significato (per esempio la tinta di un grigio in `oklch`).
+- `alpha` (facoltativo): la trasparenza, tra 0 e 1. Se manca vale 1, cioè colore pieno.
+- `hex` (facoltativo): la rappresentazione esadecimale a sei cifre. La usiamo perché rende il file leggibile, ma deve corrispondere ai `components`.
 
 Per trasformare un esadecimale nei componenti basta dividere ogni coppia di cifre per 255:
 
@@ -79,25 +139,23 @@ Per trasformare un esadecimale nei componenti basta dividere ogni coppia di cifr
 // [0.121569, 0.435294, 0.470588]
 ```
 
-Un colore può avere anche un campo `alpha`, tra 0 e 1, per la trasparenza. Nel nostro repository non ne abbiamo bisogno.
-
-Errore frequente: scrivere il colore come stringa, `"#1f6f78"`. È un formato che molti strumenti leggono, ma non è quello della specifica. Il file perde la verifica del tipo.
+Errore frequente: scrivere il colore come stringa, `"#1f6f78"`. Molti strumenti lo accettano per abitudine, ma la specifica definisce il colore solo come oggetto.
 
 ### `dimension`
 
-Una dimensione è un numero con un'unità:
+Una dimensione è un numero con un'unità, che è sempre obbligatoria, anche quando il numero è zero:
 
 ```json
 "$value": { "value": 16, "unit": "px" }
 ```
 
-Le unità ammesse sono `px` e `rem`. Il nostro repository usa `px` per le spaziature e i raggi, e `rem` per i font, così un utente che cambia la dimensione del carattere nel browser vede il testo ingrandirsi.
+Le unità ammesse sono solo `px` e `rem`. Il nostro repository usa `px` per tutte le dimensioni, comprese quelle dei font. È una scelta di semplicità, con un costo: un utente che nel browser aumenta la dimensione predefinita del carattere non vede crescere i testi fissati in `px`. Convertire le dimensioni dei font in `rem` (16 px = 1 rem) è una buona modifica quando il sistema cresce.
 
 Errore frequente: scrivere `"16px"` come stringa. È il formato di CSS, non quello della specifica.
 
 ### `fontFamily`
 
-Una famiglia di font è un nome, oppure un elenco di nomi in ordine di preferenza:
+Una famiglia di font è una stringa con un solo nome, oppure un elenco di nomi in ordine di preferenza:
 
 ```json
 "$value": ["Inter", "system-ui", "sans-serif"]
@@ -107,7 +165,22 @@ Il nome con spazi va scritto così com'è, senza virgolette CSS: `"Helvetica Neu
 
 ### `fontWeight`
 
-Un peso è un numero da 1 a 1000, come `400` o `600`. La specifica ammette anche alcuni nomi, come `"thin"` o `"bold"`, che sono alias di un numero preciso. Nel repository usiamo solo numeri, perché sono quelli che ogni strumento legge senza ambiguità.
+Un peso è un numero da 1 a 1000, oppure uno di questi nomi:
+
+| Numero | Nomi ammessi |
+|---|---|
+| 100 | `thin`, `hairline` |
+| 200 | `extra-light`, `ultra-light` |
+| 300 | `light` |
+| 400 | `normal`, `regular`, `book` |
+| 500 | `medium` |
+| 600 | `semi-bold`, `demi-bold` |
+| 700 | `bold` |
+| 800 | `extra-bold`, `ultra-bold` |
+| 900 | `black`, `heavy` |
+| 950 | `extra-black`, `ultra-black` |
+
+Un nome è esattamente equivalente al suo numero. Qualunque altra stringa non è valida, anche se cambia solo per una maiuscola (`"Bold"`), e gli strumenti devono rifiutarla. Nel repository usiamo solo numeri, che si copiano in CSS così come sono.
 
 ### `number`
 
@@ -123,54 +196,111 @@ Una durata è un numero con un'unità, `ms` o `s`:
 
 ### `cubicBezier`
 
-Una curva di animazione è un elenco di quattro numeri, i due punti di controllo: `[0.4, 0, 0.2, 1]`.
+Una curva di animazione è un elenco di quattro numeri: le coordinate x e y dei due punti di controllo, `[P1x, P1y, P2x, P2y]`. Le due x devono stare tra 0 e 1; le y possono avere qualsiasi valore, anche fuori da quell'intervallo, per ottenere un effetto di rimbalzo.
+
+```json
+"$value": [0.4, 0, 0.2, 1]
+```
 
 Non usiamo ancora le durate e le curve, perché il repository non ha animazioni. Il formato è già pronto quando servirà.
 
 ## I tipi composti
 
-La specifica definisce anche tipi che raggruppano più proprietà. Per esempio, `typography` ha `fontFamily`, `fontSize`, `fontWeight`, `letterSpacing` e `lineHeight`, tutti dentro un solo token, e ciascuno può essere un valore o un riferimento a un token del tipo giusto. Il repository non li usa: teniamo ogni proprietà come token separato. Il motivo è pratico: un token semplice si riusa in più punti e si cambia in un solo posto. Un token composto si riusa solo nel suo insieme.
+La specifica definisce anche tipi che raggruppano più valori in un solo token. Ogni campo è un valore del tipo indicato o un riferimento a un token di quel tipo.
+
+| Tipo | Campi |
+|---|---|
+| `strokeStyle` | una parola (`solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `outset`, `inset`), oppure un oggetto con `dashArray` (elenco di dimensioni) e `lineCap` (`round`, `butt` o `square`) |
+| `border` | `color`, `width` (dimensione), `style` (stroke style) |
+| `transition` | `duration`, `delay` (durate), `timingFunction` (cubic Bézier) |
+| `shadow` | `color`, `offsetX`, `offsetY`, `blur`, `spread` (dimensioni) e, facoltativo, `inset`. Il valore può essere anche un elenco di ombre sovrapposte. |
+| `gradient` | un elenco di punti, ciascuno con `color` e `position` (un numero tra 0 e 1) |
+| `typography` | `fontFamily`, `fontSize` (dimensione), `fontWeight`, `letterSpacing` (dimensione), `lineHeight` (numero, moltiplicatore di `fontSize`) |
+
+Un esempio di ombra che usa i riferimenti:
+
+```json
+"shadow": {
+  "card": {
+    "$type": "shadow",
+    "$value": {
+      "color": "{color.neutral.900}",
+      "offsetX": { "value": 0, "unit": "px" },
+      "offsetY": "{space.xs}",
+      "blur": "{space.sm}",
+      "spread": { "value": 0, "unit": "px" }
+    }
+  }
+}
+```
+
+Il repository non usa tipi composti: teniamo ogni proprietà come token separato. Il motivo è pratico: un token semplice si riusa in più punti e si cambia in un solo posto. Un token composto si riusa solo nel suo insieme. Quando un gruppo di valori va sempre usato insieme, come i livelli di un titolo, un token `typography` diventa comodo.
 
 Quando scrivi un token composto, controlla la sezione della specifica del tipo prima di scrivere i campi: i nomi sono precisi, e un campo sbagliato può far fallire la trasformazione senza un messaggio chiaro.
 
+## Temi e modalità: il modulo Resolver
+
+Il capitolo 2 spiega che un tema scuro si ottiene cambiando la mappa tra semantici e primitivi. La specifica 2025.10 ha un modulo apposta per descrivere questa mappa: il **Resolver**.
+
+Un file resolver, con estensione `.resolver.json`, non è un file di token. Dice quali insiemi di token combinare e in che ordine, in base a uno o più *modificatori*, come un tema chiaro o scuro, o una densità normale o compatta. Uno strumento legge il resolver, sceglie gli insiemi giusti per la combinazione richiesta e produce i token completi per quel contesto.
+
+Nel repository non lo usiamo, perché non abbiamo temi. Se un giorno ne servirà uno, è il formato da usare invece di inventarne uno.
+
+## Nomi e tipi di file
+
+La specifica consiglia l'estensione `.tokens.json` (o `.tokens`) e il tipo `application/design-tokens+json`. Gli strumenti devono accettare anche il normale `application/json`. Il repository usa `tokens.json`, che funziona ma non segue la convenzione: un nome come `design.tokens.json` aiuterebbe alcuni strumenti a riconoscere il file da soli.
+
 ## Come il repository usa lo standard
 
-Il file `design-system/capitolo-03/tokens/tokens.json` segue queste regole:
+Dalla versione `capitolo-02/` in poi, il file `tokens/tokens.json` segue queste regole:
 
 - i colori primitivi sono oggetti con `colorSpace`, `components` e `hex`;
-- le dimensioni sono oggetti con `value` e `unit`;
+- le dimensioni sono oggetti con `value` e `unit`, sempre in `px`;
 - i pesi dei font sono numeri;
-- i ruoli semantici sono riferimenti del tipo `"{color.neutral.500}"`;
-- ogni ruolo ha un `$description` che dice dove si usa.
+- i ruoli semantici sono riferimenti con le graffe, del tipo `"{color.neutral.500}"`;
+- ogni ruolo ha una `$description` che dice dove si usa.
+
+La versione da usare per il lavoro nuovo è quella indicata in `CLAUDE.md`.
 
 Il file `tokens.css` è una copia scritta a mano. Non è generata dal JSON, e per questo va tenuta allineata: se aggiungi un token al JSON, aggiungilo anche al CSS.
 
 ## Come verificare un file
 
-Un controllo minimo, fatto con uno script, cerca quattro cose:
+Un controllo minimo, fatto con uno script, cerca queste cose:
 
 1. Il file è JSON valido.
-2. Ogni token ha `$value` e un `$type` (direttamente o dal gruppo).
-3. Ogni valore del tipo `color` ha `colorSpace` e `components`; ogni `dimension` ha `value` e `unit`.
-4. Ogni riferimento `{...}` punta a un token che esiste.
+2. Nessun nome inizia con `$` (a parte le proprietà della specifica) né contiene `.`, `{` o `}`.
+3. Nessun oggetto ha sia `$value` sia dei figli.
+4. Ogni token ha un tipo: proprio, ereditato dal gruppo o preso dal token a cui punta.
+5. Ogni valore ha la forma del suo tipo: un `color` ha `colorSpace` e `components`, una `dimension` ha `value` e un `unit` ammesso, e così via.
+6. Ogni riferimento `{...}` punta a un token che esiste, senza cicli.
+7. Dove c'è un `hex`, corrisponde ai `components`.
 
-Non serve uno strumento complesso per questi controlli. Lo script più semplice è una dozzina di righe, e il capitolo 5 ne mostra uno.
+Non serve uno strumento complesso: è uno script breve, che il capitolo 6 mostra per intero.
 
 ## Errori tipici
 
-**Il valore come stringa.** `"$value": "#1f6f78"` al posto dell'oggetto colore. Le trasformazioni funzionano spesso lo stesso, ma la verifica del tipo non parte.
+**Il valore come stringa.** `"$value": "#1f6f78"` al posto dell'oggetto colore, o `"16px"` al posto dell'oggetto dimensione. Le trasformazioni a volte funzionano lo stesso, ma il file non rispetta la specifica e un controllo lo rifiuta.
 
-**Il `$type` dimenticato.** Senza `$type` lo strumento non sa come trattare il valore, e lo tratta come testo.
+**Il `$type` dimenticato.** Se il valore non è un riferimento e nessun gruppo dichiara il tipo, il token non è valido. Gli strumenti non devono indovinarlo.
 
-**Il riferimento a un token rinominato.** Se rinomini `color.brand.600` senza aggiornare i riferimenti, i semantici puntano al nulla. Prima di rinominare, cerca dove il token è usato.
+**Il punto nel nome.** Un token chiamato `1.5` dentro `space` sembra innocuo, ma il punto spezza il percorso: `{space.1.5}` non punta a quel token. Usa un trattino.
 
-**Una chiave con `$` inventata.** `$colore` o `$nota` non sono proprietà della specifica. Per una nota usa `$description`.
+**Il riferimento a un gruppo.** `{color.brand}` non è un riferimento valido, perché `brand` è un gruppo. Se il gruppo deve avere un valore suo, usa `$root`.
 
-**Il riferimento dentro una stringa.** `"rgba({color.brand.600}, 0.5)"` non è un formato previsto. Se ti serve un colore trasparente, definisci un token a parte con il campo `alpha`.
+**Il riferimento a un token rinominato.** Se rinomini `color.brand.600` senza aggiornare i riferimenti, i semantici puntano al nulla. Prima di rinominare, cerca dove il token è usato, oppure segna il vecchio nome con `$deprecated` finché la migrazione non è finita.
+
+**Una chiave con `$` inventata.** `$colore` o `$nota` non sono proprietà della specifica. Per una nota usa `$description`; per i dati di uno strumento, `$extensions`.
+
+**Il riferimento dentro una stringa.** `"rgba({color.brand.600}, 0.5)"` non è un riferimento: le graffe devono occupare tutto il valore. Se ti serve un colore trasparente, definisci un token a parte con il campo `alpha`.
+
+**`hex` e `components` diversi.** Se correggi l'hex a mano e dimentichi i `components`, strumenti diversi mostreranno colori diversi a seconda del campo che leggono. Ricalcola sempre i `components` dall'hex.
 
 ## Riepilogo
 
-- Un token è un oggetto con `$value` e `$type`. Un gruppo è un oggetto senza `$value`.
-- I riferimenti usano il percorso tra graffe e devono occupare tutto il valore.
-- Ogni tipo ha una forma precisa: colori, dimensioni e font non si scrivono come stringhe CSS.
+- Un token è un oggetto con `$value` e un tipo, dichiarato, ereditato o preso dal riferimento. Un gruppo è un oggetto senza `$value`; se gli serve un valore, usa `$root`.
+- I nomi non contengono `.`, `{` o `}` e non iniziano con `$`.
+- I riferimenti con le graffe puntano a token interi e occupano tutto il valore; per le parti di un valore c'è `$ref`.
+- Ogni tipo ha una forma precisa: colori e dimensioni sono oggetti, non stringhe CSS.
+- Temi e modalità hanno un modulo apposito, il Resolver.
 - Il formato è pensato per essere letto da strumenti diversi: la specifica, non le abitudini di un progetto, decide la forma dei dati.

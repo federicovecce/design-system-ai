@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 420" role="img" aria-labelledby="t6 d6">
+  <title id="t6">Quattro stati del campo di testo: default, focus, errore, disabilitato</title>
+  <desc id="d6">Quattro campi in una griglia 2 per 2. Default ha il bordo grigio. Focus ha un contorno verde petrolio ben visibile. Errore ha il bordo rosso e un messaggio sotto. Disabilitato ha lo sfondo grigio chiaro e il testo attenuato.</desc>
+  <rect width="800" height="420" fill="#ffffff"/>
+
+  <!-- Default -->
+  <text x="40" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Default</text>
+  <rect x="40" y="52" width="320" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="58" y="82" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">nome@esempio.it</text>
+
+  <!-- Focus -->
+  <text x="440" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Focus da tastiera</text>
+  <rect x="440" y="52" width="320" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="436" y="48" width="328" height="56" rx="10" fill="none" stroke="#1f6f78" stroke-width="3"/>
+  <text x="458" y="82" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">nome@</text>
+
+  <!-- Errore -->
+  <text x="40" y="158" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Errore</text>
+  <rect x="40" y="174" width="320" height="48" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <text x="58" y="204" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">abc</text>
+  <text x="40" y="248" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">Inserisci un indirizzo email valido.</text>
+
+  <!-- Disabilitato -->
+  <text x="440" y="158" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Disabilitato</text>
+  <rect x="440" y="174" width="320" height="48" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="458" y="204" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">BENVENUTO10</text>
+
+  <text x="40" y="312" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Lo stato di errore usa tre segnali: il bordo, il messaggio di testo e aria-invalid.</text>
+  <text x="40" y="340" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Il bordo da solo non basta: chi non vede il colore deve comunque capire che cosa non va.</text>
+  <text x="40" y="380" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Il campo disabilitato è esente dal requisito di contrasto, ma resta leggibile.</text>
+</svg>

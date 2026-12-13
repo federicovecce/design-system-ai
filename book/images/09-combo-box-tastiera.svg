@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 380" role="img" aria-labelledby="t9 d9">
+  <title id="t9">Combo box: il focus resta sul campo, l'opzione evidenziata cambia con le frecce</title>
+  <desc id="d9">Un campo con la scritta "I" e sotto un elenco filtrato di tre paesi: Italia, Israele, Irlanda. Italia è evidenziata con le frecce. Accanto, la sequenza dei tasti: freccia giù sposta l'evidenziazione, Invio sceglie, Esc chiude.</desc>
+  <rect width="800" height="380" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Paese di residenza</text>
+  <rect x="40" y="50" width="380" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="58" y="80" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">I</text>
+  <rect x="36" y="46" width="388" height="56" rx="10" fill="none" stroke="#185a62" stroke-width="3"/>
+
+  <rect x="40" y="108" width="380" height="150" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="42" y="118" width="376" height="40" fill="#f1f5f9"/>
+  <text x="62" y="144" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">Italia</text>
+  <text x="62" y="186" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Israele</text>
+  <text x="62" y="228" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Irlanda</text>
+
+  <text x="470" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Tasti</text>
+  <rect x="470" y="50" width="290" height="46" rx="8" fill="#f1f5f9"/>
+  <text x="488" y="79" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Freccia giù: sposta in basso</text>
+  <rect x="470" y="106" width="290" height="46" rx="8" fill="#f1f5f9"/>
+  <text x="488" y="135" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Invio: sceglie l'opzione</text>
+  <rect x="470" y="162" width="290" height="46" rx="8" fill="#f1f5f9"/>
+  <text x="488" y="191" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Esc: chiude, valore invariato</text>
+
+  <text x="40" y="312" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Il focus non esce dal campo: l'opzione evidenziata si comunica con aria-activedescendant.</text>
+  <text x="40" y="340" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Lo screen reader annuncia ogni opzione mentre la si evidenzia, senza spostare il focus.</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t5 d5">
+  <title id="t5">Anatomia di un campo di testo: etichetta, campo e messaggio</title>
+  <desc id="d5">Un campo di testo con tre parti in colonna: l'etichetta sopra, il riquadro di inserimento al centro e un messaggio di aiuto sotto. Accanto a ogni parte una nota dice la sua funzione.</desc>
+  <defs>
+    <marker id="freccia5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="340" fill="#ffffff"/>
+
+  <text x="60" y="50" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Email</text>
+  <rect x="60" y="72" width="380" height="52" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="80" y="104" font-family="system-ui, sans-serif" font-size="18" fill="#64748b">nome@esempio.it</text>
+  <text x="60" y="150" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Ti scriviamo solo per l'ordine.</text>
+
+  <line x1="470" y1="42" x2="530" y2="42" stroke="#64748b" stroke-width="2" marker-end="url(#freccia5)"/>
+  <text x="545" y="38" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Etichetta</text>
+  <text x="545" y="60" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Sempre visibile.</text>
+  <text x="545" y="80" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Collegata al campo con for.</text>
+
+  <line x1="470" y1="98" x2="530" y2="98" stroke="#64748b" stroke-width="2" marker-end="url(#freccia5)"/>
+  <text x="545" y="94" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Campo</text>
+  <text x="545" y="116" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Bordo border.input (3:1).</text>
+
+  <line x1="470" y1="152" x2="530" y2="152" stroke="#64748b" stroke-width="2" marker-end="url(#freccia5)"/>
+  <text x="545" y="148" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Messaggio</text>
+  <text x="545" y="170" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Aiuto o errore, sempre visibile.</text>
+
+  <rect x="60" y="210" width="680" height="96" rx="12" fill="#f1f5f9"/>
+  <text x="80" y="242" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Il placeholder non è un'etichetta</text>
+  <text x="80" y="270" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Scompare appena si scrive, e molti lettori di schermo non lo leggono come nome del campo.</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="t7 d7">
+  <title id="t7">Card sbagliata e card giusta: l'azione deve essere un pulsante dentro la card</title>
+  <desc id="d7">A sinistra una card il cui intero riquadro è cliccabile, con un segnale di errore: non raggiungibile da tastiera. A destra la card corretta, con il titolo, il testo e un pulsante dentro, raggiungibile con Tab.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <!-- Sbagliata -->
+  <text x="40" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#b91c1c">Da evitare</text>
+  <rect x="40" y="56" width="340" height="200" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="64" y="104" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Ordine n. 1042</text>
+  <text x="64" y="138" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Consegna prevista giovedì.</text>
+  <text x="64" y="200" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">Intera card cliccabile (div con onclick)</text>
+  <text x="64" y="224" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">Non raggiungibile con Tab</text>
+
+  <!-- Giusta -->
+  <text x="420" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#15803d">Da fare</text>
+  <rect x="420" y="56" width="340" height="200" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="444" y="104" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Ordine n. 1042</text>
+  <text x="444" y="138" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Consegna prevista giovedì.</text>
+  <rect x="444" y="162" width="150" height="42" rx="8" fill="#1f6f78"/>
+  <text x="519" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff">Vedi dettagli</text>
+  <rect x="440" y="158" width="158" height="50" rx="10" fill="none" stroke="#1f6f78" stroke-width="3"/>
+  <text x="444" y="240" font-family="system-ui, sans-serif" font-size="15" fill="#15803d">Il pulsante è raggiungibile con Tab</text>
+
+  <text x="40" y="310" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Il titolo è un h2: lo screen reader lo trova nell'elenco dei titoli.</text>
+  <text x="40" y="336" font-family="system-ui, sans-serif" font-size="16" fill="#334155">La card non cambia aspetto al passaggio del mouse: non è un elemento da premere.</text>
+</svg>

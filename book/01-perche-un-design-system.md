@@ -12,7 +12,7 @@ Per seguire il libro ti servono:
 
 - un editor di testo, ad esempio Visual Studio Code;
 - un browser moderno, per aprire le pagine di esempio;
-- Node.js nella versione LTS, che useremo dal capitolo 5 con l'applicazione di esempio;
+- Node.js nella versione LTS, che useremo dal capitolo 6 con l'applicazione di esempio;
 - una conoscenza di base di HTML e CSS. Il JavaScript o TypeScript servono più avanti.
 
 Per questo capitolo non devi installare nulla. Basta il browser.
@@ -46,7 +46,7 @@ Un design system è l'insieme di regole e componenti che definiscono come si cos
 
 1. **Token di design**: i valori base, come colori, spaziature, font e raggi. Sono dati, non codice. Li vedremo nel capitolo 2.
 2. **Componenti**: elementi riutilizzabili come bottoni, campi e card, con varianti e stati documentati. Li vedremo nel capitolo 3.
-3. **Regole d'uso**: cosa fare, cosa non fare e come usare token e componenti. Le scriveremo nel capitolo 4, in forma leggibile dall'AI.
+3. **Regole d'uso**: cosa fare, cosa non fare e come usare token e componenti. Le scriveremo nel capitolo 5, in forma leggibile dall'AI.
 
 ![Tre blocchi collegati: token, componenti e regole d'uso, con il capitolo in cui vengono trattati](images/02-tre-parti-design-system.svg)
 
@@ -114,7 +114,7 @@ Questo è il vantaggio concreto del design system: non è scrivere più in frett
 
 Un design system dà all'AI il contesto giusto, ma non garantisce che lo rispetti. L'assistente può ancora scrivere un colore a mano, inventare una variante o ignorare una regola, soprattutto in richieste lunghe.
 
-Per questo le regole vanno sempre accompagnate da un controllo: rileggere il risultato con una checklist e, nel capitolo 5, aggiungere controlli automatici che segnalano i valori scritti fuori dai token. Il design system riduce gli errori e li rende facili da riconoscere. Non li elimina da solo.
+Per questo le regole vanno sempre accompagnate da un controllo: rileggere il risultato con una checklist e, nel capitolo 6, aggiungere controlli automatici che segnalano i valori scritti fuori dai token. Il design system riduce gli errori e li rende facili da riconoscere. Non li elimina da solo.
 
 ## Da dove partire
 
@@ -142,13 +142,13 @@ Saltare i primi tre passi per arrivare subito alle funzionalità significa costr
 > - **Quando un pattern diventa componente.** Una regola semplice: quando la stessa struttura compare in tre schermate con lo stesso comportamento.
 > - **Cosa resta fuori.** Il design system copre aspetto e comportamento dell'interfaccia. La logica di business resta nel codice dell'applicazione.
 >
-> Riprenderemo queste decisioni nel capitolo 4, quando scriveremo le regole.
+> Riprenderemo queste decisioni nel capitolo 5, quando scriveremo le regole.
 
 ## Errori tipici di chi inizia con l'AI
 
 Chi lavora con un assistente AI per la prima volta tende a ripetere alcuni errori. Eccoli, con la correzione.
 
-- **Accettare la prima versione senza rileggerla.** Il risultato sembra finito perché funziona. Controlla almeno colori, font, stati e focus con la checklist del capitolo 5.
+- **Accettare la prima versione senza rileggerla.** Il risultato sembra finito perché funziona. Controlla almeno colori, font, stati e focus con la checklist del capitolo 6.
 - **Chiedere "rendilo più bello" senza riferimenti.** Senza regole, "più bello" significa una cosa diversa a ogni richiesta. Indica il componente e la variante da usare.
 - **Tenere lo stile solo nella chat.** Le regole spiegate in una conversazione non arrivano nella successiva: una nuova sessione riparte da zero. Scrivile in `CLAUDE.md`, dove restano per ogni sessione.
 - **Ricreare un componente invece di riusarlo.** Ogni copia è un punto in cui lo stile può divergere. Se il componente esiste, usalo.
@@ -165,7 +165,7 @@ design-system-ai/
 ├── book/
 │   ├── 01-perche-un-design-system.md
 │   └── images/               # figure dei capitoli
-├── example-app/              # applicazione di esempio (dal capitolo 5)
+├── example-app/              # applicazione di esempio (dal capitolo 6)
 ├── design-system/
 │   ├── README.md             # versioni del design system, una per capitolo
 │   └── capitolo-01/          # versione completa alla fine del capitolo 1
@@ -187,11 +187,11 @@ Ogni cartella ha un ruolo preciso:
 - `book/`: i capitoli in Markdown, nell'ordine di lettura.
 - `design-system/capitolo-01/tokens/`: i valori base. La fonte di verità è `tokens.json`; `tokens.css` ne è una copia che il browser può usare direttamente. Per ora la copia è tenuta a mano, e le due versioni vanno cambiate insieme. In un progetto più grande la seconda si genera dalla prima con uno script, così non possono divergere.
 - `design-system/capitolo-01/components/`: i componenti riutilizzabili, ciascuno nella sua cartella con la documentazione accanto al codice.
-- `design-system/capitolo-01/docs/`: le regole d'uso, che il capitolo 4 riprende in forma leggibile dall'AI.
+- `design-system/capitolo-01/docs/`: le regole d'uso, che il capitolo 5 riprende in forma leggibile dall'AI.
 - `design-system/README.md`: il design system evolve con il libro. Ogni capitolo ha la sua versione completa in una cartella `capitolo-NN`, così puoi confrontare due capitoli e vedere cosa è cambiato. Le versioni successive arrivano con i capitoli che le introducono.
 - `ai/`: prompt di esempio da usare con l'assistente.
 - `CLAUDE.md`: le regole che l'assistente legge prima di lavorare su questo repository.
-- `example-app/`: l'applicazione di esempio che useremo dal capitolo 5.
+- `example-app/`: l'applicazione di esempio che useremo dal capitolo 6.
 
 ## Prova subito
 
