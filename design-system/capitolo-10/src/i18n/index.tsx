@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import { de, en, it, type Dizionario } from './messaggi';
+import { de, en, it, type Dizionario, type Testi } from './messaggi';
 
 // Le lingue supportate. Aggiungerne una significa aggiungere il dizionario, la voce qui sotto
 // e la sua voce nel selettore di Storybook: il compilatore segnala quello che manca.
@@ -14,7 +14,7 @@ export const lingue: { codice: Lingua; nome: string }[] = [
 const dizionari: Record<Lingua, Dizionario> = { it, en, de };
 
 // Una chiave che non esiste nel dizionario italiano non compila.
-export type Chiave = keyof Dizionario;
+export type Chiave = keyof Testi;
 
 // Il nome base di un plurale: ogni chiave `base.other` produce `base`.
 export type ChiavePlurale = { [K in Chiave]: K extends `${infer Base}.other` ? Base : never }[Chiave];
@@ -34,8 +34,9 @@ export function creaTraduttore(lingua: Lingua) {
   // Sceglie la forma del plurale con le regole della lingua: in italiano 1 è "one", 0 e 2 sono "other".
   function plurale(base: ChiavePlurale, n: number): string {
     const categoria = new Intl.PluralRules(lingua).select(n);
-    const chiaveCategoria = `${base}.${categoria}` as Chiave;
-    const modello = chiaveCategoria in dizionario ? dizionario[chiaveCategoria] : dizionario[`${base}.other` as Chiave];
+    // Se la lingua non ha scritto quella forma, vale `.other`, che esiste sempre.
+    const forme: Partial<Record<string, string>> = dizionario;
+    const modello = forme[`${base}.${categoria}`] ?? dizionario[`${base}.other` as Chiave];
     return sostituisci(modello, { n: new Intl.NumberFormat(lingua).format(n) });
   }
 

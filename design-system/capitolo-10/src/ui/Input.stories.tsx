@@ -3,6 +3,8 @@ import { Input } from './Input';
 import { useTraduttore, type Chiave } from '../i18n';
 
 // Come per il Button, le etichette e i messaggi arrivano come chiavi e vengono tradotti nella storia.
+// Anche qui il pannello Controls mostra gli argomenti del wrapper (`etichetta`, `aiuto`, `errore`),
+// non le proprietà di Input (`label`, `hint`, `error`).
 const chiaviCampo: Chiave[] = ['campo.email', 'campo.emailAiuto', 'campo.emailErrore'];
 
 type ArgomentiTradotti = {

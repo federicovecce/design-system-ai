@@ -6,26 +6,48 @@
 // non che cosa dice: `azione.salva`, non `pulsante.salva-ora`.
 //
 // Una variabile è scritta tra graffe: `{n}`. Il plurale usa due chiavi: `.one` e `.other`.
+//
+// Il commento sopra una chiave è il suo contesto: dove compare il testo, chi lo legge, quanto può
+// essere lungo. Lo legge chi traduce, persona o AI. I termini fissi stanno in `glossario.md`.
 
 export const it = {
+  // Pulsanti di azione. Verbo all'infinito, una o due parole.
   'azione.salva': 'Salva',
+  // Pulsante secondario accanto a "Salva": abbandona le modifiche, non annulla un ordine.
   'azione.annulla': 'Annulla',
+  // Pulsante di pericolo: cancella in modo definitivo l'elemento selezionato.
   'azione.elimina': 'Elimina',
+  // Pulsante con sola icona: chiude un pannello o una finestra, non un ordine.
+  // Il testo diventa aria-label: lo legge lo screen reader. Massimo 12 caratteri.
   'azione.chiudi': 'Chiudi',
+  // Testo di prova per il layout: il pulsante più lungo che il prodotto può avere.
   'azione.testoLungo': 'Invia la richiesta di rimborso al servizio clienti',
+
+  // Etichette di un riepilogo: un sostantivo, senza due punti.
   'formato.ordini': 'Ordini',
   'formato.data': 'Data',
   'formato.importo': 'Importo',
 
+  // Campo email del modulo d'ordine: etichetta, suggerimento sotto il campo, errore di formato.
   'campo.email': 'Email',
   'campo.emailAiuto': "Ti scriviamo solo per l'ordine.",
   'campo.emailErrore': "Manca la @ nell'indirizzo.",
 
+  // Riepilogo degli ordini non ancora chiusi. {n} è il numero, già formattato.
   'ordini.one': '{n} ordine aperto',
   'ordini.other': '{n} ordini aperti',
 };
 
-export type Dizionario = typeof it;
+// Le chiavi le decide l'italiano.
+export type Testi = typeof it;
+
+// Il nome base di un plurale: ogni chiave `base.other` produce `base`.
+type BasePlurale = { [K in keyof Testi]: K extends `${infer Base}.other` ? Base : never }[keyof Testi];
+
+// Il tipo di ogni altra lingua: tutte le chiavi dell'italiano, obbligatorie, e nessun'altra.
+// L'unica eccezione sono le forme del plurale che l'italiano non scrive e altre lingue sì
+// (per esempio `ordini.few` e `ordini.many` in russo): sono ammesse, e facoltative.
+export type Dizionario = Testi & { [K in `${BasePlurale}.${'zero' | 'two' | 'few' | 'many'}`]?: string };
 
 export const en: Dizionario = {
   'azione.salva': 'Save',
@@ -57,7 +79,7 @@ export const de: Dizionario = {
 
   'campo.email': 'E-Mail',
   'campo.emailAiuto': 'Wir schreiben Ihnen nur wegen der Bestellung.',
-  'campo.emailErrore': 'Im Adressfeld fehlt das @-Zeichen.',
+  'campo.emailErrore': 'In der Adresse fehlt das @-Zeichen.',
 
   'ordini.one': '{n} offene Bestellung',
   'ordini.other': '{n} offene Bestellungen',

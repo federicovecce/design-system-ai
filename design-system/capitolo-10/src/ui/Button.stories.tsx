@@ -20,6 +20,8 @@ type ArgomentiTradotti = {
 };
 
 // Wrapper di storia: traduce la chiave e passa il testo al componente Button, che non cambia.
+// Il prezzo: `component` è il wrapper, quindi il pannello Controls mostra i suoi argomenti
+// (`chiave`, `soloIcona`) e non le proprietà di Button (`children`, `iconOnly`).
 // Con soloIcona, la chiave diventa l'aria-label: il nome accessibile è tradotto come il testo.
 function PulsanteTradotto({ chiave, variant, disabled, soloIcona }: ArgomentiTradotti) {
   const { t } = useTraduttore();

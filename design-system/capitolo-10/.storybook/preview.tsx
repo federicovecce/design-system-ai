@@ -28,7 +28,10 @@ const preview: Preview = {
   },
   decorators: [
     (Storia, contesto) => {
-      const lingua = contesto.globals.lingua as Lingua;
+      // Il valore può arrivare anche dall'indirizzo (?globals=lingua:de): se non è una lingua
+      // prevista, per esempio per un errore di battitura, vale l'italiano.
+      const scelta = lingue.find((l) => l.codice === contesto.globals.lingua);
+      const lingua: Lingua = scelta ? scelta.codice : 'it';
       // L'attributo lang sul contenitore: il browser e lo screen reader sanno in che lingua è il testo.
       return (
         <LinguaProvider lingua={lingua}>

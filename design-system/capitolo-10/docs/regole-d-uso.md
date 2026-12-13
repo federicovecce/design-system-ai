@@ -53,7 +53,9 @@ Il controllo è `npm run lint:css`.
 
 ## Testi e traduzioni (capitolo 10)
 
-- Nessun testo dell'interfaccia scritto direttamente in un componente, una storia o una pagina: si usa una chiave di `src/i18n/messaggi.ts`.
+- Nessun testo nuovo dell'interfaccia scritto direttamente in un componente, una storia o una pagina: si usa una chiave di `src/i18n/messaggi.ts`.
+- Ogni chiave ha un commento con il contesto: dove compare il testo, chi lo legge, quanto può essere lungo. I termini con una traduzione fissa e il tono di ogni lingua stanno in `src/i18n/glossario.md`.
+- Non ancora convertiti, e quindi ancora in italiano: le storie di `Card`, `Grid`, `Table` e `ComboBox`, i testi interni del `ComboBox` ("Nessun risultato.", "Rimuovi …", "… scelte"), la lingua di ordinamento della `Table` e `example-app/`.
 - Le chiavi si chiamano per ruolo (`azione.salva`, `campo.emailErrore`), non per contenuto.
 - Ogni chiave esiste in italiano, inglese e tedesco, con le stesse variabili. `npm run check:i18n` lo verifica.
 - Le date, i numeri, le valute e i plurali si formattano con `Intl` e la lingua corrente, mai a mano.

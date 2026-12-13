@@ -30,7 +30,7 @@ Internazionalizzare non vuol dire solo "togliere i testi dal codice". Sono sei c
 Ogni lingua si indica con un codice standard, lo stesso dell'attributo `lang` dell'HTML (lo standard si chiama BCP 47). Il codice ha una parte obbligatoria e una facoltativa:
 
 - `it`, `en`, `de`: solo la lingua.
-- `it-CH`, `en-GB`, `de-CH`: la lingua e il paese. Il paese non cambia le parole, o le cambia poco, ma cambia i formati: la stessa cifra è `1.120,00 €` in `de` e `CHF 1’120.00` in `de-CH`; la stessa data è `13/12/26` in `it` e `12/13/26` in `en-US`.
+- `it-CH`, `en-GB`, `de-CH`: la lingua e il paese. Il paese non cambia le parole, o le cambia poco, ma cambia i formati: lo stesso importo in euro è `1.120,00 €` in `de` e `EUR 1’120.00` in `de-CH`; la stessa data è `13/12/26` in `it` e `12/13/26` in `en-US`.
 
 La coppia lingua e paese si chiama ***locale***. È la parola che si incontra in tutte le librerie: `locale="it"`, `lng: 'de'`. In questo capitolo usiamo tre codici senza paese, `it`, `en` e `de`: bastano finché il prodotto non deve distinguere, per esempio, la Germania dalla Svizzera.
 
@@ -84,7 +84,7 @@ export const en: Dizionario = {
 Due dettagli contano:
 
 - **Il nome dice il ruolo, non il contenuto.** `azione.salva` resta valido anche se domani il pulsante dice "Conferma". `pulsante.salva-ora` invecchia con il testo. È lo stesso principio dei token del capitolo 2: `--color-action-primary` dice a cosa serve, non che colore è.
-- **Il tipo protegge le chiavi.** `Testi` è il tipo del dizionario italiano. Il dizionario inglese è dichiarato con il tipo `Dizionario`, costruito sulle chiavi dell'italiano: se manca una chiave, o se ne ha una che l'italiano non ha, il compilatore si ferma. Una chiave che non esiste non compila, come una variante di `Button` che non esiste.
+- **Il tipo protegge le chiavi.** `Testi` è il tipo del dizionario italiano. Il dizionario inglese è dichiarato con il tipo `Dizionario`, costruito sulle chiavi dell'italiano: se manca una chiave, o se ne ha una che l'italiano non ha, il compilatore si ferma. Una chiave che non esiste non compila, come una variante di `Button` che non esiste. Nel file vero il tipo ha una sola eccezione, per i plurali delle altre lingue: la vediamo nella sezione sui plurali.
 
 Questo meccanismo è scritto a mano, in poche decine di righe: un dizionario per lingua, una funzione `t()`, un contesto React con la lingua corrente. Le applicazioni vere usano di solito una libreria, e la sezione "Le librerie di i18n" più avanti le presenta e spiega perché qui non ne abbiamo aggiunta una.
 
@@ -216,7 +216,7 @@ Le cose da sapere:
 | Chi sceglie la forma | `Intl.PluralRules` | `Intl.PluralRules` | `Intl.PluralRules` |
 | Lingua corrente | `LinguaProvider` | `i18n.changeLanguage()` | `IntlProvider locale` |
 | Traduzione | `useTraduttore()`: `t()` | `useTranslation()`: `t()` | `useIntl()`: `formatMessage()` |
-| Lingua di riserva | no: le chiavi mancanti non compilano | sì, `fallbackLng` | sì, `defaultLocale` e `defaultMessage` |
+| Lingua di riserva | no: le chiavi mancanti non compilano | sì, `fallbackLng` | in parte: `defaultMessage`, il testo di partenza scritto accanto alla chiave |
 | Dizionari a richiesta | no | sì, con un plugin | sì, li carica l'applicazione |
 | Chiavi controllate dai tipi | sì, tipo `Chiave` | sì, da configurare | sì, da configurare |
 | Date e numeri | `Intl` direttamente | `Intl` direttamente, o formati nei messaggi | componenti e funzioni su `Intl` |
@@ -247,7 +247,7 @@ Ci sono due strade per questi testi:
 
 Nel nostro `ComboBox` ci sono testi scritti dentro il componente: il messaggio di default "Nessun risultato.", e le etichette "Rimuovi …" e "… scelte". Il repository li lascia così, per una ragione precisa: la regola 10 di `CLAUDE.md` vieta di aggiungere proprietà ai componenti senza chiedere. Il compito corretto è segnalare il problema e proporre la modifica, come nell'esercizio del capitolo 9. La proposta è di passare le etichette come proprietà, con un valore di default in italiano che però sia documentato come tale, e aggiungere le chiavi al dizionario.
 
-Nelle storie, invece, i testi sono già chiavi. `Button.stories.tsx` non scrive "Salva": scrive `chiave: 'azione.salva'`, e un piccolo wrapper traduce la chiave e passa il testo al `Button`:
+Nelle storie di `Button` e `Input`, invece, i testi sono già chiavi. `Button.stories.tsx` non scrive "Salva": scrive `chiave: 'azione.salva'`, e un piccolo wrapper traduce la chiave e passa il testo al `Button`:
 
 ```tsx
 function PulsanteTradotto({ chiave, variant, disabled, soloIcona }: ArgomentiTradotti) {
@@ -266,6 +266,10 @@ function PulsanteTradotto({ chiave, variant, disabled, soloIcona }: ArgomentiTra
 Con `soloIcona` la chiave non diventa testo visibile ma `aria-label`: il nome che legge lo screen reader è tradotto come tutto il resto.
 
 Lo stesso schema vale per `Input.stories.tsx`, con etichetta, suggerimento ed errore. Il componente `Button` e il componente `Input` restano uguali a prima: non ricevono nulla di nuovo.
+
+Il wrapper ha un prezzo, e va detto. Nel file della storia `component` non è più `Button`: è `PulsanteTradotto`. Il pannello Controls mostra quindi gli argomenti del wrapper, `chiave` e `soloIcona`, e non le proprietà vere del componente, `children` e `iconOnly`. Chi apre la storia per imparare a usare `Button` deve leggere il wrapper, o il README del componente. È un compromesso accettabile in un catalogo che serve a controllare le lingue; in un catalogo che serve soprattutto da documentazione converrebbe tenere `component: Button` e tradurre dentro la funzione `render` della storia.
+
+Le storie di `Card`, `Grid`, `Table` e `ComboBox` restano invece in italiano: i loro testi sono dati di esempio (nomi di clienti, paesi, stati di un ordine), e convertirli tutti avrebbe riempito il dizionario di chiavi che non insegnano niente di nuovo. Con il selettore su English mostrano ancora "Ordini recenti" e "Modifica". Non è una svista nascosta: la regola 12 di `CLAUDE.md` elenca questi file come "non ancora convertiti", così un assistente AI sa che i testi fissi che trova lì non sono un modello da copiare.
 
 I messaggi di errore dei campi, già visti nel capitolo 3, vanno trattati allo stesso modo. "Manca la @ nell'indirizzo." è un testo di prodotto, non del componente: il componente mostra l'errore che riceve, e chi scrive la pagina sceglie la chiave, `campo.emailErrore`, e la traduzione.
 
@@ -332,7 +336,18 @@ export function plurale(base: ChiavePlurale, n: number): string {
 }
 ```
 
-Se la forma chiesta dal browser non c'è nel dizionario, `plurale()` usa `.other`. Succede in italiano con un milione, che il browser classifica come `many`: noi non abbiamo scritto `ordini.many`, e compare la forma `ordini.other`, che in questo caso è corretta. Per aggiungere il russo basterebbe scrivere le chiavi `ordini.few` e `ordini.many` nel suo dizionario: il codice non cambierebbe.
+Se la forma chiesta dal browser non c'è nel dizionario, `plurale()` usa `.other`. Succede in italiano con un milione, che il browser classifica come `many`: noi non abbiamo scritto `ordini.many`, e compare "1.000.000 ordini aperti". È accettabile, non perfetto: la categoria `many` esiste proprio perché l'italiano curato scrive "1.000.000 di ordini aperti". Chi ha davvero numeri di quella taglia aggiunge la chiave `ordini.many`.
+
+Qui il tipo `Dizionario` mostra un limite. Il russo ha bisogno di `ordini.few` e `ordini.many`, che l'italiano non ha, e un tipo che pretende "le stesse chiavi dell'italiano, e nessun'altra" le rifiuterebbe. Per questo nel file vero il tipo ha un'eccezione scritta apposta:
+
+```ts
+export type Testi = typeof it;   // le chiavi le decide l'italiano
+
+// Tutte le chiavi dell'italiano, obbligatorie, più le forme del plurale di altre lingue, facoltative.
+export type Dizionario = Testi & { [K in `${BasePlurale}.${'zero' | 'two' | 'few' | 'many'}`]?: string };
+```
+
+`BasePlurale` è l'elenco dei nomi che hanno una forma `.other`: oggi solo `ordini`. Un dizionario russo può quindi avere `ordini.few` e `ordini.many`, ma non una chiave qualsiasi in più. Il codice di `plurale()` non cambia, e lo script di controllo confronta le variabili di quelle forme con quelle di `ordini.other`.
 
 ### Date, numeri, valute
 
@@ -388,6 +403,8 @@ L'arabo e l'ebraico si leggono da destra a sinistra. Non lo supportiamo in quest
 - le proprietà logiche di CSS al posto di quelle fisiche: `margin-inline-start` invece di `margin-left`, `padding-inline-end` invece di `padding-right`;
 - le utility logiche di Tailwind, come `ms-` e `me-`, che seguono la direzione della lingua.
 
+Il CSS dei nostri componenti è quasi pronto: la tabella allinea con `text-align: start` ed `end`, non con `left` e `right`. Resta un punto fisico, un `float: right` in `combo-box.css`, da cambiare in `float: inline-end` il giorno in cui servirà una lingua da destra a sinistra.
+
 Le icone richiedono una scelta. Una freccia "avanti" si specchia in arabo; un orologio o il simbolo di un video no. Un'icona che indica una direzione si specchia; una che rappresenta un oggetto reale no.
 
 ### L'attributo lang
@@ -427,15 +444,22 @@ globalTypes: {
   },
 },
 decorators: [
-  (Storia, contesto) => (
-    <LinguaProvider lingua={contesto.globals.lingua}>
-      <div lang={contesto.globals.lingua}><Storia /></div>
-    </LinguaProvider>
-  ),
+  (Storia, contesto) => {
+    // Se il valore non è una lingua prevista, vale l'italiano.
+    const scelta = lingue.find((l) => l.codice === contesto.globals.lingua);
+    const lingua = scelta ? scelta.codice : 'it';
+    return (
+      <LinguaProvider lingua={lingua}>
+        <div lang={lingua}><Storia /></div>
+      </LinguaProvider>
+    );
+  },
 ],
 ```
 
 Il vantaggio è che ogni storia si vede in ogni lingua senza scrivere una storia per lingua. Un link come `?globals=lingua:de` apre direttamente la versione tedesca, utile per un controllo rapido o per un collega che vuole vedere il problema.
+
+Proprio perché il valore può arrivare da un indirizzo scritto a mano, il decoratore non si fida: `?globals=lingua:fr`, con una lingua che non abbiamo, mostra la storia in italiano. Senza quel controllo il traduttore cercherebbe un dizionario che non esiste, e la storia mostrerebbe un errore al posto del componente.
 
 Una cosa va ricordata: il selettore cambia la lingua dei testi, non il componente. Se un testo non è una chiave, il selettore non lo cambia, e questo è il modo più rapido per trovare un testo rimasto nel codice.
 
@@ -446,28 +470,31 @@ Tradurre dieci chiavi a mano è facile. Tradurne mille, ogni volta che una scher
 ![Il flusso in cinque passi: testo in italiano, chiavi mancanti, traduzione con l'AI, revisione umana, controllo](images/40-flusso-traduzione-ai.svg)
 
 1. **Si scrive solo l'italiano.** Chi lavora sulla schermata aggiunge le chiavi in `messaggi.ts`, con il nome che dice il ruolo.
-2. **Uno script trova le chiavi mancanti.** Confronta le lingue e segnala quello che non c'è in inglese o in tedesco.
+2. **Uno script trova le chiavi mancanti.** `npm run check:i18n` confronta le lingue e segnala quello che non c'è in inglese o in tedesco.
 3. **L'AI traduce le chiavi mancanti.** Ma non da sola: riceve il glossario e il contesto di ogni chiave.
 4. **Una persona rivede.** Per i testi legali, per i messaggi di errore critici e per il tono.
 5. **Il controllo verifica.** Chiavi e variabili devono coincidere.
 
 ### Il glossario
 
-Un prodotto ha termini che non si traducono, o che si traducono sempre allo stesso modo. "Ordine" deve essere "Bestellung" ovunque, non "Auftrag" in una schermata e "Bestellung" in un'altra. Il glossario è un elenco di termini con la traduzione fissa, e il prompt lo include ogni volta:
+Un prodotto ha termini che non si traducono, o che si traducono sempre allo stesso modo. "Ordine" deve essere "Bestellung" ovunque, non "Auftrag" in una schermata e "Bestellung" in un'altra. Il glossario è un elenco di termini con la traduzione fissa. Nel repository è il file `src/i18n/glossario.md`:
 
-```text
-Termini fissi (non tradurre o tradurre sempre così):
-- Ordine → Bestellung (de), Order (en)
-- Carrello → Warenkorb (de), Cart (en)
-- "Design system" non si traduce.
+```md
+| Italiano | English | Deutsch | Nota |
+|---|---|---|---|
+| Ordine | Order | Bestellung | Mai "Auftrag" |
+| Email | Email | E-Mail | In inglese senza trattino |
+| Design system | Design system | Design system | Non si traduce |
 ```
+
+Lo stesso file dice il tono di ogni lingua: in italiano si dà del tu, in tedesco si usa la forma di cortesia con "Sie". È un file e non un pezzo di prompt da ricopiare, per due ragioni: lo legge anche il traduttore umano, e l'assistente lo trova da solo, perché `CLAUDE.md` lo indica tra le fonti di verità.
 
 ### Il contesto per ogni chiave
 
-Il traduttore, umano o automatico, indovina il significato da una parola sola. `Chiudi` può essere "chiudi una finestra" (*Schließen*) o "chiudi un ordine" (*abschließen*). Per questo ogni chiave ha una descrizione: dove compare, chi la legge, quanto può essere lunga. Il modo di scrivere la descrizione è un commento sopra la chiave, come nell'esempio:
+Il traduttore, umano o automatico, indovina il significato da una parola sola. `Chiudi` può essere "chiudi una finestra" (*Schließen*) o "chiudi un ordine" (*abschließen*). Per questo ogni chiave ha una descrizione: dove compare, chi la legge, quanto può essere lunga. La descrizione è un commento sopra la chiave, nel dizionario italiano. In `messaggi.ts` è scritta così:
 
 ```ts
-// Pulsante con sola icona nella barra della finestra: chiude il pannello.
+// Pulsante con sola icona: chiude un pannello o una finestra, non un ordine.
 // Il testo diventa aria-label: lo legge lo screen reader. Massimo 12 caratteri.
 'azione.chiudi': 'Chiudi',
 ```
@@ -475,6 +502,58 @@ Il traduttore, umano o automatico, indovina il significato da una parola sola. `
 ### Variabili e plurali
 
 La traduzione deve conservare le variabili. "Hai {n} ordini" in tedesco può diventare "Sie haben {n} offene Bestellungen", ma non "Sie haben {nome} offene Bestellungen" se la variabile si chiama `n`. Il controllo automatico confronta le variabili di ogni chiave, e lo script `check:i18n` lo fa per ogni lingua.
+
+### Il prompt
+
+Con il glossario e i commenti nel repository, la richiesta all'assistente è corta. Non deve ripetere le regole: deve dire dove sono.
+
+```text
+Ho aggiunto in italiano la chiave azione.esporta in src/i18n/messaggi.ts.
+Aggiungi la traduzione in inglese e in tedesco, nello stesso file.
+
+- Usa i termini e il tono di src/i18n/glossario.md.
+- Leggi il commento sopra la chiave: dice dove compare il testo e quanto può essere lungo.
+- Conserva le variabili tra graffe, con lo stesso nome.
+- Non cambiare il testo italiano né le altre chiavi.
+- Se un termine del prodotto manca dal glossario, non inventarlo: segnalalo.
+- Alla fine esegui npm run check:i18n e riporta il risultato.
+```
+
+Le ultime due righe sono le più utili. La penultima trasforma un dubbio in una domanda, invece che in una traduzione plausibile e sbagliata. L'ultima fa chiudere il lavoro con una prova, non con un "fatto".
+
+### Un esempio dall'inizio alla fine
+
+La chiave di questo esempio non è nel repository: serve a vedere il flusso. Aggiungiamo all'italiano un pulsante che esporta la tabella in un formato scelto dall'utente:
+
+```ts
+// Pulsante sopra la tabella degli ordini. {formato} è una sigla che non si traduce: CSV, PDF.
+'azione.esporta': 'Esporta in {formato}',
+```
+
+Il controllo dice subito che cosa manca, lingua per lingua:
+
+```text
+> npm run check:i18n
+
+de: manca la chiave "azione.esporta"
+en: manca la chiave "azione.esporta"
+```
+
+Passiamo il prompt all'assistente. Una traduzione frettolosa del tedesco potrebbe essere questa, con la variabile tradotta insieme alla frase:
+
+```ts
+'azione.esporta': 'Als {format} exportieren',
+```
+
+Il compilatore non se ne accorge, perché è una stringa come un'altra. Il controllo sì:
+
+```text
+de: variabili diverse in "azione.esporta" (it: {formato}, de: {format})
+```
+
+Corretta la variabile, `Als {formato} exportieren`, il controllo torna alla riga senza errori. Resta il passo che nessuno script fa: una persona che parla tedesco legge la frase nella storia, con il selettore su Deutsch.
+
+Un dettaglio pratico: finché le traduzioni mancano, anche `npm run typecheck` fallisce, perché il tipo `Dizionario` pretende la chiave in ogni lingua. È voluto. `check:i18n` viene prima nel comando `check` proprio perché il suo messaggio si legge meglio di quello del compilatore.
 
 ### Che cosa rivedere a mano
 
@@ -492,8 +571,8 @@ Un testo tradotto dall'AI e un testo rivisto da una persona non sono la stessa c
 
 Un testo mancante o una variabile sbagliata sono errori piccoli che si vedono tardi, spesso in produzione. Il repository ne controlla tre tipi.
 
-- **Chiavi mancanti e in più.** Il compilatore lo fa già per le lingue dichiarate con il tipo `Dizionario`. Lo script `src/i18n/controlla.mjs` lo ripete in modo leggibile, e segnala anche le chiavi che l'italiano non ha.
-- **Variabili diverse.** Un `{n}` nell'italiano e un `{nome}` nel tedesco fanno passare il compilatore, perché sono stringhe, ma non la frase. Lo script confronta l'insieme delle variabili di ogni chiave.
+- **Chiavi mancanti e in più.** Il compilatore lo fa già per le lingue dichiarate con il tipo `Dizionario`. Lo script `src/i18n/controlla.mjs` lo ripete in modo leggibile, e segnala anche le chiavi che l'italiano non ha. Non ha un elenco di lingue scritto a mano: controlla ogni dizionario esportato da `messaggi.ts`, quindi una lingua nuova entra nel controllo da sola.
+- **Variabili diverse.** Un `{n}` nell'italiano e un `{nome}` nel tedesco fanno passare il compilatore, perché sono stringhe, ma non la frase. Lo script confronta l'insieme delle variabili di ogni chiave, comprese le forme del plurale in più, come `ordini.few`.
 - **Testi scritti nel codice.** Una regola di lint che cerca stringhe in italiano dentro i componenti e nelle pagine non è in questo capitolo, e nemmeno la correzione della lingua fissa della tabella. Sarebbe il passo successivo: un linter con l'elenco dei testi ammessi, come quello dei valori fissi nel capitolo 7.
 
 Lo script gira dentro `npm run check`, come i controlli dei token e del CSS. Un dizionario sbagliato blocca il lavoro come un componente rotto. Se il repository avrà una pipeline di integrazione continua, lo stesso comando potrà girare su ogni richiesta di modifica.
@@ -502,18 +581,20 @@ Lo script gira dentro `npm run check`, come i controlli dei token e del CSS. Un 
 
 La versione attiva del design system è `design-system/capitolo-10/`. Rispetto al capitolo 9 cambiano:
 
-- `src/i18n/messaggi.ts`: il dizionario, con l'italiano come lingua di partenza e l'inglese e il tedesco con le stesse chiavi.
+- `src/i18n/messaggi.ts`: il dizionario, con l'italiano come lingua di partenza e l'inglese e il tedesco con le stesse chiavi. Ogni chiave italiana ha un commento con il contesto.
+- `src/i18n/glossario.md`: i termini con una traduzione fissa e il tono di ogni lingua.
 - `src/i18n/index.tsx`: il traduttore `t()`, la funzione `plurale()`, il `LinguaProvider` e gli hook `useLingua` e `useTraduttore`. Il tipo `Chiave` è il contratto: una chiave che non esiste non compila.
 - `src/i18n/controlla.mjs`: il controllo di chiavi e variabili, eseguito dallo script `check:i18n`.
 - `src/i18n/Formati.stories.tsx`: la storia con plurali, data e valuta nella lingua scelta.
 - `src/ui/Button.stories.tsx` e `src/ui/Input.stories.tsx`: le storie passano chiavi, e un wrapper le traduce. Il componente non cambia.
-- `.storybook/preview.tsx`: il selettore di lingua nella barra degli strumenti e il decoratore che imposta `lang`.
+- `.storybook/preview.tsx`: il selettore di lingua nella barra degli strumenti e il decoratore che imposta `lang` e ripiega sull'italiano se la lingua chiesta non esiste.
 - `src/index.ts`: esporta il provider e gli hook della traduzione.
 - `package.json`: lo script `check:i18n`, incluso in `check`.
+- `CLAUDE.md` e `docs/regole-d-uso.md`: la regola 12, "nessun testo nel codice", con l'elenco dei file non ancora convertiti.
 
 I componenti `Button`, `Input`, `Card`, `Grid`, `Table` e `ComboBox` non cambiano. Il `ComboBox` ha ancora i suoi testi in italiano, come descritto sopra: è la segnalazione dell'esercizio.
 
-L'applicazione di esempio in `example-app/` resta in italiano: non ha ancora il selettore di lingua. Il capitolo mostra il metodo nelle storie, che è più piccolo.
+L'applicazione di esempio in `example-app/` resta in italiano, come le storie di `Card`, `Grid`, `Table` e `ComboBox`: non hanno ancora chiavi. Il capitolo mostra il metodo nelle storie di `Button` e `Input`, che è più piccolo.
 
 La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 
@@ -542,11 +623,11 @@ La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 
 4. Apri `http://localhost:6006/?path=/story/componenti-button--primario`. Nella barra degli strumenti trovi **Lingua**, con Italiano selezionato. Il pulsante dice "Salva".
 
-5. Cambia la lingua in **English**: il pulsante diventa "Save". Cambia in **Deutsch**: diventa "Speichern". Il componente è lo stesso: è cambiata solo la chiave tradotta.
+5. Cambia la lingua in **English**: il pulsante diventa "Save". Cambia in **Deutsch**: diventa "Speichern". Il componente è lo stesso: è cambiato solo il dizionario in cui si cerca la chiave. Nell'indirizzo della pagina compare `globals=lingua:de`; se lo cambi a mano in `lingua:fr`, una lingua che non abbiamo, la storia torna in italiano invece di rompersi.
 
 6. Apri `Componenti / Button / Testo Lungo` in Deutsch: la frase "Rückerstattungsantrag an den Kundenservice senden" deve stare nel pulsante senza uscire dal bordo.
 
-7. Apri `Componenti / Input / Errore` e passa a Deutsch: l'errore diventa "Im Adressfeld fehlt das @-Zeichen." e il campo resta con il bordo di errore.
+7. Apri `Componenti / Input / Errore` e passa a Deutsch: l'errore diventa "In der Adresse fehlt das @-Zeichen." e il campo resta con il bordo di errore.
 
 8. Apri `Traduzioni / Formati / Piu Ordini`. In Deutsch il testo dice "3 offene Bestellungen", la data "13. Dezember 2026" e l'importo "1.120,00 €". Poi apri `Nessuno`: la forma è quella del plurale, `other`, con 0.
 
@@ -566,9 +647,11 @@ La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 - **Il compilatore dice che manca una chiave in `en`.** Hai aggiunto una chiave all'italiano e non alle altre lingue. Il tipo `Dizionario` lo segnala: aggiungi la traduzione, anche provvisoria, nello stesso commit.
 - **`check:i18n` segnala "variabili diverse".** La traduzione ha cambiato o tolto una variabile, per esempio `{n}` diventato `{numero}`. Correggi la traduzione, non la chiave.
 - **Il plurale non cambia.** Con `plurale()` la chiave deve esistere in entrambe le forme, `.one` e `.other`. Se manca `.one`, la funzione usa `.other` per tutti i numeri.
+- **Il compilatore rifiuta una chiave che esiste solo in una lingua.** Ogni lingua ha le chiavi dell'italiano e nessun'altra. Fanno eccezione solo le forme del plurale `.zero`, `.two`, `.few` e `.many` di un nome che ha già `.other`.
 - **Il pulsante con la traduzione lunga rompe il layout.** La larghezza è fissa. Togli la larghezza fissa dal componente o dal contenitore, e controlla con la storia `TestoLungo` in ogni lingua.
 - **La traduzione automatica ha cambiato un termine del prodotto.** Il glossario non era nel prompt, o il termine non c'era. Aggiungilo al glossario e rigenera la chiave.
 - **La combo box mostra "Nessun risultato." in inglese.** Il testo sta dentro il componente, non passa dalla pagina. È il caso della segnalazione descritta sopra: il componente va cambiato, con una proprietà in più, dopo la conferma.
+- **Una storia di `Table` o `Card` resta in italiano con un'altra lingua.** Non è un errore tuo: quelle storie non hanno ancora chiavi, e la regola 12 le elenca come non convertite.
 
 ## Domande frequenti
 
@@ -611,7 +694,13 @@ Il capitolo è completo quando:
 
 ## Esercizio
 
-Aggiungi una quarta lingua, il francese (`fr`), per le sole chiavi di `Button` e `Input`. Segui il flusso del capitolo: scrivi la traduzione, poi esegui `check:i18n`. Il controllo deve segnalare la chiave mancante finché non la aggiungi.
+Aggiungi una quarta lingua, il francese (`fr`). Servono tre modifiche, e il compilatore ti guida da una all'altra:
+
+1. in `src/i18n/messaggi.ts`, un dizionario `export const fr: Dizionario` con tutte le chiavi: il tipo non accetta una lingua a metà;
+2. in `src/i18n/index.tsx`, il codice `'fr'` nel tipo `Lingua`, la voce nell'elenco `lingue` e il dizionario in `dizionari`;
+3. nient'altro: il selettore di Storybook legge l'elenco `lingue`, e lo script di controllo trova il dizionario da solo.
+
+Per le traduzioni usa il prompt del capitolo, con il glossario. Poi metti alla prova il controllo: cambia `{n}` in `{nombre}` in `ordini.other` del francese ed esegui `npm run check:i18n`. Deve segnalare le variabili diverse; rimetti `{n}` e deve tornare senza errori, con 4 lingue nel messaggio.
 
 Poi scrivi la segnalazione per il `ComboBox`, come chiede la regola 10 di `CLAUDE.md`: quali testi dentro il componente andrebbero passati come proprietà (`emptyMessage` esiste già; le etichette "Rimuovi …" e "… scelte" no), quale sarebbe il nuovo tipo, e come cambierebbe la storia `Lista Aperta`. Non modificare il componente: la segnalazione è il risultato dell'esercizio.
 
