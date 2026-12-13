@@ -40,10 +40,11 @@ design-system-ai/
 2. **Token di design**: definire colori, spaziature e font come dati, non come valori sparsi nel codice.
 3. **Componenti base**: bottoni, campi, card, con stati e varianti documentati.
 4. **Componenti avanzati**: griglie e combo box, con la tastiera, i dati e le regole di accessibilità.
-5. **Regole per l'AI**: scrivere il file di istruzioni, con esempi di cosa fare e cosa non fare.
-6. **Verifica**: come controllare che il codice generato rispetti il sistema (checklist, test visivi, lint).
-7. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
-8. **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
+5. **Design system responsive**: come il design system si adatta a schermi e contenitori diversi, con token in rem e soglie documentate.
+6. **Regole per l'AI**: scrivere il file di istruzioni, con esempi di cosa fare e cosa non fare.
+7. **Verifica**: come controllare che il codice generato rispetti il sistema (checklist, test visivi, lint).
+8. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
+9. **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
 
 ## Come iniziare
 
@@ -66,9 +67,10 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Capitolo 2: token di design](book/02-token-di-design.md) · design system: [`capitolo-02`](design-system/capitolo-02/)
 - [x] [Capitolo 3: componenti base](book/03-componenti-base.md) · design system: [`capitolo-03`](design-system/capitolo-03/)
 - [x] [Capitolo 4: componenti avanzati](book/04-componenti-avanzati.md) · design system: [`capitolo-04`](design-system/capitolo-04/)
-- [ ] Capitolo 5: regole per l'AI
-- [ ] Capitolo 6: verifica
-- [ ] Capitolo 7: evoluzione
+- [ ] Capitolo 5: design system responsive
+- [ ] Capitolo 6: regole per l'AI
+- [ ] Capitolo 7: verifica
+- [ ] Capitolo 8: evoluzione
 - [ ] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
 
 ## Contribuire
