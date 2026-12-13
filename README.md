@@ -89,20 +89,20 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Capitolo 4: componenti avanzati](book/04-componenti-avanzati.md) · design system: [`capitolo-04`](design-system/capitolo-04/)
 - [x] [Capitolo 5: design system responsive](book/05-responsive.md) · design system: [`capitolo-05`](design-system/capitolo-05/)
 - [x] [Capitolo 6: dai token al codice](book/06-dai-token-al-codice.md) · design system: [`capitolo-06`](design-system/capitolo-06/)
-- [ ] [Capitolo 7: Tailwind CSS](book/07-tailwind-css.md) · design system: [`capitolo-07`](design-system/capitolo-07/)
-- [ ] [Capitolo 8: componenti in React](book/08-componenti-react.md) · design system: [`capitolo-08`](design-system/capitolo-08/)
-- [ ] [Capitolo 9: Storybook](book/09-storybook.md) · design system: [`capitolo-09`](design-system/capitolo-09/)
-- [ ] [Capitolo 10: traduzioni e localizzazione](book/10-traduzioni.md) · design system: [`capitolo-10`](design-system/capitolo-10/)
+- [x] [Capitolo 7: Tailwind CSS](book/07-tailwind-css.md) · design system: [`capitolo-07`](design-system/capitolo-07/)
+- [x] [Capitolo 8: componenti in React](book/08-componenti-react.md) · design system: [`capitolo-08`](design-system/capitolo-08/)
+- [x] [Capitolo 9: Storybook](book/09-storybook.md) · design system: [`capitolo-09`](design-system/capitolo-09/)
+- [x] [Capitolo 10: traduzioni e localizzazione](book/10-traduzioni.md) · design system: [`capitolo-10`](design-system/capitolo-10/)
 - [ ] Capitolo 11: formati e preferenze dell'utente
 - [ ] Capitolo 12: date, formato ISO e formato di visualizzazione
 - [ ] Capitolo 13: fusi orari
-- [ ] [Capitolo 14: temi e multi-brand](book/14-temi-multi-brand.md) · design system: [`capitolo-14`](design-system/capitolo-14/)
-- [ ] [Capitolo 15: schermate enterprise](book/15-schermate-enterprise.md) · design system: [`capitolo-15`](design-system/capitolo-15/)
+- [x] [Capitolo 14: temi e multi-brand](book/14-temi-multi-brand.md) · design system: [`capitolo-14`](design-system/capitolo-14/)
+- [x] [Capitolo 15: schermate enterprise](book/15-schermate-enterprise.md) · design system: [`capitolo-15`](design-system/capitolo-15/)
 - [ ] Capitolo 16: regole per l'AI
 - [ ] Capitolo 17: verifica
 - [ ] Capitolo 18: evoluzione
-- [ ] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
-- [ ] [Appendice B: un design system da zero](book/appendice-b-design-system-da-zero.md)
+- [x] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
+- [x] [Appendice B: un design system da zero](book/appendice-b-design-system-da-zero.md)
 - [ ] Appendice C: un'applicazione con il design system
 
 ## Come viene usata l'intelligenza artificiale
