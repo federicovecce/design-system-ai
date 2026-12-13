@@ -149,7 +149,9 @@ Una dimensione è un numero con un'unità, che è sempre obbligatoria, anche qua
 "$value": { "value": 16, "unit": "px" }
 ```
 
-Le unità ammesse sono solo `px` e `rem`. Il nostro repository usa `px` per tutte le dimensioni, comprese quelle dei font. È una scelta di semplicità, con un costo: un utente che nel browser aumenta la dimensione predefinita del carattere non vede crescere i testi fissati in `px`. Convertire le dimensioni dei font in `rem` (16 px = 1 rem) è una buona modifica quando il sistema cresce.
+Le unità ammesse sono solo `px` e `rem`. Il nostro repository usa `px` per spaziature, raggi e font: è una scelta di semplicità, con un costo, perché un utente che nel browser aumenta la dimensione predefinita del carattere non vede crescere i testi fissati in `px`. Convertire le dimensioni dei font in `rem` (16 px = 1 rem) è una buona modifica quando il sistema cresce.
+
+Dal capitolo 4 i token di layout (`layout.column.min`, `layout.list.max`) sono invece in `rem`. Lì il motivo è proprio quello appena detto: se l'utente ingrandisce il testo, anche le colonne e l'elenco devono allargarsi, altrimenti il testo più grande non ci sta.
 
 Errore frequente: scrivere `"16px"` come stringa. È il formato di CSS, non quello della specifica.
 
@@ -255,7 +257,7 @@ La specifica consiglia l'estensione `.tokens.json` (o `.tokens`) e il tipo `appl
 Dalla versione `capitolo-02/` in poi, il file `tokens/tokens.json` segue queste regole:
 
 - i colori primitivi sono oggetti con `colorSpace`, `components` e `hex`;
-- le dimensioni sono oggetti con `value` e `unit`, sempre in `px`;
+- le dimensioni sono oggetti con `value` e `unit`: in `px` spaziature, raggi e font, in `rem` i token di layout (dal capitolo 4);
 - i pesi dei font sono numeri;
 - i ruoli semantici sono riferimenti con le graffe, del tipo `"{color.neutral.500}"`;
 - ogni ruolo ha una `$description` che dice dove si usa.
