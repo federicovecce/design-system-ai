@@ -4,11 +4,11 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 
 ## Fonti di verità
 
-- **Versione attiva: `design-system/capitolo-08/`.** Usa solo questa cartella. Le versioni precedenti (`design-system/capitolo-01/` … `capitolo-07/`) sono storiche: non modificarle.
-- Colori, spaziature, font e raggi: `design-system/capitolo-08/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
-- Componenti disponibili: `design-system/capitolo-08/src/ui/` (React e TypeScript), con il loro CSS in `design-system/capitolo-08/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
-- Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-08/docs/regole-d-uso.md`.
-- **File generati: `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css` non si modificano a mano.** Per cambiare un token modifica `tokens/tokens.json`, poi esegui `npm run build:tokens` dalla cartella `design-system/capitolo-08/`, e infine `npm run check`. Se un controllo fallisce, correggi `tokens.json` o il componente, mai i file generati.
+- **Versione attiva: `design-system/capitolo-09/`.** Usa solo questa cartella. Le versioni precedenti (`design-system/capitolo-01/` … `capitolo-08/`) sono storiche: non modificarle.
+- Colori, spaziature, font e raggi: `design-system/capitolo-09/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
+- Componenti disponibili: `design-system/capitolo-09/src/ui/` (React e TypeScript), con il loro CSS in `design-system/capitolo-09/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
+- Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-09/docs/regole-d-uso.md`.
+- **File generati: `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css` non si modificano a mano.** Per cambiare un token modifica `tokens/tokens.json`, poi esegui `npm run build:tokens` dalla cartella `design-system/capitolo-09/`, e infine `npm run check`. Se un controllo fallisce, correggi `tokens.json` o il componente, mai i file generati.
 
 ## Regole da rispettare
 
@@ -22,6 +22,7 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 8. **Con Tailwind usa solo le utility del tema**: `bg-action-primary`, `text-text-danger`, `p-md`, `text-md`. Non scrivere valori arbitrari (`bg-[#1f6f78]`, `p-[13px]`), spaziature numeriche (`p-4`, `gap-2`) o classi della palette predefinita (`bg-blue-500`, `shadow-sm`, `font-bold`): non esistono nel tema. Le utility servono al layout; pulsanti e campi restano componenti. `sm:`, `md:`, `lg:` e `@sm:`, `@md:`, `@lg:` usano le soglie del sistema (30, 48 e 64 rem), non i valori predefiniti di Tailwind. Non scrivere `max-w-md`, `w-sm` e simili: con il nostro tema prendono la spaziatura (`max-w-md` vale 16px). Per una larghezza di contenitore scrivi `max-w-(--container-md)`. Il controllo è `npm run lint:css`, che compila il CSS e verifica che ogni classe esista.
 9. **Due nomi per lo stesso token.** Nel CSS dei componenti usa le variabili di `tokens.css` (`--space-md`, `--font-size-md`, `--line-height-body`). Le variabili del tema di Tailwind (`--spacing-md`, `--text-md`, `--leading-body`) esistono solo dove è caricato Tailwind: non usarle nei componenti.
 10. **Componenti React.** Importa i componenti da `src/` (`import { Button } from '../src'`); non riscriverli nella pagina. Non aggiungere proprietà né varianti ai componenti senza chiedere: il tipo è il contratto. Se il componente non fa quello che serve, segnalalo.
+11. **Storie.** Ogni componente in `src/ui/` ha un file `*.stories.tsx` con una storia per ogni variante e stato. Una variante nuova senza storia non è finita. Le storie si verificano con `npm run build:storybook` (dentro `check`) e con il pannello Accessibility, che deve restare senza violazioni.
 
 ## Come lavorare
 
