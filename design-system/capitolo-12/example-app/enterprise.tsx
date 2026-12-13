@@ -114,7 +114,18 @@ function SchermataOrdini() {
   const colonne: Column<Ordine>[] = [
     {
       key: 'id',
-      header: 'Ordine',
+      // Niente ordinamento su questa colonna: la sua intestazione è la casella "seleziona tutti"
+      sortable: false,
+      header: (
+        <Checkbox
+          className="whitespace-nowrap"
+          label="Seleziona tutti"
+          name="seleziona-tutti"
+          checked={tutti}
+          indeterminate={alcuni}
+          onChange={(e) => selezionaTutti(e.target.checked)}
+        />
+      ),
       render: (o) => (
         <Checkbox
           className="whitespace-nowrap"
@@ -186,16 +197,6 @@ function SchermataOrdini() {
           <h2 id="elenco-titolo" ref={elencoRef} tabIndex={-1} className="text-lg font-semibold">
             Elenco
           </h2>
-
-          {filtrati.length > 0 && (
-            <Checkbox
-              label={`Seleziona tutti i risultati (${filtrati.length})`}
-              name="seleziona-tutti"
-              checked={tutti}
-              indeterminate={alcuni}
-              onChange={(e) => selezionaTutti(e.target.checked)}
-            />
-          )}
 
           <div className="flex flex-wrap gap-sm">
             <Button

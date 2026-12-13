@@ -34,6 +34,12 @@ Una colonna ordinabile ha un pulsante dentro la sua intestazione (`.table__sort`
 
 Quando l'utente attiva il pulsante, il codice della pagina ordina le righe e aggiorna `aria-sort` sulla colonna scelta e lo rimuove dalle altre: una sola colonna è ordinata alla volta. `table.html` contiene un esempio di questo codice, scritto nella pagina e non nel componente, perché la logica dipende dai dati (testi, numeri, date, o un ordinamento fatto dal server). Il segno ▲ o ▼ è decorativo (`aria-hidden`): lo stato lo comunica `aria-sort`. Non ordinare solo con uno script che cambia l'aspetto senza cambiare `aria-sort`: lo screen reader non saprebbe come sono ordinate le righe.
 
+### Colonne non ordinabili
+
+Una colonna con `sortable: false` non ha il pulsante di ordinamento e non ha `aria-sort`: la sua intestazione mostra `header` così com'è. Serve per una casella "seleziona tutti" nell'intestazione di una colonna di selezione, o per una colonna che non ha senso ordinare. L'intestazione può essere un controllo solo in questo caso: un controllo dentro il pulsante di ordinamento sarebbe un controllo annidato, non valido.
+
+Nella colonna di selezione ogni riga ha la sua casella (`Checkbox`) nel `render`, con il numero come etichetta. Lo stato "seleziona tutti" è indeterminato quando solo alcune righe sono scelte: la pagina lo calcola e lo passa alla casella.
+
 ## Stati
 
 La tabella non ha stati interattivi, a parte l'ordinamento. Le righe non cambiano colore al passaggio del mouse: è una scelta del sistema, per tenere le tabelle sobrie e con pochi stati da verificare. In tabelle molto larghe l'evidenziazione della riga aiuta a seguirla con lo sguardo: se serve, va aggiunta come variante documentata, non in una pagina.
@@ -73,4 +79,4 @@ Vedi `table.html` per la tabella completa, con un'intestazione ordinabile.
 
 ## Storie
 
-Il componente React `Table` ha le sue storie in `src/ui/Table.stories.tsx`: una per variante e per stato, compresi i casi difficili. Si aprono con `npm run storybook`, nel gruppo `Componenti/Table`.
+Il componente React `Table` ha le sue storie in `src/ui/Table.stories.tsx`: una per variante e per stato, compresi i casi difficili, e la storia `ConSelezione` con la casella nell'intestazione. Si aprono con `npm run storybook`, nel gruppo `Componenti/Table`.

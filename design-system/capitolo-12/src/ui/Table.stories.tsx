@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Table, type Column } from './Table';
+import { Checkbox } from './Checkbox';
 
 type Ordine = { id: string; cliente: string; stato: string; totale: number };
 
@@ -45,4 +47,43 @@ export const MolteRighe: Story = {
       totale: 10 + i * 7.5,
     })),
   },
+};
+
+// Colonna con casella nell'intestazione: sortable false, così nessun pulsante di ordinamento la avvolge.
+// La casella "seleziona tutti" è indeterminata quando solo alcune righe sono scelte.
+function ElencoConSelezione() {
+  const [scelti, setScelti] = useState<string[]>(['1043']);
+  const tutti = scelti.length === ordini.length;
+  const alcuni = scelti.length > 0 && !tutti;
+
+  const colonneSelezione: Column<Ordine>[] = [
+    {
+      key: 'id',
+      sortable: false,
+      header: (
+        <Checkbox
+          label="Seleziona tutti"
+          checked={tutti}
+          indeterminate={alcuni}
+          onChange={(e) => setScelti(e.target.checked ? ordini.map((o) => o.id) : [])}
+        />
+      ),
+      render: (o) => (
+        <Checkbox
+          label={o.id}
+          checked={scelti.includes(o.id)}
+          onChange={(e) =>
+            setScelti((prev) => (e.target.checked ? [...prev, o.id] : prev.filter((v) => v !== o.id)))
+          }
+        />
+      ),
+    },
+    ...colonne.slice(1),
+  ];
+
+  return <Table caption="Ordini con selezione" columns={colonneSelezione} rows={ordini} getRowKey={(o) => o.id} />;
+}
+
+export const ConSelezione: Story = {
+  render: () => <ElencoConSelezione />,
 };

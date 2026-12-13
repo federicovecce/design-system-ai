@@ -3,9 +3,13 @@ import '../../components/table/table.css';
 
 export type Column<T> = {
   key: keyof T & string;
-  header: string;
+  // Di norma un testo. Con sortable: false può essere anche un controllo, per esempio una casella "seleziona tutti"
+  header: ReactNode;
   align?: 'start' | 'end';
   render?: (row: T) => ReactNode;
+  // Predefinito true: l'intestazione diventa un pulsante di ordinamento. Con false l'intestazione
+  // mostra header così com'è, senza pulsante e senza aria-sort.
+  sortable?: boolean;
 };
 
 type SortState<T> = { key: keyof T & string; direction: 'ascending' | 'descending' } | null;
@@ -53,20 +57,25 @@ export function Table<T extends object>({ caption, columns, rows, getRowKey }: T
         <thead>
           <tr>
             {columns.map((col) => {
-              const active = sort?.key === col.key ? sort.direction : undefined;
+              const sortable = col.sortable !== false;
+              const active = sortable && sort?.key === col.key ? sort.direction : undefined;
               return (
                 <th
                   key={col.key}
                   scope="col"
                   className={col.align === 'end' ? 'table__cell--num' : undefined}
-                  aria-sort={active ?? 'none'}
+                  aria-sort={sortable ? (active ?? 'none') : undefined}
                 >
-                  <button className="table__sort" type="button" onClick={() => toggle(col.key)}>
-                    {col.header}{' '}
-                    <span className="table__sort-mark" aria-hidden="true">
-                      {active === 'ascending' ? '▲' : active === 'descending' ? '▼' : ''}
-                    </span>
-                  </button>
+                  {sortable ? (
+                    <button className="table__sort" type="button" onClick={() => toggle(col.key)}>
+                      {col.header}{' '}
+                      <span className="table__sort-mark" aria-hidden="true">
+                        {active === 'ascending' ? '▲' : active === 'descending' ? '▼' : ''}
+                      </span>
+                    </button>
+                  ) : (
+                    col.header
+                  )}
                 </th>
               );
             })}

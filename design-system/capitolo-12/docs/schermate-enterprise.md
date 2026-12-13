@@ -14,7 +14,7 @@ Quando usarlo: un elenco di dati che l'utente deve cercare, filtrare, ordinare, 
 | Ricerca | `Input` di tipo `search` | etichetta e testo di aiuto obbligatori |
 | Filtro per valori | `ComboBox` con `multiple` | lista vuota = nessun filtro, dichiarato nel testo di aiuto |
 | Elenco | `Table` | didascalia con il conteggio; intestazioni ordinabili |
-| Selezione di righe | `Checkbox` nella prima colonna, con il numero come etichetta | "seleziona tutti" sopra la tabella, non nell'intestazione |
+| Selezione di righe | `Checkbox` nella prima colonna, con il numero come etichetta; "seleziona tutti" nell'intestazione, con `sortable: false` | la colonna non si ordina |
 | Azione sulla riga | `Button` `secondary` nella colonna del cliente | `aria-label` con cliente e numero |
 | Azioni di gruppo | `Button` `primary` (una sola) e `danger` | agiscono sulle righe selezionate visibili; disabilitate senza selezione |
 | Conferma | `Card` con `danger` e `secondary` | il focus va sulla conferma; "Annulla" riporta il focus al pulsante di partenza |

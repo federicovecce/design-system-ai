@@ -61,7 +61,7 @@ Il campo di ricerca è un `Input` di tipo `search`, con etichetta e testo di aiu
 
 ## Tabelle con molti dati
 
-La tabella dell'esempio ha cinque colonne. La prima, `Ordine`, è una casella di spunta con il numero dell'ordine come etichetta: serve a selezionare la riga. La colonna `Cliente` è un pulsante che apre il dettaglio. Il suo nome accessibile è "Rossi Srl: apri i dettagli dell'ordine 1042": contiene il testo visibile, come richiede la regola sul nome visibile nell'etichetta, e dice anche quale ordine è. La casella ha la classe `whitespace-nowrap`, così il numero non va a capo in una colonna stretta.
+La tabella dell'esempio ha cinque colonne. La prima colonna ha nell'intestazione la casella "Seleziona tutti", e in ogni riga una casella con il numero dell'ordine come etichetta: serve a selezionare la riga. Per questo la colonna non si ordina più: la sua intestazione è una casella, e `Table` non mette un pulsante di ordinamento dentro una casella. La colonna `Cliente` è un pulsante che apre il dettaglio. Il suo nome accessibile è "Rossi Srl: apri i dettagli dell'ordine 1042": contiene il testo visibile, come richiede la regola sul nome visibile nell'etichetta, e dice anche quale ordine è. La casella ha la classe `whitespace-nowrap`, così il numero non va a capo in una colonna stretta.
 
 Le altre colonne seguono le regole di `components/table/README.md`: intestazioni `th`, importi allineati a destra con `align: 'end'`, la data scritta come si legge in italiano ma ordinata come testo ISO. Il formato `AAAA-MM-GG` nei dati fa sì che l'ordinamento alfabetico sia anche cronologico.
 
@@ -77,7 +77,7 @@ Le azioni di gruppo, come eliminare o segnare più ordini insieme, lavorano su u
 
 Nell'esempio la selezione vale solo per le righe visibili. Quando cambi filtro, le righe nascoste si deselezionano: così nessuna azione tocca ordini che l'utente non vede. "Segna come spediti" cambia lo stato degli ordini selezionati che non sono ancora spediti, "Elimina i selezionati" elimina quelli selezionati. Il numero nel pulsante dice quanti ordini tocca l'azione: "Segna come spediti (2)". Con nessuna riga selezionata i due pulsanti sono disabilitati.
 
-Il "seleziona tutti" sta sopra la tabella, non nella sua intestazione. La colonna di `Table` accetta solo un testo nell'intestazione, quindi una casella lì richiede una modifica del componente: è una decisione da prendere a parte, come le altre modifiche all'API.
+Il "seleziona tutti" sta nell'intestazione della colonna di selezione. `Table` lo permette con la colonna `sortable: false`, che toglie il pulsante di ordinamento e lascia l'intestazione com'è. La casella è indeterminata quando solo alcune righe sono scelte. Il costo è che la colonna dei numeri d'ordine non si ordina più: una colonna di selezione e una di ordinamento richiederebbero due colonne con chiavi diverse.
 
 Un'azione che elimina più dati chiede sempre conferma. Nell'esempio la conferma è una card che compare sotto i pulsanti, con il conteggio dei selezionati e la scritta "L'azione non si può annullare". Il focus va sul pulsante di conferma, e il pulsante "Annulla" riporta la schermata com'era.
 
@@ -163,7 +163,7 @@ La versione attiva del design system è `design-system/capitolo-12/`. Rispetto a
 - `ai/prompt-di-esempio.md`: il prompt per una schermata di elenco.
 - `README.md` e `design-system/README.md`: indici aggiornati.
 
-`src/ui/Checkbox.tsx` è il componente nuovo di questo capitolo, con le sue storie e il suo README in `components/checkbox/`, aggiunto dopo conferma. Gli altri componenti non cambiano. La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
+`src/ui/Checkbox.tsx` è il componente nuovo di questo capitolo, con le sue storie e il suo README in `components/checkbox/`, aggiunto dopo conferma. `src/ui/Table.tsx` cambia in un punto solo: una colonna può avere un'intestazione diversa dal testo e può essere non ordinabile (`sortable: false`). Serve per la casella "seleziona tutti", e ha la storia `ConSelezione`. Gli altri componenti non cambiano. La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 
 ## Prova
 
@@ -212,8 +212,8 @@ La versione attiva del design system è `design-system/capitolo-12/`. Rispetto a
 
 ## Domande frequenti
 
-**Perché il "seleziona tutti" non sta nell'intestazione della tabella?**
-Perché `Table` accetta solo un testo nelle intestazioni. Metterci una casella richiede di cambiare il componente: una proposta a parte, con la sua conferma.
+**Perché la colonna Ordine non si ordina più?**
+Perché la stessa colonna ospita la casella "Seleziona tutti" nell'intestazione, e una casella non può stare dentro il pulsante di ordinamento. Se serve ordinare per numero, la selezione va in una colonna a parte: `Column` richiede una chiave diversa per colonna, quindi servirebbe una chiave che non coincida con un campo dei dati.
 
 **Devo scrivere una storia Storybook per la schermata?**
 No. La schermata non è un componente di `src/ui/`. Ogni pezzo che usa ha già la sua storia. La regola 11 vale per i componenti, non per le pagine.
@@ -242,7 +242,7 @@ Il capitolo è completo quando:
 
 Aggiungi a `enterprise.tsx` una colonna "Cliente" ordinabile che non si rompa quando due clienti hanno lo stesso nome. Suggerimento: l'ordinamento di `Table` usa solo il valore della colonna. Se due righe hanno lo stesso valore, l'ordine tra loro è quello di partenza. Verifica con la tastiera che le righe restino stabili.
 
-Come variante più piccola, scrivi la proposta che faresti per il "seleziona tutti" nell'intestazione di `Table` (regola 10): quale proprietà serve, come cambierebbe il tipo `Column`, quali storie cambierebbero. Non modificare `Table`: la proposta è il risultato dell'esercizio.
+Come variante più piccola, rendi ordinabile di nuovo la colonna dei numeri d'ordine, con la selezione in una colonna a parte. Per farlo, `Column` deve accettare una colonna senza chiave dei dati: scrivi la proposta (regola 10) prima di cambiare il tipo, e dimmi quale chiave useresti.
 
 ## Riepilogo
 
