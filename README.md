@@ -27,7 +27,8 @@ design-system-ai/
 ├── example-app/     # Applicazione di esempio (dal capitolo 5)
 ├── design-system/
 │   ├── README.md    # Versioni del design system, una per capitolo
-│   └── capitolo-01/ # Versione completa alla fine del capitolo 1
+│   ├── capitolo-01/ # Versione completa alla fine del capitolo 1
+│   └── capitolo-02/ # Versione completa alla fine del capitolo 2 (attiva)
 └── ai/              # Prompt di esempio per l'assistente AI
 ```
 
