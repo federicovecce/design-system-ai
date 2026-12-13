@@ -1,0 +1,54 @@
+# Grid
+
+Griglia di colonne che si adatta allo spazio disponibile. Serve a disporre elementi uguali, come card o riquadri, in più colonne che diventano una sola su schermi stretti.
+
+## Quando usarla
+
+- Per disporre elementi dello stesso tipo: card di prodotti, riquadri di un cruscotto, anteprime.
+- Quando non sai in anticipo quante colonne entreranno: la griglia le calcola da sola.
+
+Non usarla per un form o per dati da confrontare riga per riga. Un form resta in una colonna, come abbiamo visto nel capitolo 3. Per dati da confrontare serve una tabella: il componente `table`.
+
+## Anatomia
+
+1. **Contenitore** (`.grid`): definisce le colonne e lo spazio tra gli elementi. Se gli elementi sono una serie dello stesso tipo, come una lista di ordini, usa un `<ul>`: lo screen reader annuncia quanti sono. Gli stili dell'elenco sono già azzerati.
+2. **Elementi** (`.grid__item`): i figli diretti della griglia, `<li>` se il contenitore è un elenco. Hanno `min-width: 0`, così un testo lungo non allarga la colonna.
+3. **Elemento a tutta riga** (`.grid__item--full`): per un titolo o un messaggio che deve occupare tutte le colonne.
+
+## Comportamento
+
+- Le colonne hanno una larghezza minima, `--layout-column-min`, e si dividono lo spazio libero. Se il contenitore è più stretto del minimo, la colonna si restringe con lui invece di uscire dai bordi.
+- Quando lo spazio non basta per due colonne, la griglia passa a una sola colonna. Non serve nessun breakpoint.
+- Lo spazio tra le colonne è `--space-md`, lo stesso in orizzontale e in verticale.
+
+## Stati
+
+La griglia non ha stati. Gli elementi dentro hanno i loro: una card resta una card, un pulsante resta un pulsante.
+
+## Regole
+
+- **Ordine di lettura.** La griglia segue l'ordine del codice: il primo elemento è il primo letto, come nel capitolo 3. Non usare CSS per riordinare visivamente gli elementi in modo diverso dal codice.
+- **Niente altezze fisse.** Un elemento che si espande con il contenuto resta leggibile; un'altezza fissa taglia il testo quando il font cresce.
+- **Un titolo per sezione.** Una griglia di card sta dentro una sezione con un titolo, come nell'esempio.
+- **Misure dai token.** La larghezza minima viene da `--layout-column-min`. Non scrivere `minmax(200px, ...)` nel componente di una pagina.
+
+## Esempio
+
+```html
+<ul class="grid">
+  <li class="grid__item">
+    <article class="card">
+      <h3 class="card__title">Ordine n. 1042</h3>
+      <p class="card__body">Consegna prevista giovedì.</p>
+    </article>
+  </li>
+  <li class="grid__item">
+    <article class="card">
+      <h3 class="card__title">Ordine n. 1043</h3>
+      <p class="card__body">In preparazione.</p>
+    </article>
+  </li>
+</ul>
+```
+
+Vedi `grid.html` per una griglia di tre card e per una griglia in un contenitore stretto.
