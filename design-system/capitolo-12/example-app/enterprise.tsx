@@ -2,10 +2,11 @@ import { StrictMode, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../styles/app.css';
 import '../tokens/tokens.css';
-import { Button, Card, ComboBox, Input, Table, type Column, type ComboOption } from '../src';
+import { Button, Card, Checkbox, ComboBox, Input, Table, type Column, type ComboOption } from '../src';
 
 // Schermata enterprise di esempio (capitolo 12): elenco ordini con filtri, ordinamento,
-// pannello di dettaglio e azioni di gruppo. Usa solo i componenti di src/ e classi di layout del tema.
+// selezione di righe, pannello di dettaglio e azioni di gruppo.
+// Usa solo i componenti di src/ e classi di layout del tema.
 
 type Ordine = { id: string; cliente: string; stato: string; data: string; totale: number };
 
@@ -26,7 +27,7 @@ const stati: ComboOption[] = [
   { value: 'Spedito', label: 'Spedito' },
 ];
 
-// Intl scrive l'importo come in italiano: 7.430,00 €
+// Intl scrive l'importo come in italiano: 7430,00 €
 const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
 
 // La data resta AAAA-MM-GG nei dati, così l'ordinamento di testo è anche cronologico;
@@ -37,7 +38,8 @@ function SchermataOrdini() {
   const [ordini, setOrdini] = useState(ordiniIniziali);
   const [cerca, setCerca] = useState('');
   const [statiScelti, setStatiScelti] = useState<string[]>([]);
-  const [selezionato, setSelezionato] = useState<string | null>(null);
+  const [selezionati, setSelezionati] = useState<string[]>([]);
+  const [dettaglioId, setDettaglioId] = useState<string | null>(null);
   const [confermaAperta, setConfermaAperta] = useState(false);
   const [messaggio, setMessaggio] = useState('');
   const confermaRef = useRef<HTMLButtonElement>(null);
@@ -55,15 +57,25 @@ function SchermataOrdini() {
     );
   }, [ordini, cerca, statiScelti]);
 
+  // La selezione vale solo per le righe visibili: cambiando filtro, le righe nascoste si deselezionano
+  useEffect(() => {
+    setSelezionati((prev) => prev.filter((id) => filtrati.some((o) => o.id === id)));
+  }, [filtrati]);
+
   // Il dettaglio segue l'ordine ancora presente: se un'azione lo elimina, il pannello si chiude da solo
-  const dettaglio = ordini.find((o) => o.id === selezionato) ?? null;
+  const dettaglio = ordini.find((o) => o.id === dettaglioId) ?? null;
 
   // Chi conferma un'eliminazione trova il focus sul pulsante di conferma
   useEffect(() => {
     if (confermaAperta) confermaRef.current?.focus();
   }, [confermaAperta]);
 
-  const daSpedire = filtrati.filter((o) => o.stato !== 'Spedito');
+  // Le azioni di gruppo lavorano sulle righe selezionate tra quelle visibili
+  const scelti = filtrati.filter((o) => selezionati.includes(o.id));
+  const daSpedire = scelti.filter((o) => o.stato !== 'Spedito');
+
+  const tutti = filtrati.length > 0 && scelti.length === filtrati.length;
+  const alcuni = scelti.length > 0 && !tutti;
 
   function segnaSpediti() {
     const ids = new Set(daSpedire.map((o) => o.id));
@@ -71,9 +83,10 @@ function SchermataOrdini() {
     setMessaggio(`${ids.size} ordini segnati come spediti.`);
   }
 
-  function eliminaFiltrati() {
-    const ids = new Set(filtrati.map((o) => o.id));
+  function eliminaScelti() {
+    const ids = new Set(scelti.map((o) => o.id));
     setOrdini((prev) => prev.filter((o) => !ids.has(o.id)));
+    setSelezionati((prev) => prev.filter((id) => !ids.has(id)));
     setMessaggio(`${ids.size} ordini eliminati.`);
     setConfermaAperta(false);
     // Il pulsante che ha aperto la conferma sparisce con la card: il focus va al titolo dell'elenco
@@ -90,17 +103,42 @@ function SchermataOrdini() {
     setStatiScelti([]);
   }
 
+  function selezionaTutti(scelta: boolean) {
+    setSelezionati(scelta ? filtrati.map((o) => o.id) : []);
+  }
+
+  function alternaRiga(id: string, scelta: boolean) {
+    setSelezionati((prev) => (scelta ? [...prev, id] : prev.filter((v) => v !== id)));
+  }
+
   const colonne: Column<Ordine>[] = [
     {
       key: 'id',
       header: 'Ordine',
       render: (o) => (
-        <Button variant="secondary" aria-label={`Apri i dettagli dell'ordine ${o.id}`} onClick={() => setSelezionato(o.id)}>
-          {o.id}
+        <Checkbox
+          className="whitespace-nowrap"
+          label={o.id}
+          name="ordine"
+          value={o.id}
+          checked={selezionati.includes(o.id)}
+          onChange={(e) => alternaRiga(o.id, e.target.checked)}
+        />
+      ),
+    },
+    {
+      key: 'cliente',
+      header: 'Cliente',
+      render: (o) => (
+        <Button
+          variant="secondary"
+          aria-label={`${o.cliente}: apri i dettagli dell'ordine ${o.id}`}
+          onClick={() => setDettaglioId(o.id)}
+        >
+          {o.cliente}
         </Button>
       ),
     },
-    { key: 'cliente', header: 'Cliente' },
     { key: 'stato', header: 'Stato' },
     { key: 'data', header: 'Data', render: (o) => dataIt(o.data) },
     { key: 'totale', header: 'Totale', align: 'end', render: (o) => euro.format(o.totale) },
@@ -149,8 +187,23 @@ function SchermataOrdini() {
             Elenco
           </h2>
 
+          {filtrati.length > 0 && (
+            <Checkbox
+              label={`Seleziona tutti i risultati (${filtrati.length})`}
+              name="seleziona-tutti"
+              checked={tutti}
+              indeterminate={alcuni}
+              onChange={(e) => selezionaTutti(e.target.checked)}
+            />
+          )}
+
           <div className="flex flex-wrap gap-sm">
-            <Button variant="primary" type="button" onClick={segnaSpediti} disabled={daSpedire.length === 0}>
+            <Button
+              variant="primary"
+              type="button"
+              onClick={segnaSpediti}
+              disabled={daSpedire.length === 0}
+            >
               Segna come spediti ({daSpedire.length})
             </Button>
             <Button
@@ -158,20 +211,20 @@ function SchermataOrdini() {
               type="button"
               ref={eliminaRef}
               onClick={() => setConfermaAperta(true)}
-              disabled={filtrati.length === 0}
+              disabled={scelti.length === 0}
             >
-              Elimina i risultati
+              Elimina i selezionati ({scelti.length})
             </Button>
           </div>
 
           {confermaAperta && (
             <Card title="Confermi l'eliminazione?" level={3}>
               <p>
-                Verranno eliminati {filtrati.length} ordini. L'azione non si può annullare.
+                Verranno eliminati {scelti.length} ordini selezionati. L'azione non si può annullare.
               </p>
               <div className="flex flex-wrap gap-sm">
-                <Button variant="danger" ref={confermaRef} onClick={eliminaFiltrati}>
-                  Elimina {filtrati.length} ordini
+                <Button variant="danger" ref={confermaRef} onClick={eliminaScelti}>
+                  Elimina {scelti.length} ordini
                 </Button>
                 <Button variant="secondary" onClick={annullaElimina}>
                   Annulla
@@ -206,13 +259,13 @@ function SchermataOrdini() {
                 <p>Stato: {dettaglio.stato}</p>
                 <p>Totale: {euro.format(dettaglio.totale)}</p>
                 <div>
-                  <Button variant="secondary" onClick={() => setSelezionato(null)}>
+                  <Button variant="secondary" onClick={() => setDettaglioId(null)}>
                     Chiudi dettaglio
                   </Button>
                 </div>
               </div>
             ) : (
-              <p>Scegli un ordine dalla tabella per vederne il dettaglio.</p>
+              <p>Scegli un cliente dalla tabella per vederne il dettaglio.</p>
             )}
           </Card>
         </aside>
