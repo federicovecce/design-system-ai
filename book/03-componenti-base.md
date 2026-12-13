@@ -93,7 +93,7 @@ Il componente supporta due modi di disabilitare un pulsante, con effetti diversi
 
 C'è poi una domanda prima di questa: il pulsante deve davvero essere disabilitato? Un pulsante "Invia" spento finché il form non è completo non dice all'utente che cosa manca. Spesso è meglio lasciarlo attivo e, alla pressione, mostrare gli errori accanto ai campi.
 
-### La dimensione del bersaglio
+### La dimensione dei controlli toccabili
 
 Un pulsante deve essere abbastanza grande da premerlo con un dito senza colpire quello accanto. Le WCAG 2.2 chiedono un'area di almeno 24 × 24 px, o abbastanza spazio intorno. Il nostro pulsante è alto 42 px: una riga di testo alta 24 px (carattere da 16 px con interlinea 1,5), 8 px di padding sopra e sotto, e 1 px di bordo per lato. Il requisito è rispettato senza pensarci, ed è un altro vantaggio di costruire la dimensione con i token invece che caso per caso.
 
