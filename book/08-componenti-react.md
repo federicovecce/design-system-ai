@@ -1,0 +1,306 @@
+# Capitolo 8: componenti in React
+
+Fino a qui un componente era un pezzo di HTML da copiare, con le sue classi. Funziona, finché le copie restano poche. In un'applicazione enterprise diventa codice: si importa, si configura con le proprietà, e il compilatore segnala gli usi sbagliati. Una variante inventata, un pulsante senza testo che non ha `aria-label`, un campo che non riceve il messaggio d'errore: sono errori che nel capitolo 3 si scoprivano a mano, e qui si scoprono prima di aprire la pagina.
+
+Questo capitolo riscrive i componenti dei capitoli 3 e 4 in React e TypeScript, e costruisce l'applicazione di esempio che li usa.
+
+Versione del design system: `design-system/capitolo-08/`. Componenti React: `design-system/capitolo-08/src/ui/`. Applicazione di esempio: `design-system/capitolo-08/example-app/`.
+
+## Dal markup al componente
+
+Nel capitolo 3 il pulsante è un elemento con tre classi: `button button--primary`. Chi lo usa deve ricordare le classi, il `type`, lo stato disabilitato. Ogni pagina che lo copia può farlo in modo diverso, e le copie divergono: un `<button>` senza `type` dentro un form invia il form, e nessuno se ne accorge finché non succede.
+
+Un componente React racchiude tutto questo in una funzione. Chi lo usa scrive `<Button variant="primary">Salva</Button>`. Il `type` predefinito è già nel componente, le classi le mette lui, e la variante è un valore che il compilatore controlla.
+
+```tsx
+import { Button } from '../src';
+
+<Button variant="primary" type="submit">Salva</Button>
+```
+
+Perché React? Non è l'unico modo: un design system può essere scritto per Vue, per Angular, o solo come web component. React è il più diffuso, e il codice che gli assistenti AI producono per React è quello più affidabile, perché gli esempi nei dati di addestramento sono moltissimi. Il contratto, però, non cambia: le varianti, gli stati e le regole di accessibilità dei capitoli 3 e 4 valgono in qualunque tecnologia. Cambia soltanto chi li fa rispettare.
+
+Un componente React, in breve, è una funzione che riceve delle proprietà e restituisce l'elemento da mostrare. Le proprietà sono dati; lo stato è ciò che il componente ricorda tra un'azione e l'altra, come il testo scritto in un campo. Questo capitolo non insegna React: usa solo le funzioni, le proprietà e lo stato, con gli hook `useState` e `useId`.
+
+## Le varianti diventano tipi
+
+Il pulsante del capitolo 3 ha tre varianti. In HTML, `button--tertiary` è una classe qualunque: il browser la accetta, non succede nulla, e il pulsante resta grigio. In React, la variante è un tipo:
+
+```tsx
+export type ButtonVariant = 'primary' | 'secondary' | 'danger';
+```
+
+![Due prove sulla variante: variant tertiary non compila, perché non è nel tipo ButtonVariant; variant primary compila e produce il pulsante del sistema](images/26-varianti-tipi.svg)
+
+Se chi scrive il codice passa `variant="tertiary"`, il compilatore segnala l'errore prima di eseguire la pagina. La prova è nel file `example-app/esempi-errori.tsx`, che contiene l'errore marcato con `@ts-expect-error`: se il compilatore smettesse di segnalarlo, il controllo fallirebbe.
+
+### Il pulsante con sola icona
+
+La regola del capitolo 3 dice che un pulsante senza testo visibile ha bisogno di `aria-label`. Come si fa rispettare? Con due forme possibili del tipo:
+
+```tsx
+type CommonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'children'> & {
+  variant?: ButtonVariant;
+  type?: 'button' | 'submit' | 'reset';
+  children: ReactNode;
+};
+
+export type ButtonProps =
+  | (CommonProps & { iconOnly?: false; 'aria-label'?: string })
+  | (CommonProps & { iconOnly: true; 'aria-label': string });
+```
+
+Il pulsante normale non ha bisogno di nulla. Il pulsante con `iconOnly` deve avere `aria-label`, altrimenti non compila. Non è una convenzione che si può dimenticare: è una regola del tipo.
+
+```tsx
+<Button iconOnly aria-label="Chiudi">×</Button>   // compila
+<Button iconOnly>×</Button>                        // errore: manca aria-label
+```
+
+Il secondo caso è nel file di prova, con il suo errore atteso. Quando il compilatore lo segnala, la regola funziona.
+
+### Le proprietà dell'elemento HTML
+
+Il componente non reinventa le proprietà del pulsante. Eredita quelle di `ButtonHTMLAttributes`: `disabled`, `onClick`, `form`, `aria-*`, tutte quelle che il browser conosce. L'unica cosa che cambia è il `type`, che ha un valore predefinito, e i `children`, che sono obbligatori: un pulsante senza contenuto non ha senso.
+
+Il componente passa le proprietà al `<button>` e aggiunge le sue classi. Le classi non si scrivono a mano: si compongono dalla variante e dalla classe che chi usa il componente eventualmente aggiunge.
+
+```tsx
+const classes = ['button', `button--${variant}`, className].filter(Boolean).join(' ');
+return <button {...rest} type={type} className={classes} />;
+```
+
+Lo stato disabilitato usa l'attributo `disabled` nativo, come nel capitolo 3: un pulsante disabilitato non riceve il focus da tastiera e non si preme. Il componente non introduce un'altra convenzione.
+
+## I componenti base
+
+### Button
+
+Il pulsante è già stato descritto: varianti come tipo, `type="button"` come predefinito, sola icona con `aria-label` obbligatorio, e le proprietà dell'elemento HTML.
+
+### Input
+
+Il campo del capitolo 3 ha tre parti: etichetta, testo di aiuto, messaggio d'errore. Nel capitolo 3 bisognava collegarle a mano, con `id`, `aria-describedby` e `aria-invalid`. Il componente React le collega da solo:
+
+```tsx
+const inputId = id ?? generated;          // generated viene da useId()
+const hintId = `${inputId}-aiuto`;
+const errorId = `${inputId}-errore`;
+
+const describedBy =
+  [rest['aria-describedby'], hint ? hintId : null, error ? errorId : null]
+    .filter(Boolean).join(' ') || undefined;
+```
+
+![Il componente Input con un messaggio d'errore: etichetta, campo con aria-invalid, testo di aiuto e messaggio d'errore collegati dagli id generati con useId](images/27-campo-react.svg)
+
+Chi usa il componente scrive `<Input label="Email" hint="Ti scriviamo solo per l'ordine." error={errore} />`. Non deve ricordare gli id, né quale campo sia in errore: l'attributo `aria-invalid` compare quando c'è un `error`, e il messaggio si collega al campo.
+
+`useId` genera un id unico per ogni campo, anche quando lo stesso componente compare più volte nella pagina. È il motivo per cui non si usano id scritti a mano, che si ripeterebbero.
+
+### Card
+
+La card ha una struttura fissa: un titolo, un corpo, e azioni in fondo. Il titolo è un'intestazione, e il suo livello dipende da dove sta la card nella pagina: un `h2` nella sezione principale, un `h3` dentro una sezione. Per questo il componente ha la proprietà `level`, con valori ammessi 2, 3 e 4:
+
+```tsx
+<Card title="Accesso" level={2}>...</Card>
+```
+
+Un titolo di livello sbagliato non dà errori nel browser, ma rompe la struttura che gli screen reader usano per la navigazione. Il tipo ammette solo i livelli previsti dal sistema.
+
+## I componenti avanzati
+
+### Grid
+
+La griglia del capitolo 4 usa `repeat(auto-fit, minmax(min(var(--layout-column-min), 100%), 1fr))`. Il componente React non ripete la formula: legge il token. Ha però una proprietà, `minColumn`, per cambiare la larghezza minima in una singola griglia:
+
+```tsx
+<Grid minColumn="12rem">
+  <Card title="Ordini aperti">...</Card>
+  <Card title="Eliminazione">...</Card>
+</Grid>
+```
+
+Il valore predefinito è il token. Passare `minColumn` cambia la variabile solo per quella griglia, senza toccare il token per il resto del sistema. Ogni figlio diventa un elemento della lista, così la griglia resta un elenco per chi usa lo screen reader.
+
+### Table
+
+La tabella del capitolo 4 ha colonne con intestazioni, ordinamento e allineamento dei numeri. Il componente è generico: il tipo dei dati determina le colonne, e il compilatore controlla che esistano.
+
+```tsx
+type Ordine = { id: string; cliente: string; stato: string; totale: number };
+
+const colonne: Column<Ordine>[] = [
+  { key: 'id', header: 'Ordine' },
+  { key: 'totale', header: 'Totale', align: 'end' },
+];
+```
+
+La chiave di una colonna è un campo di `Ordine`: se si scrive `key: 'totle'`, il compilatore risponde con "Type '"totle"' is not assignable to type '"id" | "totale"'. Did you mean '"totale"'?". L'ordinamento confronta i numeri come numeri, e il testo in italiano: così 38,5 viene prima di 249, mentre come testo "249" verrebbe prima di "38". L'intestazione ordinata cambia `aria-sort` da `none` a `ascending` o `descending`, come nel capitolo 4.
+
+Nel browser l'ordinamento sulla colonna Totale ha messo in ordine crescente 38,50 €, 249,00 € e 1120,00 €, con `aria-sort="ascending"` sull'intestazione.
+
+### ComboBox
+
+Il combo box è il componente più difficile del libro. Nel capitolo 4 era uno script di circa 250 righe, con la tastiera, lo stato del campo e i chip gestiti a mano. In React lo stato è dichiarato, e il comportamento segue dallo stato:
+
+```tsx
+const [query, setQuery] = useState('');
+const [open, setOpen] = useState(false);
+const [active, setActive] = useState(-1);
+```
+
+Le opzioni visibili sono quelle che contengono il testo scritto e, nella modalità multipla, non sono già scelte. Non serve aggiornare la lista a mano: è un calcolo sullo stato.
+
+![Le due modalità del combo box: a scelta singola il valore è una stringa o null, a scelta multipla è una lista di stringhe con i chip](images/28-combo-modalita.svg)
+
+Il combo box ha due modalità, e il tipo le separa. In singola il valore è una stringa o `null`; in multipla è una lista:
+
+```tsx
+type SingleProps = {
+  multiple?: false;
+  value: string | null;
+  onChange: (value: string | null) => void;
+};
+
+type MultipleProps = {
+  multiple: true;
+  value: string[];
+  onChange: (values: string[]) => void;
+};
+```
+
+Passare una lista a una combo singola non compila, e lo stesso vale per la modalità opposta. Il file di prova lo verifica con un errore atteso.
+
+Il compilatore non controlla però il comportamento a runtime, e la prova nel browser ne ha trovato uno. Nel combo a scelta singola, dopo aver scelto "Francia", il campo continuava a contenere il valore `fr` anche dopo che l'utente aveva scritto altro, per esempio `Franciax`. Il modulo inviava il valore vecchio, con il testo diverso. La correzione è nel gestore del campo: se il testo non è più l'etichetta della scelta, il valore torna `null`, e il modulo segnala "Scegli un paese dall'elenco." Il test sul browser è ripetuto dopo la correzione, e il messaggio compare.
+
+Nella modalità multipla le scelte diventano chip, e ogni chip ha un pulsante per toglierlo con `aria-label="Rimuovi Italiano"`. Un campo nascosto per ogni scelta fa arrivare al form il valore, con lo stesso nome del campo. Backspace su un campo vuoto toglie l'ultima scelta: nel browser, dopo aver scelto Italiano, il campo nascosto era `lingue=it`, e Backspace lo ha tolto.
+
+![Tre stati del combo box: chiuso con il valore scelto, aperto con una voce evidenziata collegata dal campo, e nessun risultato annunciato come messaggio di stato](images/29-combo-stati.svg)
+
+Il messaggio "Nessun paese trovato" è una regione `role="status"` sempre presente nella pagina, il cui testo cambia. Lo screen reader lo annuncia quando cambia, mentre un elemento comparso dal nulla spesso non viene letto.
+
+### Costruire o riusare?
+
+Il combo box è difficile da scrivere bene: tastiera, annuncio agli screen reader, posizionamento della lista, gestione del focus. Esistono librerie che fanno questo lavoro senza imporre lo stile, per esempio React Aria e Radix. Il libro non le usa: il combo box è scritto a mano perché il libro vuole mostrare il contratto. Per un progetto reale, la scelta giusta è spesso una libreria di comportamento sotto i propri componenti. Lo stile resta del design system; il comportamento difficile lo fa la libreria. Questa scelta va fatta con il team e va scritta nel README del componente.
+
+## L'applicazione di esempio
+
+L'applicazione è in `design-system/capitolo-08/example-app/`, con Vite come bundler. Vite legge `main.tsx`, carica i componenti da `src/` e il CSS da `styles/app.css`, e avvia un server di sviluppo:
+
+```
+npm run dev
+```
+
+La pagina contiene il form del capitolo 3 con i componenti React, una griglia di card, la tabella degli ordini e un pulsante con sola icona. Il form ha la validazione: un'email senza `@` e un paese non scelto mostrano i messaggi del sistema, con `aria-invalid`.
+
+Il design system entra nell'applicazione come codice del repository: `example-app/main.tsx` importa da `../src`, il punto di ingresso che esporta i componenti. In un progetto reale il design system sarebbe un pacchetto separato, pubblicato con il proprio numero di versione. Qui il percorso di importazione è più corto, ma l'idea è la stessa: chi usa il componente importa dal pacchetto, non copia il file.
+
+## Documentazione
+
+Ogni componente ha ancora il suo `README.md`, come nei capitoli precedenti. Cosa resta scritto a mano e cosa dicono già i tipi?
+
+- **Nel README:** quando usare il componente, cosa non fare, come si comporta con la tastiera, le regole d'uso che il tipo non può esprimere (per esempio "una sola azione primaria per schermata").
+- **Nei tipi:** quali varianti esistono, quali proprietà sono obbligatorie, quali combinazioni non compilano. Un README che elenca le varianti può andare fuori sincrono con il codice; il tipo no, perché il compilatore lo controlla.
+
+Per questo il README descrive l'uso del componente, cioè quello che il tipo non dice, e lascia al tipo `ButtonProps` la lista delle proprietà ammesse.
+
+## Regole per l'AI
+
+Le regole entrano in `CLAUDE.md`:
+
+- importa i componenti da `src/`, non riscriverli nel codice di una pagina;
+- non aggiungere una proprietà a un componente senza chiedere: è una modifica al contratto del sistema;
+- per un'interfaccia nuova, usa i componenti esistenti e segnala quello che manca;
+- il tipo è la fonte: se l'assistente vuole passare una variante che il tipo non ammette, non la aggiunga al tipo: chieda.
+
+Il prompt di esempio cambia di conseguenza:
+
+> Crea una schermata di registrazione nella `example-app/`. Usa i componenti da `src/` (`Input`, `ComboBox`, `Button`). Non riscrivere i componenti e non aggiungere proprietà: se manca qualcosa, dimmelo.
+
+Il punto è lo stesso del capitolo 7: non "rendila bella", ma "usa quello che abbiamo". Un assistente che riscrive il combo box ottiene un combo box che sembra giusto, e che non passa i test di tastiera.
+
+## Il repository dopo questo capitolo
+
+```
+design-system/capitolo-08/
+├── package.json          # script: dev, build:app, typecheck, check, più quelli dei capitoli 6 e 7
+├── tsconfig.json         # JSX, tipi di Vite, controllo rigoroso
+├── vite.config.ts        # radice example-app/, plugin React e Tailwind
+├── src/
+│   ├── index.ts          # punto di ingresso del design system
+│   └── ui/               # Button, Input, Card, Grid, Table, ComboBox in TSX
+├── example-app/
+│   ├── index.html
+│   ├── main.tsx          # applicazione di esempio
+│   └── esempi-errori.tsx # errori attesi del compilatore
+├── components/           # CSS e HTML dei capitoli 3 e 4, invariati e usati dai componenti
+├── styles/               # Tailwind, come nel capitolo 7
+├── tokens/               # token generati, come nel capitolo 6
+└── dist-app/             # build dell'applicazione, non nel repository
+```
+
+I CSS dei componenti restano in `components/`. I componenti React li importano, quindi il comportamento visivo non cambia rispetto ai capitoli precedenti: cambia solo il modo in cui si usano.
+
+## Prova
+
+Apri un terminale nella cartella `design-system/capitolo-08/`.
+
+1. Esegui `npm install`, poi `npm run check`. Deve passare: token, CSS, classi, tipi, e build dell'applicazione.
+2. Esegui `npm run dev` e apri la pagina indicata nel terminale.
+3. Nel campo "Paese di residenza", scrivi `fr`, premi la freccia giù e Invio. Il campo deve mostrare "Francia" e la lista deve chiudersi.
+4. Scrivi una lettera in più. Premi Esc, poi "Salva" con un'email valida: il modulo deve segnalare "Scegli un paese dall'elenco.".
+5. Nel campo "Lingue parlate", premi la freccia giù e Invio: deve comparire un chip con la lingua. Premi Backspace a campo vuoto: il chip deve sparire.
+6. Clicca sull'intestazione "Totale" della tabella: le righe devono salire, e l'intestazione deve dichiarare `aria-sort="ascending"`.
+7. In `example-app/esempi-errori.tsx`, togli un `@ts-expect-error`, poi esegui `npm run typecheck`. Deve fallire, e dire quale riga non dà più errore.
+
+## Errori tipici
+
+**Una variante che il tipo non conosce.** `variant="tertiary"` non compila. Se l'assistente la aggiunge alla pagina, il compilatore lo segnala. Non si aggiunge una variante al tipo senza chiedere.
+
+**Un pulsante con sola icona senza `aria-label`.** Con `iconOnly` non compila. Senza `iconOnly`, il componente non può sapere che il testo manca: chi usa il pulsante deve dichiararlo.
+
+**Id scritti a mano nei campi.** `id="email"` ripetuto in due punti della pagina rompe `aria-describedby`. Il componente usa `useId`.
+
+**Un valore che non corrisponde al testo.** Nel combo a scelta singola, il valore va azzerato quando il testo cambia. Nel componente lo fa il gestore del campo, ma chi scrive una combo nuova deve ricordarsene.
+
+**Una lista di opzioni che cambia a ogni render.** `options={[...]}` scritta dentro il componente crea un array nuovo a ogni render. Il componente non ne soffre, ma per liste lunghe conviene definirla fuori dalla funzione.
+
+**Riscrivere il componente nella pagina.** Un combo box copiato nella pagina diverge dal sistema alla prima correzione. Il componente andava importato.
+
+## Domande frequenti
+
+**Il design system deve essere in React?** Non deve. Deve essere un contratto: varianti, stati, accessibilità. React è la tecnologia più diffusa, e il codice che l'AI scrive per React è il più affidabile. Il contratto del capitolo 3 è valido anche in Vue o nei web component.
+
+**Perché i tipi e non solo i test?** I test controllano i casi che qualcuno ha pensato di scrivere. I tipi controllano ogni uso, anche quelli che nessuno ha previsto, e lo fanno prima di eseguire il codice. I test restano utili per il comportamento; i tipi per il contratto.
+
+**Posso usare una libreria di componenti invece di scriverli?** Sì, con la stessa cautela del capitolo 1: una libreria impone uno stile, e il design system deve decidere lo stile. Per il comportamento difficile, come il combo box, una libreria senza stile è spesso la scelta migliore. Va decisa con il team e documentata.
+
+**Cosa cambia se un componente cambia proprietà?** Il tipo cambia, e il compilatore segnala tutti gli usi da aggiornare. È il vantaggio principale del capitolo: una modifica al contratto non si propaga in silenzio.
+
+## Verifica
+
+- [ ] `npm run check` passa: token, CSS, classi, tipi e build.
+- [ ] `esempi-errori.tsx` ha tre `@ts-expect-error`, e togliendone uno il typecheck fallisce.
+- [ ] Il combo a scelta singola azzera il valore quando il testo cambia.
+- [ ] Nella modalità multipla Backspace a campo vuoto toglie l'ultima scelta.
+- [ ] La tabella ordina i numeri come numeri, e `aria-sort` segue lo stato.
+- [ ] Nessun componente è copiato nell'applicazione di esempio: tutti vengono da `src/`.
+
+## Esercizio
+
+Aggiungi a `ComboBox` la navigazione con Home e Fine, che porta alla prima e all'ultima opzione visibile. Poi:
+
+1. scrivi la modifica al gestore della tastiera in `src/ui/ComboBox.tsx`;
+2. controlla con `npm run typecheck` che il tipo non cambi;
+3. verifica nel browser che Home e Fine funzionino con la lista aperta e chiusa.
+
+## Riepilogo
+
+- Un componente React è una funzione con proprietà: il `type` predefinito, le classi e il collegamento tra etichetta, aiuto ed errore stanno dentro, non nella pagina che lo usa.
+- Le varianti sono tipi: una variante inventata non compila.
+- Le regole di accessibilità diventano tipi quando possibile: `aria-label` obbligatorio per la sola icona, il valore della combo singola o multipla.
+- Il comportamento difficile, come la combo box, va testato nel browser: il compilatore non vede la tastiera.
+- L'applicazione di esempio importa i componenti da `src/` e non li copia.
+
+Nel prossimo capitolo i componenti si documentano e si provano in isolamento con Storybook.

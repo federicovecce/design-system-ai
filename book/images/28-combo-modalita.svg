@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t28 d28">
+  <title id="t28">Combo box: modalità singola con un valore, modalità multipla con una lista di valori</title>
+  <desc id="d28">Due riquadri. A sinistra la modalità singola: il valore è una stringa o null, e la scelta chiude la lista. A destra la modalità multipla: il valore è una lista, le scelte diventano chip, e la lista resta aperta.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <rect x="30" y="20" width="360" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="50" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Scelta singola</text>
+  <text x="50" y="84" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">value: string | null</text>
+  <text x="50" y="106" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">onChange(value: string | null)</text>
+  <rect x="50" y="130" width="320" height="40" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="66" y="155" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Francia</text>
+  <text x="50" y="196" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Invio sceglie e chiude la lista.</text>
+  <text x="50" y="218" font-family="system-ui, sans-serif" font-size="13" fill="#7f1d1d">Cambiare il testo azzera la scelta.</text>
+  <rect x="410" y="20" width="360" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="50" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Scelta multipla</text>
+  <text x="430" y="84" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">value: string[]</text>
+  <text x="430" y="106" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">onChange(values: string[])</text>
+  <rect x="430" y="130" width="320" height="40" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <rect x="442" y="138" width="92" height="24" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="452" y="155" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Italiano ×</text>
+  <text x="430" y="196" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Invio aggiunge o toglie, la lista resta aperta.</text>
+  <text x="430" y="218" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Backspace a campo vuoto toglie l'ultima.</text>
+</svg>

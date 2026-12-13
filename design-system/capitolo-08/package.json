@@ -1,0 +1,33 @@
+{
+  "name": "design-system-capitolo-08",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "description": "Design system del capitolo 8: componenti React tipizzati e applicazione di esempio",
+  "scripts": {
+    "validate:tokens": "node tokens/validate.mjs",
+    "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
+    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check && node tokens/usage.mjs",
+    "build:css": "tailwindcss -i styles/app.css -o dist/app.css",
+    "lint:css": "node styles/lint.mjs",
+    "dev": "vite",
+    "build:app": "vite build",
+    "typecheck": "tsc",
+    "check": "npm run check:tokens && npm run build:css && npm run lint:css && npm run typecheck && npm run build:app"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

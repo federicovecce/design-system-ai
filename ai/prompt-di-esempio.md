@@ -4,7 +4,7 @@ Prompt da usare con un assistente AI che legge `CLAUDE.md` nella radice del repo
 
 ## Pagina di login
 
-> Crea una pagina di login. Usa il componente `button` (variante `primary`) per l'invio. Colori, spaziature e font solo dai token in `design-system/capitolo-07/tokens/`. Il focus da tastiera deve restare visibile.
+> Crea una pagina di login nella `design-system/capitolo-08/example-app/`. Usa i componenti da `src/` (`Input`, `Button` con variante `primary`) per l'invio. Colori, spaziature e font solo dai token in `design-system/capitolo-08/tokens/`. Il focus da tastiera deve restare visibile.
 
 ## Pulsante di eliminazione
 
@@ -12,4 +12,4 @@ Prompt da usare con un assistente AI che legge `CLAUDE.md` nella radice del repo
 
 ## Verifica di una schermata esistente
 
-> Controlla questa schermata rispetto a `design-system/capitolo-07/docs/regole-d-uso.md`. Elenca i valori fuori dai token, i pulsanti che non usano il componente `button` e i problemi di focus. Non modificare nulla, solo l'elenco.
+> Controlla questa schermata rispetto a `design-system/capitolo-08/docs/regole-d-uso.md`. Elenca i valori fuori dai token, i pulsanti che non usano il componente `button` e i problemi di focus. Non modificare nulla, solo l'elenco.
