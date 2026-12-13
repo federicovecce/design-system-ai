@@ -152,7 +152,7 @@ Un criterio pratico per decidere:
 - se cambia **dove** sta un elemento (menu, colonna laterale, barra): una soglia di layout, da `docs/breakpoint.md`;
 - se cambia **che cosa** è l'elemento (tabella che diventa schede): un componente nuovo, con il suo README.
 
-## Aree toccabili
+## Controlli toccabili
 
 Il capitolo 3 ha introdotto la dimensione minima dei controlli da toccare. Il pulsante è alto 42 px. Le WCAG 2.2 al livello AA (criterio 2.5.8) chiedono almeno 24 × 24 px. Il criterio AAA (2.5.5) chiede 44 × 44 px, e molte piattaforme mobili lo raccomandano come dimensione di riferimento.
 

@@ -95,7 +95,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* Bersaglio di almeno 24 x 24 px (WCAG 2.2, criterio 2.5.8) */
+  /* Controllo toccabile di almeno 24 x 24 px (WCAG 2.2, criterio 2.5.8) */
   min-width: var(--space-lg);
   min-height: var(--space-lg);
   cursor: pointer;
