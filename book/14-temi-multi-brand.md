@@ -339,6 +339,8 @@ Un prompt di esempio per aggiungere un marchio è in `ai/prompt-di-esempio.md`. 
 
 ## Il repository dopo questo capitolo
 
+<!-- DA CORREGGERE quando i capitoli 11, 12 e 13 avranno il loro codice: oggi le versioni `design-system/capitolo-14/` e `design-system/capitolo-15/` partono dalla versione del capitolo 10. Andranno ricostruite sopra `design-system/capitolo-13/`. In questo capitolo vanno poi aggiornate le frasi "Parte dalla versione del capitolo 10", "Rispetto al capitolo 10 cambiano" e "rispetto al capitolo 10" (sezione Verifica); nel capitolo 15 va ricontrollata la frase "La versione parte da quella del capitolo 14". -->
+
 La versione attiva del design system è `design-system/capitolo-14/`. Parte dalla versione del capitolo 10, con i testi per chiave in `src/i18n/` e il controllo `check:i18n`.
 
 Rispetto al capitolo 10 cambiano:
