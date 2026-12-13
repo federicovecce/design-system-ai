@@ -64,6 +64,7 @@ design-system-ai/
 18. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
 19. **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
 20. **Appendice B: un design system da zero**: da una cartella vuota e dalla versione del capitolo 15 a un design system proprio, pubblicato come pacchetto e pronto per le applicazioni future.
+21. **Appendice C: un'applicazione con il design system**: un'applicazione intera costruita sul pacchetto dell'appendice B, con più pagine, dati dal server, form, lingue, preferenze e temi.
 
 ## Come iniziare
 
@@ -102,6 +103,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [ ] Capitolo 18: evoluzione
 - [ ] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
 - [ ] [Appendice B: un design system da zero](book/appendice-b-design-system-da-zero.md)
+- [ ] Appendice C: un'applicazione con il design system
 
 ## Come viene usata l'intelligenza artificiale
 
