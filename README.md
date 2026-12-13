@@ -40,6 +40,7 @@ design-system-ai/
 4. **Regole per l'AI**: scrivere il file di istruzioni, con esempi di cosa fare e cosa non fare.
 5. **Verifica**: come controllare che il codice generato rispetti il sistema (checklist, test visivi, lint).
 6. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
+7. **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
 
 ## Come iniziare
 
@@ -64,6 +65,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [ ] Capitolo 4: regole per l'AI
 - [ ] Capitolo 5: verifica
 - [ ] Capitolo 6: evoluzione
+- [ ] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
 
 ## Contribuire
 
