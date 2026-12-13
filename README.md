@@ -58,7 +58,7 @@ Poi apri `book/01-perche-un-design-system.md` e segui i capitoli in ordine: ogni
 
 🚧 In lavorazione. Capitoli e codice vengono pubblicati in ordine.
 
-- [ ] Capitolo 1: perché un design system aiuta l'AI
+- [x] Capitolo 1: perché un design system aiuta l'AI
 - [ ] Capitolo 2: token di design
 - [ ] Capitolo 3: componenti base
 - [ ] Capitolo 4: regole per l'AI
