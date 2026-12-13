@@ -1,60 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 380" role="img" aria-labelledby="tb04 db04">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 430" role="img" aria-labelledby="tb04 db04">
   <title id="tb04">Ordine dei componenti: quali esistono già nel repository e quali vanno scritti</title>
-  <desc id="db04">Otto componenti in ordine consigliato, in due file. Pulsante, campo, card, griglia, combo box e tabella hanno già componenti e storie nel repository di riferimento, con il capitolo che li spiega. Dialogo e notifica sono tratteggiati: non esistono nel repository: il loro codice è in questa appendice, da aggiungere con lo stesso schema.</desc>
-  <rect width="800" height="380" fill="#ffffff"/>
-  <!-- riga 1: esistono -->
-  <rect x="30" y="40" width="170" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
-  <text x="115" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">1. Pulsante</text>
-  <text x="115" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 3 e 8</text>
-  <text x="115" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
-
-  <rect x="220" y="40" width="170" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
-  <text x="305" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">2. Campo</text>
-  <text x="305" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 3 e 8</text>
-  <text x="305" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
-
-  <rect x="410" y="40" width="170" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
-  <text x="495" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">3. Card</text>
-  <text x="495" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 3 e 8</text>
-  <text x="495" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
-
-  <rect x="600" y="40" width="170" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
-  <text x="685" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">4. Griglia</text>
-  <text x="685" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 4 e 8</text>
-  <text x="685" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
-
-  <line x1="200" y1="85" x2="218" y2="85" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="390" y1="85" x2="408" y2="85" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="580" y1="85" x2="598" y2="85" stroke="#64748b" stroke-width="1.5"/>
-
-  <line x1="685" y1="130" x2="685" y2="178" stroke="#64748b" stroke-width="1.5"/>
-  <polygon points="685,186 680,176 690,176" fill="#64748b"/>
-
-  <!-- riga 2: da destra a sinistra -->
-  <rect x="600" y="190" width="170" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
-  <text x="685" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">5. Combo box</text>
-  <text x="685" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 4 e 8</text>
-  <text x="685" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
-
-  <rect x="410" y="190" width="170" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
-  <text x="495" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">6. Tabella</text>
-  <text x="495" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 4 e 8</text>
-  <text x="495" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
-
-  <rect x="220" y="190" width="170" height="90" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="305" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">7. Dialogo</text>
-  <text x="305" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">codice in questa appendice</text>
-  <text x="305" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">da aggiungere</text>
-
-  <rect x="30" y="190" width="170" height="90" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="115" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">8. Notifica</text>
-  <text x="115" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">codice in questa appendice</text>
-  <text x="115" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">da aggiungere</text>
-
-  <line x1="600" y1="235" x2="582" y2="235" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="410" y1="235" x2="392" y2="235" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="220" y1="235" x2="202" y2="235" stroke="#64748b" stroke-width="1.5"/>
-
-  <text x="30" y="324" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Verde: componente e storie presenti in design-system/capitolo-11/. Tratteggiato: da aggiungere con lo stesso schema:</text>
-  <text x="30" y="342" font-family="system-ui, sans-serif" font-size="11" fill="#475569">tipi, stati, README, CSS, HTML di esempio e storie. Le varianti si concordano prima (regole 3 e 10 di CLAUDE.md).</text>
+  <desc id="db04">Nove componenti in ordine consigliato, numerati, in tre file da tre. Pulsante, campo, casella di spunta, card, griglia, combo box e tabella hanno già componenti e storie nella cartella di riferimento, con il capitolo che li spiega. Dialogo e notifica sono tratteggiati: nella cartella di riferimento non esistono, il capitolo 12 li elenca tra i componenti mancanti, e il loro codice è in questa appendice.</desc>
+  <rect width="800" height="430" fill="#ffffff"/>
+  <rect x="30" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="145" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">1. Pulsante</text>
+  <text x="145" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 3 e 8</text>
+  <text x="145" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
+  <rect x="280" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="395" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">2. Campo</text>
+  <text x="395" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 3 e 8</text>
+  <text x="395" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
+  <rect x="530" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="645" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">3. Casella di spunta</text>
+  <text x="645" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 12</text>
+  <text x="645" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
+  <rect x="30" y="150" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="145" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">4. Card</text>
+  <text x="145" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 3 e 8</text>
+  <text x="145" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
+  <rect x="280" y="150" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="395" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">5. Griglia</text>
+  <text x="395" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 4 e 8</text>
+  <text x="395" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
+  <rect x="530" y="150" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="645" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">6. Combo box</text>
+  <text x="645" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 4 e 8</text>
+  <text x="645" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
+  <rect x="30" y="260" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="145" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">7. Tabella</text>
+  <text x="145" y="310" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 4, 8 e 12</text>
+  <text x="145" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
+  <rect x="280" y="260" width="230" height="90" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="395" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">8. Dialogo</text>
+  <text x="395" y="310" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">codice in questa appendice</text>
+  <text x="395" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">da aggiungere</text>
+  <rect x="530" y="260" width="230" height="90" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="645" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">9. Notifica</text>
+  <text x="645" y="310" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">codice in questa appendice</text>
+  <text x="645" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">da aggiungere</text>
+  <text x="30" y="384" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Verde: componente e storie presenti in design-system/capitolo-12/. Tratteggiato: da aggiungere con lo stesso schema:</text>
+  <text x="30" y="402" font-family="system-ui, sans-serif" font-size="11" fill="#475569">tipi, stati, README, CSS, HTML di esempio e storie. Le varianti si concordano prima (regole 3 e 10 di CLAUDE.md).</text>
 </svg>
