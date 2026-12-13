@@ -205,10 +205,10 @@ Un catalogo è utile solo se le sue storie restano vere: quando un componente ca
 |---|---|---|---|
 | Tipi | Che le storie passino proprietà valide | `npm run typecheck` | sì, e blocca `check` |
 | Accessibilità | Che la storia non abbia violazioni note | pannello Accessibility | sì, su tutte le storie |
-| Interazione | Che una sequenza di tasti dia il risultato atteso | pannello Interactions | sì, una storia |
-| Visivo | Che l'aspetto non sia cambiato rispetto a prima | fuori dal catalogo | no, capitolo 14 |
+| Interazione | Che una sequenza di tasti dia il risultato atteso | pannello Interactions | sì, due storie |
+| Visivo | Che l'aspetto non sia cambiato rispetto a prima | fuori dal catalogo | no, capitolo 17 |
 
-![I quattro livelli di verifica, dal più automatico al più umano: tipi, accessibilità e interazione sono in questo capitolo, il visivo è rimandato al capitolo 14](images/32-quattro-livelli-test.svg)
+![I quattro livelli di verifica, dal più automatico al più umano: tipi, accessibilità e interazione sono in questo capitolo, il visivo è rimandato al capitolo 17](images/32-quattro-livelli-test.svg)
 
 ### Primo livello: i tipi
 
@@ -226,7 +226,7 @@ Nel nostro catalogo tutte le storie mostrano zero violazioni. Il numero di regol
 
 Axe controlla solo quello che è nella pagina in quel momento. Nelle storie di ComboBox la lista è chiusa, quindi nascosta: i ruoli `listbox` e `option`, e il loro legame con il campo, non vengono controllati. Per questo esiste la storia `ListaAperta`: la sua funzione `play` (la vediamo tra poco) apre la lista, e il controllo di accessibilità gira dopo la funzione `play`, sulla lista visibile. In generale, uno stato che compare solo dopo un'azione ha bisogno di una storia che faccia quell'azione.
 
-Axe non vede tutto. Non sa se il testo di un pulsante è chiaro, se l'ordine con Tab ha senso o se l'annuncio per lo screen reader è quello giusto. Il controllo automatico verifica le regole; il giudizio resta alle persone: il capitolo 3 insegna a provare la tastiera a mano, e il capitolo 14 raccoglie i controlli manuali in una lista di verifica.
+Axe non vede tutto. Non sa se il testo di un pulsante è chiaro, se l'ordine con Tab ha senso o se l'annuncio per lo screen reader è quello giusto. Il controllo automatico verifica le regole; il giudizio resta alle persone: il capitolo 3 insegna a provare la tastiera a mano, e il capitolo 17 raccoglie i controlli manuali in una lista di verifica.
 
 ### Terzo livello: test di interazione con la funzione `play`
 
@@ -257,7 +257,7 @@ Leggi il codice come una sequenza:
 
 - `within(canvasElement)` limita la ricerca all'anteprima della storia, non a tutta la pagina del catalogo;
 - `getByRole('combobox', { name: 'Paese' })` trova il campo come lo troverebbe uno screen reader: per ruolo e per nome, non per classe CSS. Se il nome cambia, la storia se ne accorge;
-- `userEvent` simula l'azione: un clic, una digitazione, un tasto. `type` fa clic sul campo e poi scrive lettera per lettera, come una persona. Le azioni sono asincrone, quindi ogni `await` è obbligatorio;
+- `userEvent` simula l'azione: un clic, un tasto. Qui le lettere `fr` non passano da `userEvent`: le scrive il setter nativo del campo, per il motivo spiegato qui sotto. Le azioni sono asincrone, quindi ogni `await` è obbligatorio;
 - `expect` controlla lo stato. `toHaveValue` legge il campo di testo; l'ultima riga legge il campo nascosto `paese`, cioè il valore che il form invierebbe;
 - `waitFor` aspetta che React aggiorni la pagina prima di controllare. Senza, l'asserzione può leggere lo stato precedente.
 
@@ -265,11 +265,11 @@ Quando un controllo fallisce, il pannello indica il passo, il valore atteso e qu
 
 #### Quando la digitazione simulata non arriva a React
 
-Nella prova di questo capitolo, `userEvent.keyboard('fr')` scriveva le lettere nel campo, ma la lista non si apriva: il pannello mostrava `Received: aria-expanded="false"`. La stessa sequenza con la tastiera vera, nel browser, funzionava. Il setter nativo del campo (le tre righe mostrate nella prima versione della storia) faceva arrivare la modifica a React, e la storia passava.
+Nella prova di questo capitolo, `userEvent.keyboard('fr')` scriveva le lettere nel campo, ma la lista non si apriva: il pannello mostrava `Received: aria-expanded="false"`. La stessa sequenza con la tastiera vera, nel browser, funzionava. Il setter nativo del campo (le tre righe mostrate nella storia qui sopra) faceva arrivare la modifica a React, e la storia passava.
 
 Non abbiamo ancora individuato la causa esatta, quindi non la descriviamo come certa. Prima di cambiare una storia che fallisce, fai la prova con la tastiera vera nel browser: se funziona lì, il difetto sta nella simulazione o nella storia, non nel componente.
 
-La tentazione è aggirare il problema scrivendo il valore direttamente nel campo, senza `userEvent`. Il test passerebbe sempre, ma non simulerebbe più una persona che scrive: verificherebbe meno di quello che promette.
+Il setter nativo è un ripiego, e ha un costo: la storia non simula più una persona che scrive lettera per lettera, quindi verifica un po' meno di quello che promette. Va sostituito con `userEvent.type` appena la causa è chiara. Il clic, il tasto Invio e tutti i controlli restano quelli veri.
 
 #### Quando la funzione `play` gira
 
@@ -277,7 +277,7 @@ Oggi `npm run check` non esegue le funzioni `play`: controlla i tipi e costruisc
 
 ### Quarto livello: test visivi (non in questo capitolo)
 
-Un test visivo fotografa ogni storia e confronta la foto con quella della versione precedente. Se un pixel cambia, il test segnala la differenza. Protegge da modifiche involontarie di colore, spaziatura e font, e per i token del capitolo 6 è il controllo naturale. Ha però un costo: le foto dipendono dal sistema operativo e dal browser, quindi servono un ambiente fisso e un servizio che confronti le immagini. Lo rimandiamo al capitolo 14.
+Un test visivo fotografa ogni storia e confronta la foto con quella della versione precedente. Se un pixel cambia, il test segnala la differenza. Protegge da modifiche involontarie di colore, spaziatura e font, e per i token del capitolo 6 è il controllo naturale. Ha però un costo: le foto dipendono dal sistema operativo e dal browser, quindi servono un ambiente fisso e un servizio che confronti le immagini. Lo rimandiamo al capitolo 17.
 
 ### Come scrivere un test in una storia
 
@@ -299,7 +299,7 @@ La barra in alto dell'anteprima offre alcuni strumenti utili per il design syste
 - **Zoom e schermo intero** (*Change zoom level*, *Enter full screen*): ingrandiscono l'anteprima, utili per controllare i dettagli o per una presentazione.
 - **Isolamento** (*Open in isolation mode*): apre la storia da sola, senza la barra laterale e i pannelli.
 
-Nel capitolo 10 (traduzioni) e nel capitolo 11 (temi multi-brand) la barra avrà anche un selettore di lingua e uno di tema. In questo capitolo non li abbiamo ancora aggiunti: non ci sono traduzioni né temi alternativi da mostrare.
+Nel capitolo 10 (traduzioni) e nel capitolo 14 (temi multi-brand) la barra avrà anche un selettore di lingua e uno di tema. In questo capitolo non li abbiamo ancora aggiunti: non ci sono traduzioni né temi alternativi da mostrare.
 
 ## Pubblicare il catalogo
 
@@ -392,7 +392,7 @@ La cartella `design-system/capitolo-08/` non cambia: resta la versione storica.
 Sì, per i componenti che stanno in `src/ui/`. È una regola del repository, scritta in `CLAUDE.md`. Per una pagina intera basta che i suoi componenti abbiano le storie.
 
 **Le storie sostituiscono i test?**
-No. Una storia mostra uno stato. Il controllo di accessibilità verifica le regole su quello stato. Una funzione `play` verifica una sequenza di azioni, come nella storia `SceltaDaTastiera`. Il test visivo, che confronta l'aspetto nel tempo, è rimandato al capitolo 14. E nessuno di questi controlli sostituisce la prova con la tastiera e con lo screen reader fatta da una persona.
+No. Una storia mostra uno stato. Il controllo di accessibilità verifica le regole su quello stato. Una funzione `play` verifica una sequenza di azioni, come nella storia `SceltaDaTastiera`. Il test visivo, che confronta l'aspetto nel tempo, è rimandato al capitolo 17. E nessuno di questi controlli sostituisce la prova con la tastiera e con lo screen reader fatta da una persona.
 
 **Perché non usiamo la documentazione generata da Storybook?**
 Perché genera solo ciò che il codice dice. Le indicazioni su quando usare un componente servono a chi legge il design system, e vanno scritte a mano.

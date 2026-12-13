@@ -277,7 +277,7 @@ Infine, se hai ancora la cartella del capitolo 5, confronta le variabili: ordina
 
 ## Esercizio
 
-Il pulsante `button--danger` usa per il testo `text.onAction`, cioè il bianco. Oggi va bene, ma nel capitolo 11, con il tema scuro, il testo sul rosso e quello sul verde petrolio potrebbero dover essere diversi. Prepara il ruolo: aggiungi un token `semantic.color.text.onDanger` che usa `{color.white}`, con una `$description` che dice dove si usa e perché non coincide con `onAction`. Poi:
+Il pulsante `button--danger` usa per il testo `text.onAction`, cioè il bianco. Oggi va bene, ma nel capitolo 14, con il tema scuro, il testo sul rosso e quello sul verde petrolio potrebbero dover essere diversi. Prepara il ruolo: aggiungi un token `semantic.color.text.onDanger` che usa `{color.white}`, con una `$description` che dice dove si usa e perché non coincide con `onAction`. Poi:
 
 1. esegui `npm run build:tokens`, e controlla che `tokens.css` contenga `--color-text-on-danger`;
 2. prova a scrivere un token che punta a `{color.brand.999}`, e controlla che il validatore lo segnali;

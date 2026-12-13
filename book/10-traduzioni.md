@@ -379,7 +379,7 @@ I formattatori disponibili:
 
 `Intl.ListFormat` merita attenzione: la virgola e la "e" finale sono testi, e scriverli a mano con `join(', ')` è un'altra forma di concatenazione.
 
-La storia `Traduzioni/Formati` mostra le tre cose nella lingua scelta: il plurale, la data e l'importo. Con `n` a 1 compare "1 ordine", con 3 "3 ordini aperti", con 0 la forma `other`. I separatori cambiano da una lingua all'altra, e li decide il browser, non il nostro codice.
+La storia `Traduzioni/Formati` mostra le tre cose nella lingua scelta: il plurale, la data e l'importo. Con `n` a 1 compare "1 ordine aperto", con 3 "3 ordini aperti", con 0 la forma `other`. I separatori cambiano da una lingua all'altra, e li decide il browser, non il nostro codice.
 
 ### Ordinamento e ricerca
 

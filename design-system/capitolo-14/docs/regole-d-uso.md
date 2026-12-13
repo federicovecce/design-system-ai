@@ -62,7 +62,7 @@ Il controllo è `npm run lint:css`.
 - Il layout si progetta sul testo più lungo tra le lingue supportate: niente larghezze fisse per le etichette.
 - Casi da evitare: concatenare frasi con variabili (`'Hai ' + n + ' ordini'`), scrivere una frase in due parti, fissare la lingua di un ordinamento (`localeCompare(…, 'it')`).
 
-## Temi e marchi (capitolo 11)
+## Temi e marchi (capitolo 14)
 
 - Un componente non ha colori legati a un tema: usa solo i ruoli semantici. Il tema scuro e il marchio 2 cambiano i valori dei ruoli, non il codice del componente.
 - Il tema scuro si attiva con `data-theme="dark"` su un elemento o su una sua radice; il marchio 2 con `data-brand="marchio-2"`. Non scrivere condizioni sul tema nel codice.

@@ -8,7 +8,7 @@ Versione del design system: `design-system/capitolo-08/`. Componenti React: `des
 
 ## Dal markup al componente
 
-Nel capitolo 3 il pulsante è un elemento con tre classi: `button button--primary`. Chi lo usa deve ricordare le classi, il `type`, lo stato disabilitato. Ogni pagina che lo copia può farlo in modo diverso, e le copie divergono: un `<button>` senza `type` dentro un form invia il form, e nessuno se ne accorge finché non succede.
+Nel capitolo 3 il pulsante è un elemento con due classi: `button button--primary`. Chi lo usa deve ricordare le classi, il `type`, lo stato disabilitato. Ogni pagina che lo copia può farlo in modo diverso, e le copie divergono: un `<button>` senza `type` dentro un form invia il form, e nessuno se ne accorge finché non succede.
 
 Un componente React racchiude tutto questo in una funzione. Chi lo usa scrive `<Button variant="primary">Salva</Button>`. Il `type` predefinito è già nel componente, le classi le mette lui, e la variante è un valore che il compilatore controlla.
 
@@ -157,7 +157,7 @@ La didascalia della tabella dà il nome alla regione che scorre (`aria-labelledb
 
 ### ComboBox
 
-Il combo box è il componente più difficile del libro. Nel capitolo 4 era uno script di circa 250 righe, con la tastiera, lo stato del campo e i chip gestiti a mano. In React lo stato è dichiarato, e il comportamento segue dallo stato:
+La combo box è il componente più difficile del libro. Nel capitolo 4 era uno script di circa 250 righe, con la tastiera, lo stato del campo e i chip gestiti a mano. In React lo stato è dichiarato, e il comportamento segue dallo stato:
 
 ```tsx
 const [query, setQuery] = useState('');
@@ -167,9 +167,9 @@ const [active, setActive] = useState(-1);
 
 Le opzioni visibili sono quelle che contengono il testo scritto. Non serve aggiornare la lista a mano: è un calcolo sullo stato. Nella modalità multipla le voci già scelte restano nell'elenco con `aria-selected="true"` e il segno di spunta, come nel capitolo 4: Invio su una voce scelta la toglie, e l'evidenziazione resta dov'è.
 
-![Le due modalità del combo box: a scelta singola il valore è una stringa o null, a scelta multipla è una lista di stringhe con i chip](images/28-combo-modalita.svg)
+![Le due modalità della combo box: a scelta singola il valore è una stringa o null, a scelta multipla è una lista di stringhe con i chip](images/28-combo-modalita.svg)
 
-Il combo box ha due modalità, e il tipo le separa. In singola il valore è una stringa o `null`; in multipla è una lista:
+La combo box ha due modalità, e il tipo le separa. In singola il valore è una stringa o `null`; in multipla è una lista:
 
 ```tsx
 type SingleProps = {
@@ -203,13 +203,13 @@ Il componente accetta anche `hint`, il testo di aiuto, collegato con `aria-descr
 
 Nel capitolo 4 la combo box controllava da sola il valore obbligatorio, all'invio del form. In React il controllo passa alla pagina: `required` mette `aria-required`, ma il messaggio lo decide chi usa il componente, e lo passa con `error`. Il motivo è che in React il form è uno solo. Se ogni componente validasse per conto suo, la pagina avrebbe più punti che decidono se il form si può inviare, e nessuno che sappia quale campo è il primo in errore. La pagina invece li conosce tutti: controlla, mostra i messaggi e porta il focus sul primo campo sbagliato, grazie al `ref`.
 
-![Tre stati del combo box: chiuso con il valore scelto, aperto con una voce evidenziata collegata dal campo, e nessun risultato annunciato come messaggio di stato](images/29-combo-stati.svg)
+![Tre stati della combo box: chiusa con il valore scelto, aperta con una voce evidenziata collegata dal campo, e nessun risultato annunciato come messaggio di stato](images/29-combo-stati.svg)
 
 Il messaggio "Nessun paese trovato" è una regione `role="status"` sempre presente nella pagina, il cui testo cambia. Lo screen reader lo annuncia quando cambia, mentre un elemento comparso dal nulla spesso non viene letto.
 
 ### Costruire o riusare?
 
-Il combo box è difficile da scrivere bene: tastiera, annuncio agli screen reader, posizionamento della lista, gestione del focus. Esistono librerie che fanno questo lavoro senza imporre lo stile, per esempio React Aria e Radix. Il libro non le usa: il combo box è scritto a mano perché il libro vuole mostrare il contratto. Per un progetto reale, la scelta giusta è spesso una libreria di comportamento sotto i propri componenti. Lo stile resta del design system; il comportamento difficile lo fa la libreria. Questa scelta va fatta con il team e va scritta nel README del componente.
+La combo box è difficile da scrivere bene: tastiera, annuncio agli screen reader, posizionamento della lista, gestione del focus. Esistono librerie che fanno questo lavoro senza imporre lo stile, per esempio React Aria e Radix. Il libro non le usa: la combo box è scritto a mano perché il libro vuole mostrare il contratto. Per un progetto reale, la scelta giusta è spesso una libreria di comportamento sotto i propri componenti. Lo stile resta del design system; il comportamento difficile lo fa la libreria. Questa scelta va fatta con il team e va scritta nel README del componente.
 
 ## L'applicazione di esempio
 
@@ -355,7 +355,7 @@ Il prompt di esempio cambia di conseguenza:
 
 > Crea una schermata di registrazione nella `example-app/`. Usa i componenti da `src/` (`Input`, `ComboBox`, `Button`). Non riscrivere i componenti e non aggiungere proprietà: se manca qualcosa, dimmelo.
 
-Il punto è lo stesso del capitolo 7: non "rendila bella", ma "usa quello che abbiamo". Un assistente che riscrive il combo box ottiene un combo box che sembra giusto, e che non passa i test di tastiera.
+Il punto è lo stesso del capitolo 7: non "rendila bella", ma "usa quello che abbiamo". Un assistente che riscrive la combo box ottiene una combo box che sembra giusta, e che non passa i test di tastiera.
 
 ## Il repository dopo questo capitolo
 
@@ -413,7 +413,7 @@ Apri un terminale nella cartella `design-system/capitolo-08/`.
 
 **Una lista di opzioni che cambia a ogni render.** `options={[...]}` scritta dentro il componente crea un array nuovo a ogni render. Il componente non ne soffre, ma per liste lunghe conviene definirla fuori dalla funzione.
 
-**Riscrivere il componente nella pagina.** Un combo box copiato nella pagina diverge dal sistema alla prima correzione. Il componente andava importato.
+**Riscrivere il componente nella pagina.** Una combo box copiata nella pagina diverge dal sistema alla prima correzione. Il componente andava importato.
 
 ## Domande frequenti
 
@@ -421,7 +421,7 @@ Apri un terminale nella cartella `design-system/capitolo-08/`.
 
 **Perché i tipi e non solo i test?** I test controllano i casi che qualcuno ha pensato di scrivere. I tipi controllano ogni uso, anche quelli che nessuno ha previsto, e lo fanno prima di eseguire il codice. I test restano utili per il comportamento; i tipi per il contratto.
 
-**Posso usare una libreria di componenti invece di scriverli?** Sì, con la stessa cautela del capitolo 1: una libreria impone uno stile, e il design system deve decidere lo stile. Per il comportamento difficile, come il combo box, una libreria senza stile è spesso la scelta migliore. Va decisa con il team e documentata.
+**Posso usare una libreria di componenti invece di scriverli?** Sì, con la stessa cautela del capitolo 1: una libreria impone uno stile, e il design system deve decidere lo stile. Per il comportamento difficile, come la combo box, una libreria senza stile è spesso la scelta migliore. Va decisa con il team e documentata.
 
 **Cosa cambia se un componente cambia proprietà?** Il tipo cambia, e il compilatore segnala tutti gli usi da aggiornare. È il vantaggio principale del capitolo: una modifica al contratto non si propaga in silenzio.
 

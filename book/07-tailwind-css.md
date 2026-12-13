@@ -66,7 +66,7 @@ L'utility `bg-action-primary` diventa una regola che legge quella variabile:
 }
 ```
 
-Il valore non è copiato dentro la regola: la regola punta alla variabile. È il motivo per cui il tema può essere cambiato in un contesto, per esempio in un blocco `[data-theme="scuro"]`, senza ricompilare il CSS. Il tema e le utility restano un unico sistema.
+Il valore non è copiato dentro la regola: la regola punta alla variabile. È il motivo per cui il tema può essere cambiato in un contesto, per esempio in un blocco `[data-theme="dark"]`, senza ricompilare il CSS. Il tema e le utility restano un unico sistema.
 
 ### 4. I layer
 
@@ -304,7 +304,7 @@ Le varianti di Tailwind coprono gli stati del capitolo 3:
 - `hover:` per il puntatore sopra l'elemento;
 - `focus-visible:` per il focus da tastiera, come nel componente;
 - `disabled:` per i controlli disabilitati;
-- `aria-invalid:` per i campi con errore, collegato all'attributo `aria-invalid="true"` del capitolo 4.
+- `aria-invalid:` per i campi con errore, collegato all'attributo `aria-invalid="true"` del capitolo 3.
 
 Tutte e quattro compaiono nel CSS compilato. Il focus visibile non va mai tolto: `focus-visible:outline-2 focus-visible:outline-focus` usa il colore di focus del sistema, quindi resta riconoscibile in ogni tema.
 
@@ -327,7 +327,7 @@ Il controllo è in `styles/lint.mjs`. Legge le classi dei file HTML e JavaScript
 - ogni dimensione con il nome di una spaziatura (`max-w-md`, `w-sm`), che vale pochi pixel;
 - ogni classe che non esiste: non è una utility generata in `dist/app.css` e non è una classe di un componente.
 
-La terza regola è la più importante. Tailwind ignora in silenzio una classe che non conosce: `bg-blue-500`, `shadow-sm` o un refuso come `bg-action-primay` non danno errori, e l'elemento resta senza stile. Il controllo confronta ogni classe con il CSS compilato, quindi le trova tutte. Per questo `npm run lint:css` esegue prima `build:css`.
+La quarta regola è la più importante. Tailwind ignora in silenzio una classe che non conosce: `bg-blue-500`, `shadow-sm` o un refuso come `bg-action-primay` non danno errori, e l'elemento resta senza stile. Il controllo confronta ogni classe con il CSS compilato, quindi le trova tutte. Per questo `npm run lint:css` esegue prima `build:css`.
 
 Il controllo dà un messaggio per ogni problema, con il file e la riga:
 
@@ -377,7 +377,7 @@ design-system/capitolo-07/
 │   └── bottone-tailwind.html  # pulsante, contenitore e campo con sole utility
 ├── components/         # invariati rispetto al capitolo 6
 ├── dist/               # generato da build:css, non nel repository
-└── docs/               # invariato
+└── docs/               # regole d'uso e soglie aggiornate per Tailwind
 ```
 
 I componenti non cambiano. Continuano a usare `tokens.css` con le stesse variabili, e funzionano anche senza Tailwind. Una pagina che usa insieme Tailwind e i componenti carica `dist/app.css`, poi `tokens.css` e i CSS dei componenti, come la pagina di login.
@@ -429,7 +429,7 @@ Poi cambia un token. In `tokens/tokens.json`, porta `semantic.color.action.prima
 
 **Posso aggiungere una utility che il sistema non ha?** Non nel codice di un componente o di una pagina. Il token va aggiunto a `tokens.json`, con la sua `$description`, dopo la conferma prevista dal capitolo 2 e dal `CLAUDE.md`.
 
-**Cosa cambia se passo a Vite?** Il tema non cambia: `theme.css` e `app.css` restano uguali. Cambia solo il comando di build, che diventa il plugin di Vite. È il passo naturale quando il progetto ha un bundler.
+**Cosa cambia se passo a Vite?** Il tema non cambia: `theme.css` resta uguale, e ad `app.css` si aggiungono solo le righe `@source` per le nuove cartelle da leggere. Alla build da riga di comando si affianca il plugin di Vite: lo facciamo nel capitolo 8. È il passo naturale quando il progetto ha un bundler.
 
 ## Verifica
 

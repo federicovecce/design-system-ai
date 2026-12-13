@@ -55,14 +55,14 @@ Il controllo è `npm run lint:css`.
 
 - Nessun testo nuovo dell'interfaccia scritto direttamente in un componente, una storia o una pagina: si usa una chiave di `src/i18n/messaggi.ts`.
 - Ogni chiave ha un commento con il contesto: dove compare il testo, chi lo legge, quanto può essere lungo. I termini con una traduzione fissa e il tono di ogni lingua stanno in `src/i18n/glossario.md`.
-- Non ancora convertiti, e quindi ancora in italiano: le storie di `Card`, `Grid`, `Table` e `ComboBox`, i testi interni del `ComboBox` ("Nessun risultato.", "Rimuovi …", "… scelte"), la lingua di ordinamento della `Table` e `example-app/`.
+- Non ancora convertiti, e quindi ancora in italiano: le storie di `Card`, `Grid`, `Table` e `ComboBox`, i testi interni del `ComboBox` ("Nessun risultato.", "Rimuovi …", "… scelte"), la lingua di ordinamento della `Table` e `example-app/main.tsx` (`example-app/enterprise.tsx` usa già le chiavi).
 - Le chiavi si chiamano per ruolo (`azione.salva`, `campo.emailErrore`), non per contenuto.
 - Ogni chiave esiste in italiano, inglese e tedesco, con le stesse variabili. `npm run check:i18n` lo verifica.
 - Le date, i numeri, le valute e i plurali si formattano con `Intl` e la lingua corrente, mai a mano.
 - Il layout si progetta sul testo più lungo tra le lingue supportate: niente larghezze fisse per le etichette.
 - Casi da evitare: concatenare frasi con variabili (`'Hai ' + n + ' ordini'`), scrivere una frase in due parti, fissare la lingua di un ordinamento (`localeCompare(…, 'it')`).
 
-## Temi e marchi (capitolo 11)
+## Temi e marchi (capitolo 14)
 
 - Un componente non ha colori legati a un tema: usa solo i ruoli semantici. Il tema scuro e il marchio 2 cambiano i valori dei ruoli, non il codice del componente.
 - Il tema scuro si attiva con `data-theme="dark"` su un elemento o su una sua radice; il marchio 2 con `data-brand="marchio-2"`. Non scrivere condizioni sul tema nel codice.

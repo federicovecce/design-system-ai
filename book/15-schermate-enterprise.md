@@ -1,12 +1,12 @@
-# Capitolo 12: schermate enterprise
+# Capitolo 15: schermate enterprise
 
 I componenti da soli non fanno un'applicazione. Una schermata enterprise è un elenco di dati con filtri, ordinamento, un pannello di dettaglio e azioni che toccano più righe alla volta. Nessuno di questi pezzi è difficile da scrivere da solo. Il problema è metterli insieme in modo coerente, e dire all'assistente AI che cosa deve tenere insieme.
 
 Questo capitolo costruisce una schermata di esempio, la lista degli ordini, usando solo i componenti di `src/`. Dove un componente manca, lo dice invece di inventarlo, come chiede `CLAUDE.md`: uno solo, la casella di spunta, è stato aggiunto dopo la conferma.
 
-Versione del design system: `design-system/capitolo-12/`. Applicazione: `example-app/`, pagina `enterprise.html`.
+Versione del design system: `design-system/capitolo-15/`. Applicazione: `example-app/`, pagina `enterprise.html`.
 
-La versione parte da quella del capitolo 11: ha già le traduzioni del capitolo 10 e i temi del capitolo 11. La schermata li usa: ogni testo è una chiave, e ogni colore è un ruolo che cambia con il tema.
+La versione parte da quella del capitolo 14: ha già le traduzioni del capitolo 10 e i temi del capitolo 14. La schermata li usa: ogni testo è una chiave, e ogni colore è un ruolo che cambia con il tema.
 
 ![Anatomia della schermata Ordini: titolo, filtri, azioni di gruppo sopra la tabella, pannello di dettaglio a destra e regione di stato](images/50-anatomia-schermata-enterprise.svg)
 
@@ -69,7 +69,7 @@ Il campo di ricerca è un `Input` di tipo `search`, con etichetta e testo di aiu
 
 La tabella dell'esempio ha cinque colonne. La prima colonna ha nell'intestazione la casella "Seleziona tutti", e in ogni riga una casella con il numero dell'ordine come etichetta: serve a selezionare la riga. Per questo la colonna non si ordina: la sua intestazione è una casella, e `Table` non mette un pulsante di ordinamento dentro una casella. La colonna `Cliente` è un pulsante che apre il dettaglio. Il suo nome accessibile è "Rossi Srl: apri i dettagli dell'ordine 1042": contiene il testo visibile, come richiede la regola sul nome visibile nell'etichetta, e dice anche quale ordine è. La casella ha la classe `whitespace-nowrap`, così il numero non va a capo in una colonna stretta.
 
-Le altre colonne seguono le regole di `components/table/README.md`: intestazioni `th`, importi allineati a destra con `align: 'end'`, la data scritta come si legge in italiano ma ordinata come testo ISO. Il formato `AAAA-MM-GG` nei dati fa sì che l'ordinamento alfabetico sia anche cronologico.
+Le altre colonne seguono le regole di `components/table/README.md`: intestazioni `th`, importi allineati a destra con `align: 'end'`, la data scritta nel formato della lingua corrente ma ordinata come testo ISO. Il formato `AAAA-MM-GG` nei dati fa sì che l'ordinamento alfabetico sia anche cronologico.
 
 Il resto dei punti dell'elenco degli argomenti non è in questo esempio, e conviene dirlo chiaramente:
 
@@ -116,12 +116,12 @@ La regola 12 di `CLAUDE.md`, arrivata con il capitolo 10, vieta i testi scritti 
 Tre casi della schermata mostrano perché le chiavi non bastano da sole.
 
 - **I conteggi sono plurali.** "1 ordine eliminato." e "3 ordini eliminati." sono due chiavi, `elenco.eliminati.one` e `elenco.eliminati.other`, e le sceglie `plurale()` con le regole della lingua. Una frase costruita con `n + ' ordini'` sarebbe sbagliata con 1 in italiano, e in altre lingue anche con altri numeri.
-- **Lo stato è un codice nei dati.** Nei dati l'ordine ha `stato: 'spedito'`, non il testo "Spedito". Il testo viene da `stato.spedito`. Così il filtro e l'azione "Segna come spediti" confrontano codici, e non smettono di funzionare quando cambia la lingua. Il limite è l'ordinamento: `Table` ordina per il valore dei dati, cioè per codice, e in italiano l'ordine coincide con quello dei testi solo per caso. È uno dei punti che la regola 12 elenca come non ancora convertiti.
+- **Lo stato è un codice nei dati.** Nei dati l'ordine ha `stato: 'spedito'`, non il testo "Spedito". Il testo viene da `stato.spedito`. Così il filtro e l'azione "Segna come spediti" confrontano codici, e non smettono di funzionare quando cambia la lingua. Il limite è l'ordinamento: `Table` ordina per il valore dei dati, cioè per codice, e in italiano l'ordine coincide con quello dei testi solo per caso. È un limite vicino a quello che la regola 12 elenca per la `Table`, la lingua di ordinamento fissa: nessuno dei due è ancora risolto.
 - **I dati non si traducono.** "Rossi Srl" e "1042" sono dati, non testi dell'interfaccia: non hanno chiavi. Importi e date li scrive `Intl` nel formato della lingua.
 
-Per i temi i componenti non chiedono niente: usano solo ruoli semantici, quindi cambiano con `data-theme`. La pagina però deve fare la sua parte, quella che il capitolo 11 chiama "l'attributo non dipinge niente". Il `<body>` di `enterprise.html` ha le classi `bg-surface-default text-text-default`. Senza, nel tema scuro la pagina prende lo sfondo scuro predefinito del browser, per effetto di `color-scheme`: sembra funzionare, ma il fondo non è `surface.default`, e le card risultano di un colore diverso dalla pagina che le contiene.
+Per i temi i componenti non chiedono niente: usano solo ruoli semantici, quindi cambiano con `data-theme`. La pagina però deve fare la sua parte, quella che il capitolo 14 chiama "l'attributo non dipinge niente". Il `<body>` di `enterprise.html` ha le classi `bg-surface-default text-text-default`. Senza, nel tema scuro la pagina prende lo sfondo scuro predefinito del browser, per effetto di `color-scheme`: sembra funzionare, ma il fondo non è `surface.default`, e le card risultano di un colore diverso dalla pagina che le contiene.
 
-Lingua e tema si provano dall'indirizzo: `enterprise.html?lingua=de&tema=scuro`. La pagina legge i due parametri all'avvio, passa la lingua al `LinguaProvider` e scrive `lang` e `data-theme` sull'elemento `html`. È un modo per provare, non un selettore: un'applicazione vera prende lingua e tema dalle preferenze dell'utente, come dicono i capitoli 10 e 11.
+Lingua e tema si provano dall'indirizzo: `enterprise.html?lingua=de&tema=scuro`. La pagina legge i due parametri all'avvio, passa la lingua al `LinguaProvider` e scrive `lang` e `data-theme` sull'elemento `html`. È un modo per provare, non un selettore: un'applicazione vera prende lingua e tema dalle preferenze dell'utente, come dicono i capitoli 10 e 14.
 
 La casella nuova va però verificata sul fondo scuro, come chiede la regola 15. Il bordo del riquadro ha un contrasto di 3,75 a 1 sul fondo scuro. Il riquadro selezionato arriva a 3,06 a 1, appena sopra la soglia di 3 a 1, e la spunta bianca dentro il riquadro ha 5,83 a 1. Con il marchio 2 il riquadro selezionato scende a 2,42 a 1 sul fondo scuro: è lo stesso limite noto dei pulsanti, e lo stato si riconosce dalla spunta bianca, che ha 7,38 a 1. La casella disabilitata ha un contrasto basso per scelta, come ogni controllo disabilitato.
 
@@ -162,7 +162,7 @@ La regola per le notifiche è questa: se un messaggio conferma un'azione, va nel
 
 Quando si chiede una schermata, la richiesta deve dire quattro cose: i dati, le azioni, gli stati, i permessi. Un esempio:
 
-> Crea una schermata di elenco ordini in `design-system/capitolo-12/example-app/`, come `enterprise.tsx`. Dati: numero, cliente, stato, data, totale. Filtri: ricerca per cliente e stato a scelta multipla. Ordinamento sulle colonne dei dati, con `aria-sort`. Selezione: una casella per riga e "Seleziona tutti" nell'intestazione. Azione principale: "Segna come spediti" sulle righe selezionate. Azione distruttiva: "Elimina i selezionati", con conferma. Stati: pieno, nessun risultato. Ogni testo è una chiave in `src/i18n/messaggi.ts`, in italiano, inglese e tedesco, con i plurali per i conteggi. Usa solo i componenti di `src/` e le classi di layout del tema. Se manca un componente, dimmelo e non crearlo.
+> Crea una schermata di elenco ordini in `design-system/capitolo-15/example-app/`, come `enterprise.tsx`. Dati: numero, cliente, stato, data, totale. Filtri: ricerca per cliente e stato a scelta multipla. Ordinamento sulle colonne dei dati, con `aria-sort`. Selezione: una casella per riga e "Seleziona tutti" nell'intestazione. Azione principale: "Segna come spediti" sulle righe selezionate. Azione distruttiva: "Elimina i selezionati", con conferma. Stati: pieno, nessun risultato. Ogni testo è una chiave in `src/i18n/messaggi.ts`, in italiano, inglese e tedesco, con i plurali per i conteggi. Usa solo i componenti di `src/` e le classi di layout del tema. Se manca un componente, dimmelo e non crearlo.
 
 Dopo il risultato, rileggi la schermata con una checklist:
 
@@ -180,28 +180,28 @@ Il file `ai/prompt-di-esempio.md` ha il prompt completo per la schermata di elen
 
 ## Regole per l'AI
 
-`CLAUDE.md` ha ora una regola per le schermate: la regola 16. Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, o dichiara quali di questi stati non gestisce e perché. Le schermate usano i modelli documentati in `docs/schermate-enterprise.md`. La regola 12, sui testi, ora dice che `example-app/enterprise.tsx` è già convertita alle chiavi, mentre `main.tsx` resta in italiano. Le regole raccolte finora sono in `CLAUDE.md`; il capitolo 13 le riordinerà.
+`CLAUDE.md` ha ora una regola per le schermate: la regola 16. Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, o dichiara quali di questi stati non gestisce e perché. Le schermate usano i modelli documentati in `docs/schermate-enterprise.md`. La regola 12, sui testi, ora dice che `example-app/enterprise.tsx` è già convertita alle chiavi, mentre `main.tsx` resta in italiano. Le regole raccolte finora sono in `CLAUDE.md`; il capitolo 16 le riordinerà.
 
 ## Il repository dopo questo capitolo
 
-La versione attiva del design system è `design-system/capitolo-12/`. Rispetto al capitolo 11 cambiano:
+La versione attiva del design system è `design-system/capitolo-15/`. Rispetto al capitolo 14 cambiano:
 
 - `example-app/enterprise.tsx` ed `example-app/enterprise.html`: la schermata di elenco ordini, con filtri, tabella ordinabile, selezione di righe, azioni di gruppo, conferma, pannello di dettaglio e stato vuoto. Il `body` usa i ruoli di sfondo e di testo, e la pagina legge lingua e tema dall'indirizzo.
 - `vite.config.ts`: la build ha due pagine, `index.html` (capitolo 8) e `enterprise.html`. Il controllo `npm run check` compila entrambe.
 - `docs/schermate-enterprise.md`: il modello di schermata di elenco, con i componenti da usare, gli stati e i casi da evitare.
 - `src/i18n/messaggi.ts` e `src/i18n/glossario.md`: le chiavi della schermata, della casella e degli stati dell'ordine nelle tre lingue, e i termini "Spedito" e "Cliente" nel glossario.
-- `CLAUDE.md`: la versione attiva è il capitolo 12, la regola 16 sulle schermate, e `capitolo-11` diventa una versione storica.
+- `CLAUDE.md`: la versione attiva è il capitolo 15, la regola 16 sulle schermate, e `capitolo-14` diventa una versione storica.
 - `ai/prompt-di-esempio.md`: il prompt per una schermata di elenco.
 - `README.md` e `design-system/README.md`: indici aggiornati.
 
-`src/ui/Checkbox.tsx` è il componente nuovo di questo capitolo, con le sue storie e il suo README in `components/checkbox/`, aggiunto dopo conferma. `src/ui/Table.tsx` cambia in un punto solo: una colonna può avere un'intestazione diversa dal testo e può essere non ordinabile (`sortable: false`). Serve per la casella "seleziona tutti", e ha la storia `ConSelezione`. Gli altri componenti non cambiano. La cartella `design-system/capitolo-11/` non cambia: resta la versione storica.
+`src/ui/Checkbox.tsx` è il componente nuovo di questo capitolo, con le sue storie e il suo README in `components/checkbox/`, aggiunto dopo conferma; `src/index.ts` lo esporta. `src/ui/Table.tsx` cambia in un punto solo: una colonna può avere un'intestazione diversa dal testo e può essere non ordinabile (`sortable: false`). Serve per la casella "seleziona tutti", e ha la storia `ConSelezione`; `components/table/README.md` è aggiornato. Gli altri componenti non cambiano. La cartella `design-system/capitolo-14/` non cambia: resta la versione storica.
 
 ## Prova
 
 1. Entra nella cartella del capitolo e installa le dipendenze:
 
    ```powershell
-   cd design-system/capitolo-12
+   cd design-system/capitolo-15
    npm ci
    ```
 
@@ -280,7 +280,7 @@ Il capitolo è completo quando:
 - la regione di stato dice quanti ordini restano dopo un filtro;
 - con `?tema=scuro` lo sfondo della pagina è `surface.default`, lo stesso delle card;
 - il pannello Accessibility di Storybook mostra zero violazioni sulle storie dei componenti usati, cioè `Button`, `Checkbox`, `Input`, `ComboBox`, `Card` e `Table`;
-- le storie di `Checkbox` e `Table/ConSelezione` si leggono in italiano, inglese e tedesco, e nel tema scuro;
+- la storia di `Checkbox` si legge in italiano, inglese e tedesco, e nel tema scuro; in `Table/ConSelezione` sono tradotte l'etichetta della casella e la didascalia, mentre intestazioni e dati restano in italiano;
 - `npm run check` termina senza errori, compreso `check:i18n`.
 
 ## Esercizio
@@ -291,4 +291,4 @@ Come variante più piccola, rendi ordinabile di nuovo la colonna dei numeri d'or
 
 ## Riepilogo
 
-Una schermata enterprise è una composizione di componenti che già conosci: filtri in una pagina, una tabella che ordina, un pannello che mostra il dettaglio, azioni di gruppo con conferma. La parte difficile è tenere insieme gli stati, il focus, i testi tradotti e l'accessibilità in un punto solo, e dirlo all'AI con un modello documentato. Dove il sistema non ha un componente (la paginazione, il caricamento, l'errore, la notifica), il capitolo lo segnala e non lo inventa: è la regola 10 di `CLAUDE.md` applicata a una schermata intera. La casella di spunta, invece, è entrata nel sistema solo dopo la proposta e la conferma.
+Una schermata enterprise è una composizione di componenti che già conosci: filtri in una pagina, una tabella che ordina, un pannello che mostra il dettaglio, azioni di gruppo con conferma. La parte difficile è tenere insieme gli stati, il focus, i testi tradotti e l'accessibilità in un punto solo, e dirlo all'AI con un modello documentato. Dove il sistema non ha un componente (la paginazione, il caricamento, l'errore, la notifica), il capitolo lo segnala e non lo inventa: è la regola 16 di `CLAUDE.md` applicata a una schermata intera. La casella di spunta, invece, è entrata nel sistema solo dopo la proposta e la conferma.

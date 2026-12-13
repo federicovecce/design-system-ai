@@ -1,9 +1,9 @@
 {
-  "name": "design-system-capitolo-11",
-  "version": "0.11.0",
+  "name": "design-system-capitolo-15",
+  "version": "0.12.0",
   "private": true,
   "type": "module",
-  "description": "Design system del capitolo 11: traduzioni, tema scuro e marchi",
+  "description": "Design system del capitolo 15: schermate enterprise, casella di spunta e selezione in tabella",
   "scripts": {
     "validate:tokens": "node tokens/validate.mjs",
     "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",

@@ -53,7 +53,7 @@ Lo standard ha molti tipi e regole che in questo capitolo usiamo solo in parte. 
 Potremmo inventare un formato nostro, più corto. Ci sono quattro buoni motivi per non farlo.
 
 1. **Non devi spiegare il formato a nessuno.** Uno strumento o un collega che conosce la specifica legge il file senza istruzioni. Lo stesso vale per l'AI: la specifica è pubblica e documentata, quindi il modello ne conosce la struttura e la rispetta quando aggiunge un token.
-2. **I tipi permettono controlli.** Se un token dice `"$type": "color"`, uno script può verificare che il valore sia davvero un colore, e che ogni riferimento punti a un token esistente. Con un formato libero ogni controllo va scritto da zero. Nel capitolo 14 useremo proprio questi tipi.
+2. **I tipi permettono controlli.** Se un token dice `"$type": "color"`, uno script può verificare che il valore sia davvero un colore, e che ogni riferimento punti a un token esistente. Con un formato libero ogni controllo va scritto da zero. Nel capitolo 6 useremo proprio questi tipi.
 3. **Un file, più destinazioni.** Strumenti di trasformazione come Style Dictionary o Terrazzo leggono il formato DTCG e generano CSS, codice per app iOS e Android, o variabili per gli strumenti di design. Il file dei token resta la fonte di verità, e le copie si generano invece di scriverle a mano.
 4. **Il formato non scade.** Quando cambi strumento, i token restano validi. Un formato inventato per un progetto va migrato ogni volta.
 
@@ -63,7 +63,7 @@ Lo standard ha anche un prezzo, ed è giusto vederlo.
 
 - **È lungo.** Un colore occupa una decina di righe invece di una. Il file è meno comodo da leggere a colpo d'occhio di un elenco di variabili CSS.
 - **Non si scrive a memoria.** I `components` di un colore sono i valori di rosso, verde e blu divisi per 255. Nessuno li calcola a mente: più avanti vediamo come ricavarli.
-- **L'`hex` è una seconda copia.** Lo teniamo perché è leggibile e quasi tutti gli strumenti lo capiscono, ma deve corrispondere ai `components`. Il controllo del capitolo 14 verificherà anche questo.
+- **L'`hex` è una seconda copia.** Lo teniamo perché è leggibile e quasi tutti gli strumenti lo capiscono, ma deve corrispondere ai `components`. Il controllo del capitolo 6 verificherà anche questo.
 - **Il supporto è ancora in corso.** Gli strumenti adottano le novità della versione 2025.10, come i colori a oggetto, una versione alla volta. Prima di scegliere uno strumento di trasformazione, controlla quale versione della specifica legge.
 
 Perché accettarlo, allora, in un libro che nel capitolo 1 chiedeva file semplici? Perché "semplice" non vuol dire "corto". Un formato noto, con tipi espliciti e descrizioni, è più facile da capire per una persona nuova e per l'AI di un formato breve che solo tu conosci. La lunghezza è un costo di scrittura; il formato inventato è un costo di comprensione, che si paga ogni volta che qualcuno legge il file.
@@ -200,7 +200,7 @@ La quinta coppia è un caso istruttivo. Il colore `text.muted` su `surface.subtl
 
 L'ultima coppia mostra un'altra sfumatura. Il bordo del pulsante secondario non raggiunge 3:1, ma non serve a riconoscere il pulsante: lo fa già il testo, che ha un contrasto alto. Il requisito vale per gli elementi *necessari* a capire l'interfaccia. Se lo stesso bordo fosse l'unico segno che indica un campo di testo, non basterebbe.
 
-La lezione: scegli i ruoli pensando a dove verranno usati insieme, e scrivi nella descrizione le combinazioni da evitare. Nel capitolo 14 vedremo come controllare questi rapporti in automatico.
+La lezione: scegli i ruoli pensando a dove verranno usati insieme, e scrivi nella descrizione le combinazioni da evitare. Nel capitolo 17 vedremo come controllare questi rapporti in automatico.
 
 ## Il repository dopo questo capitolo
 
@@ -253,10 +253,10 @@ Tecnicamente sì, ma lo sconsigliamo. Una pagina che usa `--color-brand-600` dic
 Quanti ne usi davvero. Il nostro sistema ha poche decine di valori, e ognuno ha un ruolo. Un design system con centinaia di token è quasi sempre un sistema in cui nessuno sa più quale scegliere. Aggiungi un token quando nasce un ruolo nuovo, non per l'eccezione di una singola schermata.
 
 **E il tema scuro?**
-Con i semantici è una questione di mappa, ma la mappa va cambiata tutta insieme. In un tema scuro `surface.default` punterebbe a `neutral.900` e `text.default` a `neutral.50`: cambiare solo il testo darebbe testo chiaro su sfondo bianco. Servirebbero anche nuovi gradini nella scala dei neutri, e un nuovo controllo dei contrasti. I componenti, però, non cambiano. Non implementiamo il tema scuro in questo libro, ma la struttura lo rende possibile senza riscrivere un componente.
+Con i semantici è una questione di mappa, ma la mappa va cambiata tutta insieme. In un tema scuro `surface.default` punterebbe a `neutral.900` e `text.default` a `neutral.50`: cambiare solo il testo darebbe testo chiaro su sfondo bianco. Servirebbero anche nuovi gradini nella scala dei neutri, e un nuovo controllo dei contrasti. I componenti, però, non cambiano. Lo implementiamo nel capitolo 14: la struttura lo rende possibile senza riscrivere un componente.
 
 **Devo rinominare i token già esistenti quando cambio idea?**
-Con cautela. Rinominare un token è un cambio che rompe tutte le schermate che lo usano. Se il nome non va più bene, aggiungi il nuovo nome, migra le schermate, e solo alla fine rimuovi il vecchio. Il capitolo 13 spiegherà come gestire questi passaggi nelle regole d'uso.
+Con cautela. Rinominare un token è un cambio che rompe tutte le schermate che lo usano. Se il nome non va più bene, aggiungi il nuovo nome, migra le schermate, e solo alla fine rimuovi il vecchio. Il capitolo 18 spiegherà come gestire questi passaggi.
 
 **Devo per forza usare il formato DTCG?**
 No. Il resto del capitolo funziona anche con un JSON più semplice, o con le sole variabili CSS. Il formato standard conviene quando vuoi controlli automatici, più destinazioni (web, app, strumenti di design) o un file che strumenti e AI capiscono senza spiegazioni. In questo libro ci servono tutte e tre le cose.

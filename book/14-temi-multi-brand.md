@@ -1,10 +1,10 @@
-# Capitolo 11: temi e multi-brand
+# Capitolo 14: temi e multi-brand
 
 Il capitolo 2 ha separato i token primitivi dai semantici con una promessa: cambiare l'aspetto senza toccare i componenti. Fino a qui la promessa non è stata messa alla prova. Tutti i componenti leggevano un solo insieme di valori, quello chiaro. Questo capitolo la mette alla prova in due modi: lo stesso design system mostra un tema scuro, e veste più marchi della stessa azienda.
 
 Se la promessa regge, il lavoro si vede in pochi punti. I componenti del capitolo 8 non cambiano una riga. Cambiano i valori dei ruoli semantici, e il resto segue. Se qualcosa invece si rompe, il problema è quasi sempre un componente che conteneva un colore fisso: la sezione "Errori tipici" dice come riconoscerlo.
 
-Versione del design system: `design-system/capitolo-11/`.
+Versione del design system: `design-system/capitolo-14/`.
 
 ## Che cos'è un tema
 
@@ -323,7 +323,7 @@ Due temi, due marchi e due densità danno otto combinazioni per ogni storia. Con
 - Il tema scuro cambia superfici, testi e bordi, che tutti i componenti usano: una storia scura per componente, sugli stati più a rischio.
 - Il marchio 2 cambia `action.primary` e `focus`: basta il pulsante primario, più una storia con marchio e tema insieme per controllare chi vince.
 
-Il test visivo, che confronta l'aspetto nel tempo, resta al capitolo 14.
+Il test visivo, che confronta l'aspetto nel tempo, resta al capitolo 17.
 
 ## Regole per l'AI
 
@@ -333,19 +333,19 @@ Il test visivo, che confronta l'aspetto nel tempo, resta al capitolo 14.
 - **Regola 14, temi e marchi nei token.** Un tema o un marchio sostituisce solo ruoli già presenti in `semantic`, con riferimenti a primitivi, e un tema dichiara se è chiaro o scuro. Un marchio nuovo è una voce in `brands`, non una copia dei componenti. Se tema e marchio sostituiscono lo stesso ruolo, vince il tema, anche quando sono su elementi diversi.
 - **Regola 15, contrasto per tema.** Un colore cambiato nel tema scuro si verifica sul fondo scuro: 4,5 a 1 per il testo, 3 a 1 per bordi dei campi e focus. Un ruolo che non passa si corregge nel tema. La regola chiede anche di calcolare le coppie che il pannello non vede, come un bordo sopra `surface.subtle`.
 
-Le prime due hanno un controllo automatico: `lint:css` rifiuta `dark:`, e `validate.mjs` rifiuta un tema con un valore fisso, con un riferimento a un altro ruolo, con un ruolo che non esiste o senza `color-scheme` dichiarato. La terza no: il contrasto dei temi oggi si calcola a mano, ed è un controllo da automatizzare nel capitolo 14.
+Le prime due hanno un controllo automatico: `lint:css` rifiuta `dark:`, e `validate.mjs` rifiuta un tema con un valore fisso, con un riferimento a un altro ruolo, con un ruolo che non esiste o senza `color-scheme` dichiarato. La terza no: il contrasto dei temi oggi si calcola a mano, ed è un controllo da automatizzare nel capitolo 17.
 
 Un prompt di esempio per aggiungere un marchio è in `ai/prompt-di-esempio.md`. Chiede all'assistente di aggiungere i primitivi, la voce in `brands`, e di non toccare un componente. Chiede anche tre contrasti: il bianco sul colore del pulsante, il focus sul bianco, e il colore del pulsante sul fondo scuro, che per il marchio 2 è il punto debole. La regola di non inventare token resta quella di sempre: il prompt chiede di proporre i primitivi prima di scriverli.
 
 ## Il repository dopo questo capitolo
 
-La versione attiva del design system è `design-system/capitolo-11/`. Parte dalla versione del capitolo 10, con i testi per chiave in `src/i18n/` e il controllo `check:i18n`.
+La versione attiva del design system è `design-system/capitolo-14/`. Parte dalla versione del capitolo 10, con i testi per chiave in `src/i18n/` e il controllo `check:i18n`.
 
 Rispetto al capitolo 10 cambiano:
 
 - `tokens/tokens.json`: quattro primitivi nuovi (`color.danger.400`, `color.neutral.800`, `color.brand2.600` e `color.brand2.700`), i gruppi `themes` e `brands`, la `$description` che li spiega e il `color-scheme` dichiarato dal tema;
 - `tokens/lib.mjs`, `tokens/build.mjs`, `tokens/validate.mjs`: la lettura, la generazione e la validazione dei temi e dei marchi;
-- `tokens/tokens.css` e `tokens/theme.css`: i blocchi `[data-brand="marchio-2"]`, `[data-theme="dark"]` e `[data-theme="dark"] [data-brand]`, in quest'ordine, generati e non modificati a mano;
+- `tokens/tokens.css` e `tokens/theme.css`: i blocchi `[data-brand="marchio-2"]`, `[data-theme="dark"]` e `[data-theme="dark"] [data-brand]`, in quest'ordine, generati e non modificati a mano; anche `tokens/tokens.ts` è rigenerato, con i primitivi nuovi;
 - `.storybook/preview.tsx`: i selettori Tema e Marchio nella barra, accanto a Lingua, e il decoratore che applica gli attributi;
 - `styles/app.css`: legge anche `.storybook/`, perché le classi del contenitore siano generate;
 - `styles/lint.mjs`: la regola che rifiuta la variante `dark:`;
@@ -364,7 +364,7 @@ La cartella `design-system/capitolo-10/` non cambia: resta la versione storica.
 1. Entra nella cartella del design system e installa le dipendenze, se non l'hai già fatto:
 
    ```powershell
-   cd design-system/capitolo-11
+   cd design-system/capitolo-14
    npm ci
    ```
 
@@ -436,7 +436,7 @@ Il capitolo è completo quando:
 - `tokens/tokens.json` contiene `themes.dark` e `brands.marchio-2`, e ogni sostituzione punta a un primitivo;
 - `tokens/tokens.css` contiene il blocco `[data-brand="marchio-2"]` e, dopo, i blocchi `[data-theme="dark"]` e `[data-theme="dark"] [data-brand]`;
 - il selettore Tema e il selettore Marchio compaiono nella barra di Storybook;
-- ognuno dei sei componenti ha almeno una storia nel tema scuro, e nessun file in `components/` o `src/ui/*.tsx` (storie escluse) è cambiato rispetto al capitolo 10;
+- ognuno dei sei componenti ha almeno una storia nel tema scuro, e nessun file CSS in `components/` e nessun componente in `src/ui/*.tsx` (storie escluse) è cambiato rispetto al capitolo 10;
 - tutte le storie mostrano zero violazioni nel pannello Accessibility;
 - una classe con `dark:` fa fallire `npm run lint:css`;
 - `npm run check` termina senza errori, compresa la build di Storybook.

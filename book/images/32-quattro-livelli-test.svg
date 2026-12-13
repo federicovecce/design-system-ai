@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t32 d32">
   <title id="t32">I quattro livelli di verifica di una storia</title>
-  <desc id="d32">Quattro righe dal più automatico al più umano: tipi (typecheck, blocca check), accessibilità (pannello Accessibility, sì), interazione (pannello Interactions con la funzione play, sì), visivo (confronto delle immagini, no, capitolo 14).</desc>
+  <desc id="d32">Quattro righe dal più automatico al più umano: tipi (typecheck, blocca check), accessibilità (pannello Accessibility, sì), interazione (pannello Interactions con la funzione play, sì), visivo (confronto delle immagini, no, capitolo 17).</desc>
   <rect width="800" height="340" fill="#ffffff"/>
   <rect x="30" y="20" width="740" height="56" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
   <text x="50" y="45" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Tipi</text>
@@ -17,6 +17,6 @@
   <rect x="30" y="236" width="740" height="56" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
   <text x="50" y="261" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Visivo</text>
   <text x="50" y="280" font-family="system-ui, sans-serif" font-size="12" fill="#334155">confronto delle immagini tra due versioni: serve un ambiente fisso</text>
-  <text x="700" y="261" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#64748b">capitolo 14</text>
+  <text x="700" y="261" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#64748b">capitolo 17</text>
   <text x="400" y="322" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Dal più automatico al più umano: nessun livello sostituisce la prova con la tastiera e lo screen reader.</text>
 </svg>

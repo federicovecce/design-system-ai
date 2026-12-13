@@ -4,12 +4,12 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 
 ## Fonti di verità
 
-- **Versione attiva: `design-system/capitolo-12/`.** Usa solo questa cartella. Tutte le altre cartelle `design-system/capitolo-NN/` sono versioni storiche: non modificarle.
-- Colori, spaziature, font e raggi: `design-system/capitolo-12/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
-- Componenti disponibili: `design-system/capitolo-12/src/ui/` (React e TypeScript), con il loro CSS in `design-system/capitolo-12/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
-- Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-12/docs/regole-d-uso.md`.
-- Testi dell'interfaccia: `design-system/capitolo-12/src/i18n/messaggi.ts` (italiano, inglese, tedesco). Termini con traduzione fissa e tono: `design-system/capitolo-12/src/i18n/glossario.md`.
-- **File generati: `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css` non si modificano a mano.** Per cambiare un token modifica `tokens/tokens.json`, poi esegui `npm run build:tokens` dalla cartella `design-system/capitolo-12/`, e infine `npm run check`. Se un controllo fallisce, correggi `tokens.json` o il componente, mai i file generati.
+- **Versione attiva: `design-system/capitolo-15/`.** Usa solo questa cartella. Tutte le altre cartelle `design-system/capitolo-NN/` sono versioni storiche: non modificarle.
+- Colori, spaziature, font e raggi: `design-system/capitolo-15/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
+- Componenti disponibili: `design-system/capitolo-15/src/ui/` (React e TypeScript), con il loro CSS in `design-system/capitolo-15/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
+- Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-15/docs/regole-d-uso.md`.
+- Testi dell'interfaccia: `design-system/capitolo-15/src/i18n/messaggi.ts` (italiano, inglese, tedesco). Termini con traduzione fissa e tono: `design-system/capitolo-15/src/i18n/glossario.md`.
+- **File generati: `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css` non si modificano a mano.** Per cambiare un token modifica `tokens/tokens.json`, poi esegui `npm run build:tokens` dalla cartella `design-system/capitolo-15/`, e infine `npm run check`. Se un controllo fallisce, correggi `tokens.json` o il componente, mai i file generati.
 
 ## Regole da rispettare
 

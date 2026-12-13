@@ -7,15 +7,15 @@ Il design system evolve insieme al libro. Ogni capitolo ha la sua versione compl
 | [`capitolo-01/`](capitolo-01/) | 1: perché un design system aiuta l'AI | Token primitivi, primo componente `button`, regole d'uso di partenza |
 | [`capitolo-02/`](capitolo-02/) | 2: token di design | Token semantici (ruoli), `button` che li usa, tokens.json conforme alla specifica DTCG |
 | [`capitolo-03/`](capitolo-03/) | 3: componenti base | `input` e `card`, token semantici per bordi e errori |
-| [`capitolo-04/`](capitolo-04/) | 4: componenti avanzati | `grid` e `combo-box`, token di layout per colonne ed elenchi |
+| [`capitolo-04/`](capitolo-04/) | 4: componenti avanzati | `grid`, `combo-box` e `table`, token di layout per colonne ed elenchi |
 | [`capitolo-05/`](capitolo-05/) | 5: design system responsive | Token `rem` per i font, altezza minima dei controlli, soglie di pagina in `docs/breakpoint.md` |
 | [`capitolo-06/`](capitolo-06/) | 6: dai token al codice | `tokens.json` come fonte, `tokens.css` e `tokens.ts` generati, validazione e build |
+| [`capitolo-07/`](capitolo-07/) | 7: Tailwind CSS | `theme.css` generato per `@theme`, utility dai token, controllo dei valori arbitrari |
 | [`capitolo-08/`](capitolo-08/) | 8: componenti in React | `src/ui/` con componenti tipizzati, applicazione di esempio con Vite |
 | [`capitolo-09/`](capitolo-09/) | 9: Storybook | Storie per ogni componente e stato in `src/ui/`, catalogo statico con controlli e test di accessibilità |
 | [`capitolo-10/`](capitolo-10/) | 10: traduzioni e localizzazione | Testi per chiave in `src/i18n/` (italiano, inglese, tedesco), plurali e formati con `Intl`, selettore di lingua in Storybook, controllo `check:i18n` |
-| [`capitolo-07/`](capitolo-07/) | 7: Tailwind CSS | `theme.css` generato per `@theme`, utility dai token, controllo dei valori arbitrari |
-| [`capitolo-11/`](capitolo-11/) | 11: temi e multi-brand | Tema scuro (`[data-theme="dark"]`) e marchio 2 (`[data-brand="marchio-2"]`) come sostituzioni dei ruoli semantici, selettore di tema e marchio in Storybook, storie nei due temi |
-| [`capitolo-12/`](capitolo-12/) | 12: schermate enterprise | Modelli di schermata in `docs/schermate-enterprise.md`, componente `Checkbox`, colonna di selezione in `Table`, schermata di elenco con filtri, ordinamento e azioni di gruppo in `example-app/enterprise.tsx`, con i testi nelle tre lingue |
+| [`capitolo-14/`](capitolo-14/) | 14: temi e multi-brand | Tema scuro (`[data-theme="dark"]`) e marchio 2 (`[data-brand="marchio-2"]`) come sostituzioni dei ruoli semantici, selettore di tema e marchio in Storybook, storie nei due temi |
+| [`capitolo-15/`](capitolo-15/) | 15: schermate enterprise | Modelli di schermata in `docs/schermate-enterprise.md`, componente `Checkbox`, colonna di selezione in `Table`, schermata di elenco con filtri, ordinamento e azioni di gruppo in `example-app/enterprise.tsx`, con i testi nelle tre lingue |
 
 ## Come è organizzata ogni versione
 
@@ -23,14 +23,14 @@ Il design system evolve insieme al libro. Ogni capitolo ha la sua versione compl
 capitolo-NN/
 ├── tokens/
 │   ├── tokens.json     # fonte di verità dei token, formato DTCG
-│   └── tokens.css      # copia degli stessi valori come variabili CSS
+│   └── tokens.css      # gli stessi valori come variabili CSS: copiati a mano fino al capitolo 5, generati dal capitolo 6
 ├── components/
 │   └── button/         # CSS, esempio HTML e documentazione del componente
 └── docs/
     └── regole-d-uso.md # regole d'uso e casi da evitare
 ```
 
-Ogni cartella è autosufficiente: aprire `capitolo-01/components/button/button.html` mostra il pulsante come era nel primo capitolo.
+Ogni cartella è autosufficiente: aprire `capitolo-01/components/button/button.html` mostra il pulsante come era nel primo capitolo. Le versioni successive aggiungono altre cartelle: dal capitolo 6 `package.json` e gli script dei token, dal capitolo 7 `styles/`, dal capitolo 8 `src/` ed `example-app/`, dal capitolo 9 `.storybook/`.
 
 ## Quale versione usare
 

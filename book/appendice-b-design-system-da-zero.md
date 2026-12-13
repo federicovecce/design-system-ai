@@ -1,10 +1,10 @@
 # Appendice B: un design system da zero
 
-I capitoli costruiscono il design system un pezzo alla volta, spiegando ogni scelta. Questa appendice fa il percorso inverso: parte da una cartella vuota e arriva, passo dopo passo, a un design system funzionante, con un catalogo Storybook e un pacchetto installato in una nuova applicazione.
+I capitoli costruiscono il design system un pezzo alla volta, spiegando ogni scelta. Questa appendice fa il percorso inverso: parte da una cartella vuota, copia dalla versione di riferimento quello che è già pronto, e arriva, passo dopo passo, a un design system funzionante, con un catalogo Storybook e un pacchetto installato in una nuova applicazione.
 
 Niente spiegazioni lunghe. Per ogni passo ci sono tre cose: che cosa fare, come verificare che sia fatto, e il rimando al capitolo che lo motiva.
 
-Riferimento: `design-system/capitolo-12/`, la versione attiva dopo il capitolo 12: ha già tre lingue, il tema scuro, un secondo marchio e una schermata di esempio. Questa appendice non introduce una versione nuova del design system. I file e i comandi di quella cartella sono citati con il loro nome. Tutto ciò che in quella cartella non esiste, e che scrivi tu, è segnato con la dicitura **da aggiungere**: il codice è riportato per intero ed è stato provato su una copia della cartella, ma non è nel repository del libro.
+Riferimento: `design-system/capitolo-15/`, la versione attiva dopo il capitolo 15: ha già tre lingue, il tema scuro, un secondo marchio e una schermata di esempio. Questa appendice non introduce una versione nuova del design system. I file e i comandi di quella cartella sono citati con il loro nome. Tutto ciò che in quella cartella non esiste, e che scrivi tu, è segnato con la dicitura **da aggiungere**: il codice è riportato per intero ed è stato provato su una copia della cartella, ma non è nel repository del libro.
 
 ![I sette passi, dalla cartella vuota al design system, con la manutenzione in fondo](images/b01-sette-passi.svg)
 
@@ -44,23 +44,23 @@ Sullo stack: il libro usa React, TypeScript e Tailwind. I passi 2 e 5, cioè tok
 
 La cartella di riferimento copre i primi quattro passi, tranne due componenti. Il resto si aggiunge, e questa appendice dice come.
 
-| Che cosa | In `design-system/capitolo-12/` | In questa appendice |
+| Che cosa | In `design-system/capitolo-15/` | In questa appendice |
 | --- | --- | --- |
 | Token in formato DTCG, build e controlli | sì, in `tokens/` | passo 2 |
-| Controllo automatico dei contrasti | no: nei capitoli 2 e 11 il contrasto si calcola a mano | script da aggiungere, passo 2 |
+| Controllo automatico dei contrasti | no: nei capitoli 2 e 14 il contrasto si calcola a mano | script da aggiungere, passo 2 |
 | Button, Input, Checkbox, Card, Grid, ComboBox, Table | sì, con storie, in `src/ui/` | passo 3 |
-| Dialogo e notifica | no: il capitolo 12 li elenca tra i componenti mancanti | codice da aggiungere, passo 3 |
-| Paginazione, segnaposto di caricamento, errore con azione per riprovare | no: mancanti anche nel capitolo 12 | non coperti: vanno proposti (passo 3) |
-| Modello di schermata | sì: `docs/schermate-enterprise.md` ed `example-app/enterprise.tsx` (capitolo 12) | passi 3 e 7 |
+| Dialogo e notifica | no: il capitolo 15 li elenca tra i componenti mancanti | codice da aggiungere, passo 3 |
+| Paginazione, segnaposto di caricamento, errore con azione per riprovare | no: mancanti anche nel capitolo 15 | non coperti: vanno proposti (passo 3) |
+| Modello di schermata | sì: `docs/schermate-enterprise.md` ed `example-app/enterprise.tsx` (capitolo 15) | passi 3 e 7 |
 | Lingue | sì: italiano, inglese e tedesco, in `src/i18n/` (capitolo 10) | passi 3 e 4 |
-| Tema scuro e secondo marchio | sì: `themes.dark` e `brands.marchio-2` in `tokens.json` (capitolo 11) | passo 4 |
-| Densità compatta | no: nel capitolo 11 resta una proposta | passo 4 |
+| Tema scuro e secondo marchio | sì: `themes.dark` e `brands.marchio-2` in `tokens.json` (capitolo 14) | passo 4 |
+| Densità compatta | no: nel capitolo 14 resta una proposta | passo 4 |
 | Istruzioni per l'AI | sì, `CLAUDE.md` nella radice del repository | modelli nel passo 5 e nel passo 7 |
 | Controlli con un solo comando | sì, `npm run check` | passo 5 |
 | Pipeline di integrazione continua | no | file da aggiungere, passo 5 |
 | Pacchetto pubblicabile | no: `"private": true`, nessun `exports` | configurazione da aggiungere, passo 6 |
 | Test di interazione eseguiti in automatico | no: l'addon di Vitest non è installato (capitolo 9) | passo 5 |
-| Test visivi | no: sono argomento del capitolo 14 | passo 5 |
+| Test visivi | no: sono argomento del capitolo 17 | passo 5 |
 
 Una nota sulla licenza. Il codice del repository del libro è distribuito con la licenza GPL v3 (file `LICENSE`). Se copi gli script nel tuo repository e poi lo distribuisci, valgono i termini di quella licenza. Se il tuo design system deve avere una licenza diversa, usa gli script come esempio e riscrivili.
 
@@ -127,7 +127,7 @@ Apri `package.json`. Metti il nome deciso in apertura, aggiungi `"type": "module
 | `tokens/` | `tokens.json` e gli script `lib.mjs`, `validate.mjs`, `build.mjs`, `usage.mjs` | gli script si copiano; `tokens.json` si scrive nel passo 2 |
 | `components/` | per ogni componente: `README.md`, CSS, HTML di esempio | vuota, si riempie nel passo 3 |
 | `src/ui/` | i componenti React e le storie | vuota, si riempie nel passo 3 |
-| `src/i18n/` | `index.tsx` (traduttore e contesto della lingua), `controlla.mjs`, `messaggi.ts`, `glossario.md` | i primi due si copiano; dizionari e glossario si scrivono nei passi 3 e 4 |
+| `src/i18n/` | `index.tsx` (traduttore e contesto della lingua), `controlla.mjs`, `messaggi.ts`, `glossario.md` | i primi due si copiano; dizionari e glossario partono da quelli di riferimento e si completano nei passi 3 e 4 |
 | `src/index.ts` | il solo punto da cui le applicazioni importano | si scrive nel passo 3 |
 | `docs/` | `regole-d-uso.md`, `breakpoint.md`, `schermate-enterprise.md` | si copiano e si adattano |
 | `example-app/` | due pagine di prova: `index.html` con `main.tsx`, ed `enterprise.html` con `enterprise.tsx` | si scrivono nel passo 3 |
@@ -246,7 +246,7 @@ I file generati non si modificano a mano. Se un controllo fallisce, correggi `to
 
 ### Controlla il contrasto
 
-Nella cartella di riferimento il contrasto è calcolato a mano: nel capitolo 2 per il tema chiaro, nel capitolo 11 per il tema scuro e per il secondo marchio. Il capitolo 11 lo indica come controllo da automatizzare. Questo script è **da aggiungere**. Usa le funzioni di `tokens/lib.mjs`, senza dipendenze nuove, e ripete il calcolo per ogni combinazione di marchio e tema. Salvalo come `tokens/contrast.mjs`:
+Nella cartella di riferimento il contrasto è calcolato a mano: nel capitolo 2 per il tema chiaro, nel capitolo 14 per il tema scuro e per il secondo marchio. Il capitolo 14 lo indica come controllo da automatizzare. Questo script è **da aggiungere**. Usa le funzioni di `tokens/lib.mjs`, senza dipendenze nuove, e ripete il calcolo per ogni combinazione di marchio e tema. Salvalo come `tokens/contrast.mjs`:
 
 ```js
 // Controlla il contrasto delle coppie di ruoli che vanno insieme (WCAG 2.2, livello AA),
@@ -323,7 +323,7 @@ Aggiungi lo script a `package.json` e mettilo dentro `check`, dopo `check:tokens
 "check:contrast": "node tokens/contrast.mjs"
 ```
 
-Sui token di riferimento lo script stampa 52 coppie sopra la soglia: tredici per ognuna delle quattro combinazioni di marchio e tema. I rapporti sono quelli dei capitoli 2 e 11: 5,83:1 per il testo bianco su `action.primary`, 6,45:1 per `text.danger` sul fondo scuro, 3,07:1 per il bordo del campo in sola lettura nel tema scuro, 7,38:1 per il testo bianco sul colore del secondo marchio.
+Sui token di riferimento lo script stampa 52 coppie sopra la soglia: tredici per ognuna delle quattro combinazioni di marchio e tema. I rapporti sono quelli dei capitoli 2 e 14: 5,83:1 per il testo bianco su `action.primary`, 6,45:1 per `text.danger` sul fondo scuro, 3,07:1 per il bordo del campo in sola lettura nel tema scuro, 7,38:1 per il testo bianco sul colore del secondo marchio.
 
 La lista `PAIRS` è la parte da tenere aggiornata: ogni volta che un componente accosta due ruoli nuovi, la coppia entra nella lista. Un tema o un marchio nuovo entra nel controllo da solo.
 
@@ -331,7 +331,7 @@ Tre casi restano fuori dalla lista:
 
 - il testo dei controlli disabilitati, che le WCAG esentano (capitolo 2);
 - il bordo `border.default`, che non è necessario a riconoscere il pulsante (capitolo 2);
-- la forma dei pulsanti e del riquadro della casella selezionata contro il fondo. Nel tema scuro di riferimento è vicina ai 3 a 1 o sotto, e si regge sul testo o sulla spunta: è un limite dichiarato nei capitoli 11 e 12. Con quelle coppie nella lista, lo script fallirebbe sui token di riferimento.
+- la forma dei pulsanti e del riquadro della casella selezionata contro il fondo. Nel tema scuro di riferimento è vicina ai 3 a 1 o sotto, e si regge sul testo o sulla spunta: è un limite dichiarato nei capitoli 14 e 15. Con quelle coppie nella lista, lo script fallirebbe sui token di riferimento.
 
 ### Verifica
 
@@ -339,13 +339,13 @@ Tre casi restano fuori dalla lista:
 - `npm run build:tokens` scrive i tre file generati;
 - `node tokens/contrast.mjs` termina senza coppie sotto la soglia.
 
-Riferimenti: [capitolo 2](02-token-di-design.md) per primitivi, ruoli, nomi e contrasto; [capitolo 11](11-temi-multi-brand.md) per il contrasto nel tema scuro; [appendice A](appendice-a-dtcg.md) per il formato, tipo per tipo; [capitolo 5](05-responsive.md) per le unità e le soglie; [capitolo 6](06-dai-token-al-codice.md) per la build e i file generati; [capitolo 7](07-tailwind-css.md) per il tema di Tailwind.
+Riferimenti: [capitolo 2](02-token-di-design.md) per primitivi, ruoli, nomi e contrasto; [capitolo 14](14-temi-multi-brand.md) per il contrasto nel tema scuro; [appendice A](appendice-a-dtcg.md) per il formato, tipo per tipo; [capitolo 5](05-responsive.md) per le unità e le soglie; [capitolo 6](06-dai-token-al-codice.md) per la build e i file generati; [capitolo 7](07-tailwind-css.md) per il tema di Tailwind.
 
 ## Passo 3: i componenti
 
 ### L'ordine
 
-Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultimi.
+Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultimi. I primi sette sono nella cartella di riferimento: per ciascuno copia il file in `src/ui/`, le sue storie e la sua cartella in `components/`, poi adattalo ai tuoi token. Gli ultimi due li scrivi con il codice di questa appendice.
 
 ![I nove componenti in ordine. Verdi: presenti nella cartella di riferimento, con il capitolo che li spiega. Tratteggiati: dialogo e notifica, con il codice in questa appendice](images/b04-ordine-componenti.svg)
 
@@ -353,11 +353,11 @@ Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultim
 | --- | --- | --- |
 | Pulsante | `Button` | capitoli 3 e 8 |
 | Campo | `Input` | capitoli 3 e 8 |
-| Casella di spunta | `Checkbox` | capitolo 12 |
+| Casella di spunta | `Checkbox` | capitolo 15 |
 | Card | `Card` | capitoli 3 e 8 |
 | Griglia | `Grid` | capitoli 4 e 8 |
 | Combo box | `ComboBox` | capitoli 4 e 8 |
-| Tabella | `Table` | capitoli 4, 8 e 12 |
+| Tabella | `Table` | capitoli 4, 8 e 15 |
 | Dialogo | `Dialog` | questa appendice |
 | Notifica | `Notice` | questa appendice |
 
@@ -404,7 +404,7 @@ Il secondo è un ruolo nuovo, in `semantic.color.surface`:
 }
 ```
 
-Perché un ruolo nuovo, e non uno esistente? Il candidato più vicino è `text.default`, scuro nel tema chiaro. Ma nel tema scuro diventa quasi bianco, e il velo schiarirebbe la pagina invece di scurirla. È l'errore tipico del capitolo 11 visto dal lato dei ruoli: un ruolo si sceglie per quello che significa, non per il colore che ha oggi.
+Perché un ruolo nuovo, e non uno esistente? Il candidato più vicino è `text.default`, scuro nel tema chiaro. Ma nel tema scuro diventa quasi bianco, e il velo schiarirebbe la pagina invece di scurirla. È l'errore tipico del capitolo 14 visto dal lato dei ruoli: un ruolo si sceglie per quello che significa, non per il colore che ha oggi.
 
 Dopo `npm run build:tokens` esistono le variabili `--layout-dialog-max` e `--color-surface-overlay`.
 
@@ -412,7 +412,7 @@ Dopo `npm run build:tokens` esistono le variabili `--layout-dialog-max` e `--col
 
 Il dialogo chiede una decisione e blocca il resto della pagina. Si usa per le conferme delle azioni distruttive, non per i messaggi.
 
-Nel capitolo 12 la conferma è una card dentro la pagina, perché il sistema non ha un dialogo. La card ha un prezzo, che il capitolo dichiara: il resto della pagina resta attivo, e la pagina deve chiudere la card da sola quando la selezione si svuota. Il dialogo toglie quel lavoro. `docs/schermate-enterprise.md` lo elenca tra i componenti mancanti, da proporre: in questa appendice la proposta è accettata, e il componente segue le regole della card.
+Nel capitolo 15 la conferma è una card dentro la pagina, perché il sistema non ha un dialogo. La card ha un prezzo, che il capitolo dichiara: il resto della pagina resta attivo, e la pagina deve chiudere la card da sola quando la selezione si svuota. Il dialogo toglie quel lavoro. `docs/schermate-enterprise.md` lo elenca tra i componenti mancanti, da proporre: in questa appendice la proposta è accettata, e il componente segue le regole della card.
 
 ![A sinistra il dialogo: titolo, testo con il conteggio, azioni, con il focus sulla conferma. A destra la notifica nelle due varianti, che resta nella pagina](images/b05-dialogo-e-notifica.svg)
 
@@ -514,12 +514,12 @@ export function Dialog({ open, title, children, actions, onClose }: DialogProps)
 }
 ```
 
-Le scelte da scrivere nel README del componente vengono dal modello del capitolo 12:
+Le scelte da scrivere nel README del componente vengono dal modello del capitolo 15:
 
 - **Il titolo è una domanda, il testo dice quanti elementi e che cosa succede.** "Verranno eliminati 3 ordini selezionati. L'azione non si può annullare."
 - **Il pulsante di conferma dice che cosa fa**: "Elimina 3 ordini", non "Sì". È `danger`, mai `primary`.
-- **Il primo pulsante riceve il focus.** Lo decide il browser. Nel modello del capitolo 12 il focus va sulla conferma, e qui la conferma è il primo pulsante. Se preferisci che un Invio premuto due volte non elimini nulla, metti prima "Annulla": è una scelta da scrivere nel README e da tenere uguale in tutte le schermate.
-- **Il testo viene letto all'apertura.** `aria-describedby` collega la finestra al testo, come nella card del capitolo 12: senza, lo screen reader leggerebbe il titolo e il pulsante, e l'avviso resterebbe un paragrafo mai letto.
+- **Il primo pulsante riceve il focus.** Lo decide il browser. Nel modello del capitolo 15 il focus va sulla conferma, e qui la conferma è il primo pulsante. Se preferisci che un Invio premuto due volte non elimini nulla, metti prima "Annulla": è una scelta da scrivere nel README e da tenere uguale in tutte le schermate.
+- **Il testo viene letto all'apertura.** `aria-describedby` collega la finestra al testo, come nella card del capitolo 15: senza, lo screen reader leggerebbe il titolo e il pulsante, e l'avviso resterebbe un paragrafo mai letto.
 - **Dopo la conferma il focus è compito della pagina.** Alla chiusura il browser lo riporta sul pulsante che ha aperto la finestra. Se quel pulsante è sparito o si è disabilitato, la pagina porta il focus sul titolo dell'elenco: mai sul `body`.
 - **Nessun testo suo.** Titolo, testo e pulsanti arrivano come proprietà, già tradotti: il componente non ha frasi predefinite da tradurre.
 - **Nessuna variante.** Il dialogo ha un solo aspetto. Se serve un pannello laterale o una finestra a tutto schermo, è un componente diverso, da proporre.
@@ -567,7 +567,7 @@ Nessuna variante.
 `src/ui/Dialog.stories.tsx`: aperta, chiusa, un solo ordine, schermo stretto, tema scuro. I testi sono chiavi di `src/i18n/messaggi.ts`.
 ```
 
-I testi delle storie sono chiavi. Quelle della conferma esistono già in `src/i18n/messaggi.ts`: sono le chiavi `elenco.*` della schermata del capitolo 12, con i plurali per i conteggi. Ne serve una sola nuova, per il messaggio di errore della notifica. In italiano, con il commento che dà il contesto:
+I testi delle storie sono chiavi. Quelle della conferma esistono già in `src/i18n/messaggi.ts`: sono le chiavi `elenco.*` della schermata del capitolo 15, con i plurali per i conteggi. Ne serve una sola nuova, per il messaggio di errore della notifica. In italiano, con il commento che dà il contesto:
 
 ```ts
   // Messaggio di errore nella regione di stato: dice che cosa non è successo e che cosa fare.
@@ -602,7 +602,7 @@ type Argomenti = {
 };
 
 // Wrapper di storia. La finestra vive con il suo stato, come nell'applicazione: un pulsante la apre,
-// la conferma, Annulla e il tasto Esc la chiudono. I testi sono le chiavi della conferma del capitolo 12.
+// la conferma, Annulla e il tasto Esc la chiudono. I testi sono le chiavi della conferma del capitolo 15.
 function DialogoTradotto({ n, iniziale }: Argomenti) {
   const { t, plurale } = useTraduttore();
   const [aperta, setAperta] = useState(iniziale);
@@ -666,9 +666,9 @@ La storia `TemaScuro` non contiene nulla che riguardi i colori: fissa il tema co
 
 La notifica dice che cosa è successo e non chiede nulla. Resta nella pagina: non è un riquadro che compare e sparisce dopo qualche secondo. Un messaggio a tempo non è accessibile da solo, perché chi usa uno screen reader può non arrivarci in tempo.
 
-È la regione di stato del capitolo 12, `<p role="status">`, diventata componente: stesso comportamento, con un aspetto e una variante per gli errori. Lo screen reader la annuncia quando il testo cambia. Per questo esiste sempre nella pagina, anche vuota: una regione creata insieme al testo spesso non viene annunciata.
+È la regione di stato del capitolo 15, `<p role="status">`, diventata componente: stesso comportamento, con un aspetto e una variante per gli errori. Lo screen reader la annuncia quando il testo cambia. Per questo esiste sempre nella pagina, anche vuota: una regione creata insieme al testo spesso non viene annunciata.
 
-Ne eredita anche il limite. Due esiti uguali di seguito producono lo stesso testo, e il secondo non viene letto. Non è la notifica temporanea (toast) che il capitolo 12 elenca tra i componenti mancanti, e non la sostituisce.
+Ne eredita anche il limite. Due esiti uguali di seguito producono lo stesso testo, e il secondo non viene letto. Non è la notifica temporanea (toast) che il capitolo 15 elenca tra i componenti mancanti, e non la sostituisce.
 
 `components/notice/notice.css`:
 
@@ -817,7 +817,7 @@ Nessuno stato interattivo. Senza testo la regione resta nella pagina e non occup
 `src/ui/Notice.stories.tsx`: neutra, errore, vuota, tema scuro. I testi sono chiavi di `src/i18n/messaggi.ts`.
 ```
 
-Le varianti sono due perché i token di riferimento hanno due ruoli adatti: il testo normale e `text.danger`. Una variante di successo chiede un colore che non c'è: è l'esercizio "aggiungi un colore di successo" del capitolo 2, e segue la procedura del token che non c'è.
+Le varianti sono due perché i token di riferimento hanno due ruoli adatti: il testo normale e `text.danger`. Una variante di successo chiede un colore che non c'è: è la prova "aggiungi un colore di successo" del capitolo 2, e segue la procedura del token che non c'è.
 
 Poi le due righe in `src/index.ts`, accanto agli altri componenti:
 
@@ -844,7 +844,7 @@ Ogni componente in più è codice da mantenere in ogni lingua e in ogni tema. Ag
 
 ### L'applicazione di prova
 
-Scrivi due pagine. La prima, `example-app/index.html` con `main.tsx`, usa tutti i componenti, come quella di riferimento. La seconda è una schermata vera: nel riferimento è `example-app/enterprise.html` con `enterprise.tsx`, l'elenco degli ordini del capitolo 12, con filtri, selezione, azioni di gruppo e pannello di dettaglio. Servono a due cose: mostrano i componenti insieme, e `npm run build:app` fallisce se un componente non compila in una pagina vera.
+Scrivi due pagine. La prima, `example-app/index.html` con `main.tsx`, usa tutti i componenti, come quella di riferimento. La seconda è una schermata vera: nel riferimento è `example-app/enterprise.html` con `enterprise.tsx`, l'elenco degli ordini del capitolo 15, con filtri, selezione, azioni di gruppo e pannello di dettaglio. Servono a due cose: mostrano i componenti insieme, e `npm run build:app` fallisce se un componente non compila in una pagina vera.
 
 Ogni pagina HTML va elencata in `vite.config.ts`, alla voce `rollupOptions.input`: una pagina senza voce funziona in sviluppo e manca nella build.
 
@@ -870,11 +870,11 @@ Sulla copia di prova, con dialogo e notifica aggiunti:
 - a 360 px in tedesco i due pulsanti vanno a capo dentro la finestra;
 - nel tema scuro il velo resta scuro e attenua la pagina. C'è un limite: `surface.overlay` e il fondo scuro sono lo stesso primitivo, `neutral.900`, quindi la finestra ha il colore della pagina che copre e si distingue per il bordo. Per staccarla di più servirebbe un ruolo di superficie rialzata, che i token non hanno: è una proposta, non una correzione da fare nel CSS.
 
-Riferimenti: [capitolo 3](03-componenti-base.md) per pulsante, campo e card; [capitolo 4](04-componenti-avanzati.md) per griglia, combo box e tabella; [capitolo 8](08-componenti-react.md) per i tipi e l'applicazione di esempio; [capitolo 9](09-storybook.md) per le storie; [capitolo 10](10-traduzioni.md) per le chiavi e il wrapper delle storie; [capitolo 11](11-temi-multi-brand.md) per le storie nel tema scuro; [capitolo 12](12-schermate-enterprise.md) per la casella di spunta, il modello di conferma, la regione di stato e i componenti mancanti.
+Riferimenti: [capitolo 3](03-componenti-base.md) per pulsante, campo e card; [capitolo 4](04-componenti-avanzati.md) per griglia, combo box e tabella; [capitolo 8](08-componenti-react.md) per i tipi e l'applicazione di esempio; [capitolo 9](09-storybook.md) per le storie; [capitolo 10](10-traduzioni.md) per le chiavi e il wrapper delle storie; [capitolo 14](14-temi-multi-brand.md) per le storie nel tema scuro; [capitolo 15](15-schermate-enterprise.md) per la casella di spunta, il modello di conferma, la regione di stato e i componenti mancanti.
 
 ## Passo 4: lingue e temi
 
-Lingue e temi toccano tutti i componenti. Per questo il meccanismo c'è dal primo giorno: la cartella di riferimento lo contiene già, e nel passo 3 le storie lo usano. In questo passo lo adatti alle tue scelte: le tue lingue, il tuo tema scuro, i tuoi marchi. Il codice è spiegato nei capitoli 10 e 11; qui c'è l'ordine dei lavori.
+Lingue e temi toccano tutti i componenti. Per questo il meccanismo c'è dal primo giorno: la cartella di riferimento lo contiene già, e nel passo 3 le storie lo usano. In questo passo lo adatti alle tue scelte: le tue lingue, il tuo tema scuro, i tuoi marchi. Il codice è spiegato nei capitoli 10 e 14; qui c'è l'ordine dei lavori.
 
 ![Tre lingue per due temi: tre celle da aprire sempre nel catalogo, le altre solo quando cambia un ruolo o un testo](images/b06-lingue-e-temi-in-storybook.svg)
 
@@ -897,10 +897,10 @@ Le librerie di traduzione (il capitolo 10 presenta i18next e FormatJS) sono dipe
 1. **Elenca i ruoli che cambiano**, non i colori. Nel riferimento il tema scuro dichiara dieci ruoli: superfici, testi, bordi e focus. Otto cambiano valore; due bordi restano uguali, ma sono dichiarati perché il loro contrasto sul fondo scuro sia scritto. Le azioni non cambiano.
 2. **Scrivi il tema in `tokens.json`**, nel gruppo `themes`. Ogni voce sostituisce un ruolo che esiste già in `semantic`, con un riferimento a un primitivo: mai un valore fisso, mai un altro ruolo. Il tema dichiara in `$extensions` se è chiaro o scuro. La validazione controlla ognuna di queste cose.
 3. **Rigenera** con `npm run build:tokens`. La build del riferimento scrive già un blocco `[data-theme="dark"]` in `tokens/tokens.css` e in `tokens/theme.css`: non va estesa.
-4. **Controlla il contrasto in ogni tema** con `npm run check:contrast`, lo script del passo 2. Un ruolo che non passa si corregge nel tema, non nel componente. Se nessun primitivo va bene, se ne propone uno nuovo: nel capitolo 11 è la storia di `color.neutral.800`.
+4. **Controlla il contrasto in ogni tema** con `npm run check:contrast`, lo script del passo 2. Un ruolo che non passa si corregge nel tema, non nel componente. Se nessun primitivo va bene, se ne propone uno nuovo: nel capitolo 14 è la storia di `color.neutral.800`.
 5. **Non toccare i componenti.** Se un componente cambia colore solo dopo una modifica al suo CSS, conteneva un valore fisso o un primitivo. Nel codice non ci sono condizioni sul tema, e con Tailwind non si usa la variante `dark:`: `npm run lint:css` la rifiuta.
 6. **Aggiungi una storia scura per componente**, sugli stati più a rischio. Si fissa con `parameters: { tema: 'scuro' }`, come nelle storie del passo 3.
-7. **Attiva il tema nell'applicazione.** Il tema è l'attributo `data-theme="dark"` su `<html>` o su un contenitore. L'attributo cambia le variabili, non dipinge niente: il contenitore deve avere `surface.default` come sfondo e `text.default` come colore del testo. Senza, nel tema scuro la pagina prende lo sfondo scuro predefinito del browser: sembra funzionare, ma le card hanno un colore diverso dalla pagina (capitolo 12). Lo script che ricorda la scelta dell'utente è descritto nel capitolo 11, e non è nel repository.
+7. **Attiva il tema nell'applicazione.** Il tema è l'attributo `data-theme="dark"` su `<html>` o su un contenitore. L'attributo cambia le variabili, non dipinge niente: il contenitore deve avere `surface.default` come sfondo e `text.default` come colore del testo. Senza, nel tema scuro la pagina prende lo sfondo scuro predefinito del browser: sembra funzionare, ma le card hanno un colore diverso dalla pagina (capitolo 15). Lo script che ricorda la scelta dell'utente è descritto nel capitolo 14, e non è nel repository.
 
 ### I marchi
 
@@ -910,13 +910,13 @@ Tre cose da sapere prima di aggiungerne uno:
 
 - **Dagli il nome vero.** `marchio-2` è un nome da esempio.
 - **Se tema e marchio sostituiscono lo stesso ruolo, vince il tema**, anche quando stanno su elementi diversi. Lo garantisce un blocco generato dalla build.
-- **Un marchio ha gli stessi valori in ogni tema.** Se un marchio chiede colori diversi nel tema scuro, questo meccanismo non basta: il capitolo 11 spiega il limite e la strada del Resolver.
+- **Un marchio ha gli stessi valori in ogni tema.** Se un marchio chiede colori diversi nel tema scuro, questo meccanismo non basta: il capitolo 14 spiega il limite e la strada del Resolver.
 
 Con un solo marchio togli `brands` e i primitivi `brand2`: la validazione passa anche senza.
 
 ### La densità
 
-Nel capitolo 11 la densità compatta è una proposta, non codice: servirebbero token nuovi e una validazione estesa. Nella cartella di riferimento non c'è niente da copiare. Se ti serve, la proposta del capitolo è il punto di partenza.
+Nel capitolo 14 la densità compatta è una proposta, non codice: servirebbero token nuovi e una validazione estesa. Nella cartella di riferimento non c'è niente da copiare. Se ti serve, la proposta del capitolo è il punto di partenza.
 
 ### Verifica
 
@@ -925,11 +925,11 @@ Nel capitolo 11 la densità compatta è una proposta, non codice: servirebbero t
 - `npm run check:contrast` non trova coppie sotto la soglia, in nessuna combinazione;
 - nel catalogo i selettori Lingua, Tema e Marchio cambiano le storie senza cambiare i componenti.
 
-Non serve aprire tutte le combinazioni. Il criterio del capitolo 11: si verifica una combinazione quando cambia un ruolo che il componente usa. Per le lingue, guarda le storie `TestoLungo` nella lingua con le parole più lunghe: nel riferimento è il tedesco.
+Non serve aprire tutte le combinazioni. Il criterio del capitolo 14: si verifica una combinazione quando cambia un ruolo che il componente usa. Per le lingue, guarda le storie `TestoLungo` nella lingua con le parole più lunghe: nel riferimento è il tedesco.
 
 Sulla copia di prova: togliendo il tedesco dai tre punti e dal file dei dizionari, `tsc` e `check:i18n` passano con due lingue, schermata compresa; togliendo `brands` e i primitivi `brand2`, oppure anche `themes`, `tokens/validate.mjs` passa.
 
-Riferimenti: [capitolo 10](10-traduzioni.md) per chiavi, plurali, formati, lingue da destra a sinistra, librerie e traduzione con l'AI; [capitolo 11](11-temi-multi-brand.md) per tema scuro, marchi e densità; [capitolo 12](12-schermate-enterprise.md) per testi e temi in una schermata intera.
+Riferimenti: [capitolo 10](10-traduzioni.md) per chiavi, plurali, formati, lingue da destra a sinistra, librerie e traduzione con l'AI; [capitolo 14](14-temi-multi-brand.md) per tema scuro, marchi e densità; [capitolo 15](15-schermate-enterprise.md) per testi e temi in una schermata intera.
 
 ## Passo 5: regole e controlli
 
@@ -951,7 +951,7 @@ Quattro criteri per scriverlo:
 - **I percorsi sono veri.** Se il file dice `src/ui/`, la cartella esiste. Un percorso sbagliato fa perdere fiducia in tutto il resto.
 - **Corto.** Il dettaglio sta in `docs/regole-d-uso.md` e nei README dei componenti; `CLAUDE.md` li indica.
 
-Il metodo completo, con gli esempi di cosa fare e cosa non fare, è il tema del capitolo 13.
+Il metodo completo, con gli esempi di cosa fare e cosa non fare, è il tema del capitolo 16.
 
 ### I controlli
 
@@ -970,7 +970,7 @@ Il metodo completo, con gli esempi di cosa fare e cosa non fare, è il tema del 
 Due cose che `check` non fa:
 
 - **Non esegue le funzioni `play` delle storie.** Girano quando apri la storia nel catalogo. Per eseguirle tutte insieme serve l'addon di Storybook per Vitest, con Vitest e un browser di prova: sono dipendenze nuove, descritte nel capitolo 9.
-- **Non confronta l'aspetto.** Un test visivo salva un'immagine di ogni storia e la confronta con la precedente. È argomento del capitolo 14.
+- **Non confronta l'aspetto.** Un test visivo salva un'immagine di ogni storia e la confronta con la precedente. È argomento del capitolo 17.
 
 ### La pipeline di integrazione continua
 
@@ -997,7 +997,7 @@ jobs:
 
 Con un altro servizio cambia il file, non i comandi: `npm ci` in un ambiente pulito, poi `npm run check`. La regola da impostare nel servizio è una: una modifica non entra nel ramo principale se `check` fallisce.
 
-Riferimenti: [capitolo 6](06-dai-token-al-codice.md) per i controlli sui token; [capitolo 7](07-tailwind-css.md) per `lint:css`; [capitolo 9](09-storybook.md) per i quattro livelli di test; [capitolo 10](10-traduzioni.md) per `check:i18n`; [capitolo 11](11-temi-multi-brand.md) per le regole 13, 14 e 15; [capitolo 12](12-schermate-enterprise.md) per la regola 16; capitolo 13 per le regole; capitolo 14 per test visivi e lista di verifica.
+Riferimenti: [capitolo 6](06-dai-token-al-codice.md) per i controlli sui token; [capitolo 7](07-tailwind-css.md) per `lint:css`; [capitolo 9](09-storybook.md) per i quattro livelli di test; [capitolo 10](10-traduzioni.md) per `check:i18n`; [capitolo 14](14-temi-multi-brand.md) per le regole 13, 14 e 15; [capitolo 15](15-schermate-enterprise.md) per la regola 16; capitolo 16 per le regole; capitolo 17 per test visivi e lista di verifica.
 
 ## Passo 6: pubblicare
 
@@ -1165,7 +1165,7 @@ npm run build:storybook
 
 Il risultato è la cartella `storybook-static/`: un sito statico, da pubblicare su qualunque servizio che ospita file. Pubblicalo a ogni versione, allo stesso indirizzo: è il posto dove designer, sviluppatori e chi fa i test guardano i componenti senza installare nulla. Chi ha l'indirizzo vede il catalogo: se i componenti sono riservati, serve un servizio con accesso controllato.
 
-Riferimenti: [capitolo 9](09-storybook.md) per il catalogo; [capitolo 10](10-traduzioni.md) per il confine tra i testi del design system e quelli dell'applicazione; capitolo 15 per l'evoluzione del sistema.
+Riferimenti: [capitolo 9](09-storybook.md) per il catalogo; [capitolo 10](10-traduzioni.md) per il confine tra i testi del design system e quelli dell'applicazione; capitolo 18 per l'evoluzione del sistema.
 
 ## Passo 7: usarlo in una nuova applicazione
 
@@ -1201,7 +1201,7 @@ I tre file fanno cose diverse: `theme.css` dà a Tailwind i nomi delle utility (
 
 ### Usa i componenti
 
-Il resto di `src/main.tsx`, sotto gli import degli stili. È la conferma del capitolo 12 ridotta all'osso: un pulsante, la finestra, l'esito.
+Il resto di `src/main.tsx`, sotto gli import degli stili. È la conferma del capitolo 15 ridotta all'osso: un pulsante, la finestra, l'esito.
 
 ```tsx
 import { StrictMode, useEffect, useRef, useState } from 'react';
@@ -1271,11 +1271,11 @@ createRoot(document.getElementById('root')!).render(
 
 La pagina non contiene colori, misure, font né frasi: le classi di layout vengono dal tema, i testi dal dizionario, tutto il resto dai componenti. La regione `Notice` esiste dall'inizio, vuota, e riceve il testo dopo l'eliminazione.
 
-Quattro cose legano la pagina ai capitoli 10, 11 e 12:
+Quattro cose legano la pagina ai capitoli 10, 14 e 15:
 
 - **La lingua** arriva da `LinguaProvider`. L'attributo `lang` va sull'elemento `<html>`, e cambia insieme alla lingua.
 - **Il tema** è un attributo: `<html data-theme="dark">`. Perché si veda, il `<body>` ha `class="bg-surface-default text-text-default"`.
-- **I testi** sono le chiavi `elenco.*` della schermata del capitolo 12, già nel dizionario del design system, con `plurale()` per i conteggi. In un prodotto vero i testi di prodotto stanno nel dizionario dell'applicazione, con il suo traduttore: è il limite detto nel passo 6.
+- **I testi** sono le chiavi `elenco.*` della schermata del capitolo 15, già nel dizionario del design system, con `plurale()` per i conteggi. In un prodotto vero i testi di prodotto stanno nel dizionario dell'applicazione, con il suo traduttore: è il limite detto nel passo 6.
 - **Il focus** non si perde. Dopo l'eliminazione il pulsante che ha aperto la finestra si disabilita, e la pagina porta il focus sul titolo.
 
 ### Porta le istruzioni per l'AI
@@ -1324,7 +1324,7 @@ Quando la prima applicazione funziona, tienine una copia ridotta all'essenziale:
 
 ### La prima schermata generata dall'AI
 
-Una richiesta completa dice quattro cose: i dati, le azioni, gli stati, i permessi. E chiude con la frase che evita le invenzioni. È il prompt del capitolo 12, con il dialogo e la notifica al posto della card e della regione di stato:
+Una richiesta completa dice quattro cose: i dati, le azioni, gli stati, i permessi. E chiude con la frase che evita le invenzioni. È il prompt del capitolo 15, con il dialogo e la notifica al posto della card e della regione di stato:
 
 > Crea la schermata di elenco degli ordini, seguendo il modello di `docs/schermate-enterprise.md`. Dati: numero, cliente, stato, data, totale. Filtri: ricerca per cliente e stato a scelta multipla. Ordinamento sulle colonne dei dati. Selezione: una casella per riga e "Seleziona tutti" nell'intestazione. Azione principale: "Segna come spediti" sulle righe selezionate. Azione distruttiva: "Elimina i selezionati", con conferma in un `Dialog` e l'esito in un `Notice`. Stati: pieno, nessun risultato; caricamento ed errore non hanno un componente, dichiaralo. Ogni testo è una chiave, in tutte le lingue, con i plurali per i conteggi. Usa solo i componenti di `@mia-azienda/design-system` e le utility del tema. Se manca un componente, dimmelo e non crearlo.
 
@@ -1343,7 +1343,7 @@ Poi rileggi il risultato con la lista di controllo:
 
 Altri prompt di esempio sono nel file `ai/prompt-di-esempio.md` del repository del libro.
 
-Riferimenti: [capitolo 7](07-tailwind-css.md) per il tema e le utility; [capitolo 8](08-componenti-react.md) per l'applicazione di esempio; [capitolo 10](10-traduzioni.md) per `LinguaProvider` e `lang`; [capitolo 11](11-temi-multi-brand.md) per `data-theme` e la scelta dell'utente; [capitolo 12](12-schermate-enterprise.md) per le schermate con filtri, tabelle e azioni di gruppo.
+Riferimenti: [capitolo 7](07-tailwind-css.md) per il tema e le utility; [capitolo 8](08-componenti-react.md) per l'applicazione di esempio; [capitolo 10](10-traduzioni.md) per `LinguaProvider` e `lang`; [capitolo 14](14-temi-multi-brand.md) per `data-theme` e la scelta dell'utente; [capitolo 15](15-schermate-enterprise.md) per le schermate con filtri, tabelle e azioni di gruppo.
 
 ## Mantenerlo nel tempo
 
@@ -1384,7 +1384,7 @@ Un'eccezione, cioè una schermata che per una buona ragione non segue il sistema
 
 L'ultimo è il più serio, ed è l'unico che nessuno script trova.
 
-Riferimenti: capitolo 15 per l'evoluzione del sistema senza rompere ciò che esiste.
+Riferimenti: capitolo 18 per l'evoluzione del sistema senza rompere ciò che esiste.
 
 ## Lista di controllo finale
 

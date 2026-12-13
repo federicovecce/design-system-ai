@@ -17,7 +17,7 @@ import {
   type ComboOption,
 } from '../src';
 
-// Schermata enterprise di esempio (capitolo 12): elenco ordini con filtri, ordinamento,
+// Schermata enterprise di esempio (capitolo 15): elenco ordini con filtri, ordinamento,
 // selezione di righe, pannello di dettaglio e azioni di gruppo.
 // Usa solo i componenti di src/ e classi di layout del tema. Ogni testo dell'interfaccia è una chiave
 // di src/i18n/messaggi.ts; i nomi dei clienti e i numeri d'ordine sono dati.
@@ -345,7 +345,7 @@ function SchermataOrdini() {
 }
 
 // Lingua e tema si provano dall'indirizzo: enterprise.html?lingua=de&tema=scuro.
-// Un'applicazione vera li prende dalle preferenze dell'utente (capitoli 10 e 11).
+// Un'applicazione vera li prende dalle preferenze dell'utente (capitoli 10 e 14).
 const parametri = new URLSearchParams(location.search);
 const lingua = lingue.find((l) => l.codice === parametri.get('lingua'))?.codice ?? 'it';
 document.documentElement.lang = lingua;

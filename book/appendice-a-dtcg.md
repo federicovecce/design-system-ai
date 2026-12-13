@@ -74,7 +74,7 @@ Un gruppo può anche ereditare i token di un altro gruppo con `$extends`, e poi 
 | `$extends` | gruppo | Eredita i token da un altro gruppo. |
 | `$ref` | al posto di un valore | Riferimento in formato JSON Pointer (vedi "I riferimenti"). |
 
-Nel repository usiamo `$value`, `$type` e `$description`. `$deprecated` servirà quando rinomineremo un token, come descritto nel capitolo 13.
+Nel repository usiamo `$value`, `$type` e `$description`, e dal capitolo 14 `$extensions` per dichiarare se un tema è chiaro o scuro. `$deprecated` servirà quando rinomineremo un token, come descritto nel capitolo 18.
 
 ### Come si stabilisce il tipo
 
@@ -157,7 +157,7 @@ Una dimensione è un numero con un'unità, che è sempre obbligatoria, anche qua
 "$value": { "value": 16, "unit": "px" }
 ```
 
-Le unità ammesse sono solo `px` e `rem`. Il nostro repository usa `px` per spaziature, raggi e font: è una scelta di semplicità, con un costo, perché un utente che nel browser aumenta la dimensione predefinita del carattere non vede crescere i testi fissati in `px`. Convertire le dimensioni dei font in `rem` (16 px = 1 rem) è una buona modifica quando il sistema cresce.
+Le unità ammesse sono solo `px` e `rem`. Il nostro repository usa `px` per spaziature e raggi. Fino al capitolo 4 li usa anche per i font, con un costo: un utente che nel browser aumenta la dimensione predefinita del carattere non vede crescere i testi fissati in `px`. Per questo il capitolo 5 converte le dimensioni dei font in `rem` (16 px = 1 rem).
 
 Dal capitolo 4 i token di layout (`layout.column.min`, `layout.list.max`) sono invece in `rem`. Lì il motivo è proprio quello appena detto: se l'utente ingrandisce il testo, anche le colonne e l'elenco devono allargarsi, altrimenti il testo più grande non ci sta.
 
@@ -254,7 +254,7 @@ Il capitolo 2 spiega che un tema scuro si ottiene cambiando la mappa tra semanti
 
 Un file resolver, con estensione `.resolver.json`, non è un file di token. Dice quali insiemi di token combinare e in che ordine, in base a uno o più *modificatori*, come un tema chiaro o scuro, o una densità normale o compatta. Uno strumento legge il resolver, sceglie gli insiemi giusti per la combinazione richiesta e produce i token completi per quel contesto.
 
-Nel repository non lo usiamo, perché non abbiamo temi. Se un giorno ne servirà uno, è il formato da usare invece di inventarne uno.
+Nel repository non lo usiamo. Il capitolo 14 aggiunge un tema scuro e un secondo marchio con una convenzione più semplice, dentro lo stesso `tokens.json`: i gruppi `themes` e `brands`. Quando temi e marchi diventano molti, il Resolver è il formato da usare invece di inventarne uno.
 
 ## Nomi e tipi di file
 
@@ -265,14 +265,14 @@ La specifica consiglia l'estensione `.tokens.json` (o `.tokens`) e il tipo `appl
 Dalla versione `capitolo-02/` in poi, il file `tokens/tokens.json` segue queste regole:
 
 - i colori primitivi sono oggetti con `colorSpace`, `components` e `hex`;
-- le dimensioni sono oggetti con `value` e `unit`: in `px` spaziature, raggi e font, in `rem` i token di layout (dal capitolo 4);
+- le dimensioni sono oggetti con `value` e `unit`: in `px` spaziature e raggi, in `rem` i token di layout (dal capitolo 4) e le dimensioni dei font (dal capitolo 5);
 - i pesi dei font sono numeri;
 - i ruoli semantici sono riferimenti con le graffe, del tipo `"{color.neutral.500}"`;
 - ogni ruolo ha una `$description` che dice dove si usa.
 
 La versione da usare per il lavoro nuovo è quella indicata in `CLAUDE.md`.
 
-Il file `tokens.css` è una copia scritta a mano. Non è generata dal JSON, e per questo va tenuta allineata: se aggiungi un token al JSON, aggiungilo anche al CSS.
+Fino al capitolo 5 il file `tokens.css` è una copia scritta a mano, da tenere allineata: se aggiungi un token al JSON, lo aggiungi anche al CSS. Dal capitolo 6 è generato dal JSON e non si modifica più a mano.
 
 ## Come verificare un file
 
@@ -288,7 +288,7 @@ Un controllo minimo, fatto con uno script, cerca queste cose:
 
 ![I sette controlli su un file di token, ognuno con un riquadro da spuntare: JSON valido, nomi, struttura a token e gruppi, tipi, forma dei valori, riferimenti e hex](images/36-sette-controlli-token.svg)
 
-Non serve uno strumento complesso: è uno script breve, che il capitolo 14 mostra per intero.
+Non serve uno strumento complesso: è uno script breve, `tokens/validate.mjs`, introdotto nel capitolo 6.
 
 ## Errori tipici
 

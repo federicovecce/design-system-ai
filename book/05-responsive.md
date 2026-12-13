@@ -2,7 +2,7 @@
 
 Nel capitolo 4 la griglia si è adattata da sola: le colonne hanno una larghezza minima, e quando lo spazio non basta passano a una colonna. Senza un solo breakpoint scritto a mano. È un buon inizio, ma non copre tutto. Uno schermo non è mai un solo tipo di schermo: un telefono in verticale, un tablet, un portatile con la finestra mezza aperta, un monitor con il testo ingrandito al 200%. E non tutto quello che cambia con la larghezza si risolve con una griglia.
 
-Questo capitolo aggiunge il responsive al sistema. Non come una lista di media query, ma come un insieme di decisioni: dove vive la soglia, quali token cambiano, quando serve cambiare la struttura, e come verificare il risultato. Le regole che ne derivano entrano nel capitolo 13, insieme a quelle per l'AI.
+Questo capitolo aggiunge il responsive al sistema. Non come una lista di media query, ma come un insieme di decisioni: dove vive la soglia, quali token cambiano, quando serve cambiare la struttura, e come verificare il risultato. Le regole che ne derivano sono in fondo al capitolo; il capitolo 16 le riprende insieme alle altre regole per l'AI.
 
 Il codice è in `design-system/capitolo-05/`. Rispetto al capitolo 4, cambiano i token di tipografia (da `px` a `rem`), si aggiungono il token `target.min` e il file `docs/breakpoint.md`. I componenti restano quelli del capitolo 4, con una sola modifica: il pulsante ha un'altezza minima di 44 px invece di un'altezza che dipende solo dal testo.
 
@@ -75,7 +75,7 @@ Il file `docs/breakpoint.md` ha una tabella con le soglie del sistema. Così chi
 | `layout.breakpoint.md` | 48rem (768 px) | Navigazione, colonne laterali |
 | `layout.breakpoint.lg` | 64rem (1024 px) | Layout a più colonne della pagina |
 
-Il valore è copiato a mano nel CSS, come i colori in `tokens.css`. Il capitolo 14 mostrerà il controllo che segnala le differenze. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
+Il valore è copiato a mano nel CSS, come i colori in `tokens.css`. Dal capitolo 7 le pagine scritte con Tailwind prendono le soglie dai token; per le media query scritte a mano il controllo arriva nel capitolo 17. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
 
 ## Il limite dello standard: niente valori fluidi
 
@@ -148,7 +148,7 @@ Qui la griglia non basta, e serve una media query, con la soglia del sistema:
 </header>
 ```
 
-Il pulsante `Menu` è visibile solo sotto la soglia `layout.breakpoint.md`. Sopra, la navigazione è sempre visibile e il pulsante è nascosto. Il pulsante usa `aria-expanded` e `aria-controls`, come il pulsante del capitolo 3: lo screen reader sa se il menu è aperto. Il comportamento di apertura è codice della pagina, non del componente `button`.
+Il pulsante `Menu` è visibile solo sotto la soglia `layout.breakpoint.md`. Sopra, la navigazione è sempre visibile e il pulsante è nascosto. Il pulsante usa `aria-expanded` e `aria-controls`: lo screen reader sa se il menu è aperto. Il comportamento di apertura è codice della pagina, non del componente `button`.
 
 Lo stesso ragionamento vale per una tabella di dati che, su un telefono, diventa un elenco di schede. Il capitolo 4 ha scelto lo scorrimento in `.table-wrap`. È la soluzione più semplice e quella da preferire, perché la tabella resta una tabella per lo screen reader. La trasformazione in schede è possibile, ma diventa un componente nuovo, e va proposta con la forma vista nel capitolo 3.
 
@@ -180,7 +180,7 @@ Il pulsante prende `min-height: var(--target-min)`. Il valore diventa 44 px, il 
 
 ## Le regole che ne derivano
 
-Queste regole entrano in `CLAUDE.md` nel capitolo 13. Le anticipiamo qui perché spiegano le scelte del capitolo:
+Queste regole entrano in `CLAUDE.md` nel capitolo 16. Le anticipiamo qui perché spiegano le scelte del capitolo:
 
 - Un componente non scrive soglie di schermo. Se ha bisogno di cambiare, usa una container query, con la soglia nel suo CSS.
 - Una pagina usa le soglie di `docs/breakpoint.md`, mai numeri scritti a caso.
@@ -217,4 +217,4 @@ Poi controlla con lo zoom al 200% la pagina dell'ordine del capitolo 3. Annota o
 - Quando cambia la struttura (menu, colonna laterale) serve una soglia. Quando cambia solo il numero di elementi, basta la griglia.
 - I controlli toccabili hanno una dimensione minima dichiarata come token.
 
-Nel prossimo capitolo scriveremo le regole per l'AI, con queste decisioni già prese: l'assistente sa quando usare una container query, quando una soglia di pagina e quando non serve nessuna delle due.
+Nel prossimo capitolo inizia la seconda parte del libro: il design system diventa codice, e `tokens.css` smette di essere una copia fatta a mano. Le regole per l'AI le riprenderemo nel capitolo 16, con queste decisioni già prese: l'assistente sa quando usare una container query, quando una soglia di pagina e quando non serve nessuna delle due.

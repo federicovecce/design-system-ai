@@ -31,5 +31,5 @@
   <text x="56" y="357" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">7</text>
   <rect x="84" y="344" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
   <text x="116" y="357" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Dove c'è hex, corrisponde ai components.</text>
-  <text x="40" y="398" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Il capitolo 14 mostra uno script che esegue questi controlli in ordine.</text>
+  <text x="40" y="398" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Il capitolo 6 introduce uno script che esegue questi controlli in ordine.</text>
 </svg>
