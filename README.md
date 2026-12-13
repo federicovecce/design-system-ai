@@ -31,7 +31,8 @@ design-system-ai/
 │   ├── capitolo-02/ # Versione completa alla fine del capitolo 2
 │   ├── capitolo-03/ # Versione completa alla fine del capitolo 3
 │   ├── capitolo-04/ # Versione completa alla fine del capitolo 4
-│   └── capitolo-05/ # Versione completa alla fine del capitolo 5 (attiva)
+│   ├── capitolo-05/ # Versione completa alla fine del capitolo 5
+│   └── capitolo-06/ # Versione completa alla fine del capitolo 6 (attiva)
 └── ai/              # Prompt di esempio per l'assistente AI
 ```
 

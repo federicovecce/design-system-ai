@@ -1,0 +1,15 @@
+{
+  "name": "design-system-capitolo-06",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Design system del capitolo 6: token generati da tokens.json",
+  "scripts": {
+    "validate:tokens": "node tokens/validate.mjs",
+    "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
+    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check"
+  },
+  "engines": {
+    "node": ">=23.6"
+  }
+}
