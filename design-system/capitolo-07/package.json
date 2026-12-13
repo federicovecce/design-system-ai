@@ -9,7 +9,7 @@
     "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
     "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check && node tokens/usage.mjs",
     "build:css": "tailwindcss -i styles/app.css -o dist/app.css",
-    "lint:css": "node styles/lint.mjs",
+    "lint:css": "npm run build:css && node styles/lint.mjs",
     "typecheck": "tsc",
     "check": "npm run check:tokens && npm run lint:css && npm run typecheck"
   },

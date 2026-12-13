@@ -6,18 +6,33 @@
   <title>Pulsante con Tailwind</title>
   <link rel="stylesheet" href="../dist/app.css">
 </head>
-<body class="bg-surface-default p-lg font-sans text-text-default">
-  <!-- Stesso aspetto del componente button, scritto con le utility del tema. -->
-  <button type="button"
-    class="inline-flex min-h-target-min items-center justify-center gap-sm rounded-md border border-transparent bg-action-primary px-md py-sm text-md font-medium text-text-on-action hover:bg-action-primary-hover focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-50">
-    Salva
-  </button>
+<body class="flex flex-col items-start gap-lg bg-surface-default p-lg font-sans text-text-default">
+  <!-- Stesso aspetto del componente button, scritto con le utility del tema:
+       venticinque classi, contro le due del componente (button button--primary).
+       Il pulsante disabilitato mostra perché servono anche le varianti disabled:. -->
+  <div class="flex gap-sm">
+    <button type="button"
+      class="inline-flex min-h-target-min items-center justify-center gap-sm rounded-md border border-transparent bg-action-primary px-md py-sm font-sans text-md leading-body font-medium text-text-on-action cursor-pointer hover:bg-action-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:border-border-default disabled:bg-surface-subtle disabled:text-text-muted">
+      Salva
+    </button>
+    <button type="button" disabled
+      class="inline-flex min-h-target-min items-center justify-center gap-sm rounded-md border border-transparent bg-action-primary px-md py-sm font-sans text-md leading-body font-medium text-text-on-action cursor-pointer hover:bg-action-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:border-border-default disabled:bg-surface-subtle disabled:text-text-muted">
+      Salva
+    </button>
+  </div>
 
   <!-- Contenitore: la classe cambia in base alla larghezza del contenitore, non della finestra. -->
-  <div class="@container rounded-md border border-border-default p-md">
+  <div class="@container w-full rounded-md border border-border-default p-md">
     <p class="text-sm text-text-secondary @md:text-md">Testo che cambia con la larghezza del contenitore.</p>
   </div>
 
-  <input class="rounded-sm border border-border-input p-sm aria-invalid:border-border-danger" aria-invalid="true" type="text">
+  <!-- Variante aria-invalid: il bordo cambia con l'attributo, come nel componente input.
+       Anche scritto con le utility, il campo ha un'etichetta e un messaggio collegato. -->
+  <div class="flex flex-col gap-xs">
+    <label class="text-sm font-medium" for="codice">Codice sconto</label>
+    <input class="rounded-sm border border-border-input p-sm text-md aria-invalid:border-border-danger"
+      id="codice" type="text" aria-invalid="true" aria-describedby="codice-errore">
+    <p class="text-sm text-text-danger" id="codice-errore">Il codice non è valido.</p>
+  </div>
 </body>
 </html>

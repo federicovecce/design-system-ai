@@ -19,7 +19,8 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 5. **Accessibilità.** Usa elementi semantici (`button`, `a`, `label`, `input`). Non rimuovere mai il focus visibile. Ogni pulsante con sola icona ha `aria-label`.
 6. **Testi chiari.** I pulsanti descrivono l'azione ("Salva", "Elimina"), non "OK" o "Clicca qui".
 7. **Niente dipendenze nuove** per stili o componenti senza confermarlo con l'utente.
-8. **Con Tailwind usa solo le utility del tema**: `bg-action-primary`, `text-text-danger`, `p-md`, `text-md`. Non scrivere valori arbitrari (`bg-[#1f6f78]`, `p-[13px]`) né spaziature numeriche (`p-4`, `gap-2`). Il controllo è `npm run lint:css`; dopo una modifica al CSS esegui `npm run build:css`.
+8. **Con Tailwind usa solo le utility del tema**: `bg-action-primary`, `text-text-danger`, `p-md`, `text-md`. Non scrivere valori arbitrari (`bg-[#1f6f78]`, `p-[13px]`), spaziature numeriche (`p-4`, `gap-2`) o classi della palette predefinita (`bg-blue-500`, `shadow-sm`, `font-bold`): non esistono nel tema. Le utility servono al layout; pulsanti e campi restano componenti. `sm:`, `md:`, `lg:` e `@sm:`, `@md:`, `@lg:` usano le soglie del sistema (30, 48 e 64 rem), non i valori predefiniti di Tailwind. Non scrivere `max-w-md`, `w-sm` e simili: con il nostro tema prendono la spaziatura (`max-w-md` vale 16px). Per una larghezza di contenitore scrivi `max-w-(--container-md)`. Il controllo è `npm run lint:css`, che compila il CSS e verifica che ogni classe esista.
+9. **Due nomi per lo stesso token.** Nel CSS dei componenti usa le variabili di `tokens.css` (`--space-md`, `--font-size-md`, `--line-height-body`). Le variabili del tema di Tailwind (`--spacing-md`, `--text-md`, `--leading-body`) esistono solo dove è caricato Tailwind: non usarle nei componenti.
 
 ## Come lavorare
 

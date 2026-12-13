@@ -3,15 +3,7 @@
  * Tailwind legge questo blocco con @import in styles/app.css.
  */
 @theme {
-  --color-*: initial;
-  --spacing-*: initial;
-  --radius-*: initial;
-  --text-*: initial;
-  --font-*: initial;
-  --leading-*: initial;
-  --breakpoint-*: initial;
-  --container-*: initial;
-  --shadow-*: initial;
+  --*: initial;
 
   /* space */
   --spacing-xs: 4px;
@@ -54,7 +46,6 @@
 
   /* layout */
   --container-column-min: 16rem;
-  --container-list-max: 16rem;
   --breakpoint-sm: 30rem;
   --container-sm: 30rem;
   --breakpoint-md: 48rem;

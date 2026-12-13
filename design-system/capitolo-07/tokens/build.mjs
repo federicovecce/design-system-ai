@@ -102,7 +102,8 @@ export function buildTs() {
 
 // Nome del token nel tema di Tailwind 4: il prefisso decide quali utility lo usano.
 // I primitivi (color.brand, color.neutral...) non entrano: nelle utility vanno solo i semantici.
-// Restano fuori anche i token che non sono utility: layout.column, layout.list, target.min.
+// Resta fuori anche layout.list.max: è un'altezza (l'elenco della combo box), e nel namespace
+// --container-* diventerebbe una larghezza (max-w-list-max).
 const THEME_RULES = [
   [/^semantic\.color\./, (p) => cssName(p)],
   [/^space\./, (p) => `--spacing-${p.split('.').slice(1).join('-')}`],
@@ -114,8 +115,8 @@ const THEME_RULES = [
   [/^layout\.breakpoint\./, (p) => `--breakpoint-${p.split('.').slice(2).join('-')}`],
   // Altezza minima dei controlli: min-h-target-min.
   [/^target\./, (p) => `--spacing-target-${p.split('.').slice(1).join('-')}`],
-  // Larghezze massime (max-w-*): colonna e lista del capitolo 4.
-  [/^layout\.(column|list)\./, (p) => `--container-${p.split('.').slice(1).join('-')}`],
+  // Larghezza della colonna della griglia: min-w-column-min.
+  [/^layout\.column\./, (p) => `--container-${p.split('.').slice(1).join('-')}`],
 ];
 
 // Le soglie di layout servono anche ai contenitori (@md:, @lg:): stesso valore, altro namespace.
@@ -129,12 +130,10 @@ function themeNames(path) {
   return [];
 }
 
-// Gli spazi dei namespace si svuotano, così il tema contiene solo i token del sistema:
-// Tailwind non porta con sé la palette, i raggi, le soglie o i font predefiniti.
-const THEME_NAMESPACES = [
-  '--color-*', '--spacing-*', '--radius-*', '--text-*', '--font-*', '--leading-*', '--breakpoint-*',
-  '--container-*', '--shadow-*',
-];
+// Il tema predefinito si svuota per intero, così contiene solo i token del sistema.
+// Svuotare un namespace alla volta non basta: --font-*: initial, per esempio, lascia
+// --font-weight-bold, e restano ombre, sfocature, animazioni, spaziatura delle lettere.
+const THEME_NAMESPACES = ['--*'];
 
 export function buildTheme() {
   const lines = [
@@ -154,7 +153,8 @@ export function buildTheme() {
       lines.push('', `  /* ${group} */`);
       current = group;
     }
-    // Il tema contiene valori finali, non riferimenti: Tailwind li copia nelle sue utility.
+    // Il tema contiene valori finali. Un riferimento come var(--color-brand-600) funzionerebbe
+    // solo se la pagina carica anche tokens.css: i primitivi nel tema non ci sono.
     const value = formatValue(token.type, resolveValue(byPath, token.path));
     for (const name of names) lines.push(`  ${name}: ${value};`);
   }
