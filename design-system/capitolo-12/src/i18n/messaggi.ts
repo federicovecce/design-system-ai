@@ -55,7 +55,7 @@ export const it = {
   'elenco.sezione': 'Elenco',
   // Campo di ricerca sopra la tabella: etichetta e suggerimento sotto il campo.
   'elenco.cerca': "Cerca per cliente o numero d'ordine",
-  'elenco.cercaAiuto': 'Scrivi il nome del cliente o le prime cifre del numero.',
+  'elenco.cercaAiuto': 'Scrivi il nome del cliente o una parte del numero.',
   // Filtro a scelta multipla sullo stato: etichetta, suggerimento, elenco senza risultati.
   // "Stato" è anche l'intestazione della colonna.
   'elenco.stato': 'Stato',
@@ -82,6 +82,9 @@ export const it = {
   'elenco.spediti.other': '{n} ordini segnati come spediti.',
   'elenco.eliminati.one': '{n} ordine eliminato.',
   'elenco.eliminati.other': '{n} ordini eliminati.',
+  // Esito di un filtro, letto dallo screen reader nella regione di stato: quanti ordini restano.
+  'elenco.risultati.one': '{n} ordine trovato.',
+  'elenco.risultati.other': '{n} ordini trovati.',
   // Stato vuoto: i filtri non trovano ordini. Titolo della card, spiegazione, pulsante per uscirne.
   'elenco.vuotoTitolo': 'Nessun ordine corrisponde ai filtri',
   'elenco.vuotoTesto': 'Cambia la ricerca o rimuovi gli stati scelti.',
@@ -137,7 +140,7 @@ export const en: Dizionario = {
   'elenco.filtri': 'Filters',
   'elenco.sezione': 'List',
   'elenco.cerca': 'Search by customer or order number',
-  'elenco.cercaAiuto': 'Type the customer name or the first digits of the number.',
+  'elenco.cercaAiuto': 'Type the customer name or part of the number.',
   'elenco.stato': 'Status',
   'elenco.statoAiuto': 'No selection: shows all statuses.',
   'elenco.statoVuoto': 'No status found.',
@@ -156,6 +159,8 @@ export const en: Dizionario = {
   'elenco.spediti.other': '{n} orders marked as shipped.',
   'elenco.eliminati.one': '{n} order deleted.',
   'elenco.eliminati.other': '{n} orders deleted.',
+  'elenco.risultati.one': '{n} order found.',
+  'elenco.risultati.other': '{n} orders found.',
   'elenco.vuotoTitolo': 'No orders match the filters',
   'elenco.vuotoTesto': 'Change the search or remove the selected statuses.',
   'elenco.rimuoviFiltri': 'Remove filters',
@@ -198,7 +203,7 @@ export const de: Dizionario = {
   'elenco.filtri': 'Filter',
   'elenco.sezione': 'Liste',
   'elenco.cerca': 'Nach Kunde oder Bestellnummer suchen',
-  'elenco.cercaAiuto': 'Geben Sie den Kundennamen oder die ersten Ziffern der Nummer ein.',
+  'elenco.cercaAiuto': 'Geben Sie den Kundennamen oder einen Teil der Nummer ein.',
   'elenco.stato': 'Status',
   'elenco.statoAiuto': 'Keine Auswahl: zeigt alle Status.',
   'elenco.statoVuoto': 'Kein Status gefunden.',
@@ -217,6 +222,8 @@ export const de: Dizionario = {
   'elenco.spediti.other': '{n} Bestellungen als versandt markiert.',
   'elenco.eliminati.one': '{n} Bestellung gelöscht.',
   'elenco.eliminati.other': '{n} Bestellungen gelöscht.',
+  'elenco.risultati.one': '{n} Bestellung gefunden.',
+  'elenco.risultati.other': '{n} Bestellungen gefunden.',
   'elenco.vuotoTitolo': 'Keine Bestellung entspricht den Filtern',
   'elenco.vuotoTesto': 'Ändern Sie die Suche oder entfernen Sie die gewählten Status.',
   'elenco.rimuoviFiltri': 'Filter entfernen',

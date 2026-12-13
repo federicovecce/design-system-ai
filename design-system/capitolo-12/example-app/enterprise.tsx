@@ -10,6 +10,7 @@ import {
   Input,
   LinguaProvider,
   Table,
+  lingue,
   useTraduttore,
   type Chiave,
   type Column,
@@ -37,6 +38,17 @@ const ordiniIniziali: Ordine[] = [
 ];
 
 const stati: Stato[] = ['daConfermare', 'inPreparazione', 'spedito'];
+
+// Il filtro è una funzione a sé: la usa l'elenco, e la usa l'annuncio dei risultati.
+// Con statiScelti vuoto non si filtra per stato.
+function filtra(ordini: Ordine[], cerca: string, statiScelti: string[]): Ordine[] {
+  const q = cerca.trim().toLowerCase();
+  return ordini.filter(
+    (o) =>
+      (statiScelti.length === 0 || statiScelti.includes(o.stato)) &&
+      (q === '' || o.cliente.toLowerCase().includes(q) || o.id.includes(q)),
+  );
+}
 const chiaveStato = (stato: Stato): Chiave => `stato.${stato}`;
 
 function SchermataOrdini() {
@@ -51,6 +63,9 @@ function SchermataOrdini() {
   const confermaRef = useRef<HTMLButtonElement>(null);
   const eliminaRef = useRef<HTMLButtonElement>(null);
   const elencoRef = useRef<HTMLHeadingElement>(null);
+  const dettaglioRef = useRef<HTMLElement>(null);
+  // Il pulsante che ha aperto il dettaglio: alla chiusura il focus torna lì
+  const apriRef = useRef<HTMLButtonElement | null>(null);
 
   // Importi e date nel formato della lingua: Intl li scrive, non il codice a mano.
   const euro = new Intl.NumberFormat(lingua, { style: 'currency', currency: 'EUR' });
@@ -64,15 +79,24 @@ function SchermataOrdini() {
   const opzioniStato: ComboOption[] = stati.map((s) => ({ value: s, label: t(chiaveStato(s)) }));
 
   // Il filtro vive nella pagina: la tabella riceve solo le righe che passano.
-  // Con statiScelti vuoto non si filtra per stato.
-  const filtrati = useMemo(() => {
-    const q = cerca.trim().toLowerCase();
-    return ordini.filter(
-      (o) =>
-        (statiScelti.length === 0 || statiScelti.includes(o.stato)) &&
-        (q === '' || o.cliente.toLowerCase().includes(q) || o.id.includes(q)),
-    );
-  }, [ordini, cerca, statiScelti]);
+  const filtrati = useMemo(() => filtra(ordini, cerca, statiScelti), [ordini, cerca, statiScelti]);
+
+  // Chi non vede l'elenco deve sapere che cosa ha fatto il filtro: la regione di stato dice
+  // quanti ordini restano, o che non ne resta nessuno.
+  function annunciaFiltro(testo: string, scelte: string[]) {
+    const n = filtra(ordini, testo, scelte).length;
+    setMessaggio(n === 0 ? t('elenco.vuotoTitolo') : plurale('elenco.risultati', n));
+  }
+
+  function cambiaCerca(testo: string) {
+    setCerca(testo);
+    annunciaFiltro(testo, statiScelti);
+  }
+
+  function cambiaStati(scelte: string[]) {
+    setStatiScelti(scelte);
+    annunciaFiltro(cerca, scelte);
+  }
 
   // La selezione vale solo per le righe visibili: cambiando filtro, le righe nascoste si deselezionano
   useEffect(() => {
@@ -91,6 +115,12 @@ function SchermataOrdini() {
   const scelti = filtrati.filter((o) => selezionati.includes(o.id));
   const daSpedire = scelti.filter((o) => o.stato !== 'spedito');
 
+  // La card di conferma non blocca il resto della pagina: se intanto la selezione si svuota,
+  // non resta niente da confermare e la card si chiude.
+  useEffect(() => {
+    if (scelti.length === 0) setConfermaAperta(false);
+  }, [scelti.length]);
+
   const tutti = filtrati.length > 0 && scelti.length === filtrati.length;
   const alcuni = scelti.length > 0 && !tutti;
 
@@ -98,6 +128,8 @@ function SchermataOrdini() {
     const ids = new Set(daSpedire.map((o) => o.id));
     setOrdini((prev) => prev.map((o) => (ids.has(o.id) ? { ...o, stato: 'spedito' } : o)));
     setMessaggio(plurale('elenco.spediti', ids.size));
+    // Il pulsante si disabilita, e un pulsante disabilitato perde il focus: va al titolo dell'elenco
+    elencoRef.current?.focus();
   }
 
   function eliminaScelti() {
@@ -118,6 +150,25 @@ function SchermataOrdini() {
   function rimuoviFiltri() {
     setCerca('');
     setStatiScelti([]);
+    annunciaFiltro('', []);
+    // Il pulsante sparisce con la card dello stato vuoto: il focus va al titolo dell'elenco
+    elencoRef.current?.focus();
+  }
+
+  function apriDettaglio(id: string, pulsante: HTMLButtonElement) {
+    apriRef.current = pulsante;
+    setDettaglioId(id);
+    // Il focus va al pannello: lo screen reader ne legge il nome, e su uno schermo stretto,
+    // dove il pannello sta sotto l'elenco, il browser lo porta in vista.
+    dettaglioRef.current?.focus();
+  }
+
+  function chiudiDettaglio() {
+    setDettaglioId(null);
+    // Il pulsante "Chiudi dettaglio" sparisce: il focus torna al cliente da cui si era partiti,
+    // se la sua riga c'è ancora, altrimenti al titolo dell'elenco.
+    if (apriRef.current?.isConnected) apriRef.current.focus();
+    else elencoRef.current?.focus();
   }
 
   function selezionaTutti(scelta: boolean) {
@@ -161,7 +212,7 @@ function SchermataOrdini() {
         <Button
           variant="secondary"
           aria-label={t('elenco.apriDettaglio', { cliente: o.cliente, id: o.id })}
-          onClick={() => setDettaglioId(o.id)}
+          onClick={(e) => apriDettaglio(o.id, e.currentTarget)}
         >
           {o.cliente}
         </Button>
@@ -174,7 +225,7 @@ function SchermataOrdini() {
   ];
 
   return (
-    <main className="mx-auto flex max-w-(--container-md) flex-col gap-lg p-lg">
+    <main className="mx-auto flex max-w-(--container-lg) flex-col gap-lg p-lg">
       <h1 className="text-xl font-semibold">{t('elenco.titolo')}</h1>
 
       <section aria-labelledby="filtri-titolo" className="flex flex-col gap-md">
@@ -188,7 +239,7 @@ function SchermataOrdini() {
               name="cerca"
               type="search"
               value={cerca}
-              onChange={(e) => setCerca(e.target.value)}
+              onChange={(e) => cambiaCerca(e.target.value)}
               hint={t('elenco.cercaAiuto')}
             />
           </div>
@@ -199,7 +250,7 @@ function SchermataOrdini() {
               name="stati"
               options={opzioniStato}
               value={statiScelti}
-              onChange={setStatiScelti}
+              onChange={cambiaStati}
               hint={t('elenco.statoAiuto')}
               emptyMessage={t('elenco.statoVuoto')}
             />
@@ -207,7 +258,7 @@ function SchermataOrdini() {
         </div>
       </section>
 
-      {/* Lo stato dei risultati e dei messaggi di azione: lo screen reader annuncia il testo che cambia */}
+      {/* Esito dei filtri e delle azioni: lo screen reader annuncia il testo che cambia, senza spostare il focus */}
       <p role="status">{messaggio}</p>
 
       <div className="flex flex-col gap-lg lg:flex-row">
@@ -233,9 +284,10 @@ function SchermataOrdini() {
 
           {confermaAperta && (
             <Card title={t('elenco.confermaTitolo')} level={3}>
-              <p>{plurale('elenco.confermaTesto', scelti.length)}</p>
+              <p id="conferma-testo">{plurale('elenco.confermaTesto', scelti.length)}</p>
               <div className="flex flex-wrap gap-sm">
-                <Button variant="danger" ref={confermaRef} onClick={eliminaScelti}>
+                {/* aria-describedby: con il focus sul pulsante, lo screen reader legge anche l'avviso */}
+                <Button variant="danger" ref={confermaRef} aria-describedby="conferma-testo" onClick={eliminaScelti}>
                   {plurale('elenco.confermaElimina', scelti.length)}
                 </Button>
                 <Button variant="secondary" onClick={annullaElimina}>
@@ -262,7 +314,13 @@ function SchermataOrdini() {
           )}
         </section>
 
-        <aside aria-labelledby="dettaglio-titolo" className="flex flex-col gap-md lg:max-w-(--container-sm)">
+        {/* tabIndex -1: il pannello riceve il focus dal codice, non entra nel giro di Tab */}
+        <aside
+          ref={dettaglioRef}
+          tabIndex={-1}
+          aria-label={t('dettaglio.titolo')}
+          className="flex flex-col gap-md lg:w-(--container-column-min) lg:shrink-0"
+        >
           <Card title={t('dettaglio.titolo')} level={2}>
             {dettaglio ? (
               <div className="flex flex-col gap-sm">
@@ -271,7 +329,7 @@ function SchermataOrdini() {
                 <p>{t('dettaglio.stato', { stato: t(chiaveStato(dettaglio.stato)) })}</p>
                 <p>{t('dettaglio.totale', { totale: euro.format(dettaglio.totale) })}</p>
                 <div>
-                  <Button variant="secondary" onClick={() => setDettaglioId(null)}>
+                  <Button variant="secondary" onClick={chiudiDettaglio}>
                     {t('dettaglio.chiudi')}
                   </Button>
                 </div>
@@ -286,10 +344,16 @@ function SchermataOrdini() {
   );
 }
 
-// La pagina dichiara la lingua: i testi arrivano dal dizionario italiano, come dice <html lang="it">.
+// Lingua e tema si provano dall'indirizzo: enterprise.html?lingua=de&tema=scuro.
+// Un'applicazione vera li prende dalle preferenze dell'utente (capitoli 10 e 11).
+const parametri = new URLSearchParams(location.search);
+const lingua = lingue.find((l) => l.codice === parametri.get('lingua'))?.codice ?? 'it';
+document.documentElement.lang = lingua;
+if (parametri.get('tema') === 'scuro') document.documentElement.dataset.theme = 'dark';
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <LinguaProvider lingua="it">
+    <LinguaProvider lingua={lingua}>
       <SchermataOrdini />
     </LinguaProvider>
   </StrictMode>,
