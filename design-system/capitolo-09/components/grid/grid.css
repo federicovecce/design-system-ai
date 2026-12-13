@@ -1,0 +1,26 @@
+/*
+ * Componente: Grid (griglia di colonne responsive).
+ * Usa solo token da tokens.css. Le colonne si adattano allo spazio disponibile:
+ * larghezza minima di una colonna in --layout-column-min, poi passano a una sola colonna.
+ * min(..., 100%) evita che la colonna esca da un contenitore più stretto del minimo.
+ * Va bene su un <ul>: gli stili dell'elenco sono azzerati.
+ * Vedi README.md per quando usarla e quando no.
+ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--layout-column-min), 100%), 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Un elemento della griglia: evita che il contenuto lungo allarghi la colonna */
+.grid__item {
+  min-width: 0;
+}
+
+/* Elemento che occupa tutta la riga, per esempio un'intestazione di sezione */
+.grid__item--full {
+  grid-column: 1 / -1;
+}

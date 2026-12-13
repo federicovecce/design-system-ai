@@ -11,6 +11,7 @@ Il design system evolve insieme al libro. Ogni capitolo ha la sua versione compl
 | [`capitolo-05/`](capitolo-05/) | 5: design system responsive | Token `rem` per i font, altezza minima dei controlli, soglie di pagina in `docs/breakpoint.md` |
 | [`capitolo-06/`](capitolo-06/) | 6: dai token al codice | `tokens.json` come fonte, `tokens.css` e `tokens.ts` generati, validazione e build |
 | [`capitolo-08/`](capitolo-08/) | 8: componenti in React | `src/ui/` con componenti tipizzati, applicazione di esempio con Vite |
+| [`capitolo-09/`](capitolo-09/) | 9: Storybook | Storie per ogni componente e stato in `src/ui/`, catalogo statico con controlli e test di accessibilità |
 | [`capitolo-07/`](capitolo-07/) | 7: Tailwind CSS | `theme.css` generato per `@theme`, utility dai token, controllo dei valori arbitrari |
 
 ## Come è organizzata ogni versione
