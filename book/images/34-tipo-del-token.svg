@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t34 d34">
+  <title id="t34">Il tipo di un token si stabilisce in tre passi: riferimento, poi $type, altrimenti il token non è valido</title>
+  <desc id="d34">Tre riquadri in sequenza. Primo: se il valore è un riferimento, il tipo è quello del token puntato. Secondo: altrimenti, il $type del token o del gruppo più vicino. Terzo: altrimenti il token non è valido. Sotto, una dimensione senza $type, che non diventa una dimensione per deduzione.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <rect x="40" y="36" width="220" height="150" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="56" y="62" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">1. È un riferimento?</text>
+  <text x="56" y="90" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#334155">"{color.brand.600}"</text>
+  <text x="56" y="112" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Il valore punta a un altro</text>
+  <text x="56" y="130" font-family="system-ui, sans-serif" font-size="12" fill="#334155">token: il tipo è il suo.</text>
+  <text x="56" y="168" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1f6f78">Sì: tipo del riferimento</text>
+  <rect x="290" y="36" width="220" height="150" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="306" y="62" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">2. C'è un $type?</text>
+  <text x="306" y="90" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Sul token, oppure sul gruppo</text>
+  <text x="306" y="108" font-family="system-ui, sans-serif" font-size="12" fill="#334155">più vicino che lo dichiara.</text>
+  <text x="306" y="130" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#334155">$type: "color"</text>
+  <text x="306" y="168" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Sì: quel tipo</text>
+  <rect x="540" y="36" width="220" height="150" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="556" y="62" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#7f1d1d">3. Altrimenti</text>
+  <text x="556" y="90" font-family="system-ui, sans-serif" font-size="12" fill="#7f1d1d">Nessun tipo, nessun</text>
+  <text x="556" y="108" font-family="system-ui, sans-serif" font-size="12" fill="#7f1d1d">riferimento: il token</text>
+  <text x="556" y="126" font-family="system-ui, sans-serif" font-size="12" fill="#7f1d1d">non è valido.</text>
+  <text x="556" y="168" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#7f1d1d">Gli strumenti non lo indovinano</text>
+  <path d="M 262 111 H 288" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <path d="M 512 111 H 538" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <text x="264" y="104" font-family="system-ui, sans-serif" font-size="11" fill="#475569">no</text>
+  <text x="514" y="104" font-family="system-ui, sans-serif" font-size="11" fill="#475569">no</text>
+  <rect x="40" y="212" width="720" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="236" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Esempio: una dimensione senza $type</text>
+  <text x="60" y="262" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#334155">{ "value": 16, "unit": "px" }   non diventa una dimensione</text>
+</svg>

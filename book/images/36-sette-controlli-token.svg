@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 410" role="img" aria-labelledby="t36 d36">
+  <title id="t36">Sette controlli su un file di token: JSON valido, nomi, struttura, tipi, valori, riferimenti e hex</title>
+  <desc id="d36">Un elenco numerato di sette righe, ognuna con un riquadro da spuntare: il file è JSON valido; nessun nome inizia con $ o contiene punti o graffe; nessun oggetto ha insieme $value e figli; ogni token ha un tipo; ogni valore ha la forma del suo tipo; ogni riferimento punta a un token esistente senza cicli; l'hex corrisponde ai components.</desc>
+  <rect width="800" height="410" fill="#ffffff"/>
+  <text x="40" y="36" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Sette controlli su un file di token</text>
+  <rect x="40" y="56" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="81" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">1</text>
+  <rect x="84" y="68" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="81" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Il file è JSON valido.</text>
+  <rect x="40" y="102" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="127" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">2</text>
+  <rect x="84" y="114" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="127" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Nessun nome inizia con $ né contiene ., { o }.</text>
+  <rect x="40" y="148" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="173" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">3</text>
+  <rect x="84" y="160" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="173" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Nessun oggetto ha insieme $value e figli.</text>
+  <rect x="40" y="194" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="219" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">4</text>
+  <rect x="84" y="206" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="219" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Ogni token ha un tipo: proprio, ereditato o dal riferimento.</text>
+  <rect x="40" y="240" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="265" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">5</text>
+  <rect x="84" y="252" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="265" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Ogni valore ha la forma del suo tipo: colori e dimensioni sono oggetti.</text>
+  <rect x="40" y="286" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="311" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">6</text>
+  <rect x="84" y="298" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="311" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Ogni riferimento {...} punta a un token esistente, senza cicli.</text>
+  <rect x="40" y="332" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="357" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">7</text>
+  <rect x="84" y="344" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="357" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Dove c'è hex, corrisponde ai components.</text>
+  <text x="40" y="398" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Il capitolo 14 mostra uno script che esegue questi controlli in ordine.</text>
+</svg>
