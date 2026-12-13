@@ -92,11 +92,14 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 
 ## Come viene usata l'intelligenza artificiale
 
-Il libro è scritto dall'autore. L'intelligenza artificiale viene usata per tre scopi:
+Il libro è scritto dall'autore. L'intelligenza artificiale viene usata per sei scopi:
 
 1. **Revisione delle bozze.** Per correggere i testi scritti a mano e renderli più semplici da leggere e grammaticalmente corretti.
 2. **Generazione del codice.** Per scrivere il codice degli esempi, come si farebbe nel lavoro quotidiano di uno sviluppatore software.
 3. **Ricerca delle fonti.** Per cercare le citazioni e i riferimenti, che poi vanno verificati.
+4. **Impaginazione.** Per la struttura e l'aspetto del libro e dei documenti che lo compongono.
+5. **Gestione del repository git.** Per i rami, i commit e la pubblicazione dei capitoli.
+6. **Creazione delle immagini.** Per le figure in SVG che accompagnano il testo.
 
 > **Disclaimer.** Tutto ciò che è prodotto con l'aiuto dell'intelligenza artificiale è riletto e approvato manualmente dall'autore. Possono comunque sfuggire degli errori.
 
