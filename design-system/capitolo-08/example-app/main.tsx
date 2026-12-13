@@ -1,4 +1,4 @@
-import { StrictMode, useState, type FormEvent } from 'react';
+import { StrictMode, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../styles/app.css';
 import '../tokens/tokens.css';
@@ -12,6 +12,10 @@ const ordini: Ordine[] = [
   { id: '1044', cliente: 'Verdi SpA', stato: 'Da confermare', totale: 1120 },
 ];
 
+// Intl formatta come si scrive in italiano: virgola decimale e simbolo dopo la cifra.
+// Per l'italiano le migliaia si separano da 10.000 in su: 1120,00 €, ma 12.500,00 €.
+const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+
 const colonne: Column<Ordine>[] = [
   { key: 'id', header: 'Ordine' },
   { key: 'cliente', header: 'Cliente' },
@@ -20,7 +24,7 @@ const colonne: Column<Ordine>[] = [
     key: 'totale',
     header: 'Totale',
     align: 'end',
-    render: (o) => `${o.totale.toFixed(2).replace('.', ',')} €`,
+    render: (o) => euro.format(o.totale),
   },
 ];
 
@@ -38,12 +42,14 @@ const lingue: ComboOption[] = [
   { value: 'de', label: 'Tedesco' },
 ];
 
-function FormAccesso() {
+function FormProfilo() {
   const [email, setEmail] = useState('');
   const [paese, setPaese] = useState<string | null>(null);
   const [linguaScelte, setLinguaScelte] = useState<string[]>([]);
   const [errori, setErrori] = useState<{ email?: string; paese?: string }>({});
   const [salvato, setSalvato] = useState(false);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const paeseRef = useRef<HTMLInputElement>(null);
 
   function invia(event: FormEvent) {
     event.preventDefault();
@@ -52,11 +58,32 @@ function FormAccesso() {
     if (paese === null) nuovi.paese = "Scegli un paese dall'elenco.";
     setErrori(nuovi);
     setSalvato(Object.keys(nuovi).length === 0);
+    // Il focus va sul primo campo con errore, come nel capitolo 3
+    if (nuovi.email) emailRef.current?.focus();
+    else if (nuovi.paese) paeseRef.current?.focus();
+  }
+
+  // Annulla riporta tutto allo stato iniziale: i campi controllati vivono in React,
+  // quindi il reset nativo del form non basta
+  function annulla() {
+    setEmail('');
+    setPaese(null);
+    setLinguaScelte([]);
+    setErrori({});
+    setSalvato(false);
   }
 
   return (
-    <form noValidate onSubmit={invia} className="flex flex-col gap-md">
+    <form
+      noValidate
+      onSubmit={invia}
+      onReset={annulla}
+      // Una modifica dopo il salvataggio rende vecchio il messaggio "Dati salvati."
+      onChange={() => setSalvato(false)}
+      className="flex flex-col gap-md"
+    >
       <Input
+        ref={emailRef}
         label="Email"
         name="email"
         type="email"
@@ -67,6 +94,7 @@ function FormAccesso() {
         error={errori.email}
       />
       <ComboBox
+        ref={paeseRef}
         label="Paese di residenza"
         name="paese"
         options={paesi}
@@ -87,11 +115,12 @@ function FormAccesso() {
       />
       <div className="flex gap-sm">
         <Button type="submit">Salva</Button>
-        <Button variant="secondary" type="reset" onClick={() => setErrori({})}>
+        <Button variant="secondary" type="reset">
           Annulla
         </Button>
       </div>
-      {salvato && <p role="status">Dati salvati.</p>}
+      {/* La regione di stato esiste sempre: cambia solo il testo, e lo screen reader lo annuncia */}
+      <p role="status">{salvato ? 'Dati salvati.' : ''}</p>
     </form>
   );
 }
@@ -101,8 +130,8 @@ function App() {
     <main className="mx-auto flex max-w-(--container-sm) flex-col gap-lg p-lg md:max-w-(--container-md)">
       <h1 className="text-xl font-semibold">Area clienti</h1>
 
-      <Card title="Accesso" level={2}>
-        <FormAccesso />
+      <Card title="Dati personali" level={2}>
+        <FormProfilo />
       </Card>
 
       <Grid>

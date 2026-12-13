@@ -39,7 +39,7 @@ Se chi scrive il codice passa `variant="tertiary"`, il compilatore segnala l'err
 La regola del capitolo 3 dice che un pulsante senza testo visibile ha bisogno di `aria-label`. Come si fa rispettare? Con due forme possibili del tipo:
 
 ```tsx
-type CommonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'children'> & {
+type CommonProps = Omit<ComponentPropsWithRef<'button'>, 'type' | 'children'> & {
   variant?: ButtonVariant;
   type?: 'button' | 'submit' | 'reset';
   children: ReactNode;
@@ -61,7 +61,7 @@ Il secondo caso è nel file di prova, con il suo errore atteso. Quando il compil
 
 ### Le proprietà dell'elemento HTML
 
-Il componente non reinventa le proprietà del pulsante. Eredita quelle di `ButtonHTMLAttributes`: `disabled`, `onClick`, `form`, `aria-*`, tutte quelle che il browser conosce. L'unica cosa che cambia è il `type`, che ha un valore predefinito, e i `children`, che sono obbligatori: un pulsante senza contenuto non ha senso.
+Il componente non reinventa le proprietà del pulsante. Eredita quelle dell'elemento con `ComponentPropsWithRef<'button'>`: `disabled`, `onClick`, `form`, `aria-*`, tutte quelle che il browser conosce, più `ref`, che permette alla pagina di raggiungere l'elemento, per esempio per portarci il focus. L'unica cosa che cambia è il `type`, che ha un valore predefinito, e i `children`, che sono obbligatori: un pulsante senza contenuto non ha senso.
 
 Il componente passa le proprietà al `<button>` e aggiunge le sue classi. Le classi non si scrivono a mano: si compongono dalla variante e dalla classe che chi usa il componente eventualmente aggiunge.
 
@@ -98,12 +98,14 @@ Chi usa il componente scrive `<Input label="Email" hint="Ti scriviamo solo per l
 
 `useId` genera un id unico per ogni campo, anche quando lo stesso componente compare più volte nella pagina. È il motivo per cui non si usano id scritti a mano, che si ripeterebbero.
 
+Le proprietà del campo vengono da `ComponentPropsWithRef<'input'>`, che include `ref`. Senza, la pagina non potrebbe portare il focus sul primo campo in errore, come chiede il capitolo 3. In React 19 `ref` è una proprietà come le altre, e il componente la passa all'`input`.
+
 ### Card
 
 La card ha una struttura fissa: un titolo, un corpo, e azioni in fondo. Il titolo è un'intestazione, e il suo livello dipende da dove sta la card nella pagina: un `h2` nella sezione principale, un `h3` dentro una sezione. Per questo il componente ha la proprietà `level`, con valori ammessi 2, 3 e 4:
 
 ```tsx
-<Card title="Accesso" level={2}>...</Card>
+<Card title="Dati personali" level={2}>...</Card>
 ```
 
 Un titolo di livello sbagliato non dà errori nel browser, ma rompe la struttura che gli screen reader usano per la navigazione. Il tipo ammette solo i livelli previsti dal sistema.
@@ -112,16 +114,18 @@ Un titolo di livello sbagliato non dà errori nel browser, ma rompe la struttura
 
 ### Grid
 
-La griglia del capitolo 4 usa `repeat(auto-fit, minmax(min(var(--layout-column-min), 100%), 1fr))`. Il componente React non ripete la formula: legge il token. Ha però una proprietà, `minColumn`, per cambiare la larghezza minima in una singola griglia:
+La griglia del capitolo 4 usa `repeat(auto-fit, minmax(min(var(--layout-column-min), 100%), 1fr))`. Il componente React non ripete la formula: usa il CSS del capitolo 4, che legge il token.
 
 ```tsx
-<Grid minColumn="12rem">
+<Grid>
   <Card title="Ordini aperti">...</Card>
   <Card title="Eliminazione">...</Card>
 </Grid>
 ```
 
-Il valore predefinito è il token. Passare `minColumn` cambia la variabile solo per quella griglia, senza toccare il token per il resto del sistema. Ogni figlio diventa un elemento della lista, così la griglia resta un elenco per chi usa lo screen reader.
+Il componente non ha una proprietà per cambiare la larghezza minima. Una proprietà come `minColumn="12rem"` accetterebbe qualunque stringa: sarebbe un valore scritto a mano, lo stesso problema di `p-[13px]` nel capitolo 7. Se una griglia ha davvero bisogno di colonne più strette, quella larghezza diventa un token nuovo, proposto e documentato. Poi il tipo può accettare solo i nomi dei token, non un valore qualsiasi.
+
+Ogni figlio diventa un elemento della lista, così la griglia resta un elenco per chi usa lo screen reader.
 
 ### Table
 
@@ -136,9 +140,20 @@ const colonne: Column<Ordine>[] = [
 ];
 ```
 
-La chiave di una colonna è un campo di `Ordine`: se si scrive `key: 'totle'`, il compilatore risponde con "Type '"totle"' is not assignable to type '"id" | "totale"'. Did you mean '"totale"'?". L'ordinamento confronta i numeri come numeri, e il testo in italiano: così 38,5 viene prima di 249, mentre come testo "249" verrebbe prima di "38". L'intestazione ordinata cambia `aria-sort` da `none` a `ascending` o `descending`, come nel capitolo 4.
+La chiave di una colonna è un campo di `Ordine`: se si scrive `key: 'totle'`, il compilatore risponde che `"totle"` non è tra `"cliente" | "id" | "stato" | "totale"`, e suggerisce `"totale"`.
 
-Nel browser l'ordinamento sulla colonna Totale ha messo in ordine crescente 38,50 €, 249,00 € e 1120,00 €, con `aria-sort="ascending"` sull'intestazione.
+L'ordinamento confronta i numeri come numeri, e il testo in italiano con l'opzione `numeric: true`:
+
+```tsx
+function compare(a: unknown, b: unknown): number {
+  if (typeof a === 'number' && typeof b === 'number') return a - b;
+  return String(a).localeCompare(String(b), 'it', { numeric: true });
+}
+```
+
+Senza `numeric: true`, il testo "1100" verrebbe prima di "999", perché il confronto si ferma alla prima cifra diversa. Il caso è comune: i numeri d'ordine sono stringhe, non numeri. L'intestazione ordinata cambia `aria-sort` da `none` a `ascending` o `descending`, come nel capitolo 4.
+
+La didascalia della tabella dà il nome alla regione che scorre (`aria-labelledby`). Il suo `id` nasce da `useId`, come nei campi: due tabelle nella stessa pagina non si rubano il nome.
 
 ### ComboBox
 
@@ -150,7 +165,7 @@ const [open, setOpen] = useState(false);
 const [active, setActive] = useState(-1);
 ```
 
-Le opzioni visibili sono quelle che contengono il testo scritto e, nella modalità multipla, non sono già scelte. Non serve aggiornare la lista a mano: è un calcolo sullo stato.
+Le opzioni visibili sono quelle che contengono il testo scritto. Non serve aggiornare la lista a mano: è un calcolo sullo stato. Nella modalità multipla le voci già scelte restano nell'elenco con `aria-selected="true"` e il segno di spunta, come nel capitolo 4: Invio su una voce scelta la toglie, e l'evidenziazione resta dov'è.
 
 ![Le due modalità del combo box: a scelta singola il valore è una stringa o null, a scelta multipla è una lista di stringhe con i chip](images/28-combo-modalita.svg)
 
@@ -172,9 +187,21 @@ type MultipleProps = {
 
 Passare una lista a una combo singola non compila, e lo stesso vale per la modalità opposta. Il file di prova lo verifica con un errore atteso.
 
-Il compilatore non controlla però il comportamento a runtime, e la prova nel browser ne ha trovato uno. Nel combo a scelta singola, dopo aver scelto "Francia", il campo continuava a contenere il valore `fr` anche dopo che l'utente aveva scritto altro, per esempio `Franciax`. Il modulo inviava il valore vecchio, con il testo diverso. La correzione è nel gestore del campo: se il testo non è più l'etichetta della scelta, il valore torna `null`, e il modulo segnala "Scegli un paese dall'elenco." Il test sul browser è ripetuto dopo la correzione, e il messaggio compare.
+Il compilatore non controlla però il rapporto tra il testo e il valore, che sono due cose diverse. Il testo è quello che l'utente vede e scrive, "Francia"; il valore è quello che il form invia, `fr`. Il componente li tiene allineati in tre punti:
 
-Nella modalità multipla le scelte diventano chip, e ogni chip ha un pulsante per toglierlo con `aria-label="Rimuovi Italiano"`. Un campo nascosto per ogni scelta fa arrivare al form il valore, con lo stesso nome del campo. Backspace su un campo vuoto toglie l'ultima scelta: nel browser, dopo aver scelto Italiano, il campo nascosto era `lingue=it`, e Backspace lo ha tolto.
+- **Quando l'utente scrive.** Se il testo non è più l'etichetta della scelta, per esempio `Franciax`, il valore torna `null`. Altrimenti il form invierebbe `fr` con un testo diverso sotto gli occhi dell'utente.
+- **Quando il valore cambia da fuori.** Se la pagina passa un valore iniziale, o lo azzera con Annulla, il testo segue: mostra "Italia" per `it`, e si svuota per `null`. Il reset del form è gestito a parte, perché il valore può già essere `null` quando il testo non corrisponde più alla scelta: vedi "Reset del form" qui sotto.
+- **Quando il form invia.** Il nome del campo (`name="paese"`) non sta sul campo di testo, ma su un campo nascosto con il valore. Il form riceve `paese=fr`, non `paese=Francia`.
+
+Nella modalità multipla le scelte diventano chip, e ogni chip ha un pulsante per toglierlo con `aria-label="Rimuovi Italiano"`. Un campo nascosto per ogni scelta fa arrivare al form il valore, con lo stesso nome del campo. Backspace su un campo vuoto toglie l'ultima scelta.
+
+L'elenco si apre con le frecce o scrivendo, non quando il campo riceve il focus: chi attraversa il form con Tab non vede elenchi aprirsi e chiudersi a ogni passaggio. È la tabella dei tasti del capitolo 4, invariata.
+
+Il componente accetta anche `hint`, il testo di aiuto, collegato con `aria-describedby` come nell'`Input`, e un `ref` che arriva al campo di testo.
+
+### Chi controlla gli errori
+
+Nel capitolo 4 la combo box controllava da sola il valore obbligatorio, all'invio del form. In React il controllo passa alla pagina: `required` mette `aria-required`, ma il messaggio lo decide chi usa il componente, e lo passa con `error`. Il motivo è che in React il form è uno solo. Se ogni componente validasse per conto suo, la pagina avrebbe più punti che decidono se il form si può inviare, e nessuno che sappia quale campo è il primo in errore. La pagina invece li conosce tutti: controlla, mostra i messaggi e porta il focus sul primo campo sbagliato, grazie al `ref`.
 
 ![Tre stati del combo box: chiuso con il valore scelto, aperto con una voce evidenziata collegata dal campo, e nessun risultato annunciato come messaggio di stato](images/29-combo-stati.svg)
 
@@ -215,29 +242,45 @@ Vite stampa l'indirizzo, di norma `http://localhost:5173/`. La porta è fissa (`
 ### La pagina, dall'alto in basso
 
 - **Titolo.** Un `h1` "Area clienti", l'unico titolo di primo livello.
-- **Card "Accesso" (livello 2).** Contiene il form di accesso. Il livello 2 perché è una sezione principale sotto il titolo.
+- **Card "Dati personali" (livello 2).** Contiene il form del profilo. Il livello 2 perché è una sezione principale sotto il titolo.
 - **Il form.** Quattro controlli:
   1. **Email** (`Input`): campo `type="email"`, con il suggerimento "Ti scriviamo solo per l'ordine." e un messaggio d'errore che compare solo dopo il tentativo di invio.
   2. **Paese di residenza** (`ComboBox` a scelta singola, obbligatoria): Italia, Francia, Germania, Spagna. Scrivendo si filtra la lista; Invio o un clic scelgono; Esc chiude.
   3. **Lingue parlate** (`ComboBox` multipla): le scelte diventano chip con il pulsante "×" per toglierle. Backspace a campo vuoto toglie l'ultima.
-  4. **Salva** (`Button` primario, `type="submit"`) e **Annulla** (`Button` secondario, `type="reset"`).
+  4. **Salva** (`Button` primario, `type="submit"`) e **Annulla** (`Button` secondario, `type="reset"`), che riporta il form allo stato iniziale.
+  5. Sotto i pulsanti, la regione `role="status"` che dopo un invio riuscito dice "Dati salvati.".
 - **Card "Ordini aperti" e "Eliminazione" (livello 3)**, dentro un `Grid` che le dispone in colonne adattive. La seconda ha nelle azioni un pulsante `danger` "Elimina", che qui non fa nulla.
-- **Tabella "Ordini del mese".** Tre righe (1042, 1043, 1044) con colonne Ordine, Cliente, Stato e Totale. Un clic su un'intestazione ordina, il secondo clic inverte. La colonna Totale è allineata a destra e mostra `249,00 €`.
+- **Tabella "Ordini del mese".** Tre righe (1042, 1043, 1044) con colonne Ordine, Cliente, Stato e Totale. Un clic su un'intestazione ordina, il secondo clic inverte. La colonna Totale è allineata a destra e mostra `249,00 €`, formattato con `Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' })`. Per l'italiano le migliaia si separano da 10.000 in su: `1120,00 €`, ma `12.500,00 €`. Non conviene scrivere la formattazione a mano.
 - **Pulsante "×"** in basso, con `iconOnly` e `aria-label="Chiudi"`. Non fa nulla: mostra la regola del tipo.
 
 ### Come funziona lo stato del form
 
 Il form tiene in React cinque valori: `email`, `paese`, `linguaScelte`, `errori` e `salvato`. Ogni campo è controllato: il valore vive in React e il componente lo riceve come proprietà. Non si legge un `FormData`.
 
-Alla pressione di Salva, la funzione `invia` controlla che l'email contenga `@` e che il paese non sia `null`. Gli errori finiscono in `errori`. Se non ce ne sono, `salvato` diventa `true` e compare "Dati salvati." in una regione `role="status"`.
+Alla pressione di Salva, la funzione `invia` controlla che l'email contenga `@` e che il paese non sia `null`. Gli errori finiscono in `errori`, e il focus va sul primo campo sbagliato, con il `ref` del componente:
+
+```tsx
+if (nuovi.email) emailRef.current?.focus();
+else if (nuovi.paese) paeseRef.current?.focus();
+```
+
+Se non ci sono errori, `salvato` diventa `true`. La regione di stato è sempre nella pagina, vuota, e cambia solo il testo:
+
+```tsx
+<p role="status">{salvato ? 'Dati salvati.' : ''}</p>
+```
+
+Scrivere `{salvato && <p role="status">Dati salvati.</p>}` sarebbe più corto, ma l'elemento comparirebbe dal nulla, e molti screen reader non lo leggono. È la stessa regola del messaggio "Nessun paese trovato". Ogni modifica successiva ai campi svuota il messaggio, che altrimenti parlerebbe di dati ormai diversi.
+
+Annulla è un `type="reset"`. Il reset nativo però non basta: i campi controllati vivono in React, e il browser non sa come riportarli all'inizio. Il form ascolta l'evento `reset` e rimette tutti i valori allo stato iniziale, errori compresi.
 
 Il controllo è fatto a mano. Il form ha `noValidate`, quindi il browser non mostra i suoi messaggi: quelli che si vedono sono del design system, con `aria-invalid` e `aria-describedby` collegati al campo.
 
 ### Cosa mostra ciascun componente
 
 - **Input.** L'`id` nasce da `useId`. Il suggerimento e l'errore sono collegati al campo con `aria-describedby`, e con un errore compare `aria-invalid="true"`.
-- **ComboBox.** La modalità la decide il tipo. Con `multiple` il valore è una lista, e il componente scrive un campo nascosto `name="lingue"` per ogni scelta, così il form riceve i valori. In singola il valore è una stringa o `null`.
-- **Table.** Le colonne sono tipizzate (`key: keyof Ordine`): `key: 'totle'` non compila. Il confronto è numerico per i numeri e in italiano per il testo.
+- **ComboBox.** La modalità la decide il tipo. Con `multiple` il valore è una lista, e il componente scrive un campo nascosto `name="lingue"` per ogni scelta. In singola il valore è una stringa o `null`, e un solo campo nascosto `name="paese"` porta il valore. In entrambi i casi il form riceve i valori, non le etichette.
+- **Table.** Le colonne sono tipizzate (`key: keyof Ordine`): `key: 'totle'` non compila. Il confronto è numerico per i numeri e in italiano per il testo, con le cifre lette come numeri.
 
 ### Il file di errori attesi
 
@@ -253,22 +296,42 @@ Il controllo è fatto a mano. Il form ha `noValidate`, quindi il browser non mos
 
 Con il server avviato si provano questi comportamenti:
 
-- combo a scelta singola: scrivere "fr", Invio, valore "Francia", lista chiusa;
-- cambiando il testo dopo la scelta, il valore si azzera e Salva segnala "Scegli un paese dall'elenco.";
+- il focus su "Paese di residenza" non apre l'elenco; la freccia giù sì;
+- combo a scelta singola: scrivere "fr", Invio, testo "Francia", lista chiusa, e nel form `paese=fr`;
+- cambiando il testo dopo la scelta, il valore si azzera e Salva segnala "Scegli un paese dall'elenco.", con il focus sul campo;
 - scrivendo "zz" compare "Nessun paese trovato";
-- modalità multipla: un chip "Italiano", il campo nascosto `lingue=it`, Backspace che lo toglie;
-- email vuota: "Inserisci un indirizzo email valido." con `aria-invalid="true"`;
+- modalità multipla: Invio su "Italiano" crea il chip e il campo nascosto `lingue=it`, la voce resta nell'elenco con `aria-selected="true"`, un secondo Invio la toglie; Backspace a campo vuoto toglie l'ultima scelta;
+- email vuota: "Inserisci un indirizzo email valido." con `aria-invalid="true"`, e il focus sul campo email;
+- Annulla svuota email, paese, lingue ed errori, anche quando il paese era stato scritto senza essere scelto;
 - ordinamento su Totale: 38,50 €, 249,00 €, 1120,00 €, con `aria-sort="ascending"`.
 
-### Limiti della pagina
+Elimina e Chiudi non fanno nulla: sono lì per mostrare la variante `danger` e la regola del pulsante con sola icona.
 
-Questi tre punti la pagina non li gestisce ancora bene. Sono qui perché un lettore li incontri nel codice con la spiegazione accanto.
+### Reset del form
 
-1. **Il combo a scelta singola invia il testo, non il valore.** Il `name` va al campo di testo: un form nativo riceverebbe `paese=Francia`, non `paese=fr`. La pagina non se ne accorge perché non legge `FormData`. È un limite del componente, non solo della pagina.
-2. **Annulla pulisce solo gli errori.** `type="reset"` non riporta i valori controllati al loro stato iniziale: email e paese restano com'erano.
-3. **"Dati salvati." non scompare.** Dopo un invio riuscito il messaggio resta anche se l'utente cambia i campi.
+Annulla è un `type="reset"`, e il reset nativo non basta: i campi controllati vivono in React, e il browser non sa riportare il testo di un componente React al valore iniziale. Il componente quindi ascolta l'evento `reset` del suo form. Quando arriva, svuota il testo, chiude l'elenco e, se c'è una scelta, la toglie: `null` per la singola, lista vuota per la multipla.
 
-Anche Elimina e Chiudi non fanno nulla, e la tabella usa un `id` fisso (`tabella-caption`) che si ripeterebbe con due tabelle nella stessa pagina. Sono dettagli di un esempio, ma il primo è da correggere nel componente prima di usarlo in un progetto vero.
+```tsx
+useEffect(() => {
+  const form = inputRef.current?.form;
+  if (!form) return;
+  function onReset() {
+    setQuery('');
+    close();
+    if (props.multiple === true) {
+      if (props.value.length > 0) props.onChange([]);
+    } else if (props.value !== null) {
+      props.onChange(null);
+    }
+  }
+  form.addEventListener('reset', onReset);
+  return () => form.removeEventListener('reset', onReset);
+});
+```
+
+Il listener è sul form, non sul pulsante, perché il reset arriva dal form. Il campo ha due riferimenti: quello della pagina, che arriva con `ref`, e quello interno, che serve a raggiungere il form. Il componente li unisce in una sola funzione `setInputRef`.
+
+Il primo tentativo nel browser è andato a vuoto per un motivo banale: il clic su Annulla arrivava quando l'elenco era aperto, e il primo clic lo chiudeva senza premere il pulsante. Con l'elenco chiuso il reset funziona.
 
 ## Documentazione
 
@@ -316,17 +379,23 @@ design-system/capitolo-08/
 
 I CSS dei componenti restano in `components/`. I componenti React li importano, quindi il comportamento visivo non cambia rispetto ai capitoli precedenti: cambia solo il modo in cui si usano.
 
+In `package.json`, `react` e `react-dom` sono dipendenze di sviluppo: qui servono solo a far girare l'applicazione di esempio. Quando il design system diventerà un pacchetto da installare in altre applicazioni, passeranno tra le `peerDependencies`. Così l'applicazione che lo usa porta la sua copia di React, e non ne arrivano due nella stessa pagina.
+
+Il controllo delle classi del capitolo 7 ora legge anche `src/` ed `example-app/`, e `npm run lint:css` compila prima il CSS: una classe sbagliata in un componente React viene segnalata come in una pagina HTML.
+
 ## Prova
 
 Apri un terminale nella cartella `design-system/capitolo-08/`.
 
 1. Esegui `npm install`, poi `npm run check`. Deve passare: token, CSS, classi, tipi, e build dell'applicazione.
 2. Esegui `npm run dev` e apri la pagina indicata nel terminale.
-3. Nel campo "Paese di residenza", scrivi `fr`, premi la freccia giù e Invio. Il campo deve mostrare "Francia" e la lista deve chiudersi.
-4. Scrivi una lettera in più. Premi Esc, poi "Salva" con un'email valida: il modulo deve segnalare "Scegli un paese dall'elenco.".
-5. Nel campo "Lingue parlate", premi la freccia giù e Invio: deve comparire un chip con la lingua. Premi Backspace a campo vuoto: il chip deve sparire.
-6. Clicca sull'intestazione "Totale" della tabella: le righe devono salire, e l'intestazione deve dichiarare `aria-sort="ascending"`.
-7. In `example-app/esempi-errori.tsx`, togli un `@ts-expect-error`, poi esegui `npm run typecheck`. Deve fallire, e dire quale riga non dà più errore.
+3. Premi "Salva" con i campi vuoti: devono comparire i due messaggi d'errore, e il focus deve andare sul campo email.
+4. Nel campo "Paese di residenza", scrivi `fr`, premi la freccia giù e Invio. Il campo deve mostrare "Francia" e la lista deve chiudersi.
+5. Scrivi una lettera in più. Premi Esc, scrivi un'email valida e premi "Salva": il modulo deve segnalare "Scegli un paese dall'elenco.", con il focus sul paese.
+6. Nel campo "Lingue parlate", premi la freccia giù e Invio: deve comparire un chip con la lingua, e la voce deve restare nell'elenco con il segno di spunta. Premi di nuovo Invio: il chip deve sparire.
+7. Premi "Annulla": email, paese e lingue devono tornare vuoti. Ripeti la prova dopo aver scritto "Franciax" nel paese senza scegliere: il testo deve svuotarsi lo stesso.
+8. Clicca sull'intestazione "Totale" della tabella: le righe devono salire, e l'intestazione deve dichiarare `aria-sort="ascending"`.
+9. In `example-app/esempi-errori.tsx`, togli un `@ts-expect-error`, poi esegui `npm run typecheck`. Deve fallire, e dire quale riga non dà più errore.
 
 ## Errori tipici
 
@@ -336,7 +405,11 @@ Apri un terminale nella cartella `design-system/capitolo-08/`.
 
 **Id scritti a mano nei campi.** `id="email"` ripetuto in due punti della pagina rompe `aria-describedby`. Il componente usa `useId`.
 
-**Un valore che non corrisponde al testo.** Nel combo a scelta singola, il valore va azzerato quando il testo cambia. Nel componente lo fa il gestore del campo, ma chi scrive una combo nuova deve ricordarsene.
+**Un valore che non corrisponde al testo.** Nel combo a scelta singola, il valore va azzerato quando il testo cambia, e il testo va aggiornato quando il valore cambia da fuori. Nel componente lo fanno il gestore del campo e il confronto con il valore precedente, ma chi scrive una combo nuova deve ricordarsene.
+
+**Un messaggio di stato che compare dal nulla.** `{salvato && <p role="status">…</p>}` crea la regione insieme al messaggio, e lo screen reader spesso non lo legge. La regione va scritta sempre, e cambia solo il testo.
+
+**Un campo senza `ref`.** Un componente che non accetta `ref` impedisce alla pagina di portare il focus sul primo errore. Per questo `Input` e `ComboBox` lo accettano.
 
 **Una lista di opzioni che cambia a ogni render.** `options={[...]}` scritta dentro il componente crea un array nuovo a ogni render. Il componente non ne soffre, ma per liste lunghe conviene definirla fuori dalla funzione.
 
@@ -356,8 +429,10 @@ Apri un terminale nella cartella `design-system/capitolo-08/`.
 
 - [ ] `npm run check` passa: token, CSS, classi, tipi e build.
 - [ ] `esempi-errori.tsx` ha tre `@ts-expect-error`, e togliendone uno il typecheck fallisce.
-- [ ] Il combo a scelta singola azzera il valore quando il testo cambia.
-- [ ] Nella modalità multipla Backspace a campo vuoto toglie l'ultima scelta.
+- [ ] Il combo a scelta singola azzera il valore quando il testo cambia, mostra il valore che riceve dalla pagina e invia il valore, non l'etichetta.
+- [ ] Nella modalità multipla le voci scelte hanno `aria-selected="true"`, Invio le toglie, e Backspace a campo vuoto toglie l'ultima scelta.
+- [ ] Dopo un invio con errori il focus è sul primo campo sbagliato.
+- [ ] "Dati salvati." compare in una regione `role="status"` già presente nella pagina.
 - [ ] La tabella ordina i numeri come numeri, e `aria-sort` segue lo stato.
 - [ ] Nessun componente è copiato nell'applicazione di esempio: tutti vengono da `src/`.
 
@@ -367,7 +442,9 @@ Aggiungi a `ComboBox` la navigazione con Home e Fine, che porta alla prima e all
 
 1. scrivi la modifica al gestore della tastiera in `src/ui/ComboBox.tsx`;
 2. controlla con `npm run typecheck` che il tipo non cambi;
-3. verifica nel browser che Home e Fine funzionino con la lista aperta e chiusa.
+3. verifica nel browser i due casi: con la lista aperta, Home e Fine spostano l'evidenziazione sulla prima e sull'ultima opzione; con la lista chiusa non fanno nulla di speciale, e il cursore si sposta all'inizio o alla fine del testo, come in ogni campo.
+
+Il modello di riferimento ARIA lascia libera la scelta con la lista aperta: Home può anche riportare il cursore all'inizio del testo. Qualunque scelta fai, scrivila nel README del componente.
 
 ## Riepilogo
 

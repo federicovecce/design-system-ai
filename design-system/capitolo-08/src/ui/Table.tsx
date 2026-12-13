@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import '../../components/table/table.css';
 
 export type Column<T> = {
@@ -17,13 +17,15 @@ type TableProps<T extends object> = {
   getRowKey: (row: T) => string;
 };
 
-// Ordina per numero se entrambi i valori sono numeri, altrimenti per testo in italiano
+// Ordina per numero se entrambi i valori sono numeri, altrimenti per testo in italiano.
+// numeric: true confronta le cifre dentro il testo come numeri: "999" prima di "1100".
 function compare(a: unknown, b: unknown): number {
   if (typeof a === 'number' && typeof b === 'number') return a - b;
-  return String(a).localeCompare(String(b), 'it');
+  return String(a).localeCompare(String(b), 'it', { numeric: true });
 }
 
 export function Table<T extends object>({ caption, columns, rows, getRowKey }: TableProps<T>) {
+  const captionId = useId();
   const [sort, setSort] = useState<SortState<T>>(null);
 
   const sorted = sort
@@ -43,9 +45,9 @@ export function Table<T extends object>({ caption, columns, rows, getRowKey }: T
   }
 
   return (
-    <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="tabella-caption">
+    <div className="table-wrap" tabIndex={0} role="region" aria-labelledby={captionId}>
       <table className="table">
-        <caption id="tabella-caption" className="table__caption">
+        <caption id={captionId} className="table__caption">
           {caption}
         </caption>
         <thead>

@@ -1,7 +1,8 @@
-import { useId, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useId, type ComponentPropsWithRef, type ReactNode } from 'react';
 import '../../components/input/input.css';
 
-type InputProps = InputHTMLAttributes<HTMLInputElement> & {
+// ComponentPropsWithRef include ref: la pagina può portare il focus sul campo dopo un errore
+type InputProps = ComponentPropsWithRef<'input'> & {
   label: string;
   hint?: ReactNode;
   error?: string;
