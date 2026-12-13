@@ -71,4 +71,5 @@ Segnalazioni, correzioni e domande sono benvenute tramite *Issues*. Per modifich
 
 ## Licenza
 
-[Da definire: ad esempio MIT per il codice e CC BY 4.0 per il testo del libro]
+- **Codice** (design system, componenti, esempi e configurazioni): [GNU General Public License v3.0](LICENSE). Puoi usarlo, modificarlo e ridistribuirlo, ma le versioni che distribuisci devono restare sotto la stessa licenza.
+- **Testo del libro** e figure (`book/`): [Creative Commons Attribuzione - Non commerciale 4.0 Internazionale](LICENSE-TESTO) (CC BY-NC 4.0). Puoi condividerlo e adattarlo citando l'autore, ma non per fini commerciali senza il consenso dell'autore.
