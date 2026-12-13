@@ -16,7 +16,103 @@ Tailwind non dà componenti. Dà classi di utilità, una per proprietà CSS:
 
 Ogni classe fa una cosa sola: `mt-md` imposta un margine, `text-sm` una dimensione di font, `text-text-secondary` un colore. Nei capitoli 3 e 4 abbiamo usato classi di componente, `button button--primary`, che nascondono lo stile dietro un nome. Le utility lo mostrano direttamente nel markup.
 
+Una utility si legge così:
+
+- la prima parte dice la proprietà: `m` sta per margine, `p` per padding, `gap` per lo spazio tra figli, `rounded` per gli angoli, `bg` per lo sfondo, `text` per il colore o la dimensione del testo;
+- la seconda parte dice il valore, e il tema decide quali valori esistono: `mt-md` usa `--spacing-md`, `mt-lg` usa `--spacing-lg`, `mt-7` non esiste nel sistema;
+- il segno meno nega il valore: `-mt-xs` alza l'elemento di 4 px;
+- i prefissi di variante cambiano quando la classe si applica: `hover:`, `md:`, `@md:`, `focus-visible:`.
+
+Una pagina è quindi un elenco di classi, ognuna con un'unica responsabilità. Per cambiare l'aspetto di un elemento si cambiano le sue classi, nel markup, senza aprire un file CSS. È il vantaggio per chi scrive, e anche per l'AI: il markup dice tutto ciò che l'elemento fa.
+
+Il costo è la lunghezza del markup. Un elemento con dieci utility ha dieci nomi da leggere. Per questo il capitolo indica quando usare un componente invece di un'utility lunga.
+
 Le due strade non si escludono, e il capitolo le confronta alla fine. Qui il punto è un altro: perché l'AI le ama, e perché senza un tema diventano un problema. Le utility di Tailwind sono scritte in modo semplice e ripetitivo, quindi un modello le produce bene. Ma i nomi predefiniti (`blue-500`, `gray-200`, `p-4`) non sono i nostri. Un'interfaccia costruita con quei nomi funziona, e non assomiglia al design system.
+
+## Come funziona Tailwind
+
+Tailwind non è una libreria di stili pronti da includere. È un compilatore: legge i tuoi file, trova le classi che usi, e scrive un CSS che contiene solo quelle. Il meccanismo ha quattro passaggi.
+
+### 1. La scansione
+
+Tailwind cerca nei file indicati con `@source` (e, per impostazione, nel progetto) ogni stringa che assomiglia a una classe. Non esegue l'HTML né il JavaScript: è una ricerca di testo. Ne segue due conseguenze:
+
+- una classe costruita a runtime, come `'text-' + colore`, non viene trovata: Tailwind vede `text-` e non sa quale colore sarà. Le classi vanno scritte per intero, anche in un file JavaScript o TypeScript;
+- un commento o una stringa che contiene `p-4` viene trovato lo stesso. La scansione non distingue il markup dal testo.
+
+### 2. La generazione
+
+Per ogni stringa trovata, Tailwind verifica se corrisponde a una utility e a un valore esistente. Se sì, scrive la regola CSS. Se no, non scrive nulla. Nel nostro `dist/app.css` compaiono `.bg-action-primary` e `.bg-surface-subtle`, perché i valori esistono nel tema. Non compare `.bg-blue-500`: il valore non esiste, e la classe non genera niente. Un errore di battitura non rompe la build: la regola semplicemente manca, e l'elemento non ha lo stile.
+
+### 3. Il tema come variabili
+
+Il blocco `@theme` non genera solo utility: scrive anche variabili CSS nel layer `theme`, dentro `:root`:
+
+```css
+@layer theme {
+  :root {
+    --color-action-primary: #1f6f78;
+  }
+}
+```
+
+L'utility `bg-action-primary` diventa una regola che legge quella variabile:
+
+```css
+.bg-action-primary {
+  background-color: var(--color-action-primary);
+}
+```
+
+Il valore non è copiato dentro la regola: la regola punta alla variabile. È il motivo per cui il tema può essere cambiato in un contesto, per esempio in un blocco `[data-theme="scuro"]`, senza ricompilare il CSS. Il tema e le utility restano un unico sistema.
+
+### 4. I layer
+
+Tailwind 4 dichiara l'ordine dei layer all'inizio del CSS compilato:
+
+```css
+@layer theme, base, components, utilities;
+```
+
+- `theme` contiene le variabili;
+- `base` contiene il reset (preflight): azzera margini e padding, imposta `box-sizing: border-box`, ed è la ragione per cui un `<h1>` non ha più il margine predefinito;
+- `components` è disponibile per i CSS di componente che vogliamo tenere in un layer;
+- `utilities` contiene le classi come `.p-md`.
+
+Quando due regole competono sullo stesso elemento, vince quella del layer più in fondo nell'ordine. Per questo `utilities` batte `base`: `p-md` vince sul reset.
+
+Attenzione a un caso che nel sistema del libro esiste già. Il CSS che non sta in nessun layer, come `components/button/button.css` e `tokens/tokens.css`, batte **tutti** i layer, per la regola della specifica CSS. Se `.button` ha un padding e aggiungi `p-md` al pulsante, vince il padding del componente, non l'utility. Non è un difetto da correggere in Tailwind: è la conseguenza di avere due sistemi di stile. Per questo il capitolo consiglia di usare le utility per il layout esterno al componente e di non sovrascrivere il padding del componente con un'utility.
+
+### Le varianti
+
+Un prefisso come `hover:` o `md:` non cambia la classe: cambia la regola che Tailwind scrive. Ecco alcuni casi, presi dal CSS compilato:
+
+```css
+/* hover:bg-action-primary-hover */
+.hover\:bg-action-primary-hover:hover {
+  background-color: var(--color-action-primary-hover);
+}
+
+/* md:p-xl */
+@media (width >= 48rem) {
+  .md\:p-xl {
+    padding: var(--spacing-xl);
+  }
+}
+
+/* @md:text-md, dentro un contenitore con @container */
+@container (width >= 48rem) {
+  .\@md\:text-md {
+    font-size: var(--text-md);
+  }
+}
+```
+
+Le varianti sono quindi di tre tipi: uno stato (`hover:`, `focus-visible:`, `disabled:`), una condizione di aspetto (`aria-invalid:`, che legge l'attributo `aria-invalid="true"`), o una soglia (`md:` per la finestra, `@md:` per il contenitore). Tailwind le combina, e il loro ordine nel CSS è fisso: un `hover:` vince su una utility base.
+
+### L'ordine nel markup non conta
+
+Se un elemento ha due classi che impostano lo stesso valore, come `p-md p-lg`, vince quella che Tailwind scrive più avanti nel CSS. Non vince quella scritta per ultima nell'attributo `class`. L'ordine nel CSS dipende dalla proprietà e dal valore, non dal markup. È un errore comune: chi scrive `p-lg p-md` pensa che valga `p-md`, e in realtà il risultato dipende dal CSS compilato. La regola è semplice: non mettere due utility sulla stessa proprietà. Se servono, usa una sola classe con la variante giusta.
 
 ## Installazione
 
@@ -36,7 +132,15 @@ Il file di ingresso è `styles/app.css`:
 @source "../components";
 ```
 
-Tre righe, con due differenze rispetto a Tailwind 3. La prima: la configurazione non sta in un file JavaScript, `tailwind.config.js`, ma nel CSS. Il tema si scrive con la direttiva `@theme`. La seconda: `@source` dice dove cercare le classi usate. Tailwind genera solo le utility che trova in quei file, e il resto non entra nel CSS finale.
+Tre righe, con due differenze rispetto a Tailwind 3.
+
+La prima riga, `@import "tailwindcss"`, porta tre cose: il tema predefinito (variabili per colori, spaziature, font), il reset (preflight) e le utility. Il tema predefinito lo svuotiamo nel passo successivo; il reset lo teniamo, perché serve a tutti gli elementi.
+
+La seconda riga, `@import "../tokens/theme.css"`, aggiunge il nostro tema. Dato che arriva dopo il tema predefinito, le variabili con lo stesso nome vincono, e i namespace svuotati non lasciano nulla di predefinito.
+
+Le righe `@source` dicono dove cercare le classi. Tailwind genera solo le utility che trova in quei file: il resto non entra nel CSS finale. È il secondo punto della sezione "Come funziona Tailwind".
+
+Le due differenze con Tailwind 3 sono queste. La configurazione non sta in un file JavaScript, `tailwind.config.js`, ma nel CSS, dentro `@theme`. E il file di ingresso è un normale file CSS, che può importare altri CSS.
 
 Il comando di build è:
 
@@ -231,7 +335,7 @@ Apri un terminale nella cartella `design-system/capitolo-07/`.
 
 1. Esegui `npm install`, poi `npm run build:css`. Deve comparire `dist/app.css`.
 2. Cerca `.bg-action-primary` in `dist/app.css`. La regola deve usare `var(--color-action-primary)`.
-3. Cerca `oklch`: non deve comparire. Se compare, la palette predefinita è ancora nel tema.
+3. Cerca `oklch`: non deve comparire. Se compare, la palette predefinita è ancora nel tema. Cerca anche `@layer`: devi trovare la riga `@layer theme, base, components, utilities;` in testa al file.
 4. Esegui `npm run lint:css`. Deve dire che non ci sono valori arbitrari.
 5. In `examples/pagina-login.html`, sostituisci `p-lg` con `p-4` e rilancia `npm run lint:css`. Deve segnalare la riga.
 6. Riporta la classe e rilancia il controllo: deve passare.
@@ -247,6 +351,12 @@ Poi cambia un token. In `tokens/tokens.json`, porta `semantic.color.action.prima
 **Dimenticare `build:css`.** Dopo una modifica al tema, il CSS compilato è vecchio. Il sintomo è un colore che non cambia. Esegui sempre la build prima di guardare la pagina.
 
 **Scrivere `md:` pensando al contenitore.** `md:` guarda la finestra, `@md:` guarda il contenitore. Il contenitore deve avere `@container`, altrimenti `@md:` non fa nulla.
+
+**Due utility sulla stessa proprietà.** `p-lg p-md` non dà `p-md`, né `p-lg`, in modo prevedibile per chi legge il markup: vince quella che il CSS scrive più avanti. Usa una sola classe per proprietà.
+
+**Sovrascrivere un componente con un'utility.** Il CSS del componente sta fuori dai layer e batte le utility: `p-md` su un `.button` può non avere effetto. Cambia il componente, non il pulsante.
+
+**Classi costruite a runtime.** `'text-' + colore` non viene trovato dalla scansione: la classe non compare nel CSS. Scrivi la classe per intero.
 
 **Spezzare il componente in utility.** Il pulsante con diciotto classi copiate in quaranta punti è il sintomo: il componente andava usato.
 
