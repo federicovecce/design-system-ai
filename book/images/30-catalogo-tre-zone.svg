@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 380" role="img" aria-labelledby="t30 d30">
+  <title id="t30">Il catalogo Storybook: barra laterale, anteprima e pannello</title>
+  <desc id="d30">Una finestra con la barra degli indirizzi in alto, a sinistra l'elenco delle storie raggruppate per componente, al centro l'anteprima del componente, a destra il pannello con le schede Controls, Actions, Interactions e Accessibility.</desc>
+  <rect width="800" height="380" fill="#ffffff"/>
+  <rect x="10" y="10" width="780" height="360" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="10" y="10" width="780" height="36" rx="10" fill="#e2e8f0"/>
+  <rect x="180" y="19" width="440" height="18" rx="9" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="200" y="32" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#334155">localhost:6006/?path=/story/componenti-button--primario&amp;args=variant:danger</text>
+  <rect x="20" y="56" width="170" height="306" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="34" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Storie</text>
+  <text x="34" y="106" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Componenti</text>
+  <text x="46" y="126" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Button</text>
+  <text x="46" y="146" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Card</text>
+  <text x="46" y="166" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">ComboBox</text>
+  <text x="46" y="186" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Grid</text>
+  <text x="46" y="206" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Input</text>
+  <text x="46" y="226" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Table</text>
+  <rect x="200" y="56" width="380" height="306" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="214" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Anteprima</text>
+  <rect x="240" y="130" width="260" height="40" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="256" y="155" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Paese</text>
+  <rect x="240" y="200" width="120" height="40" rx="6" fill="#1f6f78"/>
+  <text x="264" y="225" font-family="system-ui, sans-serif" font-size="14" fill="#ffffff">Salva</text>
+  <text x="214" y="340" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Il componente con gli stili reali del design system</text>
+  <rect x="590" y="56" width="190" height="306" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="604" y="80" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Controls · Actions</text>
+  <text x="604" y="98" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Interactions · Accessibility</text>
+  <text x="604" y="130" font-family="system-ui, sans-serif" font-size="12" fill="#334155">variant   primary</text>
+  <text x="604" y="150" font-family="system-ui, sans-serif" font-size="12" fill="#334155">disabled   □</text>
+  <text x="604" y="190" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Interactions: PASS</text>
+  <text x="604" y="210" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Violations: 0</text>
+</svg>

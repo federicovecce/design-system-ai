@@ -37,3 +37,7 @@ Pulsante per le azioni dell'utente. È il primo componente del design system di 
 ```
 
 Vedi `button.html` per tutte le varianti e gli stati.
+
+## Storie
+
+Il componente React `Button` ha le sue storie in `src/ui/Button.stories.tsx`: una per variante e per stato, compresi i casi difficili. Si aprono con `npm run storybook`, nel gruppo `Componenti/Button`.

@@ -40,3 +40,7 @@ La card non ha stati interattivi. Non cambia aspetto al passaggio del mouse, e n
 ```
 
 Vedi `card.html` per una card con azioni e una senza.
+
+## Storie
+
+Il componente React `Card` ha le sue storie in `src/ui/Card.stories.tsx`: una per variante e per stato, compresi i casi difficili. Si aprono con `npm run storybook`, nel gruppo `Componenti/Card`.

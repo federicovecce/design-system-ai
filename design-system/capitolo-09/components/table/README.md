@@ -70,3 +70,7 @@ La tabella non ha stati interattivi, a parte l'ordinamento. Le righe non cambian
 ```
 
 Vedi `table.html` per la tabella completa, con un'intestazione ordinabile.
+
+## Storie
+
+Il componente React `Table` ha le sue storie in `src/ui/Table.stories.tsx`: una per variante e per stato, compresi i casi difficili. Si aprono con `npm run storybook`, nel gruppo `Componenti/Table`.

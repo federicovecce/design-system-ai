@@ -31,10 +31,18 @@ function ComboMultiplo(args: CampoArgs) {
   );
 }
 
+// Il componente della storia è ComboSingolo, non ComboBox: il pannello Controls mostra
+// le proprietà del componente di appoggio (etichetta, suggerimento, errore, obbligatorio).
 const meta = {
   title: 'Componenti/ComboBox',
   component: ComboSingolo,
   args: { label: 'Paese' },
+  argTypes: {
+    label: { control: 'text' },
+    hint: { control: 'text' },
+    error: { control: 'text' },
+    required: { control: 'boolean' },
+  },
 } satisfies Meta<typeof ComboSingolo>;
 
 export default meta;
@@ -53,6 +61,19 @@ export const SingoloErrore: Story = {
 export const Multiplo: Story = {
   render: (args) => <ComboMultiplo {...args} />,
   args: { label: 'Lingue' },
+};
+
+// Lista aperta: il controllo di accessibilità gira dopo la funzione play,
+// quindi qui verifica anche listbox e opzioni, che nelle altre storie restano nascoste.
+export const ListaAperta: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const campo = canvas.getByRole('combobox', { name: 'Paese' });
+    await userEvent.click(campo);
+    await userEvent.keyboard('{ArrowDown}');
+    await waitFor(() => expect(campo).toHaveAttribute('aria-expanded', 'true'));
+    await expect(canvas.getAllByRole('option')).toHaveLength(paesi.length);
+  },
 };
 
 // La storia recita la scena da sola: scrive, sceglie con la tastiera e controlla il risultato.

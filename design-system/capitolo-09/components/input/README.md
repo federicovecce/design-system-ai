@@ -52,3 +52,7 @@ Il componente non ha uno stato *hover*: il campo non cambia aspetto al passaggio
 ```
 
 Vedi `input.html` per il campo in errore e quello disabilitato.
+
+## Storie
+
+Il componente React `Input` ha le sue storie in `src/ui/Input.stories.tsx`: una per variante e per stato, compresi i casi difficili. Si aprono con `npm run storybook`, nel gruppo `Componenti/Input`.

@@ -1,13 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from './Button';
 
-// Una storia per variante e per stato. Il controllo "variant" cambia l'aspetto dal pannello.
+// Una storia per variante e per stato.
+// I controlli sono dichiarati in argTypes: con TypeScript 7 Storybook non legge i tipi del componente
+// e, senza questa lista, il pannello Controls mostrerebbe solo gli argomenti scritti in args.
 const meta = {
   title: 'Componenti/Button',
   component: Button,
-  args: { children: 'Salva', variant: 'primary' },
+  args: { children: 'Salva', variant: 'primary', disabled: false },
   argTypes: {
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'danger'] },
+    children: { control: 'text' },
+    disabled: { control: 'boolean' },
   },
 } satisfies Meta<typeof Button>;
 

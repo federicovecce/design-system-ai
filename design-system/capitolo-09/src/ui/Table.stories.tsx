@@ -9,17 +9,21 @@ const ordini: Ordine[] = [
   { id: '1044', cliente: 'Verdi SpA', stato: 'Da confermare', totale: 1120 },
 ];
 
+// Stesso formato dell'applicazione di esempio: la valuta la scrive Intl, non il codice a mano.
+const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+
 const colonne: Column<Ordine>[] = [
   { key: 'id', header: 'Ordine' },
   { key: 'cliente', header: 'Cliente' },
   { key: 'stato', header: 'Stato' },
-  { key: 'totale', header: 'Totale', align: 'end', render: (o) => `${o.totale.toFixed(2)} €` },
+  { key: 'totale', header: 'Totale', align: 'end', render: (o) => euro.format(o.totale) },
 ];
 
 const meta = {
   title: 'Componenti/Table',
   component: Table,
   args: { caption: 'Ordini recenti', columns: colonne, rows: ordini, getRowKey: (o: Ordine) => o.id },
+  argTypes: { caption: { control: 'text' } },
 } satisfies Meta<typeof Table<Ordine>>;
 
 export default meta;
@@ -27,11 +31,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Predefinita: Story = {};
 
-// Nessun dato: la tabella resta leggibile e dice che non c'è niente.
+// Nessun dato: oggi la tabella mostra solo le intestazioni, senza un messaggio.
+// La storia rende visibile il limite: uno stato vuoto va chiesto come proprietà nuova (regola 10).
 export const SenzaDati: Story = { args: { rows: [] } };
 
-// Molte righe: la storia verifica lo scorrimento e l'ordinamento.
-export const MoltePagine: Story = {
+// Molte righe: la storia verifica lo scorrimento e l'ordinamento con più dati.
+export const MolteRighe: Story = {
   args: {
     rows: Array.from({ length: 40 }, (_, i) => ({
       id: String(1000 + i),

@@ -4,7 +4,7 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 
 ## Fonti di verità
 
-- **Versione attiva: `design-system/capitolo-09/`.** Usa solo questa cartella. Le versioni precedenti (`design-system/capitolo-01/` … `capitolo-07/`) sono storiche: non modificarle.
+- **Versione attiva: `design-system/capitolo-09/`.** Usa solo questa cartella. Le versioni precedenti (`design-system/capitolo-01/` … `capitolo-08/`) sono storiche: non modificarle.
 - Colori, spaziature, font e raggi: `design-system/capitolo-09/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
 - Componenti disponibili: `design-system/capitolo-09/src/ui/` (React e TypeScript), con il loro CSS in `design-system/capitolo-09/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
 - Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-09/docs/regole-d-uso.md`.

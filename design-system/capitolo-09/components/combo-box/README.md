@@ -96,3 +96,7 @@ Il messaggio di nessun risultato è diverso dall'errore: non dice che il valore 
 ```
 
 Vedi `combo-box.html` per l'esempio completo: una scelta singola con errore, e una selezione multipla con chip. Il file `combo-box.js` gestisce la tastiera di entrambe.
+
+## Storie
+
+Il componente React `ComboBox` ha le sue storie in `src/ui/ComboBox.stories.tsx`: una per variante e per stato, compresi i casi difficili. Si aprono con `npm run storybook`, nel gruppo `Componenti/ComboBox`.

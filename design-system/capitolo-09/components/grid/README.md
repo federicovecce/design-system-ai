@@ -52,3 +52,7 @@ La griglia non ha stati. Gli elementi dentro hanno i loro: una card resta una ca
 ```
 
 Vedi `grid.html` per una griglia di tre card e per una griglia in un contenitore stretto.
+
+## Storie
+
+Il componente React `Grid` ha le sue storie in `src/ui/Grid.stories.tsx`: una per variante e per stato, compresi i casi difficili. Si aprono con `npm run storybook`, nel gruppo `Componenti/Grid`.
