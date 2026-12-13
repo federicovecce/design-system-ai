@@ -7,17 +7,17 @@ Griglia di colonne che si adatta allo spazio disponibile. Serve a disporre eleme
 - Per disporre elementi dello stesso tipo: card di prodotti, riquadri di un cruscotto, anteprime.
 - Quando non sai in anticipo quante colonne entreranno: la griglia le calcola da sola.
 
-Non usarla per un form o per dati da confrontare riga per riga. Un form resta in una colonna, come abbiamo visto nel capitolo 3. Dati da confrontare servono una tabella, che non è ancora nel sistema.
+Non usarla per un form o per dati da confrontare riga per riga. Un form resta in una colonna, come abbiamo visto nel capitolo 3. Per dati da confrontare serve una tabella: il componente `table`.
 
 ## Anatomia
 
-1. **Contenitore** (`.grid`): definisce le colonne e lo spazio tra gli elementi.
-2. **Elementi** (`.grid__item`): i figli diretti della griglia. Hanno `min-width: 0`, così un testo lungo non allarga la colonna.
+1. **Contenitore** (`.grid`): definisce le colonne e lo spazio tra gli elementi. Se gli elementi sono una serie dello stesso tipo, come una lista di ordini, usa un `<ul>`: lo screen reader annuncia quanti sono. Gli stili dell'elenco sono già azzerati.
+2. **Elementi** (`.grid__item`): i figli diretti della griglia, `<li>` se il contenitore è un elenco. Hanno `min-width: 0`, così un testo lungo non allarga la colonna.
 3. **Elemento a tutta riga** (`.grid__item--full`): per un titolo o un messaggio che deve occupare tutte le colonne.
 
 ## Comportamento
 
-- Le colonne hanno una larghezza minima, `--layout-column-min`, e si dividono lo spazio libero.
+- Le colonne hanno una larghezza minima, `--layout-column-min`, e si dividono lo spazio libero. Se il contenitore è più stretto del minimo, la colonna si restringe con lui invece di uscire dai bordi.
 - Quando lo spazio non basta per due colonne, la griglia passa a una sola colonna. Non serve nessun breakpoint.
 - Lo spazio tra le colonne è `--space-md`, lo stesso in orizzontale e in verticale.
 
@@ -35,16 +35,20 @@ La griglia non ha stati. Gli elementi dentro hanno i loro: una card resta una ca
 ## Esempio
 
 ```html
-<div class="grid">
-  <article class="card grid__item">
-    <h3 class="card__title">Ordine n. 1042</h3>
-    <p class="card__body">Consegna prevista giovedì.</p>
-  </article>
-  <article class="card grid__item">
-    <h3 class="card__title">Ordine n. 1043</h3>
-    <p class="card__body">In preparazione.</p>
-  </article>
-</div>
+<ul class="grid">
+  <li class="grid__item">
+    <article class="card">
+      <h3 class="card__title">Ordine n. 1042</h3>
+      <p class="card__body">Consegna prevista giovedì.</p>
+    </article>
+  </li>
+  <li class="grid__item">
+    <article class="card">
+      <h3 class="card__title">Ordine n. 1043</h3>
+      <p class="card__body">In preparazione.</p>
+    </article>
+  </li>
+</ul>
 ```
 
-Vedi `grid.html` per una griglia di tre card.
+Vedi `grid.html` per una griglia di tre card e per una griglia in un contenitore stretto.

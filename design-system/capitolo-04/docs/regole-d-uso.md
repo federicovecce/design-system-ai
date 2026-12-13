@@ -32,4 +32,5 @@ Queste regole valgono per chiunque scriva interfacce in questo progetto, persone
 | Componente | Usare quando | Non usare quando | Errore da evitare |
 |---|---|---|---|
 | `grid` | Elementi uguali da disporre in colonne, come card | Form o dati da confrontare riga per riga | Riordinare gli elementi con CSS invece che nel codice |
-| `combo-box` | Molte opzioni note, con filtro mentre si scrive | Poche opzioni: servono pulsanti radio o un menu | Spostare il focus sull'opzione invece di usare `aria-activedescendant` |
+| `combo-box` | Molte opzioni note, con filtro mentre si scrive | Poche opzioni: usa un `<select class="input">` | Spostare il focus sull'opzione invece di usare `aria-activedescendant` |
+| `table` | Dati da confrontare riga per riga | Card o layout di pagina: usa la griglia | Intestazioni scritte come `td`, o un ordinamento senza `aria-sort` |

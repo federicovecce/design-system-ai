@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="t11 d11">
+  <title id="t11">Selezione multipla nella combo box: le scelte compaiono come chip con un pulsante per toglierle</title>
+  <desc id="d11">Un campo "Lingue parlate" con due chip sotto, Italiano e Inglese, ciascuno con una piccola X per toglierlo. Sotto il campo un elenco con Italiano e Inglese segnati con un segno di spunta e Francese senza. A destra, i tasti: Invio aggiunge o toglie, Backspace a campo vuoto toglie l'ultima scelta.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <text x="40" y="32" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Lingue parlate</text>
+  <rect x="40" y="48" width="380" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="58" y="78" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">Scrivi per filtrare</text>
+
+  <rect x="40" y="108" width="120" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="56" y="131" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Italiano  ×</text>
+  <rect x="172" y="108" width="110" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="186" y="131" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Inglese  ×</text>
+
+  <rect x="40" y="158" width="380" height="132" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="62" y="192" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Italiano</text>
+  <text x="392" y="192" text-anchor="end" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">✓</text>
+  <text x="62" y="234" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Inglese</text>
+  <text x="392" y="234" text-anchor="end" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">✓</text>
+  <text x="62" y="276" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Francese</text>
+
+  <text x="470" y="72" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Tasti</text>
+  <rect x="470" y="88" width="290" height="50" rx="8" fill="#f1f5f9"/>
+  <text x="488" y="118" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">Invio: aggiunge o toglie</text>
+  <rect x="470" y="148" width="290" height="50" rx="8" fill="#f1f5f9"/>
+  <text x="488" y="178" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">Backspace a campo vuoto:</text>
+  <text x="488" y="192" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">toglie l'ultima scelta</text>
+
+  <text x="40" y="330" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Le scelte restano visibili come chip anche quando l'elenco si chiude.</text>
+</svg>

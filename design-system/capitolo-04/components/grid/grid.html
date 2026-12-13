@@ -9,23 +9,45 @@
   <link rel="stylesheet" href="grid.css">
 </head>
 <body>
-  <!-- Griglia di card: su schermi larghi tre colonne, su schermi stretti una -->
+  <!-- Griglia di card come elenco: lo screen reader annuncia "elenco, 3 elementi".
+       Su schermi larghi tre colonne, su schermi stretti una. -->
   <section aria-labelledby="ordini-titolo">
     <h2 id="ordini-titolo">Ordini recenti</h2>
-    <div class="grid">
-      <article class="card grid__item">
-        <h3 class="card__title">Ordine n. 1042</h3>
-        <p class="card__body">Consegna prevista giovedì.</p>
-      </article>
-      <article class="card grid__item">
-        <h3 class="card__title">Ordine n. 1043</h3>
-        <p class="card__body">In preparazione.</p>
-      </article>
-      <article class="card grid__item">
-        <h3 class="card__title">Ordine n. 1044</h3>
-        <p class="card__body">Spedito ieri.</p>
-      </article>
-    </div>
+    <ul class="grid">
+      <li class="grid__item">
+        <article class="card">
+          <h3 class="card__title">Ordine n. 1042</h3>
+          <p class="card__body">Consegna prevista giovedì.</p>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card">
+          <h3 class="card__title">Ordine n. 1043</h3>
+          <p class="card__body">In preparazione.</p>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card">
+          <h3 class="card__title">Ordine n. 1044</h3>
+          <p class="card__body">Spedito ieri.</p>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Griglia stretta: dentro un contenitore più piccolo della larghezza minima
+       la colonna si restringe invece di uscire dai bordi.
+       Lo stile in linea serve solo a simulare il contenitore stretto. -->
+  <section aria-labelledby="stretta-titolo" style="max-width: 12rem">
+    <h2 id="stretta-titolo">Contenitore stretto</h2>
+    <ul class="grid">
+      <li class="grid__item">
+        <article class="card">
+          <h3 class="card__title">Ordine n. 1045</h3>
+          <p class="card__body">In attesa di pagamento.</p>
+        </article>
+      </li>
+    </ul>
   </section>
 </body>
 </html>

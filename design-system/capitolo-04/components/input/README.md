@@ -39,6 +39,7 @@ Il componente non ha uno stato *hover*: il campo non cambia aspetto al passaggio
 - **Tipo e `autocomplete` giusti.** `type="email"`, `type="tel"`, `autocomplete="email"`, `autocomplete="tel"`: il telefono mostra la tastiera adatta e il browser può compilare il campo.
 - **Sola lettura o disabilitato?** Un valore che l'utente deve leggere o copiare (un codice, un numero d'ordine) è `readonly`: resta raggiungibile e leggibile. `disabled` è per un campo che ora non si può usare, e il motivo va scritto nel messaggio.
 - **Campi obbligatori.** Se quasi tutti i campi sono obbligatori, segna quelli facoltativi con "(facoltativo)" nell'etichetta; altrimenti segna gli obbligatori. Usa l'attributo `required`, e metti `novalidate` sul form se mostri i tuoi messaggi invece di quelli del browser.
+- **Menu a tendina: `<select class="input">`.** Per scegliere tra poche opzioni (fino a sette o otto) usa il `select` nativo con la classe `input`: stessa etichetta, stessi messaggi, stessi stati. Per elenchi lunghi da filtrare c'è la combo box.
 - **Non rimuovere il focus visibile.**
 
 ## Esempio

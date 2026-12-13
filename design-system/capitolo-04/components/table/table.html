@@ -16,11 +16,13 @@
       <thead>
         <tr>
           <th scope="col" aria-sort="ascending">
-            <button class="table__sort" type="button">Ordine <span class="table__sort-mark" aria-hidden="true">▲</span></button>
+            <button class="table__sort" type="button" data-sort="text">Ordine <span class="table__sort-mark" aria-hidden="true">▲</span></button>
           </th>
           <th scope="col">Cliente</th>
           <th scope="col">Stato</th>
-          <th scope="col" class="table__cell--num">Totale</th>
+          <th scope="col" class="table__cell--num">
+            <button class="table__sort" type="button" data-sort="number">Totale <span class="table__sort-mark" aria-hidden="true"></span></button>
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -45,5 +47,49 @@
       </tbody>
     </table>
   </div>
+
+  <!-- Codice della pagina, non del componente: ordina le righe e aggiorna aria-sort.
+       Il componente fornisce solo il contratto (pulsante nell'intestazione, aria-sort);
+       la logica dipende dai dati, e con dati dal server l'ordinamento lo farebbe il server. -->
+  <script>
+    document.querySelectorAll('.table').forEach(function (table) {
+      var body = table.tBodies[0];
+      var headers = Array.prototype.slice.call(table.tHead.rows[0].cells);
+
+      // "1.120,00 €" -> 1120: toglie i separatori delle migliaia e usa il punto per i decimali
+      function toNumber(text) {
+        return parseFloat(text.replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.'));
+      }
+
+      headers.forEach(function (th, column) {
+        var button = th.querySelector('.table__sort');
+        if (!button) return;
+        button.addEventListener('click', function () {
+          var direction = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+          var numeric = button.getAttribute('data-sort') === 'number';
+          var rows = Array.prototype.slice.call(body.rows);
+          rows.sort(function (a, b) {
+            var x = a.cells[column].textContent.trim();
+            var y = b.cells[column].textContent.trim();
+            var result = numeric ? toNumber(x) - toNumber(y) : x.localeCompare(y, 'it', { numeric: true });
+            return direction === 'ascending' ? result : -result;
+          });
+          rows.forEach(function (row) { body.appendChild(row); });
+
+          // Una sola colonna ordinata alla volta: aria-sort si toglie dalle altre
+          headers.forEach(function (other) {
+            var mark = other.querySelector('.table__sort-mark');
+            if (other === th) {
+              other.setAttribute('aria-sort', direction);
+              if (mark) mark.textContent = direction === 'ascending' ? '▲' : '▼';
+            } else {
+              other.removeAttribute('aria-sort');
+              if (mark) mark.textContent = '';
+            }
+          });
+        });
+      });
+    });
+  </script>
 </body>
 </html>

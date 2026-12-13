@@ -26,13 +26,13 @@ Una colonna ordinabile ha un pulsante dentro la sua intestazione (`.table__sort`
 |---|---|
 | `ascending` | ordinata crescente |
 | `descending` | ordinata decrescente |
-| `none` | ordinabile, ma non ordinata ora |
+| `none`, o attributo assente | non ordinata ora |
 
-Quando l'utente attiva il pulsante, il codice ordina le righe e aggiorna `aria-sort` sulla colonna scelta e lo rimuove dalle altre. Il segno ▲ o ▼ è decorativo (`aria-hidden`): lo stato lo comunica `aria-sort`. Non ordinare solo con uno script che cambia l'aspetto senza cambiare `aria-sort`: lo screen reader non saprebbe come sono ordinate le righe.
+Quando l'utente attiva il pulsante, il codice della pagina ordina le righe e aggiorna `aria-sort` sulla colonna scelta e lo rimuove dalle altre: una sola colonna è ordinata alla volta. `table.html` contiene un esempio di questo codice, scritto nella pagina e non nel componente, perché la logica dipende dai dati (testi, numeri, date, o un ordinamento fatto dal server). Il segno ▲ o ▼ è decorativo (`aria-hidden`): lo stato lo comunica `aria-sort`. Non ordinare solo con uno script che cambia l'aspetto senza cambiare `aria-sort`: lo screen reader non saprebbe come sono ordinate le righe.
 
 ## Stati
 
-La tabella non ha stati interattivi. Le righe non cambiano colore al passaggio del mouse: su dati da confrontare, l'evidenziazione confonde più di quanto aiuti.
+La tabella non ha stati interattivi, a parte l'ordinamento. Le righe non cambiano colore al passaggio del mouse: è una scelta del sistema, per tenere le tabelle sobrie e con pochi stati da verificare. In tabelle molto larghe l'evidenziazione della riga aiuta a seguirla con lo sguardo: se serve, va aggiunta come variante documentata, non in una pagina.
 
 ## Regole
 
@@ -41,6 +41,7 @@ La tabella non ha stati interattivi. Le righe non cambiano colore al passaggio d
 - **I numeri sono allineati a destra** con `.table__cell--num`, e nella stessa unità: non mescolare euro e percentuali nella stessa colonna.
 - **Niente celle unite** (`colspan`, `rowspan`) nelle tabelle di dati: rendono difficile seguire una colonna con lo screen reader. Se servono, la tabella probabilmente va divisa.
 - **Il contenitore scorre**, non la pagina: una tabella larga non deve spingere fuori tutto il layout.
+- **Niente combo box o menu dentro la tabella.** Il contenitore ha `overflow-x: auto` e taglierebbe l'elenco dei suggerimenti.
 
 ## Esempio
 

@@ -1,6 +1,7 @@
 /*
  * Componente: Combo box (campo di testo con elenco di suggerimenti).
- * Usa solo token da tokens.css e le classi di input.css per il campo.
+ * Colori: solo token semantici da tokens.css. Spaziature, raggi, tipografia e layout: token di scala.
+ * Il campo riusa le classi di input.css.
  * Il comportamento da tastiera è in combo-box.js. Vedi README.md.
  */
 .combo-box {
@@ -28,14 +29,17 @@
 .combo-box__option {
   padding: var(--space-sm) var(--space-md);
   font-size: var(--font-size-md);
-  line-height: 1.5;
+  line-height: var(--line-height-body);
   color: var(--color-text-default);
   cursor: pointer;
 }
 
-/* Opzione evidenziata con le frecce o con il mouse */
+/* Opzione evidenziata con le frecce o con il mouse.
+   Lo sfondo da solo si distingue appena dal bianco: la barra a sinistra nel colore
+   del focus rende l'evidenziazione visibile anche a chi vede poco il contrasto. */
 .combo-box__option--active {
   background-color: var(--color-surface-subtle);
+  box-shadow: inset 3px 0 0 var(--color-focus);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -47,7 +51,12 @@
   color: var(--color-text-secondary);
 }
 
-/* Messaggio quando nessun suggerimento corrisponde al testo */
+/* Messaggio quando nessun suggerimento corrisponde al testo.
+   È una regione role="status" sempre presente: vuota non occupa spazio. */
+.combo-box__empty:empty {
+  margin: 0;
+}
+
 .combo-box__empty {
   margin: var(--space-xs) 0 0;
   font-family: var(--font-family-sans);
@@ -82,8 +91,14 @@
 
 .combo-box__chip-remove {
   all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Bersaglio di almeno 24 x 24 px (WCAG 2.2, criterio 2.5.8) */
+  min-width: var(--space-lg);
+  min-height: var(--space-lg);
   cursor: pointer;
-  padding: 0 var(--space-xs);
   color: var(--color-text-secondary);
 }
 
