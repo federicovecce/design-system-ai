@@ -21,16 +21,30 @@ const byPath = indexByPath(tokens);
 // I marchi vengono prima dei temi. I due selettori hanno la stessa specificità, quindi sullo stesso
 // elemento vince il blocco scritto dopo: se marchio e tema sostituiscono lo stesso ruolo (focus),
 // vale il tema, che ha il contrasto controllato sul proprio fondo.
+const brands = collectOverrides(tokensJson, 'brands');
+const themes = collectOverrides(tokensJson, 'themes');
+// Ruoli che almeno un marchio sostituisce.
+const brandRoles = new Set(brands.flatMap((b) => b.tokens.map((t) => t.path)));
+
 const overrides = [
-  ...collectOverrides(tokensJson, 'brands').map((o) => ({ ...o, selector: `[data-brand="${o.name}"]`, scheme: false })),
-  ...collectOverrides(tokensJson, 'themes').map((o) => ({ ...o, selector: `[data-theme="${o.name}"]`, scheme: true })),
+  ...brands.map((o) => ({ ...o, selector: `[data-brand="${o.name}"]` })),
+  ...themes.flatMap((o) => {
+    const block = { ...o, selector: `[data-theme="${o.name}"]`, scheme: o.colorScheme };
+    // Se il marchio sta su un elemento dentro quello del tema, la variabile più vicina sarebbe
+    // quella del marchio. Questo secondo blocco ripete, sull'elemento del marchio, i ruoli che
+    // tema e marchio sostituiscono entrambi: così il tema vince anche quando sono annidati.
+    const shared = o.tokens.filter((t) => brandRoles.has(t.path));
+    if (shared.length === 0) return [block];
+    return [block, { name: o.name, tokens: shared, selector: `[data-theme="${o.name}"] [data-brand]` }];
+  }),
 ];
 
 // Un blocco CSS per tema o marchio. rows: coppie [nome della variabile, valore].
 function overrideBlock(o, rows) {
   const lines = [`${o.selector} {`];
-  // color-scheme: dark, perché i controlli nativi (barre di scorrimento, campi) seguano il tema.
-  if (o.scheme) lines.push(`  color-scheme: ${o.name};`);
+  // color-scheme, perché i controlli nativi (barre di scorrimento, campi) seguano il tema.
+  // Il valore è quello dichiarato dal tema (light o dark), non il suo nome.
+  if (o.scheme) lines.push(`  color-scheme: ${o.scheme};`);
   for (const [name, value] of rows) lines.push(`  ${name}: ${value};`);
   lines.push('}', '');
   return lines;

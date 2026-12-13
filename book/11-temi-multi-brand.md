@@ -35,7 +35,7 @@ Nel repository il tema scuro cambia otto dei quindici ruoli di `semantic`. Gli a
 | Ruolo | Tema chiaro | Tema scuro |
 | --- | --- | --- |
 | `surface.default` | bianco | neutral 900 |
-| `surface.subtle` | neutral 100 | neutral 700 |
+| `surface.subtle` | neutral 100 | neutral 800 |
 | `text.default` | neutral 900 | neutral 50 |
 | `text.secondary` | neutral 700 | neutral 100 |
 | `text.muted` | neutral 500 | neutral 300 |
@@ -49,7 +49,20 @@ Restano uguali l'azione principale (`action.primary`, `action.danger` e i loro p
 
 C'è un limite, e va detto. La forma del pulsante primario sul fondo scuro dà 3,06 a 1, appena sopra la soglia dei 3 a 1; al passaggio del mouse scende a 2,3 a 1. Il pulsante resta riconoscibile perché ha un testo leggibile, e il controllo automatico non lo segnala. Un tema scuro più curato avrebbe un verde più chiaro per `action.primary`: sarebbe un primitivo nuovo, da proporre.
 
-Nessun ruolo nuovo è servito. I quindici ruoli già esistenti bastano anche per il tema scuro: è servito un solo primitivo in più, `color.danger.400`.
+Un secondo limite è stato invece corretto, e vale la pena raccontare come. La prima versione del tema scuro assegnava a `surface.subtle` il neutral 700, lo stesso valore di `border.default`. Il pannello Accessibility non segnalava niente, ma un calcolo coppia per coppia mostrava due difetti:
+
+- dove un bordo stava sopra una superficie attenuata, il bordo spariva: nei chip della combo box, nel campo disabilitato, nel pulsante secondario al passaggio del mouse;
+- il campo in sola lettura, che ha il fondo `surface.subtle` e il bordo `border.input`, dava 2,2 a 1, sotto i 3 a 1 chiesti al bordo di un campo. È un campo attivo, che riceve il focus; nel tema chiaro la stessa coppia dà 4,3 a 1.
+
+La causa era una sola: tra neutral 700 e neutral 900 mancava un gradino. Con i primitivi esistenti si poteva solo schiarire tutti i bordi, anche dove andavano già bene, quindi la correzione è stata un primitivo nuovo, `color.neutral.800`, proposto e approvato come chiede `CLAUDE.md`, e assegnato a `surface.subtle` nel tema scuro. Ora il bordo del campo in sola lettura dà 3,07 a 1 e `border.default` si distingue dal fondo attenuato. Il componente `Input` non è cambiato: è la regola del capitolo applicata a noi stessi, un ruolo che non passa si corregge nel tema.
+
+La correzione ha un prezzo. Il neutral 800 è più vicino al fondo del 700: la superficie attenuata si stacca meno dalla pagina, 1,2 a 1 contro 1,7. Il passaggio del mouse sul pulsante secondario e l'opzione attiva della combo box sono quindi meno evidenti; l'opzione attiva resta riconoscibile per la barra laterale nel colore del focus. E 3,07 è un margine stretto, come quello del pulsante primario.
+
+Resta infine il pulsante di pericolo al passaggio del mouse: 2,8 a 1 contro il fondo scuro. Come il primario, si regge sul testo.
+
+Anche la gerarchia dei testi si appiattisce. Nel tema chiaro i tre testi danno 18, 10 e 4,8 a 1 sul fondo; nel tema scuro 17, 16 e 12. Passano tutti, ma il testo secondario e quello principale quasi non si distinguono più: un altro segno che la scala dei neutri è stata pensata per il chiaro.
+
+Nessun ruolo nuovo è servito. I quindici ruoli già esistenti bastano anche per il tema scuro: sono serviti due primitivi in più, `color.danger.400` e `color.neutral.800`.
 
 Il componente `Input` mostra la differenza in modo chiaro: il codice è lo stesso, cambiano i valori che legge.
 
@@ -124,9 +137,12 @@ La build controlla i temi come controlla i token di base. `tokens/validate.mjs` 
 
 - riguardi un ruolo che esiste in `semantic`;
 - abbia lo stesso tipo del ruolo;
-- punti a un primitivo esistente, e non a un valore fisso.
+- punti a un primitivo esistente, e non a un valore fisso né a un altro ruolo;
+- se è un tema, dichiari se è chiaro o scuro (lo vediamo nella sezione su `color-scheme`).
 
 Un tema che scrive `#0f172a` al posto di `{color.neutral.900}` non passa la validazione: il valore fisso sfuggirebbe alla regola dei primitivi, e nessun controllo di contrasto lo vedrebbe.
+
+Nemmeno un tema che punta a un altro ruolo passa, per esempio `surface.default` con il valore `{semantic.color.text.default}`. Il riferimento esiste e ha il tipo giusto, ma il ruolo a cui punta può cambiare a sua volta con il tema o con il marchio, e il valore finale dipenderebbe dall'ordine dei blocchi. Un tema sceglie primitivi, che non cambiano mai.
 
 ![Quattro passi da sinistra a destra: i primitivi con i valori fissi, i ruoli semantici, il blocco del tema che sostituisce solo i ruoli che cambiano, e il componente che legge il ruolo senza conoscere il tema attivo](images/46-cascata-primitivi-ruoli-tema.svg)
 
@@ -143,6 +159,17 @@ Un tema deve essere scelto in qualche modo. Le strade sono tre, e il repository 
 ### `color-scheme` e i controlli nativi
 
 La proprietà `color-scheme: dark` nel blocco del tema non cambia i colori del design system: dice al browser che i controlli nativi, come le barre di scorrimento e i campi che non abbiamo disegnato, devono usare la versione scura. Senza questa riga, una barra di scorrimento bianca compare su una pagina nera.
+
+Il valore non è il nome del tema. `color-scheme` accetta solo `light` e `dark`, e un tema può chiamarsi `alto-contrasto` o `notte`. Per questo ogni tema lo dichiara nel file dei token, con la proprietà `$extensions`, che lo standard DTCG riserva ai dati propri di uno strumento:
+
+```json
+"dark": {
+  "$extensions": { "design-system-ai.color-scheme": "dark" },
+  "semantic": { "...": "..." }
+}
+```
+
+La build copia quel valore nel blocco CSS, e la validazione rifiuta un tema che non lo dichiara. Senza questa regola un tema `alto-contrasto` produrrebbe `color-scheme: alto-contrasto`, una riga che il browser ignora senza dire niente.
 
 ### La scelta dell'utente
 
@@ -165,7 +192,7 @@ Questo script non è nel repository: è lo schema da cui partire.
 
 Se i token cambiano da soli, serve ancora `dark:`? No, ed è il motivo per cui il tema è scritto nei token e non nelle classi. Una utility come `bg-surface-default` legge `--color-surface-default` al momento del disegno, quindi cambia con il tema senza una seconda classe.
 
-La variante `dark:` farebbe due danni. Sposta la scelta del tema dentro ogni pagina, classe per classe. E in Tailwind segue la preferenza del sistema operativo, non l'attributo `data-theme`: una pagina potrebbe avere metà dei colori scelti dall'utente e metà dal sistema. Il controllo `npm run lint:css` ha quindi una regola in più: una classe con la variante `dark:` è un errore, anche se la utility esiste.
+La variante `dark:` riporterebbe la scelta del tema dentro ogni pagina, classe per classe: ogni elemento dovrebbe ripetere due valori, e un terzo tema chiederebbe una terza variante. C'è anche un rischio tecnico. Per impostazione predefinita, in Tailwind `dark:` segue la preferenza del sistema operativo, non l'attributo `data-theme`: una pagina potrebbe avere metà dei colori scelti dall'utente e metà dal sistema. Si può collegare `dark:` all'attributo, con `@custom-variant`, ma il primo problema resta. Il controllo `npm run lint:css` ha quindi una regola in più: una classe con la variante `dark:` è un errore, anche se la utility esiste.
 
 ## Più marchi
 
@@ -211,6 +238,16 @@ Anche il marchio passa dal controllo di contrasto. Il bianco sul viola `color.br
 
 Marchio e tema sostituiscono entrambi `focus`. Sullo stesso elemento i due selettori hanno la stessa forza, e vince il blocco scritto dopo nel file. La build scrive prima i marchi e poi i temi: vince il tema. Nel tema scuro il focus del marchio 2 resta quindi quasi bianco, perché il viola scuro sul fondo scuro non si vedrebbe. La regola generale: un marchio propone, il tema ha l'ultima parola sui ruoli di cui ha controllato il contrasto.
 
+L'ordine nel file però non basta. In un'applicazione il caso più comune è un altro: il tema su `<html>`, il marchio su una sezione della pagina. Una variabile CSS vale dal punto in cui è definita in giù, e l'elemento più vicino vince: dentro quella sezione il focus tornerebbe viola, a 1,9 a 1 sul fondo scuro, cioè invisibile. Per questo la build scrive un terzo blocco, con i soli ruoli che tema e marchio sostituiscono entrambi:
+
+```css
+[data-theme="dark"] [data-brand] {
+  --color-focus: var(--color-neutral-50);
+}
+```
+
+Il selettore dice "un elemento con un marchio, dentro un tema scuro": ridefinisce `focus` proprio sull'elemento del marchio, e ha due attributi contro uno, quindi vince. Così "vince il tema" è vero nei tre casi: stesso elemento, marchio dentro il tema, tema dentro il marchio. Il blocco è generato: se domani un marchio sostituisce un altro ruolo che anche il tema tocca, compare da solo.
+
 Il limite del meccanismo è che un marchio non può avere valori diversi per tema. Il viola è lo stesso nel chiaro e nello scuro, e sul fondo scuro la forma del pulsante dà 2,4 a 1: si regge sul testo, come il verde. Un marchio con colori scuri suoi chiede una voce per ogni coppia marchio e tema. Con molti marchi è il punto in cui conviene il Resolver.
 
 ### Quando un marchio chiede un'eccezione
@@ -229,7 +266,9 @@ La densità è il terzo asse, e in questo capitolo resta una proposta. Un'applic
 
 Il vincolo è l'altezza minima dei controlli toccabili, fissata nel capitolo 5. Il token `target.min` (2,75 rem, cioè 44 px) non si riduce in modalità compatta: un pulsante più piccolo non sarebbe più toccabile su uno schermo tattile. Quindi la densità cambia le spaziature, ma non l'altezza minima dei controlli.
 
-Per aggiungerla servirebbero nuovi token di spaziatura, per esempio `space.compact.*`, e un secondo blocco `density`. Non li abbiamo aggiunti: sono nuovi token, e `CLAUDE.md` chiede di proporli prima. La proposta è il risultato della sezione; l'esercizio chiede di scriverla.
+Per aggiungerla servirebbe lo stesso meccanismo del tema, applicato alle spaziature: un gruppo `densities` nel file dei token e un blocco `[data-density="compact"]` che assegna valori più piccoli alle variabili che i componenti leggono già, come `--space-md`. Il componente continua a scrivere `var(--space-md)` e non sa in quale densità si trova. I valori compatti sarebbero primitivi nuovi, per esempio `space.compact.sm` e `space.compact.md`, che solo il blocco della densità usa, come `color.brand2.600` è usato solo dal marchio. Un componente che leggesse `--space-compact-md` direttamente dovrebbe sapere la densità: è l'errore da evitare.
+
+Non li abbiamo aggiunti: sono nuovi token, e `CLAUDE.md` chiede di proporli prima. Servirebbe anche estendere la validazione, che oggi accetta sostituzioni solo dentro `semantic`, mentre le spaziature sono primitivi. La proposta è il risultato della sezione; l'esercizio chiede di scriverla.
 
 ## I temi nel catalogo
 
@@ -291,12 +330,12 @@ Il test visivo, che confronta l'aspetto nel tempo, resta al capitolo 14.
 `CLAUDE.md` ha tre regole nuove:
 
 - **Regola 13, temi e marchi nei componenti.** Nei componenti non compare un colore legato a un tema o a un marchio, e nel codice non ci sono condizioni come `if (tema === 'scuro')`: il tema è un attributo che il CSS legge. Con Tailwind non si usa la variante `dark:`.
-- **Regola 14, temi e marchi nei token.** Un tema o un marchio sostituisce solo ruoli già presenti in `semantic`, con riferimenti a primitivi. Un marchio nuovo è una voce in `brands`, non una copia dei componenti. Se tema e marchio sostituiscono lo stesso ruolo, vince il tema.
-- **Regola 15, contrasto per tema.** Un colore cambiato nel tema scuro si verifica sul fondo scuro: 4,5 a 1 per il testo, 3 a 1 per bordi dei campi e focus. Un ruolo che non passa si corregge nel tema.
+- **Regola 14, temi e marchi nei token.** Un tema o un marchio sostituisce solo ruoli già presenti in `semantic`, con riferimenti a primitivi, e un tema dichiara se è chiaro o scuro. Un marchio nuovo è una voce in `brands`, non una copia dei componenti. Se tema e marchio sostituiscono lo stesso ruolo, vince il tema, anche quando sono su elementi diversi.
+- **Regola 15, contrasto per tema.** Un colore cambiato nel tema scuro si verifica sul fondo scuro: 4,5 a 1 per il testo, 3 a 1 per bordi dei campi e focus. Un ruolo che non passa si corregge nel tema. La regola chiede anche di calcolare le coppie che il pannello non vede, come un bordo sopra `surface.subtle`.
 
-Le prime due hanno un controllo automatico: `lint:css` rifiuta `dark:`, e `validate.mjs` rifiuta un tema con un valore fisso o con un ruolo che non esiste. La terza no: il contrasto dei temi oggi si calcola a mano, ed è un controllo da automatizzare nel capitolo 14.
+Le prime due hanno un controllo automatico: `lint:css` rifiuta `dark:`, e `validate.mjs` rifiuta un tema con un valore fisso, con un riferimento a un altro ruolo, con un ruolo che non esiste o senza `color-scheme` dichiarato. La terza no: il contrasto dei temi oggi si calcola a mano, ed è un controllo da automatizzare nel capitolo 14.
 
-Un prompt di esempio per aggiungere un marchio è in `ai/prompt-di-esempio.md`. Chiede all'assistente di aggiungere i primitivi, la voce in `brands`, e di non toccare un componente. La regola di non inventare token resta quella di sempre: il prompt chiede di proporre i primitivi prima di scriverli.
+Un prompt di esempio per aggiungere un marchio è in `ai/prompt-di-esempio.md`. Chiede all'assistente di aggiungere i primitivi, la voce in `brands`, e di non toccare un componente. Chiede anche tre contrasti: il bianco sul colore del pulsante, il focus sul bianco, e il colore del pulsante sul fondo scuro, che per il marchio 2 è il punto debole. La regola di non inventare token resta quella di sempre: il prompt chiede di proporre i primitivi prima di scriverli.
 
 ## Il repository dopo questo capitolo
 
@@ -304,9 +343,9 @@ La versione attiva del design system è `design-system/capitolo-11/`. Parte dall
 
 Rispetto al capitolo 10 cambiano:
 
-- `tokens/tokens.json`: tre primitivi nuovi (`color.danger.400`, `color.brand2.600` e `color.brand2.700`), i gruppi `themes` e `brands`, e la `$description` che li spiega;
+- `tokens/tokens.json`: quattro primitivi nuovi (`color.danger.400`, `color.neutral.800`, `color.brand2.600` e `color.brand2.700`), i gruppi `themes` e `brands`, la `$description` che li spiega e il `color-scheme` dichiarato dal tema;
 - `tokens/lib.mjs`, `tokens/build.mjs`, `tokens/validate.mjs`: la lettura, la generazione e la validazione dei temi e dei marchi;
-- `tokens/tokens.css` e `tokens/theme.css`: i blocchi `[data-brand="marchio-2"]` e `[data-theme="dark"]`, in quest'ordine, generati e non modificati a mano;
+- `tokens/tokens.css` e `tokens/theme.css`: i blocchi `[data-brand="marchio-2"]`, `[data-theme="dark"]` e `[data-theme="dark"] [data-brand]`, in quest'ordine, generati e non modificati a mano;
 - `.storybook/preview.tsx`: i selettori Tema e Marchio nella barra, accanto a Lingua, e il decoratore che applica gli attributi;
 - `styles/app.css`: legge anche `.storybook/`, perché le classi del contenitore siano generate;
 - `styles/lint.mjs`: la regola che rifiuta la variante `dark:`;
@@ -314,7 +353,7 @@ Rispetto al capitolo 10 cambiano:
 - `docs/regole-d-uso.md` e i `README.md` di `button` e `input`: la sezione su temi e marchi;
 - `package.json`: il nome e la versione del capitolo.
 
-Fuori dalla cartella cambiano `CLAUDE.md` (versione attiva e regole 13, 14 e 15), `ai/prompt-di-esempio.md` (il prompt per un marchio nuovo) e gli indici dei due `README.md`.
+Fuori dalla cartella cambiano `CLAUDE.md` (versione attiva e regole 13, 14 e 15), `ai/prompt-di-esempio.md` (il prompt per un marchio nuovo, e quello di traduzione che ora indica il glossario) e gli indici dei due `README.md`.
 
 Il CSS in `components/` e i componenti React in `src/ui/` non cambiano. Questo è il controllo più importante del capitolo: se un componente deve cambiare per il tema, il problema è nel componente, non nel tema.
 
@@ -362,12 +401,15 @@ La cartella `design-system/capitolo-10/` non cambia: resta la versione storica.
 - **Nel tema scuro un pezzo di un componente resta chiaro, o sparisce.** Quel pezzo ha un colore fisso, come `#0f172a`, o usa un primitivo come `--color-neutral-900`: non passa da un ruolo, quindi il tema non lo raggiunge. Cerca nel CSS del componente i valori che iniziano con `#` e le variabili che non sono ruoli, e sostituiscili con il ruolo semantico.
 - **I componenti diventano scuri, ma la pagina resta bianca.** L'attributo cambia le variabili, non dipinge lo sfondo. Il contenitore con `data-theme` deve avere `surface.default` come sfondo e `text.default` come colore del testo.
 - **Il tema scuro non si applica a un contenitore.** Il selettore è `[data-theme="dark"]`, non `:root`: l'attributo va messo sul contenitore o su un suo antenato, e vale per tutto ciò che sta dentro.
-- **Nel tema scuro il focus del marchio 2 non è viola.** È voluto: tema e marchio sostituiscono entrambi `focus`, e vince il tema.
+- **Nel tema scuro il focus del marchio 2 non è viola.** È voluto: tema e marchio sostituiscono entrambi `focus`, e vince il tema, anche se il marchio sta su un elemento dentro quello del tema.
 - **`lint:css` rifiuta una classe che inizia con `dark:`.** La variante non si usa: scrivi la utility del ruolo, come `bg-surface-subtle`, che cambia già con il tema.
 - **Il testo di errore è illeggibile nel tema scuro.** Il ruolo `text.danger` sta usando un rosso troppo scuro. Il valore giusto è `danger.400`; il controllo di contrasto della tabella spiega perché.
 - **`check:tokens` segnala un ruolo che non esiste.** Una voce di `themes` o `brands` sostituisce un ruolo che non è in `semantic`, per esempio `surface.defualt`. Il messaggio dice il percorso esatto.
 - **La barra mostra Scuro ma la storia resta chiara.** La storia fissa il tema con `parameters.tema`, e il parametro vince sulla barra. È voluto: quella storia documenta un tema preciso. Per provare il selettore, apri una storia senza il parametro.
 - **La build dice "il valore deve essere un riferimento".** Un tema ha scritto un colore fisso al posto di un primitivo. Scrivi `{color.neutral.900}`, non `#0f172a`.
+- **La validazione dice "riferimento a un altro ruolo".** Un tema ha puntato a un ruolo di `semantic` invece che a un primitivo. Scegli il primitivo che quel ruolo usa nel tema che stai scrivendo.
+- **La validazione dice che manca `$extensions`.** Un tema nuovo non ha dichiarato se è chiaro o scuro. Aggiungi `"$extensions": { "design-system-ai.color-scheme": "dark" }`, o `"light"`.
+- **Nel tema scuro un bordo sparisce sopra una superficie attenuata.** Due ruoli hanno preso lo stesso primitivo, come `border.default` e `surface.subtle` nella prima versione di questo tema. Non correggerlo nel componente: cambia il valore di uno dei due ruoli nel tema, e se nessun primitivo va bene proponine uno nuovo.
 
 ## Domande frequenti
 
@@ -384,7 +426,7 @@ Per la stessa ragione per cui il componente non conosce il tema: un attributo su
 Sì, ed è il comportamento consigliato: la preferenza del sistema è il valore di partenza, e la scelta dell'utente la sovrascrive. Serve uno script che legga l'una e l'altra e scriva `data-theme`, come quello della sezione "La scelta dell'utente". Il repository non lo include.
 
 **Serve un tema ad alto contrasto?**
-È un tema come gli altri: un insieme di sostituzioni dei ruoli. Va verificato come il tema scuro, con il contrasto più alto richiesto dal caso d'uso. Non è incluso in questo capitolo.
+È un tema come gli altri: un insieme di sostituzioni dei ruoli. Dichiara in `$extensions` se parte dal chiaro o dallo scuro, e va verificato come il tema scuro, con il contrasto più alto richiesto dal caso d'uso. Non è incluso in questo capitolo.
 
 ## Verifica
 
@@ -392,7 +434,7 @@ Il capitolo è completo quando:
 
 - `npm run check:tokens` termina senza errori, con i file generati aggiornati;
 - `tokens/tokens.json` contiene `themes.dark` e `brands.marchio-2`, e ogni sostituzione punta a un primitivo;
-- `tokens/tokens.css` contiene il blocco `[data-brand="marchio-2"]` e, dopo, il blocco `[data-theme="dark"]`;
+- `tokens/tokens.css` contiene il blocco `[data-brand="marchio-2"]` e, dopo, i blocchi `[data-theme="dark"]` e `[data-theme="dark"] [data-brand]`;
 - il selettore Tema e il selettore Marchio compaiono nella barra di Storybook;
 - ognuno dei sei componenti ha almeno una storia nel tema scuro, e nessun file in `components/` o `src/ui/*.tsx` (storie escluse) è cambiato rispetto al capitolo 10;
 - tutte le storie mostrano zero violazioni nel pannello Accessibility;
@@ -401,10 +443,10 @@ Il capitolo è completo quando:
 
 ## Esercizio
 
-Scrivi la proposta di densità compatta come se la presentassi a chi mantiene il design system, senza aggiungere token. Elenca i token nuovi che servirebbero (per esempio `space.compact.sm` e `space.compact.md`), dove li useresti, e perché `target.min` non cambia. Poi chiedi l'approvazione, come dice la regola sui token di `CLAUDE.md`.
+Scrivi la proposta di densità compatta come se la presentassi a chi mantiene il design system, senza aggiungere token. Elenca i primitivi nuovi che servirebbero (per esempio `space.compact.sm` e `space.compact.md`), quali variabili sostituirebbero nel blocco `[data-density="compact"]`, e perché `target.min` non cambia. Spiega anche perché nessun componente deve leggere quei primitivi direttamente. Poi chiedi l'approvazione, come dice la regola sui token di `CLAUDE.md`.
 
-Come esercizio di codice, aggiungi la storia `Table/MolteRigheTemaScuro` seguendo il modello di `Table/TemaScuro`: fissa il tema con `parameters.tema`, usa le quaranta righe di `MolteRighe` e verifica che il pannello Accessibility non segnali violazioni. Poi prova a rompere il tema: in `components/table/table.css` sostituisci un ruolo con un colore fisso, guarda la storia scura, e rimetti il ruolo.
+Come esercizio di codice, aggiungi la storia `Table/MolteRigheTemaScuro` seguendo il modello di `Table/TemaScuro`: fissa il tema con `parameters.tema`, usa le quaranta righe di `MolteRighe` e verifica che il pannello Accessibility non segnali violazioni. Poi prova a rompere il tema: in `components/table/table.css` sostituisci un ruolo con un colore fisso, guarda la storia scura, e rimetti il ruolo. Infine scrivi una seconda proposta, sul modello del neutral 800: un verde più chiaro per `action.primary` nel tema scuro, con i contrasti che cambierebbero per la forma del pulsante e per il testo bianco.
 
 ## Riepilogo
 
-Un tema è un insieme di valori per gli stessi ruoli semantici. Il tema scuro cambia otto ruoli, e ognuno si sceglie per uno scopo, non per inversione. Il contrasto si controlla per tema e per coppia, e un ruolo che non passa si corregge nel tema. I temi e i marchi sono sostituzioni dei ruoli scritte nel file dei token, con riferimenti ai primitivi, e la build li trasforma in blocchi CSS con un selettore di attributo. È una convenzione del progetto, non dello standard. Quando tema e marchio toccano lo stesso ruolo, vince il tema. Il componente non sa quale tema o marchio è attivo: legge un ruolo, come nei capitoli precedenti, e nessuno dei sei componenti è stato modificato. Le storie scure e i selettori nella barra di Storybook rendono visibile il risultato, e il controllo di accessibilità lo verifica, entro i suoi limiti. La densità resta una proposta, perché introduce nuovi token, e per questo si propone prima.
+Un tema è un insieme di valori per gli stessi ruoli semantici. Il tema scuro cambia otto ruoli, e ognuno si sceglie per uno scopo, non per inversione. Il contrasto si controlla per tema e per coppia, e un ruolo che non passa si corregge nel tema. I temi e i marchi sono sostituzioni dei ruoli scritte nel file dei token, con riferimenti ai primitivi, e la build li trasforma in blocchi CSS con un selettore di attributo. È una convenzione del progetto, non dello standard. Quando tema e marchio toccano lo stesso ruolo, vince il tema, sullo stesso elemento o annidati. Il componente non sa quale tema o marchio è attivo: legge un ruolo, come nei capitoli precedenti, e nessuno dei sei componenti è stato modificato. Le storie scure e i selettori nella barra di Storybook rendono visibile il risultato, e il controllo di accessibilità lo verifica, entro i suoi limiti. La densità resta una proposta, perché introduce nuovi token, e per questo si propone prima.

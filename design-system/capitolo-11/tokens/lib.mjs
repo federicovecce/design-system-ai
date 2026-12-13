@@ -23,6 +23,9 @@ export function cssName(path) {
 // Gruppi di primo livello che non sono token di base: temi e marchi (vedi collectOverrides).
 export const OVERRIDE_GROUPS = ['themes', 'brands'];
 
+// Chiave di $extensions con cui un tema dice se è chiaro o scuro.
+export const COLOR_SCHEME_KEY = 'design-system-ai.color-scheme';
+
 export function collectTokens(root) {
   const out = [];
   (function walk(node, path, groupType) {
@@ -87,7 +90,12 @@ export function collectOverrides(root, group) {
   const node = root[group] ?? {};
   return Object.entries(node)
     .filter(([name]) => !name.startsWith('$'))
-    .map(([name, body]) => ({ name, tokens: collectTokens(body) }));
+    .map(([name, body]) => ({
+      name,
+      tokens: collectTokens(body),
+      // Solo per i temi: 'light' o 'dark', dichiarato in $extensions. Diventa color-scheme nel CSS.
+      colorScheme: body.$extensions?.[COLOR_SCHEME_KEY],
+    }));
 }
 
 export function indexByPath(tokens) {

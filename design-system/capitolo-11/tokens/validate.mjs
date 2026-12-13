@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { cssName, collectTokens, collectOverrides, refTarget, resolveValue, indexByPath } from './lib.mjs';
+import { cssName, collectTokens, collectOverrides, refTarget, resolveValue, indexByPath, COLOR_SCHEME_KEY } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const file = process.argv[2] ?? join(here, 'tokens.json');
@@ -115,6 +115,10 @@ for (const token of tokens) {
 // con un riferimento a un primitivo. Un valore fisso nel tema sfuggirebbe alla regola dei primitivi.
 for (const group of ['themes', 'brands']) {
   for (const o of collectOverrides(root, group)) {
+    // Un tema dice se è chiaro o scuro: il nome del tema non basta (alto-contrasto non è un valore di color-scheme).
+    if (group === 'themes' && !['light', 'dark'].includes(o.colorScheme)) {
+      fail(`${group}.${o.name}`, `manca $extensions["${COLOR_SCHEME_KEY}"], con valore "light" o "dark"`);
+    }
     for (const t of o.tokens) {
       const where = `${group}.${o.name}.${t.path}`;
       const base = byPath.get(t.path);
@@ -125,6 +129,7 @@ for (const group of ['themes', 'brands']) {
       const target = refTarget(t.value);
       if (target === null) fail(where, 'il valore deve essere un riferimento a un primitivo, per esempio "{color.neutral.900}"');
       else if (!byPath.has(target)) fail(where, `riferimento {${target}} che non esiste`);
+      else if (target.startsWith('semantic.')) fail(where, `riferimento a un altro ruolo ({${target}}): un tema punta a un primitivo`);
       else if (byPath.get(target).type !== t.type) fail(where, `riferimento a {${target}} di tipo diverso`);
     }
   }

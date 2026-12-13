@@ -66,7 +66,7 @@
 [data-theme="dark"] {
   color-scheme: dark;
   --color-surface-default: #0f172a;
-  --color-surface-subtle: #334155;
+  --color-surface-subtle: #1e293b;
   --color-text-default: #f8fafc;
   --color-text-secondary: #f1f5f9;
   --color-text-muted: #cbd5e1;
@@ -74,5 +74,9 @@
   --color-border-default: #334155;
   --color-border-input: #64748b;
   --color-border-danger: #dc2626;
+  --color-focus: #f8fafc;
+}
+
+[data-theme="dark"] [data-brand] {
   --color-focus: #f8fafc;
 }

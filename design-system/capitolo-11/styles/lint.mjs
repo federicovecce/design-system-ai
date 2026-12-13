@@ -7,7 +7,7 @@
 //    di un componente. Così cadono bg-blue-500, shadow-sm e i refusi, che Tailwind
 //    ignora in silenzio.
 // 5. niente variante dark: (dark:bg-surface-subtle): il tema cambia i ruoli da solo, e dark:
-//    seguirebbe il sistema operativo, non l'attributo data-theme.
+//    riporterebbe la scelta del tema dentro ogni pagina, classe per classe.
 // La regola 4 legge dist/app.css: lo script npm run lint:css esegue prima build:css.
 // Uso: node styles/lint.mjs
 
