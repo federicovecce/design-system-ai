@@ -36,7 +36,8 @@ design-system-ai/
 │   ├── capitolo-07/ # Versione completa alla fine del capitolo 7
 │   ├── capitolo-08/ # Versione completa alla fine del capitolo 8
 │   ├── capitolo-09/ # Versione completa alla fine del capitolo 9
-│   └── capitolo-10/ # Versione completa alla fine del capitolo 10 (attiva)
+│   ├── capitolo-10/ # Versione completa alla fine del capitolo 10
+│   └── capitolo-11/ # Versione completa alla fine del capitolo 11 (attiva)
 └── ai/              # Prompt di esempio per l'assistente AI
 ```
 
@@ -87,7 +88,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [ ] [Capitolo 8: componenti in React](book/08-componenti-react.md) · design system: [`capitolo-08`](design-system/capitolo-08/)
 - [ ] [Capitolo 9: Storybook](book/09-storybook.md) · design system: [`capitolo-09`](design-system/capitolo-09/)
 - [ ] [Capitolo 10: traduzioni e localizzazione](book/10-traduzioni.md) · design system: [`capitolo-10`](design-system/capitolo-10/)
-- [ ] Capitolo 11: temi e multi-brand
+- [ ] [Capitolo 11: temi e multi-brand](book/11-temi-multi-brand.md) · design system: [`capitolo-11`](design-system/capitolo-11/)
 - [ ] Capitolo 12: schermate enterprise
 - [ ] Capitolo 13: regole per l'AI
 - [ ] Capitolo 14: verifica
