@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t58 d58">
+  <title id="t58">I sei passi di npm run check e ciò che non controllano</title>
+  <desc id="d58">Un riquadro contiene sei passi in fila, da sinistra a destra: token, traduzioni, classi CSS, tipi, applicazione e catalogo. Sotto il riquadro, una riga tratteggiata elenca quattro cose che il comando non guarda: contrasto, funzioni play, accessibilità nel browser, test visivi e valori fissi nel CSS dei componenti.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <text x="30" y="34" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">npm run check, dalla cartella design-system/capitolo-15</text>
+  <rect x="24" y="50" width="752" height="120" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <rect x="44" y="82" width="110" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="99" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Token</text>
+  <text x="99" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#475569">check:tokens</text>
+  <rect x="172" y="82" width="110" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="227" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Traduzioni</text>
+  <text x="227" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#475569">check:i18n</text>
+  <rect x="300" y="82" width="110" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="355" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Classi CSS</text>
+  <text x="355" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#475569">lint:css</text>
+  <rect x="428" y="82" width="110" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="483" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Tipi</text>
+  <text x="483" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#475569">typecheck</text>
+  <rect x="556" y="82" width="110" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="611" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Applicazione</text>
+  <text x="611" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#475569">build:app</text>
+  <rect x="684" y="82" width="80" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="724" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Catalogo</text>
+  <text x="724" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#475569">build:storybook</text>
+  <text x="44" y="160" font-family="system-ui, sans-serif" font-size="11" fill="#33415a">Ogni passo si ferma al primo errore: l'ordine conta.</text>
+  <rect x="24" y="196" width="752" height="120" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="44" y="224" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Non controllato da npm run check</text>
+  <text x="44" y="252" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Contrasto dei ruoli per tema: si calcola a mano.</text>
+  <text x="44" y="274" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Funzioni play: girano solo aprendo la storia nel catalogo.</text>
+  <text x="44" y="296" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Accessibilità: il pannello vede le storie aperte, non viene eseguito da check.</text>
+  <text x="440" y="252" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Test visivi: non esistono nel repository.</text>
+  <text x="440" y="274" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Valori fissi nel CSS dei componenti: nessun controllo.</text>
+</svg>
