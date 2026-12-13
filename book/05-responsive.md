@@ -71,7 +71,7 @@ Il file `docs/breakpoint.md` ha una tabella con le soglie del sistema. Così chi
 | `layout.breakpoint.md` | 48rem (768 px) | Navigazione, colonne laterali |
 | `layout.breakpoint.lg` | 64rem (1024 px) | Layout a più colonne della pagina |
 
-Il valore è copiato a mano nel CSS, come i colori in `tokens.css`. Il capitolo 6 mostrerà il controllo che segnala le differenze. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
+Il valore è copiato a mano nel CSS, come i colori in `tokens.css`. Il capitolo 7 mostrerà il controllo che segnala le differenze. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
 
 ## Il limite dello standard: niente valori fluidi
 
