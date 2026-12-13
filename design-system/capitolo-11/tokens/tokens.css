@@ -69,6 +69,12 @@
   --target-min: 2.75rem;
 }
 
+[data-brand="marchio-2"] {
+  --color-action-primary: var(--color-brand2-600);
+  --color-action-primary-hover: var(--color-brand2-700);
+  --color-focus: var(--color-brand2-700);
+}
+
 [data-theme="dark"] {
   color-scheme: dark;
   --color-surface-default: var(--color-neutral-900);
@@ -81,9 +87,4 @@
   --color-border-input: var(--color-neutral-500);
   --color-border-danger: var(--color-danger-600);
   --color-focus: var(--color-neutral-50);
-}
-
-[data-brand="marchio-2"] {
-  --color-action-primary: var(--color-brand2-600);
-  --color-action-primary-hover: var(--color-brand2-700);
 }

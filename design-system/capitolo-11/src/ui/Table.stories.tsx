@@ -46,3 +46,6 @@ export const MolteRighe: Story = {
     })),
   },
 };
+
+// Tema scuro: intestazioni, righe e bordi con i valori del tema.
+export const TemaScuro: Story = { parameters: { tema: 'scuro' } };

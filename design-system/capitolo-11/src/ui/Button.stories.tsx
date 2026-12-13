@@ -70,3 +70,10 @@ export const PrimarioMarchioDue: Story = {
   parameters: { marchio: 'marchio-2' },
   args: { children: 'Apri il conto' },
 };
+
+// Marchio 2 nel tema scuro: i due assi insieme. Il colore dell'azione viene dal marchio,
+// superfici, testi e focus dal tema.
+export const VariantiMarchioDueTemaScuro: Story = {
+  parameters: { tema: 'scuro', marchio: 'marchio-2' },
+  render: () => <Varianti />,
+};

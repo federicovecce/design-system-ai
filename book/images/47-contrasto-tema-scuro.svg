@@ -39,7 +39,7 @@
   <text x="620" y="241" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#166534">Passa</text>
   <rect x="20" y="256" width="760" height="40" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
   <rect x="36" y="266" width="20" height="20" fill="#f8fafc" stroke="#64748b"/>
-  <text x="66" y="281" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">Contorno del focus (focus, bianco sporco)</text>
+  <text x="66" y="281" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">Contorno del focus (focus, neutral 50)</text>
   <text x="400" y="281" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">17,1 : 1</text>
   <text x="500" y="281" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">3 : 1</text>
   <text x="620" y="281" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#166534">Passa</text>

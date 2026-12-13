@@ -31,7 +31,7 @@
   <rect x="602" y="60" width="170" height="150" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
   <text x="687" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Componente</text>
   <text x="687" y="118" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">background-color:</text>
-  <text x="687" y="136" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">var(--color-surface-default)</text>
+  <text x="687" y="136" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#0f172a">var(--color-surface-default)</text>
   <text x="687" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">non conosce il tema</text>
   <text x="687" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">attivo</text>
   <rect x="20" y="236" width="760" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>

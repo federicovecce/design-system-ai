@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 320" role="img" aria-labelledby="t48 d48">
-  <title id="t48">Il secondo marchio cambia solo l'azione principale</title>
-  <desc id="d48">Due file di pulsanti. Nella prima, il marchio predefinito: il pulsante principale è verde petrolio. Nella seconda, il marchio 2: il pulsante principale è viola, mentre secondario e pericolo restano uguali. Sotto, l'elenco di ciò che cambia e di ciò che non cambia.</desc>
+  <title id="t48">Il secondo marchio cambia l'azione principale e il focus</title>
+  <desc id="d48">Due file di pulsanti. Nella prima, il marchio predefinito: il pulsante principale è verde petrolio. Nella seconda, il marchio 2: il pulsante principale è viola, mentre secondario e pericolo restano uguali. A destra, i tre ruoli che cambiano (azione principale, il suo passaggio del mouse e focus) e ciò che non cambia.</desc>
   <rect width="800" height="320" fill="#ffffff"/>
   <text x="40" y="44" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Marchio predefinito</text>
   <rect x="40" y="58" width="150" height="44" rx="8" fill="#1f6f78"/>
@@ -20,10 +20,10 @@
   <text x="520" y="86" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Cambia</text>
   <text x="520" y="106" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">action.primary</text>
   <text x="520" y="126" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">action.primaryHover</text>
-  <text x="520" y="160" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Non cambia</text>
-  <text x="520" y="180" font-family="system-ui, sans-serif" font-size="12" fill="#475569">spaziature, font, raggi,</text>
-  <text x="520" y="196" font-family="system-ui, sans-serif" font-size="12" fill="#475569">secondario, pericolo, focus</text>
+  <text x="520" y="144" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">focus</text>
+  <text x="520" y="170" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Non cambia</text>
+  <text x="520" y="188" font-family="system-ui, sans-serif" font-size="12" fill="#475569">spaziature, font, raggi, altre varianti</text>
   <rect x="20" y="236" width="760" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="400" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">Il marchio è una coppia di sostituzioni nel file dei token.</text>
+  <text x="400" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">Il marchio è un gruppo di sostituzioni nel file dei token.</text>
   <text x="400" y="284" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">Il componente non sa quale marchio sta usando.</text>
 </svg>

@@ -26,3 +26,9 @@ export const ConAzioni: Story = {
 export const TitoloLungo: Story = {
   args: { title: 'Riepilogo delle informazioni di fatturazione e di spedizione per il cliente' },
 };
+
+// Tema scuro: la scheda legge gli stessi ruoli, con i valori del tema. Il tema è fissato con parameters.
+export const TemaScuro: Story = {
+  parameters: { tema: 'scuro' },
+  args: { actions: <Button variant="secondary">Modifica</Button> },
+};

@@ -4,7 +4,7 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 
 ## Fonti di verità
 
-- **Versione attiva: `design-system/capitolo-11/`.** Usa solo questa cartella. Le versioni precedenti (`design-system/capitolo-01/` … `capitolo-10/`) sono storiche: non modificarle.
+- **Versione attiva: `design-system/capitolo-11/`.** Usa solo questa cartella. Tutte le altre cartelle `design-system/capitolo-NN/` sono versioni storiche: non modificarle.
 - Colori, spaziature, font e raggi: `design-system/capitolo-11/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
 - Componenti disponibili: `design-system/capitolo-11/src/ui/` (React e TypeScript), con il loro CSS in `design-system/capitolo-11/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
 - Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-11/docs/regole-d-uso.md`.
@@ -23,8 +23,8 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 9. **Due nomi per lo stesso token.** Nel CSS dei componenti usa le variabili di `tokens.css` (`--space-md`, `--font-size-md`, `--line-height-body`). Le variabili del tema di Tailwind (`--spacing-md`, `--text-md`, `--leading-body`) esistono solo dove è caricato Tailwind: non usarle nei componenti.
 10. **Componenti React.** Importa i componenti da `src/` (`import { Button } from '../src'`); non riscriverli nella pagina. Non aggiungere proprietà né varianti ai componenti senza chiedere: il tipo è il contratto. Se il componente non fa quello che serve, segnalalo.
 11. **Storie.** Ogni componente in `src/ui/` ha un file `*.stories.tsx` con una storia per ogni variante e stato. Una variante nuova senza storia non è finita. Le storie si verificano con `npm run build:storybook` (dentro `check`) e con il pannello Accessibility, che deve restare senza violazioni.
-12. **Temi e marchi nei componenti.** Nei componenti e nelle pagine non compare un colore legato a un tema o a un marchio: si usano solo i ruoli semantici, come sempre. Nel codice non ci sono condizioni sul tema o sul marchio, come `if (tema === 'scuro')`: il tema è l'attributo `data-theme` che il CSS legge, e il marchio è `data-brand`.
-13. **Temi e marchi nei token.** Un tema (`themes`) o un marchio (`brands`) in `tokens.json` sostituisce solo ruoli già presenti in `semantic`, e ogni sostituzione è un riferimento a un primitivo, mai un valore fisso. Un marchio nuovo è una voce in `brands`: non si copiano componenti. I primitivi nuovi si propongono prima, come ogni token.
+12. **Temi e marchi nei componenti.** Nei componenti e nelle pagine non compare un colore legato a un tema o a un marchio: si usano solo i ruoli semantici, come sempre. Nel codice non ci sono condizioni sul tema o sul marchio, come `if (tema === 'scuro')`: il tema è l'attributo `data-theme` che il CSS legge, e il marchio è `data-brand`. Con Tailwind non usare la variante `dark:`: le utility dei ruoli (`bg-surface-default`) cambiano già con il tema, e `npm run lint:css` la rifiuta.
+13. **Temi e marchi nei token.** Un tema (`themes`) o un marchio (`brands`) in `tokens.json` sostituisce solo ruoli già presenti in `semantic`, e ogni sostituzione è un riferimento a un primitivo, mai un valore fisso. Un marchio nuovo è una voce in `brands`: non si copiano componenti. Se tema e marchio sostituiscono lo stesso ruolo, vince il tema. `themes` e `brands` sono una convenzione di questo progetto, non dello standard DTCG. I primitivi nuovi si propongono prima, come ogni token.
 14. **Contrasto per tema.** Un ruolo o un colore cambiato nel tema scuro si verifica con il suo contrasto sul fondo scuro: testo almeno 4,5 a 1, bordi dei campi e focus almeno 3 a 1. Un ruolo che non passa si corregge nel tema, non nel componente.
 
 ## Come lavorare

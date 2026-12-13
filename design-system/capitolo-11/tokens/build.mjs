@@ -18,9 +18,12 @@ const byPath = indexByPath(tokens);
 
 // Temi e marchi: [data-theme="dark"] e [data-brand="marchio-2"] sostituiscono alcuni ruoli.
 // Il selettore è un attributo, non :root: così un tema si applica anche a un singolo contenitore.
+// I marchi vengono prima dei temi. I due selettori hanno la stessa specificità, quindi sullo stesso
+// elemento vince il blocco scritto dopo: se marchio e tema sostituiscono lo stesso ruolo (focus),
+// vale il tema, che ha il contrasto controllato sul proprio fondo.
 const overrides = [
-  ...collectOverrides(tokensJson, 'themes').map((o) => ({ ...o, selector: `[data-theme="${o.name}"]`, scheme: true })),
   ...collectOverrides(tokensJson, 'brands').map((o) => ({ ...o, selector: `[data-brand="${o.name}"]`, scheme: false })),
+  ...collectOverrides(tokensJson, 'themes').map((o) => ({ ...o, selector: `[data-theme="${o.name}"]`, scheme: true })),
 ];
 
 // Un blocco CSS per tema o marchio. rows: coppie [nome della variabile, valore].

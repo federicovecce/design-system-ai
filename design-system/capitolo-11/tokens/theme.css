@@ -57,6 +57,12 @@
   --spacing-target-min: 2.75rem;
 }
 
+[data-brand="marchio-2"] {
+  --color-action-primary: #6b3fa0;
+  --color-action-primary-hover: #553284;
+  --color-focus: #553284;
+}
+
 [data-theme="dark"] {
   color-scheme: dark;
   --color-surface-default: #0f172a;
@@ -69,9 +75,4 @@
   --color-border-input: #64748b;
   --color-border-danger: #dc2626;
   --color-focus: #f8fafc;
-}
-
-[data-brand="marchio-2"] {
-  --color-action-primary: #6b3fa0;
-  --color-action-primary-hover: #553284;
 }

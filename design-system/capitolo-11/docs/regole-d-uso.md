@@ -56,4 +56,7 @@ Il controllo è `npm run lint:css`.
 - Un componente non ha colori legati a un tema: usa solo i ruoli semantici. Il tema scuro e il marchio 2 cambiano i valori dei ruoli, non il codice del componente.
 - Il tema scuro si attiva con `data-theme="dark"` su un elemento o su una sua radice; il marchio 2 con `data-brand="marchio-2"`. Non scrivere condizioni sul tema nel codice.
 - Un colore di testo deve passare 4,5 a 1 nel tema in cui appare. Su `surface.default` del tema scuro, il rosso di `danger 600` non passa come testo: per il testo d'errore si usa `text.danger`, che nel tema scuro vale `danger 400`.
-- Un marchio sostituisce solo `action.primary` e `action.primaryHover`: spaziature, font, raggi e comportamento restano quelli del design system.
+- Un marchio sostituisce solo `action.primary`, `action.primaryHover` e `focus`: spaziature, font, raggi e comportamento restano quelli del design system. Nel tema scuro il focus resta quello del tema, perché il tema vince sul marchio.
+- L'attributo cambia le variabili, non dipinge lo sfondo: il contenitore che riceve `data-theme` deve usare `surface.default` come sfondo e `text.default` come colore del testo.
+- Non esiste un blocco per il tema chiaro: dentro un contenitore scuro non si può tornare al chiaro.
+- Con Tailwind non si usa la variante `dark:`: il controllo `npm run lint:css` la segnala.
