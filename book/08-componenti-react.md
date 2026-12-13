@@ -186,15 +186,89 @@ Il combo box è difficile da scrivere bene: tastiera, annuncio agli screen reade
 
 ## L'applicazione di esempio
 
-L'applicazione è in `design-system/capitolo-08/example-app/`, con Vite come bundler. Vite legge `main.tsx`, carica i componenti da `src/` e il CSS da `styles/app.css`, e avvia un server di sviluppo:
+L'applicazione di esempio è la pagina "Area clienti". Serve a due cose: mostrare come si usano i componenti di `src/ui/` in una pagina vera, e offrire un banco di prova nel browser per quello che il compilatore non vede, come la tastiera e lo screen reader.
+
+### Come è fatta
+
+Quattro file la compongono, tutti in `design-system/capitolo-08/`:
+
+- `example-app/index.html`: una pagina vuota con un `div` `root` e lo script `main.tsx`. La lingua è `it`.
+- `example-app/main.tsx`: tutta la logica della pagina, dai dati ai componenti, più il form.
+- `vite.config.ts`: dice a Vite che la radice è `example-app/`, attiva React e Tailwind, usa la porta 5173 e scrive la build in `dist-app/`.
+- `example-app/esempi-errori.tsx`: non fa parte della pagina. È il file di prova per il compilatore, descritto più sotto.
+
+Il design system entra con un solo import, `import { Button, Card, ComboBox, Grid, Input, Table } from '../src'`. Il punto di ingresso `src/index.ts` esporta i componenti, quindi la pagina non conosce i file interni.
+
+Gli stili arrivano da due parti. `styles/app.css` carica Tailwind per il layout (`mx-auto`, `flex`, `gap-md`, `max-w-(--container-md)`), e `tokens/tokens.css` porta le variabili di colori e spaziature. Ogni componente importa il proprio CSS da `components/`, quindi la pagina non deve farlo.
+
+### Come si avvia
+
+Dalla cartella `design-system/capitolo-08/`:
 
 ```
+npm install
 npm run dev
 ```
 
-La pagina contiene il form del capitolo 3 con i componenti React, una griglia di card, la tabella degli ordini e un pulsante con sola icona. Il form ha la validazione: un'email senza `@` e un paese non scelto mostrano i messaggi del sistema, con `aria-invalid`.
+Vite stampa l'indirizzo, di norma `http://localhost:5173/`. La porta è fissa (`strictPort`): se è occupata, il comando fallisce invece di cambiare porta. Per la build di produzione c'è `npm run build:app`, che scrive in `dist-app/`.
 
-Il design system entra nell'applicazione come codice del repository: `example-app/main.tsx` importa da `../src`, il punto di ingresso che esporta i componenti. In un progetto reale il design system sarebbe un pacchetto separato, pubblicato con il proprio numero di versione. Qui il percorso di importazione è più corto, ma l'idea è la stessa: chi usa il componente importa dal pacchetto, non copia il file.
+### La pagina, dall'alto in basso
+
+- **Titolo.** Un `h1` "Area clienti", l'unico titolo di primo livello.
+- **Card "Accesso" (livello 2).** Contiene il form di accesso. Il livello 2 perché è una sezione principale sotto il titolo.
+- **Il form.** Quattro controlli:
+  1. **Email** (`Input`): campo `type="email"`, con il suggerimento "Ti scriviamo solo per l'ordine." e un messaggio d'errore che compare solo dopo il tentativo di invio.
+  2. **Paese di residenza** (`ComboBox` a scelta singola, obbligatoria): Italia, Francia, Germania, Spagna. Scrivendo si filtra la lista; Invio o un clic scelgono; Esc chiude.
+  3. **Lingue parlate** (`ComboBox` multipla): le scelte diventano chip con il pulsante "×" per toglierle. Backspace a campo vuoto toglie l'ultima.
+  4. **Salva** (`Button` primario, `type="submit"`) e **Annulla** (`Button` secondario, `type="reset"`).
+- **Card "Ordini aperti" e "Eliminazione" (livello 3)**, dentro un `Grid` che le dispone in colonne adattive. La seconda ha nelle azioni un pulsante `danger` "Elimina", che qui non fa nulla.
+- **Tabella "Ordini del mese".** Tre righe (1042, 1043, 1044) con colonne Ordine, Cliente, Stato e Totale. Un clic su un'intestazione ordina, il secondo clic inverte. La colonna Totale è allineata a destra e mostra `249,00 €`.
+- **Pulsante "×"** in basso, con `iconOnly` e `aria-label="Chiudi"`. Non fa nulla: mostra la regola del tipo.
+
+### Come funziona lo stato del form
+
+Il form tiene in React cinque valori: `email`, `paese`, `linguaScelte`, `errori` e `salvato`. Ogni campo è controllato: il valore vive in React e il componente lo riceve come proprietà. Non si legge un `FormData`.
+
+Alla pressione di Salva, la funzione `invia` controlla che l'email contenga `@` e che il paese non sia `null`. Gli errori finiscono in `errori`. Se non ce ne sono, `salvato` diventa `true` e compare "Dati salvati." in una regione `role="status"`.
+
+Il controllo è fatto a mano. Il form ha `noValidate`, quindi il browser non mostra i suoi messaggi: quelli che si vedono sono del design system, con `aria-invalid` e `aria-describedby` collegati al campo.
+
+### Cosa mostra ciascun componente
+
+- **Input.** L'`id` nasce da `useId`. Il suggerimento e l'errore sono collegati al campo con `aria-describedby`, e con un errore compare `aria-invalid="true"`.
+- **ComboBox.** La modalità la decide il tipo. Con `multiple` il valore è una lista, e il componente scrive un campo nascosto `name="lingue"` per ogni scelta, così il form riceve i valori. In singola il valore è una stringa o `null`.
+- **Table.** Le colonne sono tipizzate (`key: keyof Ordine`): `key: 'totle'` non compila. Il confronto è numerico per i numeri e in italiano per il testo.
+
+### Il file di errori attesi
+
+`example-app/esempi-errori.tsx` contiene tre usi sbagliati, ciascuno preceduto da `@ts-expect-error`:
+
+- `variant="tertiary"` sul pulsante;
+- `<Button iconOnly>` senza `aria-label`;
+- `ComboBox` a scelta singola con `value={['it']}`.
+
+`npm run typecheck` passa solo se ciascuno dà un errore. Se uno smettesse di darlo, il `@ts-expect-error` diventerebbe inutile e il controllo fallirebbe. Il file non viene mai eseguito.
+
+### Cosa si verifica nel browser
+
+Con il server avviato si provano questi comportamenti:
+
+- combo a scelta singola: scrivere "fr", Invio, valore "Francia", lista chiusa;
+- cambiando il testo dopo la scelta, il valore si azzera e Salva segnala "Scegli un paese dall'elenco.";
+- scrivendo "zz" compare "Nessun paese trovato";
+- modalità multipla: un chip "Italiano", il campo nascosto `lingue=it`, Backspace che lo toglie;
+- email vuota: "Inserisci un indirizzo email valido." con `aria-invalid="true"`;
+- ordinamento su Totale: 38,50 €, 249,00 €, 1120,00 €, con `aria-sort="ascending"`.
+
+### Limiti della pagina
+
+Questi tre punti la pagina non li gestisce ancora bene. Sono qui perché un lettore li incontri nel codice con la spiegazione accanto.
+
+1. **Il combo a scelta singola invia il testo, non il valore.** Il `name` va al campo di testo: un form nativo riceverebbe `paese=Francia`, non `paese=fr`. La pagina non se ne accorge perché non legge `FormData`. È un limite del componente, non solo della pagina.
+2. **Annulla pulisce solo gli errori.** `type="reset"` non riporta i valori controllati al loro stato iniziale: email e paese restano com'erano.
+3. **"Dati salvati." non scompare.** Dopo un invio riuscito il messaggio resta anche se l'utente cambia i campi.
+
+Anche Elimina e Chiudi non fanno nulla, e la tabella usa un `id` fisso (`tabella-caption`) che si ripeterebbe con due tabelle nella stessa pagina. Sono dettagli di un esempio, ma il primo è da correggere nel componente prima di usarlo in un progetto vero.
 
 ## Documentazione
 
