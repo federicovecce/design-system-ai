@@ -8,6 +8,8 @@ Il codice è in `design-system/capitolo-06/`. Rispetto al capitolo 5 non cambian
 
 ## Il limite della copia a mano
 
+![Prima e dopo: tokens.json e tokens.css copiati a mano, con ogni modifica da fare due volte; dopo, tokens.json come unica fonte e i due file generati con npm run build:tokens](images/22-copia-a-mano-contro-generata.svg)
+
 Nei capitoli 2 e 5 abbiamo tenuto allineati due file: `tokens.json` e `tokens.css`. Ogni modifica andava fatta in entrambi, e la disciplina era l'unico controllo. Il capitolo 5 ne è un esempio: abbiamo cambiato quattro valori di font, aggiunto tre soglie e un token di altezza, e ogni cambiamento era un'altra occasione per sbagliare.
 
 Quando i team sono più di uno, la disciplina non basta. Una persona aggiorna il colore nel JSON e dimentica il CSS. Un'altra copia il CSS in un progetto che non lo ha mai ricevuto. Dopo sei mesi nessuno sa quale dei due file è quello giusto.
@@ -47,6 +49,8 @@ design-system/capitolo-06/
 ```
 
 ## Generare invece di copiare
+
+![Catena di generazione: tokens.json passa per validate e build; build scrive tokens.css e tokens.ts; usage controlla i componenti, typecheck controlla i tipi](images/23-pipeline-generazione-token.svg)
 
 La catena è semplice. Il file `tokens.json` in formato DTCG, lo standard visto nell'appendice A, passa per uno script di build. Lo script produce i file che il codice usa.
 
@@ -97,6 +101,8 @@ In questo capitolo nessuna pagina importa `tokens.ts`: il browser non legge Type
 
 ### Come si risolvono i riferimenti
 
+![Lo stesso token in due output: tokens.css conserva il riferimento var(--color-brand-600), tokens.ts contiene il valore esadecimale già risolto](images/24-riferimenti-css-contro-ts.svg)
+
 Un riferimento può puntare a un token che a sua volta punta a un altro. Lo script segue la catena fino al valore finale, e si ferma con un errore in due casi: il riferimento non esiste, oppure la catena torna su sé stessa.
 
 Per `tokens.css` la catena non si risolve: il riferimento resta `var(...)`, e lo fa il browser. Per `tokens.ts` si risolve, perché il codice deve avere un valore, non un rimando. Le due versioni sono coerenti perché vengono dalla stessa funzione di lettura.
@@ -133,6 +139,8 @@ Su Windows c'è un dettaglio. Git può riscrivere i file con le fini riga di Win
 ## Controlli
 
 La copia a mano dei capitoli 2 e 5 scompare. Non scompare il bisogno di controllare, che si sposta su `tokens.json` e sulla build.
+
+![I quattro controlli di npm run check: validate su tokens.json, check:tokens sui file generati, usage sui componenti, typecheck sui tipi](images/25-quattro-controlli.svg)
 
 Prima di generare i file, `validate.mjs` legge `tokens.json` e controlla:
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 320" role="img" aria-labelledby="t25 d25">
+  <title id="t25">I quattro controlli di npm run check</title>
+  <desc id="d25">Quattro riquadri in sequenza. Validate controlla tokens.json e blocca la build. Check:tokens verifica che i file generati siano aggiornati a tokens.json. Usage verifica che ogni variabile CSS usata dai componenti esista come token. Typecheck verifica che tokens.ts accetti solo nomi esistenti.</desc>
+  <defs>
+    <marker id="freccia25" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="320" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Cosa controlla npm run check</text>
+
+  <rect x="30" y="70" width="170" height="190" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="115" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">validate.mjs</text>
+  <text x="115" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">tokens.json valido:</text>
+  <text x="115" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">tipi, riferimenti,</text>
+  <text x="115" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">colori, unità</text>
+  <text x="115" y="232" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#1f6f78">blocca la build</text>
+
+  <rect x="220" y="70" width="170" height="190" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="305" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">check:tokens</text>
+  <text x="305" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">i file generati</text>
+  <text x="305" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">sono aggiornati</text>
+  <text x="305" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">a tokens.json</text>
+  <text x="305" y="232" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#1f6f78">esce con errore</text>
+
+  <rect x="410" y="70" width="170" height="190" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="495" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">usage.mjs</text>
+  <text x="495" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">ogni var(--…) nei</text>
+  <text x="495" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">componenti è un</text>
+  <text x="495" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">token esistente</text>
+  <text x="495" y="232" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#1f6f78">dice file e riga</text>
+
+  <rect x="600" y="70" width="170" height="190" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="685" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">typecheck</text>
+  <text x="685" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">tokens.ts accetta</text>
+  <text x="685" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">solo nomi esistenti</text>
+  <text x="685" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">(tsc, non Node)</text>
+  <text x="685" y="232" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#1f6f78">segnala il refuso</text>
+
+  <line x1="200" y1="165" x2="218" y2="165" stroke="#64748b" stroke-width="3" marker-end="url(#freccia25)"/>
+  <line x1="390" y1="165" x2="408" y2="165" stroke="#64748b" stroke-width="3" marker-end="url(#freccia25)"/>
+  <line x1="580" y1="165" x2="598" y2="165" stroke="#64748b" stroke-width="3" marker-end="url(#freccia25)"/>
+
+  <text x="40" y="298" font-family="system-ui, sans-serif" font-size="15" fill="#334155">npm run check esegue i quattro controlli: lo stesso in locale e nella pipeline.</text>
+</svg>

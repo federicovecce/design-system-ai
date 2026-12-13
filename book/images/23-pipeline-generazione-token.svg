@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t23 d23">
+  <title id="t23">Dal tokens.json ai file generati e ai controlli</title>
+  <desc id="d23">Catena da sinistra a destra: tokens.json, scritto a mano, passa per validate e per build. Da build partono due file generati, tokens.css e tokens.ts. Il primo è letto da usage, che controlla i componenti; il secondo da typecheck, che controlla i tipi.</desc>
+  <defs>
+    <marker id="freccia23" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="300" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Dalla fonte ai controlli</text>
+
+  <rect x="20" y="120" width="140" height="60" rx="10" fill="#1f6f78"/>
+  <text x="90" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff">tokens.json</text>
+  <text x="90" y="166" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#e6f0f1">fonte, a mano</text>
+  <line x1="162" y1="150" x2="176" y2="150" stroke="#64748b" stroke-width="3" marker-end="url(#freccia23)"/>
+
+  <rect x="180" y="120" width="140" height="60" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="250" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">validate</text>
+  <text x="250" y="166" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">controlla il JSON</text>
+  <line x1="322" y1="150" x2="336" y2="150" stroke="#64748b" stroke-width="3" marker-end="url(#freccia23)"/>
+
+  <rect x="340" y="120" width="120" height="60" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="400" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">build</text>
+  <text x="400" y="166" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">scrive i file</text>
+
+  <line x1="462" y1="140" x2="496" y2="98" stroke="#64748b" stroke-width="3" marker-end="url(#freccia23)"/>
+  <line x1="462" y1="160" x2="496" y2="198" stroke="#64748b" stroke-width="3" marker-end="url(#freccia23)"/>
+
+  <rect x="500" y="70" width="130" height="56" rx="10" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+  <text x="565" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">tokens.css</text>
+  <text x="565" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">generato</text>
+  <rect x="500" y="170" width="130" height="56" rx="10" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+  <text x="565" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">tokens.ts</text>
+  <text x="565" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">generato</text>
+
+  <line x1="632" y1="98" x2="656" y2="98" stroke="#64748b" stroke-width="3" marker-end="url(#freccia23)"/>
+  <line x1="632" y1="198" x2="656" y2="198" stroke="#64748b" stroke-width="3" marker-end="url(#freccia23)"/>
+
+  <rect x="660" y="70" width="120" height="56" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="720" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">usage.mjs</text>
+  <text x="720" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">componenti</text>
+  <rect x="660" y="170" width="120" height="56" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="720" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">typecheck</text>
+  <text x="720" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">tipi</text>
+
+  <text x="40" y="268" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Se validate trova un errore, build non scrive nessun file.</text>
+  <text x="40" y="292" font-family="system-ui, sans-serif" font-size="15" fill="#334155">npm run check unisce i controlli: file generati aggiornati, componenti, tipi.</text>
+</svg>

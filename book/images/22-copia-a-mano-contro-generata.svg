@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t22 d22">
+  <title id="t22">Dalla copia a mano alla generazione</title>
+  <desc id="d22">A sinistra, prima: tokens.json e tokens.css allineati a mano, con ogni modifica da fare due volte. A destra, dopo: tokens.json è l'unico file scritto a mano, e tokens.css e tokens.ts sono generati da lui con npm run build:tokens.</desc>
+  <defs>
+    <marker id="freccia22" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="340" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Dalla copia a mano alla generazione</text>
+
+  <rect x="30" y="60" width="360" height="260" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="210" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Prima: due file a mano</text>
+  <rect x="60" y="130" width="140" height="60" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="130" y="166" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">tokens.json</text>
+  <rect x="240" y="130" width="140" height="60" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="310" y="166" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">tokens.css</text>
+  <text x="220" y="173" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#64748b">=</text>
+  <text x="210" y="222" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">allineati a mano</text>
+  <text x="210" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Ogni modifica va fatta due volte.</text>
+  <text x="210" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Dopo sei mesi nessuno sa quale è giusto.</text>
+
+  <rect x="410" y="60" width="360" height="260" rx="12" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+  <text x="590" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Dopo: una fonte, il resto generato</text>
+  <rect x="430" y="150" width="150" height="60" rx="8" fill="#1f6f78"/>
+  <text x="505" y="186" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#ffffff">tokens.json</text>
+  <line x1="582" y1="170" x2="622" y2="150" stroke="#64748b" stroke-width="3" marker-end="url(#freccia22)"/>
+  <line x1="582" y1="190" x2="622" y2="220" stroke="#64748b" stroke-width="3" marker-end="url(#freccia22)"/>
+  <rect x="625" y="122" width="130" height="50" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="690" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">tokens.css</text>
+  <text x="690" y="163" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">generato</text>
+  <rect x="625" y="192" width="130" height="50" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="690" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">tokens.ts</text>
+  <text x="690" y="233" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">generato</text>
+  <text x="590" y="278" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Si modifica un file solo: il resto si rigenera.</text>
+  <text x="590" y="302" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#1f6f78">npm run build:tokens</text>
+</svg>
