@@ -1,0 +1,109 @@
+/*
+ * Componente: Combo box (campo di testo con elenco di suggerimenti).
+ * Colori: solo token semantici da tokens.css. Spaziature, raggi, tipografia e layout: token di scala.
+ * Il campo riusa le classi di input.css.
+ * Il comportamento da tastiera è in combo-box.js. Vedi README.md.
+ */
+.combo-box {
+  position: relative;
+}
+
+/* Elenco dei suggerimenti: sta sopra il contenuto, sotto il campo */
+.combo-box__list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  margin: var(--space-xs) 0 0;
+  padding: var(--space-xs) 0;
+  max-height: var(--layout-list-max);
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-default);
+  font-family: var(--font-family-sans);
+}
+
+.combo-box__option {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-body);
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+
+/* Opzione evidenziata con le frecce o con il mouse.
+   Lo sfondo da solo si distingue appena dal bianco: la barra a sinistra nel colore
+   del focus rende l'evidenziazione visibile anche a chi vede poco il contrasto. */
+.combo-box__option--active {
+  background-color: var(--color-surface-subtle);
+  box-shadow: inset 3px 0 0 var(--color-focus);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Opzione già scelta, nella selezione multipla: il segno di spunta è decorativo,
+   lo stato è in aria-selected="true" */
+.combo-box__option--selected::after {
+  content: "✓";
+  float: right;
+  color: var(--color-text-secondary);
+}
+
+/* Messaggio quando nessun suggerimento corrisponde al testo.
+   È una regione role="status" sempre presente: vuota non occupa spazio. */
+.combo-box__empty:empty {
+  margin: 0;
+}
+
+.combo-box__empty {
+  margin: var(--space-xs) 0 0;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+}
+
+/* Selezione multipla: le scelte sono chip sotto il campo */
+.combo-box__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.combo-box__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-default);
+}
+
+.combo-box__chip-remove {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Controllo toccabile di almeno 24 x 24 px (WCAG 2.2, criterio 2.5.8) */
+  min-width: var(--space-lg);
+  min-height: var(--space-lg);
+  cursor: pointer;
+  color: var(--color-text-secondary);
+}
+
+.combo-box__chip-remove:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}

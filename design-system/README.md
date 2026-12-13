@@ -8,6 +8,7 @@ Il design system evolve insieme al libro. Ogni capitolo ha la sua versione compl
 | [`capitolo-02/`](capitolo-02/) | 2: token di design | Token semantici (ruoli), `button` che li usa, tokens.json conforme alla specifica DTCG |
 | [`capitolo-03/`](capitolo-03/) | 3: componenti base | `input` e `card`, token semantici per bordi e errori |
 | [`capitolo-04/`](capitolo-04/) | 4: componenti avanzati | `grid` e `combo-box`, token di layout per colonne ed elenchi |
+| [`capitolo-05/`](capitolo-05/) | 5: design system responsive | Token `rem` per i font, altezza minima dei controlli, soglie di pagina in `docs/breakpoint.md` |
 
 ## Come è organizzata ogni versione
 

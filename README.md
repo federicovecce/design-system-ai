@@ -30,7 +30,8 @@ design-system-ai/
 │   ├── capitolo-01/ # Versione completa alla fine del capitolo 1
 │   ├── capitolo-02/ # Versione completa alla fine del capitolo 2
 │   ├── capitolo-03/ # Versione completa alla fine del capitolo 3
-│   └── capitolo-04/ # Versione completa alla fine del capitolo 4 (attiva)
+│   ├── capitolo-04/ # Versione completa alla fine del capitolo 4
+│   └── capitolo-05/ # Versione completa alla fine del capitolo 5 (attiva)
 └── ai/              # Prompt di esempio per l'assistente AI
 ```
 
@@ -67,7 +68,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Capitolo 2: token di design](book/02-token-di-design.md) · design system: [`capitolo-02`](design-system/capitolo-02/)
 - [x] [Capitolo 3: componenti base](book/03-componenti-base.md) · design system: [`capitolo-03`](design-system/capitolo-03/)
 - [x] [Capitolo 4: componenti avanzati](book/04-componenti-avanzati.md) · design system: [`capitolo-04`](design-system/capitolo-04/)
-- [ ] Capitolo 5: design system responsive
+- [x] [Capitolo 5: design system responsive](book/05-responsive.md) · design system: [`capitolo-05`](design-system/capitolo-05/)
 - [ ] Capitolo 6: regole per l'AI
 - [ ] Capitolo 7: verifica
 - [ ] Capitolo 8: evoluzione
