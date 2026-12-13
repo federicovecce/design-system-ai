@@ -309,7 +309,7 @@ Un componente si verifica con il mouse, ma il test più utile si fa senza. Ecco 
 
 Su Windows c'è NVDA, gratuito; su Mac e iPhone c'è VoiceOver, già incluso nel sistema. Bastano pochi minuti per imparare i comandi di base.
 
-Questo test non sostituisce una verifica completa, ma scopre la maggior parte dei problemi che vediamo nel lavoro quotidiano. Il capitolo 7 lo trasforma in una checklist.
+Questo test non sostituisce una verifica completa, ma scopre la maggior parte dei problemi che vediamo nel lavoro quotidiano. Il capitolo 14 lo trasforma in una checklist.
 
 ## Come si documenta un componente
 

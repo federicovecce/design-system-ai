@@ -24,7 +24,7 @@ Non serve un'esperienza avanzata con i design system. Serve conoscere HTML, CSS 
 design-system-ai/
 ├── CLAUDE.md        # Istruzioni per l'assistente AI, lette prima di ogni modifica
 ├── book/            # Capitoli del libro in Markdown (figure in book/images/)
-├── example-app/     # Applicazione di esempio (dal capitolo 6)
+├── example-app/     # Applicazione di esempio (dal capitolo 8)
 ├── design-system/
 │   ├── README.md    # Versioni del design system, una per capitolo
 │   ├── capitolo-01/ # Versione completa alla fine del capitolo 1
@@ -42,21 +42,21 @@ design-system-ai/
 3. **Componenti base**: bottoni, campi, card, con stati e varianti documentati.
 4. **Componenti avanzati**: griglie e combo box, con la tastiera, i dati e le regole di accessibilità.
 5. **Design system responsive**: come il design system si adatta a schermi e contenitori diversi, con token in rem e soglie documentate.
-6. **Regole per l'AI**: scrivere il file di istruzioni, con esempi di cosa fare e cosa non fare.
-7. **Verifica**: come controllare che il codice generato rispetti il sistema (checklist, test visivi, lint).
-8. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
-9. **Dai token al codice**: TypeScript e generazione automatica di CSS e tipi da `tokens.json`, senza più copie a mano.
-10. **Tailwind CSS**: il tema generato dai token, quando usare le utility e quando le classi dei componenti.
-11. **Componenti in React**: pulsanti, campi, card e combo box come componenti tipizzati, nell'applicazione di esempio.
-12. **Storybook**: il catalogo dei componenti, con documentazione generata dai tipi e test su tastiera, accessibilità e aspetto.
-13. **Traduzioni e localizzazione**: testi in più lingue, plurali, date e valute, lingue da destra a sinistra, traduzione automatica con l'AI.
-14. **Temi e multi-brand**: tema scuro e più marchi dallo stesso sistema di token.
-15. **Schermate enterprise**: form lunghi con validazione, tabelle con molti dati, stati di caricamento, vuoto ed errore.
+6. **Dai token al codice**: TypeScript e generazione automatica di CSS e tipi da `tokens.json`, senza più copie a mano.
+7. **Tailwind CSS**: il tema generato dai token, quando usare le utility e quando le classi dei componenti.
+8. **Componenti in React**: pulsanti, campi, card e combo box come componenti tipizzati, nell'applicazione di esempio.
+9. **Storybook**: il catalogo dei componenti, con documentazione generata dai tipi e test su tastiera, accessibilità e aspetto.
+10. **Traduzioni e localizzazione**: testi in più lingue, plurali, date e valute, lingue da destra a sinistra, traduzione automatica con l'AI.
+11. **Temi e multi-brand**: tema scuro e più marchi dallo stesso sistema di token.
+12. **Schermate enterprise**: form lunghi con validazione, tabelle con molti dati, stati di caricamento, vuoto ed errore.
+13. **Regole per l'AI**: scrivere il file di istruzioni, con esempi di cosa fare e cosa non fare.
+14. **Verifica**: come controllare che il codice generato rispetti il sistema (checklist, test visivi, lint).
+15. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
 16. **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
 
 ## Come iniziare
 
-Il primo comando scarica il repository. L'applicazione di esempio arriva con il capitolo 6: fino ad allora `npm install` e `npm run dev` non funzionano.
+Il primo comando scarica il repository. L'applicazione di esempio arriva con il capitolo 8: fino ad allora `npm install` e `npm run dev` non funzionano.
 
 ```bash
 git clone https://github.com/federicovecce/design-system-ai.git
@@ -76,16 +76,16 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Capitolo 3: componenti base](book/03-componenti-base.md) · design system: [`capitolo-03`](design-system/capitolo-03/)
 - [x] [Capitolo 4: componenti avanzati](book/04-componenti-avanzati.md) · design system: [`capitolo-04`](design-system/capitolo-04/)
 - [x] [Capitolo 5: design system responsive](book/05-responsive.md) · design system: [`capitolo-05`](design-system/capitolo-05/)
-- [ ] Capitolo 6: regole per l'AI
-- [ ] Capitolo 7: verifica
-- [ ] Capitolo 8: evoluzione
-- [ ] Capitolo 9: dai token al codice
-- [ ] Capitolo 10: Tailwind CSS
-- [ ] Capitolo 11: componenti in React
-- [ ] Capitolo 12: Storybook
-- [ ] Capitolo 13: traduzioni e localizzazione
-- [ ] Capitolo 14: temi e multi-brand
-- [ ] Capitolo 15: schermate enterprise
+- [ ] Capitolo 6: dai token al codice
+- [ ] Capitolo 7: Tailwind CSS
+- [ ] Capitolo 8: componenti in React
+- [ ] Capitolo 9: Storybook
+- [ ] Capitolo 10: traduzioni e localizzazione
+- [ ] Capitolo 11: temi e multi-brand
+- [ ] Capitolo 12: schermate enterprise
+- [ ] Capitolo 13: regole per l'AI
+- [ ] Capitolo 14: verifica
+- [ ] Capitolo 15: evoluzione
 - [ ] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
 
 ## Contribuire

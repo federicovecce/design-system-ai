@@ -24,7 +24,7 @@
   <text x="660" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="600" fill="#581c87">Regole d'uso</text>
   <text x="660" y="152" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#334155">cosa fare e cosa</text>
   <text x="660" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#334155">evitare, per persone e AI</text>
-  <text x="660" y="222" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#64748b">capitolo 6</text>
+  <text x="660" y="222" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#64748b">capitolo 13</text>
 
   <line x1="256" y1="150" x2="284" y2="150" stroke="#64748b" stroke-width="3" marker-end="url(#freccia)"/>
   <line x1="516" y1="150" x2="544" y2="150" stroke="#64748b" stroke-width="3" marker-end="url(#freccia)"/>

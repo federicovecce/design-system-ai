@@ -2,7 +2,7 @@
 
 Nel capitolo 4 la griglia si è adattata da sola: le colonne hanno una larghezza minima, e quando lo spazio non basta passano a una colonna. Senza un solo breakpoint scritto a mano. È un buon inizio, ma non copre tutto. Uno schermo non è mai un solo tipo di schermo: un telefono in verticale, un tablet, un portatile con la finestra mezza aperta, un monitor con il testo ingrandito al 200%. E non tutto quello che cambia con la larghezza si risolve con una griglia.
 
-Questo capitolo aggiunge il responsive al sistema. Non come una lista di media query, ma come un insieme di decisioni: dove vive la soglia, quali token cambiano, quando serve cambiare la struttura, e come verificare il risultato. Le regole che ne derivano entrano nel capitolo 6, insieme a quelle per l'AI.
+Questo capitolo aggiunge il responsive al sistema. Non come una lista di media query, ma come un insieme di decisioni: dove vive la soglia, quali token cambiano, quando serve cambiare la struttura, e come verificare il risultato. Le regole che ne derivano entrano nel capitolo 13, insieme a quelle per l'AI.
 
 Il codice è in `design-system/capitolo-05/`. Rispetto al capitolo 4, cambiano i token di tipografia (da `px` a `rem`) e viene aggiunto il file `docs/breakpoint.md`. I componenti restano quelli del capitolo 4.
 
@@ -71,7 +71,7 @@ Il file `docs/breakpoint.md` ha una tabella con le soglie del sistema. Così chi
 | `layout.breakpoint.md` | 48rem (768 px) | Navigazione, colonne laterali |
 | `layout.breakpoint.lg` | 64rem (1024 px) | Layout a più colonne della pagina |
 
-Il valore è copiato a mano nel CSS, come i colori in `tokens.css`. Il capitolo 7 mostrerà il controllo che segnala le differenze. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
+Il valore è copiato a mano nel CSS, come i colori in `tokens.css`. Il capitolo 14 mostrerà il controllo che segnala le differenze. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
 
 ## Il limite dello standard: niente valori fluidi
 
@@ -172,7 +172,7 @@ Il pulsante prende `min-height: var(--target-min)`. Il valore diventa 44 px, il 
 
 ## Le regole che ne derivano
 
-Queste regole entrano in `CLAUDE.md` nel capitolo 6. Le anticipiamo qui perché spiegano le scelte del capitolo:
+Queste regole entrano in `CLAUDE.md` nel capitolo 13. Le anticipiamo qui perché spiegano le scelte del capitolo:
 
 - Un componente non scrive soglie di schermo. Se ha bisogno di cambiare, usa una container query, con la soglia nel suo CSS.
 - Una pagina usa le soglie di `docs/breakpoint.md`, mai numeri scritti a caso.
