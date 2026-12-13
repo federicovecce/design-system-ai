@@ -52,14 +52,14 @@ npm install
 npm run dev
 ```
 
-Poi apri `book/01-perche-un-design-system.md` e segui i capitoli in ordine: ogni capitolo indica quale parte del repository è coinvolta.
+Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli in ordine: ogni capitolo indica quale parte del repository è coinvolta.
 
 ## Stato del progetto
 
 🚧 In lavorazione. Capitoli e codice vengono pubblicati in ordine.
 
-- [x] Capitolo 1: perché un design system aiuta l'AI
-- [ ] Capitolo 2: token di design
+- [x] [Capitolo 1: perché un design system aiuta l'AI](book/01-perche-un-design-system.md) · design system: [`capitolo-01`](design-system/capitolo-01/)
+- [x] [Capitolo 2: token di design](book/02-token-di-design.md) · design system: [`capitolo-02`](design-system/capitolo-02/)
 - [ ] Capitolo 3: componenti base
 - [ ] Capitolo 4: regole per l'AI
 - [ ] Capitolo 5: verifica
