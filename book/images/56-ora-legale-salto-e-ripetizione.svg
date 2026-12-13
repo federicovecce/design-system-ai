@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t56 d56">
+  <title id="t56">Ora legale a Roma: il salto del 29 marzo e la ripetizione del 25 ottobre 2026</title>
+  <desc id="d56">Due linee del tempo dell'orologio di Roma. Il 29 marzo 2026 alle 02:00 l'orologio passa alle 03:00: l'ora 02:30 non esiste. Il 25 ottobre 2026 alle 03:00 torna alle 02:00: l'ora 02:30 esiste due volte, la prima alle 00:30 UTC e la seconda alle 01:30 UTC.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <text x="40" y="40" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">29 marzo 2026: l'orologio salta in avanti</text>
+  <line x1="60" y1="90" x2="740" y2="90" stroke="#64748b" stroke-width="2"/>
+  <text x="60" y="118" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">02:00</text>
+  <text x="740" y="118" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">03:00</text>
+  <rect x="200" y="76" width="400" height="28" fill="#fde68a" opacity="0.6"/>
+  <text x="400" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#7c2d12">02:30 non esiste: il calendario la porta a 03:30</text>
+  <text x="40" y="170" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">25 ottobre 2026: l'orologio torna indietro</text>
+  <line x1="60" y1="220" x2="740" y2="220" stroke="#64748b" stroke-width="2"/>
+  <text x="60" y="248" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">02:00</text>
+  <text x="740" y="248" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">03:00</text>
+  <rect x="200" y="206" width="400" height="28" fill="#bfdbfe" opacity="0.7"/>
+  <text x="400" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e3a8a">02:30 esiste due volte: 00:30 UTC e 01:30 UTC</text>
+  <text x="400" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">Un'ora da inserire va segnalata se non esiste, e va scelta una delle due se si ripete.</text>
+</svg>

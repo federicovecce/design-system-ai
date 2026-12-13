@@ -43,6 +43,19 @@ Queste regole valgono per il codice che lavora con le date. La versione attiva (
 - "Oggi" si ottiene con `oggi()`; nei test e nelle storie si passa un orologio fisso. I calcoli sul calendario usano le funzioni di `iso.ts` (`aggiungiGiorni`, `aggiungiMesi`, `aggiungiGiorniLavorativi`), con le festività passate come lista.
 - Il controllo è `npm run check:date`.
 
+## Date e fusi orari (capitoli 12 e 13)
+
+Queste regole valgono per ogni schermata che mostra o salva date e ore. Le funzioni sono in `src/date/iso.ts` (giorni) e `src/date/fusi.ts` (istanti e fusi), e il componente è `Data` (`src/ui/Data.tsx`).
+
+- Gli istanti si salvano in UTC; l'ora locale si salva solo con il suo fuso, per gli eventi futuri nel luogo.
+- Ogni ora mostrata dichiara il suo fuso: con `conFuso` se è di un altro luogo, o con l'etichetta del campo se è quello dell'utente.
+- Mai calcoli con scostamenti fissi, né con `getTimezoneOffset`: usa `scostamentoDi`, `istanteDaOra` e le altre funzioni di `fusi.ts`.
+- L'ora del server non si mostra mai all'utente.
+- "Domani alla stessa ora" è `stessaOraDomani`, mai una somma di 24 ore.
+- Un'ora inesistente o ripetuta (cambio d'ora) si gestisce con `esitoOra`, non si salva a caso.
+
+Queste regole sono scritte per la versione del capitolo 13. La versione attiva qui sopra è ancora il capitolo 15, che non le contiene: finché non viene ricostruita sopra il capitolo 13, valgono per il codice nuovo nella cartella `design-system/capitolo-13/`.
+
 ## Come lavorare
 
 - Prima di modificare un componente, leggi il suo `README.md`.
