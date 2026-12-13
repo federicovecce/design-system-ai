@@ -2,7 +2,7 @@
 
 I componenti da soli non fanno un'applicazione. Una schermata enterprise è un elenco di dati con filtri, ordinamento, un pannello di dettaglio e azioni che toccano più righe alla volta. Nessuno di questi pezzi è difficile da scrivere da solo. Il problema è metterli insieme in modo coerente, e dire all'assistente AI che cosa deve tenere insieme.
 
-Questo capitolo costruisce una schermata di esempio, la lista degli ordini, usando solo i componenti che esistono in `src/`. Dove un componente manca, lo dice invece di inventarlo, come chiede `CLAUDE.md`.
+Questo capitolo costruisce una schermata di esempio, la lista degli ordini, usando solo i componenti di `src/`. Dove un componente manca, lo dice invece di inventarlo, come chiede `CLAUDE.md`: uno solo, la casella di spunta, è stato aggiunto dopo la conferma.
 
 Versione del design system: `design-system/capitolo-12/`. Applicazione: `example-app/`, pagina `enterprise.html`.
 
@@ -61,7 +61,7 @@ Il campo di ricerca è un `Input` di tipo `search`, con etichetta e testo di aiu
 
 ## Tabelle con molti dati
 
-La tabella dell'esempio ha cinque colonne. La prima colonna ha nell'intestazione la casella "Seleziona tutti", e in ogni riga una casella con il numero dell'ordine come etichetta: serve a selezionare la riga. Per questo la colonna non si ordina più: la sua intestazione è una casella, e `Table` non mette un pulsante di ordinamento dentro una casella. La colonna `Cliente` è un pulsante che apre il dettaglio. Il suo nome accessibile è "Rossi Srl: apri i dettagli dell'ordine 1042": contiene il testo visibile, come richiede la regola sul nome visibile nell'etichetta, e dice anche quale ordine è. La casella ha la classe `whitespace-nowrap`, così il numero non va a capo in una colonna stretta.
+La tabella dell'esempio ha cinque colonne. La prima colonna ha nell'intestazione la casella "Seleziona tutti", e in ogni riga una casella con il numero dell'ordine come etichetta: serve a selezionare la riga. Per questo la colonna non si ordina: la sua intestazione è una casella, e `Table` non mette un pulsante di ordinamento dentro una casella. La colonna `Cliente` è un pulsante che apre il dettaglio. Il suo nome accessibile è "Rossi Srl: apri i dettagli dell'ordine 1042": contiene il testo visibile, come richiede la regola sul nome visibile nell'etichetta, e dice anche quale ordine è. La casella ha la classe `whitespace-nowrap`, così il numero non va a capo in una colonna stretta.
 
 Le altre colonne seguono le regole di `components/table/README.md`: intestazioni `th`, importi allineati a destra con `align: 'end'`, la data scritta come si legge in italiano ma ordinata come testo ISO. Il formato `AAAA-MM-GG` nei dati fa sì che l'ordinamento alfabetico sia anche cronologico.
 
@@ -77,7 +77,7 @@ Le azioni di gruppo, come eliminare o segnare più ordini insieme, lavorano su u
 
 Nell'esempio la selezione vale solo per le righe visibili. Quando cambi filtro, le righe nascoste si deselezionano: così nessuna azione tocca ordini che l'utente non vede. "Segna come spediti" cambia lo stato degli ordini selezionati che non sono ancora spediti, "Elimina i selezionati" elimina quelli selezionati. Il numero nel pulsante dice quanti ordini tocca l'azione: "Segna come spediti (2)". Con nessuna riga selezionata i due pulsanti sono disabilitati.
 
-Il "seleziona tutti" sta nell'intestazione della colonna di selezione. `Table` lo permette con la colonna `sortable: false`, che toglie il pulsante di ordinamento e lascia l'intestazione com'è. La casella è indeterminata quando solo alcune righe sono scelte. Il costo è che la colonna dei numeri d'ordine non si ordina più: una colonna di selezione e una di ordinamento richiederebbero due colonne con chiavi diverse.
+Il "seleziona tutti" sta nell'intestazione della colonna di selezione. `Table` lo permette con la colonna `sortable: false`, che toglie il pulsante di ordinamento e lascia l'intestazione com'è. La casella è indeterminata quando solo alcune righe sono scelte. Il costo è che la colonna dei numeri d'ordine non si ordina: una colonna di selezione e una di ordinamento richiederebbero due colonne con chiavi diverse.
 
 Un'azione che elimina più dati chiede sempre conferma. Nell'esempio la conferma è una card che compare sotto i pulsanti, con il conteggio dei selezionati e la scritta "L'azione non si può annullare". Il focus va sul pulsante di conferma, e il pulsante "Annulla" riporta la schermata com'era.
 
@@ -86,11 +86,11 @@ Un'azione che elimina più dati chiede sempre conferma. Nell'esempio la conferma
 ```tsx
 {confermaAperta && (
   <Card title="Confermi l'eliminazione?" level={3}>
-    <p>Verranno eliminati {filtrati.length} ordini. L'azione non si può annullare.</p>
-    <Button variant="danger" ref={confermaRef} onClick={eliminaFiltrati}>
-      Elimina {filtrati.length} ordini
+    <p>Verranno eliminati {scelti.length} ordini selezionati. L'azione non si può annullare.</p>
+    <Button variant="danger" ref={confermaRef} onClick={eliminaScelti}>
+      Elimina {scelti.length} ordini
     </Button>
-    <Button variant="secondary" onClick={() => setConfermaAperta(false)}>
+    <Button variant="secondary" onClick={annullaElimina}>
       Annulla
     </Button>
   </Card>
@@ -120,7 +120,7 @@ Una schermata ha quattro stati che l'utente può vedere, e ognuno va pensato.
 - **Caricamento.** Il sistema non ha né un segnaposto (skeleton) né un indicatore di attesa. Nell'esempio i dati sono già in memoria, quindi lo stato non compare. Appena i dati arriveranno dal server, serviranno entrambi, e va proposto un componente.
 - **Errore.** Stessa cosa: non c'è un messaggio di errore con un'azione per riprovare. Oggi la pagina non può dire all'utente che cosa è successo, e va segnalato.
 
-Il quarto caso, l'accesso negato, non è un problema di componente. Se un'azione non è permessa, la domanda è se nasconderla o mostrarla disabilitata. Nascondere è più pulito, ma l'utente non sa che esiste. Disabilitare dice che esiste, ma non spiega perché. La scelta è di prodotto: il sistema offre `disabled` e nasconderla è una scelta della pagina.
+C'è un quinto caso, l'accesso negato, che non è un problema di componente. Se un'azione non è permessa, la domanda è se nasconderla o mostrarla disabilitata. Nascondere è più pulito, ma l'utente non sa che esiste. Disabilitare dice che esiste, ma non spiega perché. La scelta è di prodotto: il sistema offre `disabled` e nasconderla è una scelta della pagina.
 
 Ogni stato che il sistema supporta ha la sua storia in Storybook. Lo stato "Nessun risultato" della schermata è nell'esempio della pagina, non in una storia, perché la schermata non sta in `src/ui/`: la regola 11 di `CLAUDE.md` chiede storie per i componenti, non per le pagine.
 
@@ -134,14 +134,14 @@ La regola per le notifiche è questa: se un messaggio conferma un'azione, va nel
 
 Quando si chiede una schermata, la richiesta deve dire quattro cose: i dati, le azioni, gli stati, i permessi. Un esempio:
 
-> Crea una schermata di elenco ordini in `design-system/capitolo-12/example-app/`, come `enterprise.tsx`. Dati: numero, cliente, stato, data, totale. Filtri: ricerca per cliente e stato a scelta multipla. Ordinamento su ogni colonna, con `aria-sort`. Azione principale: "Segna come spediti" per gli ordini filtrati. Azione distruttiva: "Elimina i risultati", con conferma. Stati: pieno, nessun risultato. Usa solo i componenti di `src/` e le classi di layout del tema. Se manca un componente, dimmelo e non crearlo.
+> Crea una schermata di elenco ordini in `design-system/capitolo-12/example-app/`, come `enterprise.tsx`. Dati: numero, cliente, stato, data, totale. Filtri: ricerca per cliente e stato a scelta multipla. Ordinamento sulle colonne dei dati, con `aria-sort`. Selezione: una casella per riga e "Seleziona tutti" nell'intestazione. Azione principale: "Segna come spediti" sulle righe selezionate. Azione distruttiva: "Elimina i selezionati", con conferma. Stati: pieno, nessun risultato. Usa solo i componenti di `src/` e le classi di layout del tema. Se manca un componente, dimmelo e non crearlo.
 
 Dopo il risultato, rileggi la schermata con una checklist:
 
 - ogni valore di colore, spaziatura e font viene da un token o da una classe del tema;
 - c'è un solo pulsante `primary`;
 - i pulsanti distruttivi chiedono conferma e dicono che cosa eliminano;
-- le tabelle hanno una didascalia e intestazioni `th` con `aria-sort`;
+- le tabelle hanno una didascalia e intestazioni `th`, con `aria-sort` sulle colonne ordinabili;
 - i filtri hanno un'etichetta e un testo di aiuto, e dicono che cosa succede senza scelte;
 - il focus va dove l'utente se lo aspetta dopo un'azione;
 - gli stati vuoto ed errore esistono, o sono segnalati come mancanti.
@@ -156,7 +156,7 @@ Il file `ai/prompt-di-esempio.md` ha il prompt completo per la schermata di elen
 
 La versione attiva del design system è `design-system/capitolo-12/`. Rispetto al capitolo 9 cambiano:
 
-- `example-app/enterprise.tsx` ed `example-app/enterprise.html`: la schermata di elenco ordini, con filtri, tabella ordinabile, azioni di gruppo, conferma, pannello di dettaglio e stato vuoto.
+- `example-app/enterprise.tsx` ed `example-app/enterprise.html`: la schermata di elenco ordini, con filtri, tabella ordinabile, selezione di righe, azioni di gruppo, conferma, pannello di dettaglio e stato vuoto.
 - `vite.config.ts`: la build ha due pagine, `index.html` (capitolo 8) e `enterprise.html`. Il controllo `npm run check` compila entrambe.
 - `docs/schermate-enterprise.md`: il modello di schermata di elenco, con i componenti da usare, gli stati e i casi da evitare.
 - `CLAUDE.md`: la versione attiva è il capitolo 12, la regola 12 sulle schermate, e tra le versioni storiche c'è anche `capitolo-09`.
@@ -190,7 +190,7 @@ La versione attiva del design system è `design-system/capitolo-12/`. Rispetto a
 
 7. Clicca il nome del cliente di un ordine: il pannello a destra mostra il dettaglio. Spunta una casella nella prima colonna: il conteggio nei pulsanti di gruppo cambia.
 
-8. Spunta "Seleziona tutti i risultati (8)": il pulsante "Elimina i selezionati (8)" si attiva. Clicca "Elimina i selezionati": compare la card di conferma e il focus va sul pulsante "Elimina 8 ordini". Premi Tab: il focus passa a "Annulla". Premi Invio su "Annulla": la card scompare, il focus torna su "Elimina i selezionati" e gli ordini restano.
+8. Spunta "Seleziona tutti" nell'intestazione della prima colonna: il pulsante "Elimina i selezionati (8)" si attiva. Clicca "Elimina i selezionati": compare la card di conferma e il focus va sul pulsante "Elimina 8 ordini". Premi Tab: il focus passa a "Annulla". Premi Invio su "Annulla": la card scompare, il focus torna su "Elimina i selezionati" e gli ordini restano.
 
 9. Crea la build e il controllo completo:
 
@@ -212,7 +212,7 @@ La versione attiva del design system è `design-system/capitolo-12/`. Rispetto a
 
 ## Domande frequenti
 
-**Perché la colonna Ordine non si ordina più?**
+**Perché la colonna dei numeri d'ordine non si ordina?**
 Perché la stessa colonna ospita la casella "Seleziona tutti" nell'intestazione, e una casella non può stare dentro il pulsante di ordinamento. Se serve ordinare per numero, la selezione va in una colonna a parte: `Column` richiede una chiave diversa per colonna, quindi servirebbe una chiave che non coincida con un campo dei dati.
 
 **Devo scrivere una storia Storybook per la schermata?**
@@ -232,18 +232,19 @@ Dipende dai dati. In memoria, nel browser. Dal database, sul server. Oggi `Table
 Il capitolo è completo quando:
 
 - `npm run dev` apre `enterprise.html` senza errori in console;
-- il filtro per testo e per stato combinati mostra le righe giuste, e l'azione "Nessun risultato" compare quando non ce ne sono;
-- l'intestazione ordinata ha `aria-sort="ascending"` o `"descending"`, e le altre `"none"`;
+- il filtro per testo e per stato combinati mostra le righe giuste, e la card "Nessun ordine corrisponde ai filtri" compare quando non ce ne sono;
+- l'intestazione ordinata ha `aria-sort="ascending"` o `"descending"`, le altre ordinabili `"none"`, e la colonna di selezione non ha l'attributo;
+- "Seleziona tutti" è indeterminato con alcune righe scelte, e i pulsanti di gruppo mostrano il conteggio giusto;
 - la conferma riceve il focus, e "Annulla" lascia i dati com'erano;
 - il pannello Accessibility di Storybook mostra zero violazioni sulle storie dei componenti usati, cioè `Button`, `Checkbox`, `Input`, `ComboBox`, `Card` e `Table`;
 - `npm run check` termina senza errori.
 
 ## Esercizio
 
-Aggiungi a `enterprise.tsx` una colonna "Cliente" ordinabile che non si rompa quando due clienti hanno lo stesso nome. Suggerimento: l'ordinamento di `Table` usa solo il valore della colonna. Se due righe hanno lo stesso valore, l'ordine tra loro è quello di partenza. Verifica con la tastiera che le righe restino stabili.
+Nei dati di `enterprise.tsx` due ordini hanno lo stesso cliente, Rossi Srl. Ordina per `Cliente` e osserva in che ordine restano i due: l'ordinamento di `Table` usa solo il valore della colonna, quindi a parità di valore resta l'ordine di partenza. Poi ordina prima per `Totale` e poi per `Cliente`: l'ordine dei due cambia? Spiega perché, leggendo come `Table` tiene lo stato dell'ordinamento.
 
-Come variante più piccola, rendi ordinabile di nuovo la colonna dei numeri d'ordine, con la selezione in una colonna a parte. Per farlo, `Column` deve accettare una colonna senza chiave dei dati: scrivi la proposta (regola 10) prima di cambiare il tipo, e dimmi quale chiave useresti.
+Come variante più piccola, rendi ordinabile di nuovo la colonna dei numeri d'ordine, con la selezione in una colonna a parte. Per farlo, `Column` deve accettare una colonna senza chiave dei dati: scrivi la proposta (regola 10) prima di cambiare il tipo, e indica quale chiave useresti.
 
 ## Riepilogo
 
-Una schermata enterprise è una composizione di componenti che già conosci: filtri in una pagina, una tabella che ordina, un pannello che mostra il dettaglio, azioni di gruppo con conferma. La parte difficile è tenere insieme gli stati, il focus e l'accessibilità in un punto solo, e dirlo all'AI con un modello documentato. Dove il sistema non ha un componente (la paginazione, il caricamento, l'errore, la notifica), il capitolo lo segnala e non lo inventa: è la regola 10 di `CLAUDE.md` applicata a una schermata intera. La casella di spunta, invece, è arrivata quando qualcuno ha detto di crearla.
+Una schermata enterprise è una composizione di componenti che già conosci: filtri in una pagina, una tabella che ordina, un pannello che mostra il dettaglio, azioni di gruppo con conferma. La parte difficile è tenere insieme gli stati, il focus e l'accessibilità in un punto solo, e dirlo all'AI con un modello documentato. Dove il sistema non ha un componente (la paginazione, il caricamento, l'errore, la notifica), il capitolo lo segnala e non lo inventa: è la regola 10 di `CLAUDE.md` applicata a una schermata intera. La casella di spunta, invece, è entrata nel sistema solo dopo la proposta e la conferma.
