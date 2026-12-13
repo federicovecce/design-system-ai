@@ -7,6 +7,7 @@ Il design system evolve insieme al libro. Ogni capitolo ha la sua versione compl
 | [`capitolo-01/`](capitolo-01/) | 1: perché un design system aiuta l'AI | Token primitivi, primo componente `button`, regole d'uso di partenza |
 | [`capitolo-02/`](capitolo-02/) | 2: token di design | Token semantici (ruoli), `button` che li usa, tokens.json conforme alla specifica DTCG |
 | [`capitolo-03/`](capitolo-03/) | 3: componenti base | `input` e `card`, token semantici per bordi e errori |
+| [`capitolo-04/`](capitolo-04/) | 4: componenti avanzati | `grid` e `combo-box`, token di layout per colonne ed elenchi |
 
 ## Come è organizzata ogni versione
 

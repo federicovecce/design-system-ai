@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 330" role="img" aria-labelledby="t10 d10">
+  <title id="t10">Anatomia di una tabella di dati: titolo, intestazioni ordinabili, colonna numerica a destra</title>
+  <desc id="d10">Una tabella con il titolo "Ordini del mese" sopra. L'intestazione ha tre colonne: Ordine con una freccia di ordinamento, Cliente e Totale. La colonna Totale è allineata a destra. Sotto, tre note indicano il titolo, la freccia aria-sort e la colonna numerica.</desc>
+  <rect width="800" height="330" fill="#ffffff"/>
+
+  <text x="40" y="32" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Ordini del mese</text>
+  <rect x="40" y="48" width="520" height="150" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="48" width="520" height="40" rx="8" fill="#f1f5f9"/>
+  <line x1="40" y1="88" x2="560" y2="88" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="74" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Ordine ▲</text>
+  <text x="230" y="74" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Cliente</text>
+  <text x="540" y="74" text-anchor="end" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Totale</text>
+  <text x="60" y="122" font-family="system-ui, sans-serif" font-size="15" fill="#334155">1042</text>
+  <text x="230" y="122" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Rossi Srl</text>
+  <text x="540" y="122" text-anchor="end" font-family="system-ui, sans-serif" font-size="15" fill="#334155">249,00 €</text>
+  <line x1="40" y1="138" x2="560" y2="138" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="60" y="172" font-family="system-ui, sans-serif" font-size="15" fill="#334155">1043</text>
+  <text x="230" y="172" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Bianchi</text>
+  <text x="540" y="172" text-anchor="end" font-family="system-ui, sans-serif" font-size="15" fill="#334155">38,50 €</text>
+
+  <text x="600" y="72" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Note</text>
+  <text x="600" y="98" font-family="system-ui, sans-serif" font-size="14" fill="#334155">Titolo (caption):</text>
+  <text x="600" y="116" font-family="system-ui, sans-serif" font-size="14" fill="#334155">dice che cosa contiene.</text>
+  <text x="600" y="150" font-family="system-ui, sans-serif" font-size="14" fill="#334155">aria-sort: lo stato</text>
+  <text x="600" y="168" font-family="system-ui, sans-serif" font-size="14" fill="#334155">di ordinamento.</text>
+
+  <text x="40" y="240" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Le cifre della colonna Totale stanno a destra, così si confrontano a colpo d'occhio.</text>
+  <text x="40" y="270" font-family="system-ui, sans-serif" font-size="16" fill="#334155">La freccia ▲ è decorativa: lo screen reader legge lo stato da aria-sort.</text>
+  <text x="40" y="300" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Su schermi stretti la tabella scorre in orizzontale dentro il suo contenitore.</text>
+</svg>
