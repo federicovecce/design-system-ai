@@ -53,6 +53,7 @@ design-system-ai/
 14. **Verifica**: come controllare che il codice generato rispetti il sistema (checklist, test visivi, lint).
 15. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
 16. **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
+17. **Appendice B: un design system da zero**: da una cartella vuota a un design system funzionante, pubblicato come pacchetto e pronto per le applicazioni future.
 
 ## Come iniziare
 
@@ -87,6 +88,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [ ] Capitolo 14: verifica
 - [ ] Capitolo 15: evoluzione
 - [ ] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
+- [ ] Appendice B: un design system da zero
 
 ## Contribuire
 
