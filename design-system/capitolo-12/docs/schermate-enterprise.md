@@ -14,16 +14,18 @@ Quando usarlo: un elenco di dati che l'utente deve cercare, filtrare, ordinare, 
 | Ricerca | `Input` di tipo `search` | etichetta e testo di aiuto obbligatori |
 | Filtro per valori | `ComboBox` con `multiple` | lista vuota = nessun filtro, dichiarato nel testo di aiuto |
 | Elenco | `Table` | didascalia con il conteggio; intestazioni ordinabili |
-| Azione sulla riga | `Button` `secondary` nella cella che identifica la riga | `aria-label` con il numero dell'ordine |
-| Azioni di gruppo | `Button` `primary` (una sola) e `danger` | il numero nel testo dice quanti elementi tocca |
+| Selezione di righe | `Checkbox` nella prima colonna, con il numero come etichetta | "seleziona tutti" sopra la tabella, non nell'intestazione |
+| Azione sulla riga | `Button` `secondary` nella colonna del cliente | `aria-label` con cliente e numero |
+| Azioni di gruppo | `Button` `primary` (una sola) e `danger` | agiscono sulle righe selezionate visibili; disabilitate senza selezione |
 | Conferma | `Card` con `danger` e `secondary` | il focus va sulla conferma; "Annulla" riporta il focus al pulsante di partenza |
-| Dettaglio | `Card` in una `aside` con nome | mostra "scegli un ordine" finché non c'è selezione |
+| Dettaglio | `Card` in una `aside` con nome | mostra "scegli un cliente" finché non c'è selezione |
 | Stato vuoto | `Card` al posto della tabella | con il pulsante per rimuovere i filtri |
 | Messaggi | `<p role="status">` | annuncia l'esito delle azioni |
 
 ### Regole
 
 - **I filtri stanno nella pagina.** La tabella riceve solo le righe filtrate e ordina quelle. Non filtrare dentro la tabella.
+- **La selezione vale per le righe visibili.** Cambiando filtro, le righe nascoste si deselezionano.
 - **Il filtro vuoto non filtra, e lo dice.** Il testo di aiuto scrive che senza scelte compaiono tutti gli elementi.
 - **Un solo `primary` per schermata.** Le azioni di gruppo che distruggono dati sono `danger`, mai `primary`.
 - **Ogni azione che elimina chiede conferma**, con il conteggio nel testo e il pulsante che dice che cosa elimina ("Elimina 3 ordini", non "Sì").
@@ -40,13 +42,12 @@ Quando usarlo: un elenco di dati che l'utente deve cercare, filtrare, ordinare, 
 | Azione distruttiva senza conferma | Card di conferma con `danger` |
 | Il focus che torna al `body` dopo una conferma | Focus sul titolo o sul pulsante di partenza |
 | Un toast per confermare l'eliminazione | `<p role="status">`: il toast sparisce prima che lo screen reader lo legga |
-| Selezione per riga con una casella fatta a mano | Da proporre come componente: il sistema oggi non ha la casella di spunta |
+| Casella fatta a mano con `input` e `label` senza stili | `Checkbox`, con etichetta visibile |
 
 ## Componenti mancanti
 
 Questi pezzi servono a schermate reali e oggi non esistono nel sistema. Vanno proposti, come dice la regola 10 di `CLAUDE.md`:
 
-- casella di spunta (checkbox) per la selezione di più righe;
 - paginazione;
 - segnaposto di caricamento (skeleton) e messaggio di errore con azione per riprovare;
 - finestra di dialogo (dialog) e notifica temporanea (toast).

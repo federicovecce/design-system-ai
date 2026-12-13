@@ -61,7 +61,7 @@ Il campo di ricerca è un `Input` di tipo `search`, con etichetta e testo di aiu
 
 ## Tabelle con molti dati
 
-La tabella dell'esempio ha cinque colonne. La prima, `Ordine`, è un pulsante che apre il dettaglio: l'azione sulla singola riga sta nella cella che identifica la riga, così chi usa lo screen reader sente il numero dell'ordine e sa che cosa fa il pulsante. Il nome accessibile è "Apri i dettagli dell'ordine 1042", e contiene il testo visibile, come richiede la regola sul nome visibile nell'etichetta.
+La tabella dell'esempio ha cinque colonne. La prima, `Ordine`, è una casella di spunta con il numero dell'ordine come etichetta: serve a selezionare la riga. La colonna `Cliente` è un pulsante che apre il dettaglio. Il suo nome accessibile è "Rossi Srl: apri i dettagli dell'ordine 1042": contiene il testo visibile, come richiede la regola sul nome visibile nell'etichetta, e dice anche quale ordine è. La casella ha la classe `whitespace-nowrap`, così il numero non va a capo in una colonna stretta.
 
 Le altre colonne seguono le regole di `components/table/README.md`: intestazioni `th`, importi allineati a destra con `align: 'end'`, la data scritta come si legge in italiano ma ordinata come testo ISO. Il formato `AAAA-MM-GG` nei dati fa sì che l'ordinamento alfabetico sia anche cronologico.
 
@@ -73,11 +73,13 @@ Il resto dei punti dell'elenco degli argomenti non è in questo esempio, e convi
 
 ## Selezione e azioni di gruppo
 
-Le azioni di gruppo, come eliminare o segnare più ordini insieme, hanno bisogno di una selezione: l'utente spunta le righe. Il sistema non ha un componente per la casella di spunta (checkbox). Non lo abbiamo inventato: la regola 10 di `CLAUDE.md` chiede di segnalare il componente che manca, e di proporlo prima di crearlo.
+Le azioni di gruppo, come eliminare o segnare più ordini insieme, lavorano su una selezione: l'utente spunta le righe. La casella di spunta è il componente `Checkbox` del capitolo, con la sua etichetta visibile e lo stato indeterminato. Lo abbiamo aggiunto dopo aver chiesto conferma, come chiede la regola 10 di `CLAUDE.md`.
 
-Nell'esempio le azioni di gruppo lavorano sull'insieme filtrato: "Segna come spediti" cambia lo stato di tutti gli ordini che passano il filtro e non sono ancora spediti, "Elimina i risultati" elimina tutti quelli che passano il filtro. Il numero nel pulsante dice quanti ordini tocca l'azione: "Segna come spediti (2)".
+Nell'esempio la selezione vale solo per le righe visibili. Quando cambi filtro, le righe nascoste si deselezionano: così nessuna azione tocca ordini che l'utente non vede. "Segna come spediti" cambia lo stato degli ordini selezionati che non sono ancora spediti, "Elimina i selezionati" elimina quelli selezionati. Il numero nel pulsante dice quanti ordini tocca l'azione: "Segna come spediti (2)". Con nessuna riga selezionata i due pulsanti sono disabilitati.
 
-Un'azione che elimina più dati chiede sempre conferma. Nell'esempio la conferma è una card che compare sotto i pulsanti, con il conteggio e la scritta "L'azione non si può annullare". Il focus va sul pulsante di conferma, e il pulsante "Annulla" riporta la schermata com'era.
+Il "seleziona tutti" sta sopra la tabella, non nella sua intestazione. La colonna di `Table` accetta solo un testo nell'intestazione, quindi una casella lì richiede una modifica del componente: è una decisione da prendere a parte, come le altre modifiche all'API.
+
+Un'azione che elimina più dati chiede sempre conferma. Nell'esempio la conferma è una card che compare sotto i pulsanti, con il conteggio dei selezionati e la scritta "L'azione non si può annullare". Il focus va sul pulsante di conferma, e il pulsante "Annulla" riporta la schermata com'era.
 
 ![Eliminazione di gruppo con conferma: il pulsante apre una card che riceve il focus, la conferma riporta il conteggio, Annulla non cambia nulla](images/42-azioni-massive-conferma.svg)
 
@@ -97,7 +99,7 @@ Un'azione che elimina più dati chiede sempre conferma. Nell'esempio la conferma
 
 Due regole dal capitolo 3 e dal capitolo 8 si applicano qui. Il pulsante di conferma è `danger` e ha un testo che dice che cosa elimina, non "Sì". E il pulsante `primary` è uno solo: "Segna come spediti" è l'azione principale, "Elimina" è `danger`, che non è primario.
 
-Quando la selezione per riga arriverà, la pagina cambia poco: la tabella riceverà una colonna con la casella, e le azioni di gruppo agiranno sulle righe selezionate invece che su quelle filtrate. La parte da decidere è il componente, non la schermata.
+Dove la selezione tocca i dati, conviene ricordare il confine: la pagina tiene le righe selezionate e decide che cosa fare; la casella non sa nulla dei dati.
 
 ## Pannelli e dettaglio
 
@@ -161,7 +163,7 @@ La versione attiva del design system è `design-system/capitolo-12/`. Rispetto a
 - `ai/prompt-di-esempio.md`: il prompt per una schermata di elenco.
 - `README.md` e `design-system/README.md`: indici aggiornati.
 
-I componenti in `src/ui/` non cambiano. Nessun componente nuovo è stato creato. La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
+`src/ui/Checkbox.tsx` è il componente nuovo di questo capitolo, con le sue storie e il suo README in `components/checkbox/`, aggiunto dopo conferma. Gli altri componenti non cambiano. La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 
 ## Prova
 
@@ -186,9 +188,9 @@ I componenti in `src/ui/` non cambiano. Nessun componente nuovo è stato creato.
 
 6. Scrivi `zzz` nel campo di ricerca: compare la card "Nessun ordine corrisponde ai filtri". Clicca "Rimuovi i filtri".
 
-7. Clicca il numero di un ordine: il pannello a destra mostra il dettaglio.
+7. Clicca il nome del cliente di un ordine: il pannello a destra mostra il dettaglio. Spunta una casella nella prima colonna: il conteggio nei pulsanti di gruppo cambia.
 
-8. Clicca "Elimina i risultati": compare la card di conferma e il focus va sul pulsante "Elimina 8 ordini". Premi Tab: il focus passa a "Annulla". Premi Invio su "Annulla": la card scompare, il focus torna su "Elimina i risultati" e gli ordini restano.
+8. Spunta "Seleziona tutti i risultati (8)": il pulsante "Elimina i selezionati (8)" si attiva. Clicca "Elimina i selezionati": compare la card di conferma e il focus va sul pulsante "Elimina 8 ordini". Premi Tab: il focus passa a "Annulla". Premi Invio su "Annulla": la card scompare, il focus torna su "Elimina i selezionati" e gli ordini restano.
 
 9. Crea la build e il controllo completo:
 
@@ -200,7 +202,8 @@ I componenti in `src/ui/` non cambiano. Nessun componente nuovo è stato creato.
 
 ## Errori tipici
 
-- **Il pulsante di gruppo è grigio e non si preme.** Non è un errore: "Segna come spediti" è disabilitato quando nessun ordine filtrato può cambiare, cioè quando sono già tutti spediti. Il numero nel pulsante dice quanti ne tocca. Se il pulsante deve restare attivo, decidi che cosa fa quando non c'è nulla da cambiare, e scrivilo nel messaggio di stato.
+- **Il pulsante di gruppo è grigio e non si preme.** Non è un errore: le azioni di gruppo sono disabilitate finché nessuna riga è selezionata, e "Segna come spediti" anche quando le righe selezionate sono già spedite. Il numero nel pulsante dice quanti ordini tocca l'azione.
+- **La selezione resta su righe che non si vedono.** Non deve succedere: la pagina deseleziona le righe nascoste quando il filtro cambia. Se la tua versione non lo fa, un'azione potrebbe toccare ordini invisibili.
 - **Il dettaglio resta aperto su un ordine eliminato.** Il pannello deve cercare l'ordine nella lista attuale, non tenere una copia. Se tieni una copia, la schermata mostra dati che non esistono più.
 - **La tabella ordina, ma lo screen reader non lo dice.** Controlla che l'intestazione abbia `aria-sort`: `Table` lo imposta da solo quando l'utente usa il pulsante dell'intestazione. Se la pagina cambia l'ordine per conto suo, lo stato va aggiornato a mano.
 - **Il filtro nasconde tutto e l'utente non capisce perché.** Manca lo stato "Nessun risultato", o il testo di aiuto che spiega il filtro vuoto.
@@ -209,8 +212,8 @@ I componenti in `src/ui/` non cambiano. Nessun componente nuovo è stato creato.
 
 ## Domande frequenti
 
-**Perché la schermata non ha la selezione per riga?**
-Perché il sistema non ha un componente per la casella di spunta. Le azioni di gruppo lavorano sull'insieme filtrato, e la selezione arriverà con il componente, dopo la conferma di chi mantiene il sistema.
+**Perché il "seleziona tutti" non sta nell'intestazione della tabella?**
+Perché `Table` accetta solo un testo nelle intestazioni. Metterci una casella richiede di cambiare il componente: una proposta a parte, con la sua conferma.
 
 **Devo scrivere una storia Storybook per la schermata?**
 No. La schermata non è un componente di `src/ui/`. Ogni pezzo che usa ha già la sua storia. La regola 11 vale per i componenti, non per le pagine.
@@ -232,15 +235,15 @@ Il capitolo è completo quando:
 - il filtro per testo e per stato combinati mostra le righe giuste, e l'azione "Nessun risultato" compare quando non ce ne sono;
 - l'intestazione ordinata ha `aria-sort="ascending"` o `"descending"`, e le altre `"none"`;
 - la conferma riceve il focus, e "Annulla" lascia i dati com'erano;
-- il pannello Accessibility di Storybook mostra zero violazioni sulle storie dei componenti usati, cioè `Button`, `Input`, `ComboBox`, `Card` e `Table`;
+- il pannello Accessibility di Storybook mostra zero violazioni sulle storie dei componenti usati, cioè `Button`, `Checkbox`, `Input`, `ComboBox`, `Card` e `Table`;
 - `npm run check` termina senza errori.
 
 ## Esercizio
 
 Aggiungi a `enterprise.tsx` una colonna "Cliente" ordinabile che non si rompa quando due clienti hanno lo stesso nome. Suggerimento: l'ordinamento di `Table` usa solo il valore della colonna. Se due righe hanno lo stesso valore, l'ordine tra loro è quello di partenza. Verifica con la tastiera che le righe restino stabili.
 
-Come variante più piccola, scrivi la segnalazione che faresti per la selezione per riga (regola 10): quale componente serve, quali proprietà, come cambierebbe la schermata. Non creare il componente: la segnalazione è il risultato dell'esercizio.
+Come variante più piccola, scrivi la proposta che faresti per il "seleziona tutti" nell'intestazione di `Table` (regola 10): quale proprietà serve, come cambierebbe il tipo `Column`, quali storie cambierebbero. Non modificare `Table`: la proposta è il risultato dell'esercizio.
 
 ## Riepilogo
 
-Una schermata enterprise è una composizione di componenti che già conosci: filtri in una pagina, una tabella che ordina, un pannello che mostra il dettaglio, azioni di gruppo con conferma. La parte difficile è tenere insieme gli stati, il focus e l'accessibilità in un punto solo, e dirlo all'AI con un modello documentato. Dove il sistema non ha un componente (la selezione per riga, la paginazione, il caricamento, l'errore), il capitolo lo segnala e non lo inventa: è la regola 10 di `CLAUDE.md` applicata a una schermata intera.
+Una schermata enterprise è una composizione di componenti che già conosci: filtri in una pagina, una tabella che ordina, un pannello che mostra il dettaglio, azioni di gruppo con conferma. La parte difficile è tenere insieme gli stati, il focus e l'accessibilità in un punto solo, e dirlo all'AI con un modello documentato. Dove il sistema non ha un componente (la paginazione, il caricamento, l'errore, la notifica), il capitolo lo segnala e non lo inventa: è la regola 10 di `CLAUDE.md` applicata a una schermata intera. La casella di spunta, invece, è arrivata quando qualcuno ha detto di crearla.
