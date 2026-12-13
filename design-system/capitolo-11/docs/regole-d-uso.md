@@ -20,6 +20,9 @@ Queste regole valgono per chiunque scriva interfacce in questo progetto, persone
 | Più pulsanti `primary` nella stessa schermata | Un `primary` e gli altri `secondary` |
 | Pulsante "Clicca qui" o "OK" | Testo che descrive l'azione: "Salva", "Invia" |
 | Rimuovere `outline` sul focus | Lasciare il focus visibile |
+| `new Intl.NumberFormat('it-IT', …)` in un componente o in una pagina | `useFormati()` da `src/i18n`: il formato viene dal contesto delle preferenze |
+| `parseFloat('1.234,5')` o `new Date(testo)` su un campo digitato | `leggiNumero(testo, regione)` e `leggiData(testo, regione)` da `src/i18n/formati.ts` |
+| Importo salvato come `"1.120,00 €"` | Il numero `1120` e la valuta `EUR`: il formato lo scrive il contesto |
 
 ## Come cambiare il design system
 

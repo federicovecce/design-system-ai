@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t51 d51">
+  <title id="t51">Lingua e formato sono due scelte separate</title>
+  <desc id="d51">Due scelte entrano nella stessa schermata da strade diverse. La lingua, italiano, decide i testi: Ordini aperti, Importo, Data. Il formato, Stati Uniti, decide come si scrivono i dati: 1,120.00 dollari, 12/13/2026, 05:05 PM. Il risultato è una schermata in italiano con date e importi americani.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif">
+    <rect x="20" y="30" width="220" height="110" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+    <text x="130" y="60" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Lingua</text>
+    <text x="130" y="84" text-anchor="middle" font-size="12" fill="#334155">LinguaProvider</text>
+    <text x="130" y="108" text-anchor="middle" font-size="13" fill="#0f172a">italiano (it)</text>
+    <rect x="290" y="30" width="220" height="110" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+    <text x="400" y="60" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Formato</text>
+    <text x="400" y="84" text-anchor="middle" font-size="12" fill="#334155">FormatoProvider</text>
+    <text x="400" y="108" text-anchor="middle" font-size="13" fill="#0f172a">Stati Uniti (en-US)</text>
+    <rect x="560" y="30" width="220" height="110" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+    <text x="670" y="60" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Valore del dato</text>
+    <text x="670" y="84" text-anchor="middle" font-size="12" fill="#334155">salvato in forma neutra</text>
+    <text x="670" y="108" text-anchor="middle" font-size="13" fill="#0f172a">1120 · 2026-12-13</text>
+    <line x1="130" y1="140" x2="130" y2="190" stroke="#1f6f78" stroke-width="1.5"/>
+    <line x1="400" y1="140" x2="400" y2="190" stroke="#1f6f78" stroke-width="1.5"/>
+    <line x1="670" y1="140" x2="670" y2="190" stroke="#1f6f78" stroke-width="1.5"/>
+    <rect x="20" y="190" width="760" height="130" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+    <text x="40" y="216" font-size="13" font-weight="600" fill="#0f172a">Testi in italiano, dati nel formato degli Stati Uniti</text>
+    <text x="40" y="250" font-size="13" fill="#334155">Ordini aperti</text>
+    <text x="300" y="250" font-size="13" fill="#334155">Importo</text>
+    <text x="500" y="250" font-size="13" fill="#334155">Data</text>
+    <text x="40" y="280" font-size="13" fill="#0f172a">3 ordini</text>
+    <text x="300" y="280" font-size="13" fill="#0f172a">$1,120.00</text>
+    <text x="500" y="280" font-size="13" fill="#0f172a">12/13/2026 · 05:05 PM</text>
+  </g>
+</svg>
