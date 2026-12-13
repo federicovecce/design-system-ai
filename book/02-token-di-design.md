@@ -46,6 +46,8 @@ La specifica fissa poche regole, tutte visibili nel nostro `tokens.json`:
 - **Riferimenti.** Un token può puntare a un altro con il suo percorso tra parentesi graffe: `"{color.brand.600}"`. È così che scriveremo i token semantici.
 - **Descrizioni.** `$description` spiega a cosa serve un token. Vedremo che per l'AI è la parte più utile.
 
+Lo standard ha molti tipi e regole che in questo capitolo usiamo solo in parte. Per ciascuno, con esempi e gli errori più comuni, c'è l'[Appendice A: lo standard DTCG](appendice-a-dtcg.md).
+
 ### Perché usarlo
 
 Potremmo inventare un formato nostro, più corto. Ci sono quattro buoni motivi per non farlo.
