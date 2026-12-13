@@ -64,7 +64,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 
 - [x] [Capitolo 1: perché un design system aiuta l'AI](book/01-perche-un-design-system.md) · design system: [`capitolo-01`](design-system/capitolo-01/)
 - [x] [Capitolo 2: token di design](book/02-token-di-design.md) · design system: [`capitolo-02`](design-system/capitolo-02/)
-- [ ] Capitolo 3: componenti base
+- [x] [Capitolo 3: componenti base](book/03-componenti-base.md) · design system: [`capitolo-03`](design-system/capitolo-03/)
 - [x] [Capitolo 4: componenti avanzati](book/04-componenti-avanzati.md) · design system: [`capitolo-04`](design-system/capitolo-04/)
 - [ ] Capitolo 5: regole per l'AI
 - [ ] Capitolo 6: verifica
