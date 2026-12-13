@@ -29,8 +29,7 @@ design-system-ai/
 │   ├── README.md    # Versioni del design system, una per capitolo
 │   ├── capitolo-01/ # Versione completa alla fine del capitolo 1
 │   ├── capitolo-02/ # Versione completa alla fine del capitolo 2
-│   ├── capitolo-03/ # Versione completa alla fine del capitolo 3
-│   └── capitolo-04/ # Versione completa alla fine del capitolo 4 (attiva)
+│   └── capitolo-03/ # Versione completa alla fine del capitolo 3 (attiva)
 └── ai/              # Prompt di esempio per l'assistente AI
 ```
 
