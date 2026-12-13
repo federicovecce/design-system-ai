@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="tb06 db06">
+  <title id="tb06">Dalle sorgenti al pacchetto, dal codice al catalogo</title>
+  <desc id="db06">A sinistra, le sorgenti: tokens, componenti React e docs. Al centro, il pacchetto da pubblicare, che nel repository di riferimento è ancora privato e va completato. A destra, il catalogo Storybook generato con build:storybook, che si pubblica come sito statico. In basso, l'applicazione che installa il pacchetto e lo importa.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+
+  <rect x="30" y="50" width="200" height="150" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="130" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Sorgenti</text>
+  <text x="130" y="100" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">tokens/ (generati)</text>
+  <text x="130" y="120" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">src/ui/ (React)</text>
+  <text x="130" y="140" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">components/ (CSS)</text>
+  <text x="130" y="160" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">docs/ (regole)</text>
+
+  <line x1="230" y1="125" x2="268" y2="125" stroke="#64748b" stroke-width="1.5"/>
+  <polygon points="276,125 266,120 266,130" fill="#64748b"/>
+
+  <rect x="280" y="50" width="200" height="150" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="380" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Pacchetto</text>
+  <text x="380" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">nel repository: private</text>
+  <text x="380" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">da definire: exports, files,</text>
+  <text x="380" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">versione, registro</text>
+  <text x="380" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">da scrivere</text>
+
+  <line x1="480" y1="125" x2="518" y2="125" stroke="#64748b" stroke-width="1.5"/>
+  <polygon points="526,125 516,120 516,130" fill="#64748b"/>
+
+  <rect x="530" y="50" width="240" height="150" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="650" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Catalogo Storybook</text>
+  <text x="650" y="100" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">npm run build:storybook</text>
+  <text x="650" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">produce storybook-static/</text>
+  <text x="650" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">un sito statico da pubblicare</text>
+  <text x="650" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">già nel repository</text>
+
+  <rect x="30" y="240" width="740" height="70" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="400" y="266" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Applicazioni che lo usano</text>
+  <text x="400" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">installano il pacchetto, importano il tema e i componenti, copiano le istruzioni per l'AI</text>
+  <line x1="400" y1="200" x2="400" y2="232" stroke="#64748b" stroke-width="1.5"/>
+  <polygon points="400,240 395,230 405,230" fill="#64748b"/>
+</svg>

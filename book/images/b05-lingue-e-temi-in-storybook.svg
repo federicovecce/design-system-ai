@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 330" role="img" aria-labelledby="tb05 db05">
+  <title id="tb05">Ogni lingua va verificata in ogni tema</title>
+  <desc id="db05">Una tabella due per due: le righe sono due lingue, le colonne due temi. Le celle verdi sono combinazioni da aprire in Storybook e controllare; le celle tratteggiate sono il tema scuro, che nel repository di riferimento non esiste ancora e va creato nei token. Sotto la tabella, la nota che lingue e temi sono scelte da fare.</desc>
+  <rect width="800" height="330" fill="#ffffff"/>
+  <!-- intestazioni colonne -->
+  <text x="300" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Tema chiaro</text>
+  <text x="520" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Tema scuro</text>
+
+  <!-- riga 1: lingua 1 -->
+  <text x="130" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Lingua 1</text>
+  <text x="130" y="130" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">es. italiano</text>
+  <rect x="200" y="70" width="200" height="80" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="300" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Storia da verificare</text>
+  <text x="300" y="126" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">testi, contrasto, focus</text>
+  <rect x="420" y="70" width="200" height="80" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="520" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Tema non ancora presente</text>
+  <text x="520" y="126" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">da creare nei token</text>
+
+  <!-- riga 2: lingua 2 -->
+  <text x="130" y="232" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Lingua 2</text>
+  <text x="130" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">es. inglese</text>
+  <rect x="200" y="190" width="200" height="80" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="300" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Storia da verificare</text>
+  <text x="300" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">testi, contrasto, focus</text>
+  <rect x="420" y="190" width="200" height="80" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="520" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Tema non ancora presente</text>
+  <text x="520" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">da creare nei token</text>
+
+  <text x="30" y="302" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Le lingue e i temi sono scelte tue. Il tema scuro non esiste nel repository di riferimento:</text>
+  <text x="30" y="320" font-family="system-ui, sans-serif" font-size="11" fill="#475569">va aggiunto come token, mai come valori sparsi nei componenti.</text>
+</svg>
