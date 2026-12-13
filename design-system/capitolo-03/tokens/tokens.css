@@ -1,0 +1,71 @@
+/*
+ * Token del design system come variabili CSS.
+ * Copia di tokens.json: se cambi uno dei due, cambia anche l'altro.
+ * Primitivi (valori) in alto, semantici (ruoli) in basso.
+ * Le regole d'uso sono in ../docs/regole-d-uso.md.
+ */
+:root {
+  /* Primitivi: colori neutri */
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-500: #64748b;
+  --color-neutral-700: #334155;
+  --color-neutral-900: #0f172a;
+
+  /* Primitivi: colori di marca */
+  --color-brand-600: #1f6f78;
+  --color-brand-700: #185a62;
+
+  /* Primitivi: colori di stato */
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+
+  /* Primitivi: bianco */
+  --color-white: #ffffff;
+
+  /* Semantici: azioni */
+  --color-action-primary: var(--color-brand-600);
+  --color-action-primary-hover: var(--color-brand-700);
+  --color-action-danger: var(--color-danger-600);
+  --color-action-danger-hover: var(--color-danger-700);
+
+  /* Semantici: testo */
+  --color-text-default: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-700);
+  --color-text-muted: var(--color-neutral-500);
+  --color-text-on-action: var(--color-white);
+  --color-text-danger: var(--color-danger-700);
+
+  /* Semantici: superfici e bordi */
+  --color-surface-default: var(--color-white);
+  --color-surface-subtle: var(--color-neutral-100);
+  --color-border-default: var(--color-neutral-300);
+  --color-border-input: var(--color-neutral-500);
+  --color-border-danger: var(--color-danger-600);
+
+  /* Semantici: focus da tastiera */
+  --color-focus: var(--color-brand-700);
+
+  /* Spaziature */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Raggi di bordo */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Tipografia */
+  --font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+}

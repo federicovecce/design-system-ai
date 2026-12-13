@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid - esempi</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="../card/card.css">
+  <link rel="stylesheet" href="grid.css">
+</head>
+<body>
+  <!-- Griglia di card: su schermi larghi tre colonne, su schermi stretti una -->
+  <section aria-labelledby="ordini-titolo">
+    <h2 id="ordini-titolo">Ordini recenti</h2>
+    <div class="grid">
+      <article class="card grid__item">
+        <h3 class="card__title">Ordine n. 1042</h3>
+        <p class="card__body">Consegna prevista giovedì.</p>
+      </article>
+      <article class="card grid__item">
+        <h3 class="card__title">Ordine n. 1043</h3>
+        <p class="card__body">In preparazione.</p>
+      </article>
+      <article class="card grid__item">
+        <h3 class="card__title">Ordine n. 1044</h3>
+        <p class="card__body">Spedito ieri.</p>
+      </article>
+    </div>
+  </section>
+</body>
+</html>

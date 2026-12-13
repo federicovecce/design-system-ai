@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combo box - esempi</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="../input/input.css">
+  <link rel="stylesheet" href="combo-box.css">
+</head>
+<body>
+  <!-- Combo box: il campo è un combobox, l'elenco è un listbox collegato -->
+  <div class="field">
+    <label class="field__label" for="paese">Paese di residenza</label>
+    <div class="combo-box">
+      <input class="input combo-box__input" id="paese" name="paese" type="text"
+             role="combobox" autocomplete="off"
+             aria-autocomplete="list" aria-expanded="false" aria-controls="paese-elenco">
+      <ul class="combo-box__list" id="paese-elenco" role="listbox" aria-label="Paesi suggeriti" hidden>
+        <li class="combo-box__option" id="paese-it" role="option" aria-selected="false">Italia</li>
+        <li class="combo-box__option" id="paese-fr" role="option" aria-selected="false">Francia</li>
+        <li class="combo-box__option" id="paese-de" role="option" aria-selected="false">Germania</li>
+        <li class="combo-box__option" id="paese-es" role="option" aria-selected="false">Spagna</li>
+      </ul>
+    </div>
+    <p class="field__message">Scrivi le prime lettere e scegli dall'elenco.</p>
+  </div>
+
+  <script src="combo-box.js"></script>
+</body>
+</html>
