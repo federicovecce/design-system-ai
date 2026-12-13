@@ -4,11 +4,12 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 
 ## Fonti di verità
 
-- **Versione attiva: `design-system/capitolo-09/`.** Usa solo questa cartella. Le versioni precedenti (`design-system/capitolo-01/` … `capitolo-08/`) sono storiche: non modificarle.
-- Colori, spaziature, font e raggi: `design-system/capitolo-09/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
-- Componenti disponibili: `design-system/capitolo-09/src/ui/` (React e TypeScript), con il loro CSS in `design-system/capitolo-09/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
-- Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-09/docs/regole-d-uso.md`.
-- **File generati: `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css` non si modificano a mano.** Per cambiare un token modifica `tokens/tokens.json`, poi esegui `npm run build:tokens` dalla cartella `design-system/capitolo-09/`, e infine `npm run check`. Se un controllo fallisce, correggi `tokens.json` o il componente, mai i file generati.
+- **Versione attiva: `design-system/capitolo-10/`.** Usa solo questa cartella. Le versioni precedenti (`design-system/capitolo-01/` … `capitolo-09/`) sono storiche: non modificarle.
+- Colori, spaziature, font e raggi: `design-system/capitolo-10/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
+- Componenti disponibili: `design-system/capitolo-10/src/ui/` (React e TypeScript), con il loro CSS in `design-system/capitolo-10/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
+- Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-10/docs/regole-d-uso.md`.
+- Testi dell'interfaccia: `design-system/capitolo-10/src/i18n/messaggi.ts` (italiano, inglese, tedesco).
+- **File generati: `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css` non si modificano a mano.** Per cambiare un token modifica `tokens/tokens.json`, poi esegui `npm run build:tokens` dalla cartella `design-system/capitolo-10/`, e infine `npm run check`. Se un controllo fallisce, correggi `tokens.json` o il componente, mai i file generati.
 
 ## Regole da rispettare
 
@@ -23,6 +24,7 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 9. **Due nomi per lo stesso token.** Nel CSS dei componenti usa le variabili di `tokens.css` (`--space-md`, `--font-size-md`, `--line-height-body`). Le variabili del tema di Tailwind (`--spacing-md`, `--text-md`, `--leading-body`) esistono solo dove è caricato Tailwind: non usarle nei componenti.
 10. **Componenti React.** Importa i componenti da `src/` (`import { Button } from '../src'`); non riscriverli nella pagina. Non aggiungere proprietà né varianti ai componenti senza chiedere: il tipo è il contratto. Se il componente non fa quello che serve, segnalalo.
 11. **Storie.** Ogni componente in `src/ui/` ha un file `*.stories.tsx` con una storia per ogni variante e stato. Una variante nuova senza storia non è finita. Le storie si verificano con `npm run build:storybook` (dentro `check`) e con il pannello Accessibility, che deve restare senza violazioni.
+12. **Nessun testo nel codice.** I testi dell'interfaccia non si scrivono in componenti, storie o pagine: si usa una chiave e la funzione `t()` (o il wrapper della storia). Una chiave nuova si aggiunge prima in italiano in `src/i18n/messaggi.ts`, poi in inglese e in tedesco, con le stesse variabili. `npm run check:i18n` (dentro `check`) verifica chiavi e variabili. Le lingue diverse dall'italiano non si modificano a mano nei componenti. Le chiavi si chiamano per ruolo (`azione.salva`), non per contenuto.
 
 ## Come lavorare
 
