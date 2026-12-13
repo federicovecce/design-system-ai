@@ -1,11 +1,12 @@
 # Combo box
 
-Campo di testo con un elenco di suggerimenti che si filtra mentre si scrive. Serve quando l'utente può scrivere un valore libero, ma di solito sceglie tra molte opzioni note: un paese, una città, un prodotto.
+Campo di testo con un elenco di suggerimenti che si filtra mentre si scrive. Serve quando l'utente può scrivere un valore, ma di solito sceglie tra molte opzioni note: un paese, una città, una lingua, un prodotto.
 
 ## Quando usarla
 
 - Per un elenco lungo, per esempio più di sette o otto voci, dove un menu a tendina obbliga a scorrere.
 - Quando l'utente conosce già il valore, o ne conosce le prime lettere.
+- Per scegliere più valori da un elenco lungo, con la modalità multipla.
 
 Non usarla per una scelta tra poche opzioni, come sì o no o tre tipi di spedizione: per quelle servono pulsanti radio o un menu a tendina, che il sistema non ha ancora.
 
@@ -15,35 +16,62 @@ Non usarla per una scelta tra poche opzioni, come sì o no o tre tipi di spedizi
 2. **Campo** (`.combo-box__input`): un campo con `role="combobox"`. Riusa lo stile di `.input`.
 3. **Elenco** (`.combo-box__list`): un `ul` con `role="listbox"`, nascosto con `hidden` quando non serve.
 4. **Opzioni** (`.combo-box__option`): gli `li` con `role="option"`, uno per suggerimento.
+5. **Messaggio di nessun risultato** (`.combo-box__empty`, facoltativo): un paragrafo con `role="status"`, nascosto quando ci sono suggerimenti.
+6. **Chip** (`.combo-box__chips`, solo modalità multipla): le scelte fatte, ciascuna con un pulsante per toglierla.
+
+## Modalità
+
+| Modalità | Come si attiva | Invio | Scelte |
+|---|---|---|---|
+| Singola | predefinita | sceglie e chiude l'elenco | un solo valore nel campo |
+| Multipla | `data-multiple` sul contenitore `.combo-box` | aggiunge o toglie la scelta, l'elenco resta aperto | chip sotto il campo |
+
+Nella modalità multipla l'elenco ha `aria-multiselectable="true"`. Ogni opzione scelta ha `aria-selected="true"` e un segno di spunta visivo (`.combo-box__option--selected`), che è decorativo: lo stato lo comunica `aria-selected`.
 
 ## Stati
 
-| Stato | Come si ottiene | Aspetto |
+| Stato | Come si ottiene | Cosa si vede |
 |---|---|---|
-| Chiuso | `hidden` sull'elenco, `aria-expanded="false"` | solo il campo |
-| Aperto | scrivendo o con la freccia giù | elenco sotto il campo |
+| Chiuso | nessuna scrittura, o Esc | solo il campo, `aria-expanded="false"` |
+| Aperto | scrittura o freccia giù | l'elenco sotto il campo, `aria-expanded="true"` |
 | Opzione evidenziata | frecce o mouse | sfondo `surface.subtle`, testo in grassetto |
-| Scelta | Invio o clic | il valore del campo diventa l'opzione, `aria-selected="true"` |
+| Scelta | Invio o clic | singola: il campo prende il valore. Multipla: il chip compare |
+| Nessun risultato | il testo non corrisponde a nessuna opzione | messaggio `.combo-box__empty` |
+| Errore | `aria-invalid="true"` sul campo | bordo `border.danger` e messaggio di errore collegato |
 
 ## Tastiera
 
-La combo box deve funzionare senza mouse. Il comportamento è questo, ed è implementato in `combo-box.js`:
+La combo box deve funzionare senza mouse:
 
 - **Freccia giù**: apre l'elenco se è chiuso, poi sposta l'evidenziazione in basso.
 - **Freccia su**: sposta l'evidenziazione in alto.
-- **Invio**: sceglie l'opzione evidenziata. Senza evidenziazione, Invio non fa nulla.
+- **Invio**: sceglie l'opzione evidenziata (o la toglie, nella modalità multipla). Senza evidenziazione non fa nulla.
 - **Esc**: chiude l'elenco e lascia il valore com'era.
+- **Backspace**: a campo vuoto, nella modalità multipla, toglie l'ultima scelta.
 - **Tab**: esce dal campo senza scegliere. Il valore resta quello scritto.
 
-Il focus resta sempre sul campo: l'opzione evidenziata si comunica con `aria-activedescendant`, non spostando il focus. È il modello che usano gli screen reader per leggere l'opzione giusta.
+Il focus resta sempre sul campo: l'opzione evidenziata si comunica con `aria-activedescendant`. Il pulsante di rimozione di un chip è raggiungibile con Tab e ha un nome (`aria-label="Rimuovi Italiano"`).
+
+## Errore
+
+Una combo box con valore obbligatorio segnala l'errore come il campo di testo, con tre elementi insieme:
+
+- `aria-invalid="true"` sul campo, che attiva il bordo di errore;
+- un messaggio di testo che dice che cosa scegliere, per esempio "Scegli un paese dall'elenco.";
+- `aria-describedby` che collega il messaggio al campo.
+
+Il messaggio compare quando l'utente invia il form, non mentre scrive. Un valore è valido se corrisponde a un'opzione dell'elenco: scrivere un testo libero che non è nell'elenco è un errore, non una scelta. Nella modalità multipla, l'errore compare se non c'è nessuna scelta.
+
+Il messaggio di nessun risultato è diverso dall'errore: non dice che il valore è sbagliato, ma che l'elenco non ha quel valore. Per questo ha `role="status"` e non è collegato come errore.
 
 ## Regole
 
 - **Un'etichetta visibile**, come per ogni campo. Il placeholder non la sostituisce.
 - **Il filtro non distingue maiuscole e minuscole**, e ignora gli spazi all'inizio e alla fine.
-- **Un messaggio se non ci sono risultati**, per esempio "Nessun paese trovato". Un elenco vuoto senza spiegazione sembra rotto.
-- **Il valore scritto a mano è accettato solo se è valido**: se il campo deve avere un valore dell'elenco, la validazione va fatta al momento dell'invio, con un messaggio di errore come nel capitolo 3.
+- **Un messaggio se non ci sono risultati**: un elenco vuoto senza spiegazione sembra rotto.
+- **Il valore libero va validato all'invio**, con un messaggio di errore come nel capitolo 3.
 - **Altezza massima** dal token `--layout-list-max`: l'elenco scorre invece di coprire la pagina.
+- **Nella modalità multipla, le scelte si vedono sempre** come chip, anche dopo che l'elenco si chiude. Non nasconderle dietro un conteggio.
 
 ## Esempio
 
@@ -61,4 +89,4 @@ Il focus resta sempre sul campo: l'opzione evidenziata si comunica con `aria-act
 </div>
 ```
 
-Vedi `combo-box.html` per l'esempio completo, con il file `combo-box.js` che gestisce la tastiera.
+Vedi `combo-box.html` per l'esempio completo: una scelta singola con errore, e una selezione multipla con chip. Il file `combo-box.js` gestisce la tastiera di entrambe.

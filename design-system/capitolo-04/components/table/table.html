@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table - esempi</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="table.css">
+</head>
+<body>
+  <!-- Tabella di dati: intestazioni con scope, colonna numerica allineata a destra,
+       ordinamento dichiarato con aria-sort sulla intestazione -->
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ordini-caption">
+    <table class="table">
+      <caption id="ordini-caption" class="table__caption">Ordini del mese</caption>
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="ascending">
+            <button class="table__sort" type="button">Ordine <span class="table__sort-mark" aria-hidden="true">▲</span></button>
+          </th>
+          <th scope="col">Cliente</th>
+          <th scope="col">Stato</th>
+          <th scope="col" class="table__cell--num">Totale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">1042</th>
+          <td>Rossi Srl</td>
+          <td>Spedito</td>
+          <td class="table__cell--num">249,00 €</td>
+        </tr>
+        <tr>
+          <th scope="row">1043</th>
+          <td>Bianchi</td>
+          <td>In preparazione</td>
+          <td class="table__cell--num">38,50 €</td>
+        </tr>
+        <tr>
+          <th scope="row">1044</th>
+          <td>Verdi Spa</td>
+          <td>Consegnato</td>
+          <td class="table__cell--num">1.120,00 €</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

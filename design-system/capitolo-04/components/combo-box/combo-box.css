@@ -38,3 +38,57 @@
   background-color: var(--color-surface-subtle);
   font-weight: var(--font-weight-semibold);
 }
+
+/* Opzione già scelta, nella selezione multipla: il segno di spunta è decorativo,
+   lo stato è in aria-selected="true" */
+.combo-box__option--selected::after {
+  content: "✓";
+  float: right;
+  color: var(--color-text-secondary);
+}
+
+/* Messaggio quando nessun suggerimento corrisponde al testo */
+.combo-box__empty {
+  margin: var(--space-xs) 0 0;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+}
+
+/* Selezione multipla: le scelte sono chip sotto il campo */
+.combo-box__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.combo-box__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-default);
+}
+
+.combo-box__chip-remove {
+  all: unset;
+  cursor: pointer;
+  padding: 0 var(--space-xs);
+  color: var(--color-text-secondary);
+}
+
+.combo-box__chip-remove:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
