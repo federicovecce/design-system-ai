@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 380" role="img" aria-labelledby="tb04 db04">
   <title id="tb04">Ordine dei componenti: quali esistono già nel repository e quali vanno scritti</title>
-  <desc id="db04">Otto componenti in ordine consigliato, in due file. Pulsante, campo, card, griglia, combo box e tabella hanno già componenti e storie nel repository di riferimento, con il capitolo che li spiega. Dialogo e notifica sono tratteggiati: non esistono nel repository e vanno scritti con lo stesso schema.</desc>
+  <desc id="db04">Otto componenti in ordine consigliato, in due file. Pulsante, campo, card, griglia, combo box e tabella hanno già componenti e storie nel repository di riferimento, con il capitolo che li spiega. Dialogo e notifica sono tratteggiati: non esistono nel repository: il loro codice è in questa appendice, da aggiungere con lo stesso schema.</desc>
   <rect width="800" height="380" fill="#ffffff"/>
   <!-- riga 1: esistono -->
   <rect x="30" y="40" width="170" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
@@ -43,17 +43,18 @@
 
   <rect x="220" y="190" width="170" height="90" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
   <text x="305" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">7. Dialogo</text>
-  <text x="305" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">nessun capitolo dedicato</text>
-  <text x="305" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">da scrivere</text>
+  <text x="305" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">codice in questa appendice</text>
+  <text x="305" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">da aggiungere</text>
 
   <rect x="30" y="190" width="170" height="90" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
   <text x="115" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">8. Notifica</text>
-  <text x="115" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">nessun capitolo dedicato</text>
-  <text x="115" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">da scrivere</text>
+  <text x="115" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">codice in questa appendice</text>
+  <text x="115" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">da aggiungere</text>
 
+  <line x1="600" y1="235" x2="582" y2="235" stroke="#64748b" stroke-width="1.5"/>
   <line x1="410" y1="235" x2="392" y2="235" stroke="#64748b" stroke-width="1.5"/>
   <line x1="220" y1="235" x2="202" y2="235" stroke="#64748b" stroke-width="1.5"/>
 
-  <text x="30" y="324" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Verde: componente e storie presenti in design-system/capitolo-09/. Tratteggiato: da scrivere con lo stesso schema:</text>
+  <text x="30" y="324" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Verde: componente e storie presenti in design-system/capitolo-09/. Tratteggiato: da aggiungere con lo stesso schema:</text>
   <text x="30" y="342" font-family="system-ui, sans-serif" font-size="11" fill="#475569">tipi, stati, README, CSS, HTML di esempio e storie. Le varianti si concordano prima (regole 3 e 10 di CLAUDE.md).</text>
 </svg>
