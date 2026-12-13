@@ -72,7 +72,7 @@ Un gruppo può anche ereditare i token di un altro gruppo con `$extends`, e poi 
 | `$extends` | gruppo | Eredita i token da un altro gruppo. |
 | `$ref` | al posto di un valore | Riferimento in formato JSON Pointer (vedi "I riferimenti"). |
 
-Nel repository usiamo `$value`, `$type` e `$description`. `$deprecated` servirà quando rinomineremo un token, come descritto nel capitolo 4.
+Nel repository usiamo `$value`, `$type` e `$description`. `$deprecated` servirà quando rinomineremo un token, come descritto nel capitolo 5.
 
 ### Come si stabilisce il tipo
 
@@ -276,7 +276,7 @@ Un controllo minimo, fatto con uno script, cerca queste cose:
 6. Ogni riferimento `{...}` punta a un token che esiste, senza cicli.
 7. Dove c'è un `hex`, corrisponde ai `components`.
 
-Non serve uno strumento complesso: è uno script breve, che il capitolo 5 mostra per intero.
+Non serve uno strumento complesso: è uno script breve, che il capitolo 6 mostra per intero.
 
 ## Errori tipici
 

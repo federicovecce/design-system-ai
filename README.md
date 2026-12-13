@@ -24,7 +24,7 @@ Non serve un'esperienza avanzata con i design system. Serve conoscere HTML, CSS 
 design-system-ai/
 ├── CLAUDE.md        # Istruzioni per l'assistente AI, lette prima di ogni modifica
 ├── book/            # Capitoli del libro in Markdown (figure in book/images/)
-├── example-app/     # Applicazione di esempio (dal capitolo 5)
+├── example-app/     # Applicazione di esempio (dal capitolo 6)
 ├── design-system/
 │   ├── README.md    # Versioni del design system, una per capitolo
 │   ├── capitolo-01/ # Versione completa alla fine del capitolo 1
@@ -44,7 +44,7 @@ design-system-ai/
 
 ## Come iniziare
 
-Il primo comando scarica il repository. L'applicazione di esempio arriva con il capitolo 5: fino ad allora `npm install` e `npm run dev` non funzionano.
+Il primo comando scarica il repository. L'applicazione di esempio arriva con il capitolo 6: fino ad allora `npm install` e `npm run dev` non funzionano.
 
 ```bash
 git clone https://github.com/federicovecce/design-system-ai.git
@@ -62,9 +62,9 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Capitolo 1: perché un design system aiuta l'AI](book/01-perche-un-design-system.md) · design system: [`capitolo-01`](design-system/capitolo-01/)
 - [x] [Capitolo 2: token di design](book/02-token-di-design.md) · design system: [`capitolo-02`](design-system/capitolo-02/)
 - [ ] Capitolo 3: componenti base
-- [ ] Capitolo 4: regole per l'AI
-- [ ] Capitolo 5: verifica
-- [ ] Capitolo 6: evoluzione
+- [ ] Capitolo 5: regole per l'AI
+- [ ] Capitolo 6: verifica
+- [ ] Capitolo 7: evoluzione
 - [ ] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
 
 ## Contribuire
