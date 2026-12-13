@@ -45,7 +45,14 @@ design-system-ai/
 6. **Regole per l'AI**: scrivere il file di istruzioni, con esempi di cosa fare e cosa non fare.
 7. **Verifica**: come controllare che il codice generato rispetti il sistema (checklist, test visivi, lint).
 8. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
-9. **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
+9. **Dai token al codice**: TypeScript e generazione automatica di CSS e tipi da `tokens.json`, senza più copie a mano.
+10. **Tailwind CSS**: il tema generato dai token, quando usare le utility e quando le classi dei componenti.
+11. **Componenti in React**: pulsanti, campi, card e combo box come componenti tipizzati, nell'applicazione di esempio.
+12. **Storybook**: il catalogo dei componenti, con documentazione generata dai tipi e test su tastiera, accessibilità e aspetto.
+13. **Traduzioni e localizzazione**: testi in più lingue, plurali, date e valute, lingue da destra a sinistra, traduzione automatica con l'AI.
+14. **Temi e multi-brand**: tema scuro e più marchi dallo stesso sistema di token.
+15. **Schermate enterprise**: form lunghi con validazione, tabelle con molti dati, stati di caricamento, vuoto ed errore.
+16. **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
 
 ## Come iniziare
 
@@ -72,6 +79,13 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [ ] Capitolo 6: regole per l'AI
 - [ ] Capitolo 7: verifica
 - [ ] Capitolo 8: evoluzione
+- [ ] Capitolo 9: dai token al codice
+- [ ] Capitolo 10: Tailwind CSS
+- [ ] Capitolo 11: componenti in React
+- [ ] Capitolo 12: Storybook
+- [ ] Capitolo 13: traduzioni e localizzazione
+- [ ] Capitolo 14: temi e multi-brand
+- [ ] Capitolo 15: schermate enterprise
 - [ ] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
 
 ## Contribuire
