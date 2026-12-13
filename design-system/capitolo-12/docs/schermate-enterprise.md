@@ -17,10 +17,11 @@ Quando usarlo: un elenco di dati che l'utente deve cercare, filtrare, ordinare, 
 | Selezione di righe | `Checkbox` nella prima colonna, con il numero come etichetta; "seleziona tutti" nell'intestazione, con `sortable: false` | la colonna non si ordina |
 | Azione sulla riga | `Button` `secondary` nella colonna del cliente | `aria-label` con cliente e numero |
 | Azioni di gruppo | `Button` `primary` (una sola) e `danger` | agiscono sulle righe selezionate visibili; disabilitate senza selezione |
-| Conferma | `Card` con `danger` e `secondary` | il focus va sulla conferma; "Annulla" riporta il focus al pulsante di partenza |
-| Dettaglio | `Card` in una `aside` con nome | mostra "scegli un cliente" finché non c'è selezione |
+| Conferma | `Card` con `danger` e `secondary` | il focus va sulla conferma, che ha `aria-describedby` sul testo di avviso; "Annulla" riporta il focus al pulsante di partenza; la card si chiude se la selezione si svuota |
+| Dettaglio | `Card` in una `aside` con `aria-label` e `tabIndex={-1}` | riceve il focus quando si apre; alla chiusura il focus torna al pulsante del cliente |
 | Stato vuoto | `Card` al posto della tabella | con il pulsante per rimuovere i filtri |
-| Messaggi | `<p role="status">` | annuncia l'esito delle azioni |
+| Messaggi | `<p role="status">` | annuncia l'esito delle azioni e dei filtri ("2 ordini trovati.") |
+| Pagina | `<body class="bg-surface-default text-text-default">` | sfondo e testo sono ruoli: il tema cambia anche la pagina |
 
 ### Regole
 
@@ -31,7 +32,10 @@ Quando usarlo: un elenco di dati che l'utente deve cercare, filtrare, ordinare, 
 - **Il filtro vuoto non filtra, e lo dice.** Il testo di aiuto scrive che senza scelte compaiono tutti gli elementi.
 - **Un solo `primary` per schermata.** Le azioni di gruppo che distruggono dati sono `danger`, mai `primary`.
 - **Ogni azione che elimina chiede conferma**, con il conteggio nel testo e il pulsante che dice che cosa elimina ("Elimina 3 ordini", non "Sì").
-- **Il focus non si perde.** Dopo una conferma, il focus va al titolo dell'elenco. Dopo un annullamento, torna al pulsante che ha aperto la conferma.
+- **Il focus non si perde.** Ogni azione che fa sparire o disabilita il proprio pulsante dice dove va il focus. Dopo un'eliminazione, dopo "Segna come spediti" e dopo "Rimuovi i filtri" va al titolo dell'elenco. Dopo un annullamento torna al pulsante che ha aperto la conferma. Alla chiusura del dettaglio torna al pulsante del cliente.
+- **Il dettaglio si fa trovare.** Quando si apre, il focus va al pannello: lo screen reader ne legge il nome, e su uno schermo stretto il browser lo porta in vista.
+- **Il filtro dice che cosa ha fatto.** La regione di stato annuncia quanti elementi restano, o che non ne resta nessuno.
+- **La conferma non blocca la pagina.** È una card, non una finestra di dialogo: se la selezione si svuota mentre è aperta, si chiude.
 - **Il dettaglio non tiene copie.** Cerca l'elemento scelto nell'elenco attuale: se un'azione lo elimina, il pannello torna vuoto.
 - **Ogni stato è gestito o dichiarato.** Pieno, nessun risultato. Caricamento ed errore non hanno componenti nel sistema: se servono, vanno proposti, non inventati.
 
@@ -43,6 +47,9 @@ Quando usarlo: un elenco di dati che l'utente deve cercare, filtrare, ordinare, 
 | Un `div` cliccabile nella cella come azione | `Button` `secondary` con `aria-label` |
 | Azione distruttiva senza conferma | Card di conferma con `danger` |
 | Il focus che torna al `body` dopo una conferma | Focus sul titolo o sul pulsante di partenza |
+| Un pulsante che si disabilita mentre ha il focus | Sposta il focus prima, per esempio al titolo dell'elenco |
+| Un dettaglio che si apre sotto l'elenco senza spostare il focus | Focus sul pannello: su telefono altrimenti resta fuori schermo |
+| Una pagina senza sfondo, che nel tema scuro prende il colore del browser | `bg-surface-default text-text-default` sul `body` |
 | `n + ' ordini eliminati'` | `plurale('elenco.eliminati', n)`: con 1 la frase cambia |
 | `stato: 'Spedito'` nei dati, confrontato nel codice | Un codice (`'spedito'`) e la chiave `stato.spedito` per il testo |
 | Un toast per confermare l'eliminazione | `<p role="status">`: il toast sparisce prima che lo screen reader lo legga |
