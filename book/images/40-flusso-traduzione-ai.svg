@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t36 d36">
+  <title id="t36">Il flusso delle traduzioni con l'AI: dall'italiano alle altre lingue, con la revisione umana</title>
+  <desc id="d36">Cinque passi in fila. Lo sviluppatore scrive la chiave in italiano. Uno script trova le chiavi mancanti nelle altre lingue. L'AI le traduce usando il glossario e il contesto di ogni chiave. Una persona rivede i testi sensibili. Il controllo check:i18n verifica chiavi e variabili prima del commit.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="freccia36" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#1f6f78"/>
+    </marker>
+  </defs>
+  <rect x="20" y="40" width="130" height="90" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="85" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">1. Italiano</text>
+  <text x="85" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">chiave e testo</text>
+  <text x="85" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">messaggi.ts</text>
+  <rect x="180" y="40" width="130" height="90" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="245" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">2. Mancanti</text>
+  <text x="245" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">lo script trova</text>
+  <text x="245" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">le chiavi senza testo</text>
+  <rect x="340" y="40" width="130" height="90" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="405" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">3. Traduzione</text>
+  <text x="405" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">AI con glossario</text>
+  <text x="405" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">e contesto per chiave</text>
+  <rect x="500" y="40" width="130" height="90" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="565" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">4. Revisione</text>
+  <text x="565" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">persona: legale,</text>
+  <text x="565" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">errori, tono</text>
+  <rect x="660" y="40" width="120" height="90" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="720" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">5. Controllo</text>
+  <text x="720" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">check:i18n</text>
+  <text x="720" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">chiavi e variabili</text>
+  <line x1="150" y1="85" x2="178" y2="85" stroke="#1f6f78" stroke-width="1.5" marker-end="url(#freccia36)"/>
+  <line x1="310" y1="85" x2="338" y2="85" stroke="#1f6f78" stroke-width="1.5" marker-end="url(#freccia36)"/>
+  <line x1="470" y1="85" x2="498" y2="85" stroke="#1f6f78" stroke-width="1.5" marker-end="url(#freccia36)"/>
+  <line x1="630" y1="85" x2="658" y2="85" stroke="#1f6f78" stroke-width="1.5" marker-end="url(#freccia36)"/>
+  <text x="30" y="190" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Il glossario dice come tradurre i termini del prodotto (per esempio "Ordine" sempre uguale).</text>
+  <text x="30" y="214" font-family="system-ui, sans-serif" font-size="13" fill="#334155">La descrizione di ogni chiave dice dove compare il testo e quanto può essere lungo.</text>
+  <text x="30" y="238" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Le variabili come {n} devono restare uguali nella traduzione.</text>
+  <text x="30" y="270" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#b45309">Il passo 4 non si automatizza: il tono e i testi legali restano a una persona.</text>
+</svg>
