@@ -1,0 +1,212 @@
+# Capitolo 5: design system responsive
+
+Nel capitolo 4 la griglia si è adattata da sola: le colonne hanno una larghezza minima, e quando lo spazio non basta passano a una colonna. Senza un solo breakpoint scritto a mano. È un buon inizio, ma non copre tutto. Uno schermo non è mai un solo tipo di schermo: un telefono in verticale, un tablet, un portatile con la finestra mezza aperta, un monitor con il testo ingrandito al 200%. E non tutto quello che cambia con la larghezza si risolve con una griglia.
+
+Questo capitolo aggiunge il responsive al sistema. Non come una lista di media query, ma come un insieme di decisioni: dove vive la soglia, quali token cambiano, quando serve cambiare la struttura, e come verificare il risultato. Le regole che ne derivano entrano nel capitolo 6, insieme a quelle per l'AI.
+
+Il codice è in `design-system/capitolo-05/`. Rispetto al capitolo 4, cambiano i token di tipografia (da `px` a `rem`) e viene aggiunto il file `docs/breakpoint.md`. I componenti restano quelli del capitolo 4.
+
+## Lo stesso componente, in posti diversi
+
+Una card può stare a tutta pagina su un portatile, oppure in una colonna laterale larga 280 px. Nel primo caso ha senso disporre immagine e testo affiancati. Nel secondo no. Lo schermo è lo stesso, ma lo spazio disponibile alla card è diverso.
+
+Le media query guardano la larghezza della finestra (`viewport`). Le **container query** guardano la larghezza del contenitore in cui il componente si trova. Per un componente riusabile sono la scelta giusta: il componente decide come cambiare in base allo spazio che ha, non in base allo schermo che lo ospita.
+
+```css
+.card-slot {
+  container-type: inline-size;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-md);
+}
+
+@container (min-width: 28rem) {
+  .card {
+    grid-template-columns: 8rem 1fr;
+  }
+}
+```
+
+Il contenitore (`.card-slot`) dichiara `container-type: inline-size`: il browser misura la sua larghezza. La regola `@container` sta sul figlio e si applica quando la larghezza del contenitore supera la soglia. La card non sa quale schermo la ospita, e può stare ovunque senza essere riscritta.
+
+Le container query sono supportate dai browser moderni. Per un sistema che deve durare anni conviene però verificare il supporto del pubblico reale prima di usarle ovunque, e tenere una versione semplice come fallback: una colonna sola funziona sempre.
+
+## Le soglie non sono token
+
+Qui il libro incontra un limite concreto. Nel capitolo 2 abbiamo detto che i valori devono stare nei token. Proviamo a scrivere un breakpoint come token:
+
+```css
+:root {
+  --bp-md: 48rem;
+}
+
+@media (min-width: var(--bp-md)) {
+  /* questa regola non viene applicata */
+}
+```
+
+Non funziona. Le variabili CSS non si possono usare dentro `@media`: il browser valuta la condizione prima di sostituire i valori. È un limite del linguaggio, non un errore di scrittura, e l'assistente AI lo incontra spesso perché sembra logico.
+
+Il sistema ha quindi due strade, e il libro ne sceglie una per combinazione di casi.
+
+1. **Container query, nei componenti.** Le soglie dei componenti non sono media query: sono soglie di contenitore, scritte nel CSS del componente accanto al suo README. Il componente resta autonomo.
+2. **Media query, nelle pagine e nel layout.** Per la struttura della pagina (per esempio la navigazione) servono le media query. Le soglie stanno in un solo file, `docs/breakpoint.md`, e nel CSS si scrivono con un commento che rimanda a quel file.
+
+```css
+/* soglia: layout.breakpoint.md, vedi docs/breakpoint.md */
+@media (min-width: 48rem) {
+  .site-nav__toggle {
+    display: none;
+  }
+}
+```
+
+Il file `docs/breakpoint.md` ha una tabella con le soglie del sistema. Così chi cambia una soglia sa dove cercarle tutte, e l'AI legge un unico punto di riferimento:
+
+| Nome | Valore | Uso |
+|---|---|---|
+| `layout.breakpoint.sm` | 30rem (480 px) | Dal telefono al telefono largo: cambia solo l'ordine di alcuni elementi |
+| `layout.breakpoint.md` | 48rem (768 px) | Navigazione, colonne laterali |
+| `layout.breakpoint.lg` | 64rem (1024 px) | Layout a più colonne della pagina |
+
+Il valore è copiato a mano nel CSS, come i colori in `tokens.css`. Il capitolo 6 mostrerà il controllo che segnala le differenze. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
+
+## Il limite dello standard: niente valori fluidi
+
+Una tipografia fluida, che cresce con la larghezza della finestra, si scrive in CSS con `clamp()`:
+
+```css
+font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+```
+
+Lo standard DTCG (appendice A) non ha un tipo per questo. Una `dimension` ha un numero e un'unità, `px` o `rem`, e nient'altro. Una funzione come `clamp()` non è un valore del formato.
+
+Le strade sono tre, e nessuna è perfetta:
+
+- **Scala a passi fissi.** Il token ha un valore per schermo: `font-size.md` vale 1 rem sul telefono e 1,125 rem sul desktop. Il cambio avviene a una soglia, nel file dei token CSS. È il percorso scelto in questo libro: il file JSON resta valido, e il comportamento è leggibile.
+- **Un'estensione.** `$extensions` può contenere i dati dello strumento, ma il valore fluido resterebbe fuori dal formato e nessuno strumento lo leggerebbe in modo standard.
+- **`clamp()` scritto a mano.** Rompe la regola "usa solo token" e ogni pagina può inventare la propria curva.
+
+La scelta ha un costo: i passi fissi cambiano a scatti, e la scala deve essere pensata con cura. Ma tiene la regola del sistema, e il file dei token resta la fonte di verità.
+
+## Dai px ai rem
+
+Nel capitolo 2 abbiamo usato `px` per tutte le dimensioni, e l'appendice A segnalava il limite: un utente che aumenta il carattere predefinito del browser non vede crescere i testi fissati in `px`. Questo capitolo chiude il punto.
+
+Le dimensioni dei font passano a `rem`, con 16 px uguali a 1 rem. Un token come `typography.fontSize.md` diventa:
+
+```json
+"fontSize": {
+  "md": {
+    "$type": "dimension",
+    "$value": { "value": 1, "unit": "rem" },
+    "$description": "Testo di corpo. Non usare px: il testo deve crescere con le preferenze dell'utente."
+  }
+}
+```
+
+Le spaziature restano in `px`. Sono una scala di misure della pagina, non testo, e la loro crescita non serve a leggere meglio. Lo spazio tra le righe (`lineHeight`) è un numero, quindi non cambia.
+
+Il cambio è una modifica di token: prima di farlo bisogna cercare dove `--font-size-*` è usato e verificare che nessun componente abbia una dimensione fissa in `px`. Se un componente ha `font-size: 14px` scritto a mano, è un errore già nel capitolo 3, da correggere prima.
+
+## Testo che cresce
+
+Due criteri WCAG proteggono chi ingrandisce il testo o usa lo zoom:
+
+- **1.4.4 Ridimensionamento del testo (AA)**: il testo deve poter essere ingrandito fino al 200% senza perdere contenuto o funzioni.
+- **1.4.10 Reflow (AA)**: a una larghezza di 320 px (equivalente a uno zoom del 400% su un portatile da 1280 px) il contenuto deve andare a capo in una colonna, senza scorrimento orizzontale. Fanno eccezione tabelle, mappe e contenuti che hanno bisogno di due dimensioni.
+
+Il sistema rispetta il primo per costruzione, se i font sono in `rem`. Il secondo dipende dai componenti: la griglia del capitolo 4 lo rispetta, perché passa a una colonna. La tabella lo rispetta solo perché sta in `.table-wrap`: è un'eccezione ammessa, ma va dichiarata nel suo README. Il campo, la card e il pulsante devono poter andare a capo senza tagliare il testo.
+
+Un pulsante con testo lungo, per esempio "Salva le modifiche al profilo", su 320 px può andare su due righe. Il componente non deve avere una larghezza fissa, né un'altezza fissa che tagli il testo. Il padding e l'altezza minima ci sono, ma l'altezza cresce con il contenuto.
+
+## Quando la struttura cambia
+
+La griglia cambia il numero di colonne. Ma alcune cose non sono colonne: sono strutture. Il menu di navigazione è il caso classico. Su un portatile sono voci affiancate in una barra. Su un telefono non ci stanno, e la pagina deve mostrare un pulsante "Menu" che apre l'elenco.
+
+Qui la griglia non basta, e serve una media query, con la soglia del sistema:
+
+```html
+<header class="site-header">
+  <a class="site-header__brand" href="/">Ordini</a>
+  <button class="button button--secondary site-nav__toggle" type="button"
+          aria-expanded="false" aria-controls="site-nav">
+    Menu
+  </button>
+  <nav class="site-nav" id="site-nav" aria-label="Principale">
+    <a href="/ordini">Ordini</a>
+    <a href="/clienti">Clienti</a>
+  </nav>
+</header>
+```
+
+Il pulsante `Menu` è visibile solo sotto la soglia `layout.breakpoint.md`. Sopra, la navigazione è sempre visibile e il pulsante è nascosto. Il pulsante usa `aria-expanded` e `aria-controls`, come il pulsante del capitolo 3: lo screen reader sa se il menu è aperto. Il comportamento di apertura è codice della pagina, non del componente `button`.
+
+Lo stesso ragionamento vale per una tabella di dati che, su un telefono, diventa un elenco di schede. Il capitolo 4 ha scelto lo scorrimento in `.table-wrap`. È la soluzione più semplice e quella da preferire, perché la tabella resta una tabella per lo screen reader. La trasformazione in schede è possibile, ma diventa un componente nuovo, e va proposta con la forma vista nel capitolo 3.
+
+Un criterio pratico per decidere:
+
+- se cambia **quanti** elementi stanno affiancati (colonne, card, chip): la griglia o il `flex-wrap`, senza soglie;
+- se cambia **dove** sta un elemento (menu, colonna laterale, barra): una soglia di layout, da `docs/breakpoint.md`;
+- se cambia **che cosa** è l'elemento (tabella che diventa schede): un componente nuovo, con il suo README.
+
+## Aree toccabili
+
+Il capitolo 3 ha introdotto la dimensione minima dei controlli da toccare. Il pulsante è alto 42 px. Le WCAG 2.2 al livello AA (criterio 2.5.8) chiedono almeno 24 × 24 px. Il criterio AAA (2.5.5) chiede 44 × 44 px, e molte piattaforme mobili lo raccomandano come dimensione di riferimento.
+
+Il sistema non è obbligato a 44 px, ma conviene scegliere in modo esplicito. La proposta di questo capitolo è di aggiungere un token di dimensione minima dei controlli toccabili:
+
+```json
+"target": {
+  "min": {
+    "$type": "dimension",
+    "$value": { "value": 2.75, "unit": "rem" },
+    "$description": "Altezza minima dei controlli toccabili (44 px). Usala come min-height dei pulsanti e dei controlli, non come altezza fissa."
+  }
+}
+```
+
+Il pulsante prende `min-height: var(--size-target-min)`. Il valore diventa 44 px, il testo resta centrato, e il pulsante cresce solo se il contenuto lo richiede. Il cambio tocca tutti i pulsanti, quindi va verificato come ogni modifica ai token: cercare dove il componente è usato, e controllare le schermate con un pulsante primario.
+
+## Le regole che ne derivano
+
+Queste regole entrano in `CLAUDE.md` nel capitolo 6. Le anticipiamo qui perché spiegano le scelte del capitolo:
+
+- Un componente non scrive soglie di schermo. Se ha bisogno di cambiare, usa una container query, con la soglia nel suo CSS.
+- Una pagina usa le soglie di `docs/breakpoint.md`, mai numeri scritti a caso.
+- Prima di una media query, controlla se basta una griglia o un `flex-wrap`.
+- Le dimensioni del testo sono token in `rem`. Nessun `font-size` in `px` nei componenti.
+- Un pulsante non ha larghezza né altezza fisse, e il testo può andare a capo.
+
+## Verifica
+
+Controlla il risultato con questa lista, a tre larghezze: 320 px, 768 px e 1280 px.
+
+- [ ] A 320 px non c'è scorrimento orizzontale, tranne che nella tabella dentro `.table-wrap`.
+- [ ] Il testo a 200% di zoom del browser non tronca né sovrappone elementi.
+- [ ] Il menu è raggiungibile da tastiera a ogni larghezza, e il pulsante `Menu` annuncia se è aperto.
+- [ ] Il focus visibile resta su pulsanti, campi e link a ogni larghezza.
+- [ ] Nessun componente ha `font-size` in `px`, né una soglia scritta fuori da `docs/breakpoint.md`.
+- [ ] I controlli toccabili hanno almeno 24 px, e i pulsanti principali 44 px.
+- [ ] La griglia di card ha una colonna sola a 320 px, e le colonne a 1280 px.
+
+Per il test dello zoom basta il browser: `Ctrl +` fino al 200% o 400%, oppure la finestra ridotta a 320 px. Per il test del menu, prova a usarlo solo con Tab e Invio.
+
+## Esercizio
+
+Prendi la card del capitolo 3 e inseriscila in due contenitori: una colonna laterale di 16 rem e una area di 40 rem. Scrivi la container query che la fa passare da una colonna a due. Poi prova a farla con una media query e annota la differenza: quale dei due codici funziona se la card viene spostata in un'altra pagina?
+
+Poi controlla con lo zoom al 200% la pagina dell'ordine del capitolo 3. Annota ogni punto in cui il testo viene tagliato o si sovrappone.
+
+## Riepilogo
+
+- Un componente reagisce allo spazio che ha, non allo schermo: per questo usa container query.
+- Le media query non leggono le variabili CSS. Le soglie di pagina stanno in `docs/breakpoint.md` e si copiano a mano, come i colori.
+- Lo standard DTCG non ha valori fluidi: il sistema usa passi fissi per schermo, in un punto solo.
+- Le dimensioni del testo sono in `rem`, per rispettare le preferenze dell'utente e lo zoom.
+- Quando cambia la struttura (menu, colonna laterale) serve una soglia. Quando cambia solo il numero di elementi, basta la griglia.
+- I controlli toccabili hanno una dimensione minima dichiarata come token.
+
+Nel prossimo capitolo scriveremo le regole per l'AI, con queste decisioni già prese: l'assistente sa quando usare una container query, quando una soglia di pagina e quando non serve nessuna delle due.
