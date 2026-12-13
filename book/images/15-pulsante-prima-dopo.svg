@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="t15 d15">
+  <title id="t15">Pulsante prima e dopo: due classi di componente a sinistra, venticinque utility a destra, stesso aspetto</title>
+  <desc id="d15">A sinistra il markup con button e button--primary, e il pulsante Salva in colore petrolio. A destra lo stesso pulsante scritto con venticinque utility del tema, elencate su dodici righe, comprese quelle per il focus e per lo stato disabilitato, e lo stesso pulsante Salva.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <rect x="30" y="20" width="360" height="322" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="50" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Componente: 2 classi</text>
+  <text x="50" y="80" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">&lt;button class="button</text>
+  <text x="50" y="100" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">  button--primary"&gt;Salva&lt;/button&gt;</text>
+  <rect x="50" y="280" width="110" height="44" rx="8" fill="#1f6f78"/>
+  <text x="105" y="307" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#ffffff">Salva</text>
+
+  <rect x="410" y="20" width="360" height="322" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="50" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Solo utility: 25 classi</text>
+  <text x="430" y="76" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">inline-flex min-h-target-min items-center</text>
+  <text x="430" y="93" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">justify-center gap-sm rounded-md border</text>
+  <text x="430" y="110" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">border-transparent bg-action-primary</text>
+  <text x="430" y="127" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">px-md py-sm font-sans text-md leading-body</text>
+  <text x="430" y="144" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">font-medium text-text-on-action cursor-pointer</text>
+  <text x="430" y="161" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">hover:bg-action-primary-hover</text>
+  <text x="430" y="178" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">focus-visible:outline-2</text>
+  <text x="430" y="195" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">focus-visible:outline-offset-2</text>
+  <text x="430" y="212" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">focus-visible:outline-focus</text>
+  <text x="430" y="229" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">disabled:cursor-not-allowed</text>
+  <text x="430" y="246" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">disabled:border-border-default</text>
+  <text x="430" y="263" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">disabled:bg-surface-subtle disabled:text-text-muted</text>
+  <rect x="430" y="280" width="110" height="44" rx="8" fill="#1f6f78"/>
+  <text x="485" y="307" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#ffffff">Salva</text>
+</svg>
