@@ -33,6 +33,8 @@ Le due strade non si escludono, e il capitolo le confronta alla fine. Qui il pun
 
 Tailwind non è una libreria di stili pronti da includere. È un compilatore: legge i tuoi file, trova le classi che usi, e scrive un CSS che contiene solo quelle. Il meccanismo ha quattro passaggi.
 
+![Quattro passi in fila: pagine e componenti, scansione, generazione e dist/app.css. Sotto la generazione arriva theme.css, generato dai token](images/12-pipeline-tailwind.svg)
+
 ### 1. La scansione
 
 Tailwind cerca nei file indicati con `@source` (e, per impostazione, nel progetto) ogni stringa che assomiglia a una classe. Non esegue l'HTML né il JavaScript: è una ricerca di testo. Ne segue due conseguenze:
@@ -78,6 +80,8 @@ Tailwind 4 dichiara l'ordine dei layer all'inizio del CSS compilato:
 - `base` contiene il reset (preflight): azzera margini e padding, imposta `box-sizing: border-box`, ed è la ragione per cui un `<h1>` non ha più il margine predefinito;
 - `components` è disponibile per i CSS di componente che vogliamo tenere in un layer;
 - `utilities` contiene le classi come `.p-md`.
+
+![Cinque fasce di priorità: in cima il CSS senza layer, come tokens.css e button.css, che batte tutti i layer; sotto utilities, components, base e theme](images/14-layer-cascata.svg)
 
 Quando due regole competono sullo stesso elemento, vince quella del layer più in fondo nell'ordine. Per questo `utilities` batte `base`: `p-md` vince sul reset.
 
@@ -182,6 +186,8 @@ Il file `tokens/theme.css` è un terzo output della build del capitolo 6, accant
 | `layout.breakpoint.md` | `--breakpoint-md` e `--container-md` | `md:`, `@md:` |
 | `target.min` | `--spacing-target-min` | `min-h-target-min` |
 
+![Tre esempi di corrispondenza: il token semantic.color.action.primary diventa la variabile --color-action-primary e la utility bg-action-primary; space.md diventa --spacing-md e p-md; layout.breakpoint.md diventa --breakpoint-md e --container-md, usate da md: e @md:](images/13-token-tema-utility.svg)
+
 Due scelte della tabella meritano una spiegazione.
 
 **Solo i semantici.** Il tema contiene `color.action.primary` (il semantico), non `color.brand.600` (il primitivo). Lo script esclude i primitivi: un'utility `bg-brand-600` non esiste, perché il nome del primitivo non è nel tema. È la regola del capitolo 2, ora imposta dalla build.
@@ -256,6 +262,8 @@ Ecco il pulsante del capitolo 3, con Tailwind. Lo stesso aspetto, con le utility
 </button>
 ```
 
+![Pulsante prima e dopo: a sinistra una classe di componente, a destra diciotto utility elencate su otto righe, con lo stesso pulsante Salva](images/15-pulsante-prima-dopo.svg)
+
 Sono diciotto classi, contro una classe di componente. Il file `examples/bottone-tailwind.html` lo mostra accanto al login. Per un pulsante unico è accettabile. Per un sistema con centinaia di pulsanti, il componente vince: è un solo punto da cambiare.
 
 ### Stati e varianti
@@ -287,6 +295,8 @@ Il controllo è in `styles/lint.mjs`. Legge le classi dei file HTML in `examples
 - ogni spaziatura numerica (`p-4`, `gap-2`, `mx-3`).
 
 Il controllo dà un messaggio per ogni problema, con il file e la riga. Per provarlo, abbiamo scritto una pagina con `bg-[#1f6f78] p-4 gap-2`: il controllo ha trovato tre errori e ha esito 1. La pagina corretta ha esito 0.
+
+![Controllo delle utility: a sinistra tre classi bocciate, bg-[#1f6f78], p-4 e gap-2; a destra le equivalenti ammesse, bg-action-primary, p-md e gap-sm](images/16-lint-utility.svg)
 
 Il controllo non sostituisce la revisione. Non sa se una classe è giusta nel contesto: `p-md` passa, ma può essere la spaziatura sbagliata per quella riga. Garantisce solo che la classe appartenga al sistema.
 
