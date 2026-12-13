@@ -18,20 +18,45 @@ export function cssName(path) {
 
 // Raccoglie tutte le foglie (i token veri) con il loro percorso.
 // I gruppi hanno chiavi che non iniziano con $; le foglie hanno $value.
+// Il tipo segue la regola DTCG: quello del token, altrimenti quello del gruppo più vicino.
+// Un token senza tipo che è un riferimento prende il tipo del token a cui punta (vedi resolveTypes).
 export function collectTokens(root) {
   const out = [];
-  (function walk(node, path) {
+  (function walk(node, path, groupType) {
     if (node === null || typeof node !== 'object') return;
     if ('$value' in node) {
-      out.push({ path, type: node.$type, value: node.$value, description: node.$description });
+      out.push({ path, type: node.$type ?? groupType, value: node.$value, description: node.$description });
       return;
     }
+    const type = node.$type ?? groupType;
     for (const [key, child] of Object.entries(node)) {
       if (key.startsWith('$')) continue;
-      walk(child, path ? `${path}.${key}` : key);
+      walk(child, path ? `${path}.${key}` : key, type);
     }
-  })(root, '');
+  })(root, '', undefined);
+  resolveTypes(out);
   return out;
+}
+
+// Un riferimento senza tipo, né proprio né del gruppo, eredita il tipo del token a cui punta.
+function resolveTypes(tokens) {
+  const byPath = indexByPath(tokens);
+  for (const token of tokens) {
+    const seen = new Set();
+    let current = token;
+    while (current && current.type === undefined && !seen.has(current.path)) {
+      seen.add(current.path);
+      const target = refTarget(current.value);
+      current = target === null ? null : byPath.get(target);
+    }
+    if (token.type === undefined && current) token.type = current.type;
+  }
+}
+
+// Il colore come esadecimale, calcolato da components. Nello standard DTCG components è il
+// valore vero, hex è facoltativo: per questo la build scrive questo, non il campo hex.
+export function hexFromComponents(components) {
+  return '#' + components.map((c) => Math.round(c * 255).toString(16).padStart(2, '0')).join('');
 }
 
 // Una stringa "{a.b.c}" è un riferimento. Restituisce il percorso o null.

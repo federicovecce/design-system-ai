@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { cssName, collectTokens, refTarget, resolveValue, indexByPath } from './lib.mjs';
+import { cssName, collectTokens, refTarget, resolveValue, indexByPath, hexFromComponents } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SOURCE = join(here, 'tokens.json');
@@ -20,7 +20,7 @@ const byPath = indexByPath(tokens);
 function formatValue(type, value) {
   switch (type) {
     case 'color':
-      return value.hex;
+      return hexFromComponents(value.components);
     case 'dimension':
       return `${value.value}${value.unit}`;
     case 'fontFamily': {
@@ -115,7 +115,8 @@ if (check) {
     } catch {
       // file mancante: è stale
     }
-    if (current !== content) stale.push(file);
+    // Le fini riga non contano: su Windows Git può scrivere i file con \r\n.
+    if (current.replace(/\r\n/g, '\n') !== content) stale.push(file);
   }
   if (stale.length) {
     console.error('File generati non aggiornati (esegui npm run build:tokens):');

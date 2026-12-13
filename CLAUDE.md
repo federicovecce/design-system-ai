@@ -8,7 +8,7 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 - Colori, spaziature, font e raggi: `design-system/capitolo-06/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css` e `tokens/tokens.ts`.
 - Componenti disponibili: `design-system/capitolo-06/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
 - Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-06/docs/regole-d-uso.md`.
-- **File generati: `tokens/tokens.css` e `tokens/tokens.ts` non si modificano a mano.** Per cambiare un token modifica `tokens/tokens.json`, poi esegui `npm run build:tokens` dalla cartella `design-system/capitolo-06/`, e infine `npm run check:tokens`.
+- **File generati: `tokens/tokens.css` e `tokens/tokens.ts` non si modificano a mano.** Per cambiare un token modifica `tokens/tokens.json`, poi esegui `npm run build:tokens` dalla cartella `design-system/capitolo-06/`, e infine `npm run check`. Se un controllo fallisce, correggi `tokens.json` o il componente, mai i file generati.
 
 ## Regole da rispettare
 
@@ -23,7 +23,7 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 ## Come lavorare
 
 - Prima di modificare un componente, leggi il suo `README.md`.
-- Se un token non copre il caso che ti serve, non inventarne uno al volo: segnalalo e proponi l'aggiunta a `tokens.json` e `tokens.css` insieme.
+- Se un token non copre il caso che ti serve, non inventarne uno al volo: segnalalo e proponi l'aggiunta. Dopo la conferma, aggiungilo solo a `tokens.json`, con la `$description`, e rigenera.
 - Modifica un token esistente solo dopo aver verificato dove è usato.
 - Non pubblicare, committare o fare push senza una richiesta esplicita dell'utente.
 

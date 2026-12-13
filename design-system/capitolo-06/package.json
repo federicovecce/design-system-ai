@@ -7,9 +7,14 @@
   "scripts": {
     "validate:tokens": "node tokens/validate.mjs",
     "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
-    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check"
+    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check && node tokens/usage.mjs",
+    "typecheck": "tsc",
+    "check": "npm run check:tokens && npm run typecheck"
   },
   "engines": {
-    "node": ">=23.6"
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
   }
 }

@@ -38,6 +38,10 @@ const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
 for (const token of tokens) {
   const { path, type, value } = token;
 
+  if (type === undefined) {
+    fail(path, 'manca $type: va scritto sul token o sul gruppo');
+    continue;
+  }
   if (!ALLOWED_TYPES.has(type)) {
     fail(path, `tipo "${type}" non ammesso (ammessi: ${[...ALLOWED_TYPES].join(', ')})`);
     continue;
@@ -70,7 +74,8 @@ for (const token of tokens) {
         fail(path, 'components deve essere una lista di tre numeri tra 0 e 1');
         break;
       }
-      if (!hexMatchesComponents(value.hex, value.components)) {
+      // hex è facoltativo nello standard; se c'è, deve dire lo stesso colore di components.
+      if (value.hex !== undefined && !hexMatchesComponents(value.hex, value.components)) {
         fail(path, `hex ${value.hex} non corrisponde a components`);
       }
       break;
