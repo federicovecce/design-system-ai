@@ -8,11 +8,48 @@ Versione del design system: `design-system/capitolo-10/`.
 
 Tre parole si usano come se fossero la stessa cosa, e non lo sono:
 
-- **Internazionalizzazione** (*i18n*, dalle 18 lettere tra la *i* e la *n*): preparare il codice perché possa parlare più lingue. Si fa una volta, e riguarda la struttura: nessun testo scritto dentro i componenti, date e numeri formattati dal browser, plurali gestiti dal programma.
-- **Localizzazione** (*l10n*): adattare il prodotto a un mercato. Include la traduzione, ma anche le valute, i formati, i colori che in un paese significano altro, i testi legali di quel paese.
-- **Traduzione**: scrivere in un'altra lingua le frasi già esistenti. È il pezzo più visibile, e spesso quello meno rischioso se la struttura è stata preparata bene.
+- **Internazionalizzazione**: preparare il codice perché possa parlare più lingue. Si abbrevia **i18n**: la *i*, le 18 lettere in mezzo alla parola inglese *internationalization*, la *n*. È un lavoro da sviluppatori e si fa una volta: riguarda la struttura, non le parole.
+- **Localizzazione** (**l10n**, da *localization*): adattare il prodotto a un mercato. Include la traduzione, ma anche le valute, i formati, le unità di misura, i testi legali di quel paese, le immagini e i colori che altrove significano altro.
+- **Traduzione**: scrivere in un'altra lingua le frasi già esistenti. È la parte più visibile, e la meno rischiosa se la struttura è stata preparata bene.
 
-Il design system copre la parte che si ripete in ogni schermata: i componenti, le loro etichette di default, i formati. L'applicazione copre i testi di prodotto: "Ordine spedito", "Il pagamento è stato rifiutato". Il confine tra i due conta, perché decide dove vive ogni testo.
+L'ordine conta. Senza internazionalizzazione, ogni localizzazione è una copia del codice. Con l'internazionalizzazione fatta bene, aggiungere una lingua significa aggiungere un file.
+
+### Che cosa copre l'i18n
+
+Internazionalizzare non vuol dire solo "togliere i testi dal codice". Sono sei cose, e questo capitolo le tocca tutte:
+
+1. **I testi**: fuori dal codice, in un file per lingua.
+2. **Le variabili e i plurali**: "1 ordine" e "3 ordini" sono la stessa frase, con regole che cambiano da lingua a lingua.
+3. **I formati**: date, numeri, valute, unità. `13/12/2026` in Italia è `12/13/2026` negli Stati Uniti.
+4. **L'ordinamento e la ricerca**: l'ordine alfabetico non è uguale ovunque.
+5. **Lo spazio**: i testi tradotti sono più lunghi o più corti, e il layout deve reggere.
+6. **La direzione**: alcune lingue si leggono da destra a sinistra.
+
+### La lingua ha un codice
+
+Ogni lingua si indica con un codice standard, lo stesso dell'attributo `lang` dell'HTML (lo standard si chiama BCP 47). Il codice ha una parte obbligatoria e una facoltativa:
+
+- `it`, `en`, `de`: solo la lingua.
+- `it-CH`, `en-GB`, `de-CH`: la lingua e il paese. Il paese non cambia le parole, o le cambia poco, ma cambia i formati: la stessa cifra è `1.120,00 €` in `de` e `CHF 1’120.00` in `de-CH`; la stessa data è `13/12/26` in `it` e `12/13/26` in `en-US`.
+
+La coppia lingua e paese si chiama ***locale***. È la parola che si incontra in tutte le librerie: `locale="it"`, `lng: 'de'`. In questo capitolo usiamo tre codici senza paese, `it`, `en` e `de`: bastano finché il prodotto non deve distinguere, per esempio, la Germania dalla Svizzera.
+
+### I pezzi di un sistema di i18n
+
+Tutti i sistemi di internazionalizzazione, dal più piccolo alla libreria più completa, hanno gli stessi quattro pezzi:
+
+![I quattro pezzi: lingua corrente, catalogo dei messaggi, funzione di traduzione, formato. Sotto, il nome di ogni pezzo nel repository, in i18next e in react-intl](images/49-pezzi-sistema-i18n.svg)
+
+- **La lingua corrente.** Un valore unico per tutta l'applicazione, che ogni componente può leggere. Da dove arriva è una scelta di prodotto: la preferenza salvata dall'utente, poi la lingua del browser (`navigator.languages`), poi una lingua di riserva.
+- **Il catalogo dei messaggi.** Un dizionario per lingua: a ogni chiave corrisponde un testo. Qui lo chiamiamo *dizionario*; le librerie lo chiamano *messages*, *resources* o *catalog*.
+- **La funzione di traduzione.** Per convenzione si chiama `t()`. Riceve una chiave e le variabili, cerca il testo nel dizionario della lingua corrente e sostituisce le variabili.
+- **Il formato.** Le regole che dipendono dalla lingua: quale forma del plurale usare, come scrivere un numero o una data. Non si scrivono a mano: le fornisce il browser, con l'API `Intl`.
+
+Due pezzi in più compaiono quando il prodotto cresce. La **lingua di riserva** (*fallback*): se una chiave manca in `de-CH` si prova `de`, poi la lingua di partenza, invece di mostrare un buco. E il **caricamento a richiesta**: con venti lingue non si spediscono venti dizionari al browser, ma solo quello che serve.
+
+### Design system e applicazione
+
+Il design system copre la parte che si ripete in ogni schermata: i componenti, i loro testi predefiniti, i formati. L'applicazione copre i testi di prodotto: "Ordine spedito", "Il pagamento è stato rifiutato". Il confine conta, perché decide dove vive ogni testo.
 
 Conviene pensarci ora, e non a prodotto finito. Un testo scritto dentro un componente, quando il prodotto ha già cento schermate, si cerca a mano in cento file. Una struttura a chiavi costa poco all'inizio e molto di più da rifare alla fine.
 
@@ -49,7 +86,7 @@ Due dettagli contano:
 - **Il nome dice il ruolo, non il contenuto.** `azione.salva` resta valido anche se domani il pulsante dice "Conferma". `pulsante.salva-ora` invecchia con il testo. È lo stesso principio dei token del capitolo 2: `--color-action-primary` dice a cosa serve, non che colore è.
 - **Il tipo protegge le chiavi.** `Dizionario` è il tipo del dizionario italiano. Il dizionario inglese è dichiarato con quel tipo: se manca una chiave, o se ne ha una che l'italiano non ha, il compilatore si ferma. Una chiave che non esiste non compila, come una variante di `Button` che non esiste.
 
-Per le applicazioni vere esistono librerie pronte, come **i18next** con **react-i18next**, o **FormatJS** (il nucleo di `react-intl`). Fanno le stesse cose: caricano i dizionari, scelgono la lingua, sostituiscono le variabili, gestiscono i plurali. In questo repository non ne aggiungiamo nessuna. La regola 7 di `CLAUDE.md` chiede conferma per ogni dipendenza nuova, e il meccanismo che serve qui è piccolo: un dizionario per lingua, una funzione `t()`, un contesto React che dice quale lingua usare. Il giorno in cui serve di più (caricare le lingue a richiesta, gestire centinaia di chiavi), la libreria si aggiunge, e le chiavi restano le stesse.
+Questo meccanismo è scritto a mano, in poche decine di righe: un dizionario per lingua, una funzione `t()`, un contesto React con la lingua corrente. Le applicazioni vere usano di solito una libreria, e la sezione "Le librerie di i18n" più avanti le presenta e spiega perché qui non ne abbiamo aggiunta una.
 
 La funzione `t()` è il cuore del meccanismo. Riceve una chiave e restituisce il testo nella lingua corrente, con le variabili sostituite:
 
@@ -59,7 +96,145 @@ t('azione.salva');                      // "Salva" in italiano, "Save" in ingles
 t('campo.emailErrore');                 // "Manca la @ nell'indirizzo." (o la traduzione)
 ```
 
+La lingua corrente arriva dal `LinguaProvider`, che avvolge l'applicazione o, in Storybook, ogni storia:
+
+```tsx
+<LinguaProvider lingua="de">
+  <App />
+</LinguaProvider>
+```
+
 Il componente non sa in quale lingua sta parlando. Riceve il testo già tradotto, come riceve `label` oggi.
+
+Il nostro meccanismo non ha una lingua di riserva, e non per dimenticanza: il tipo `Dizionario` obbliga ogni lingua ad avere tutte le chiavi, quindi una chiave mancante è un errore di compilazione e non un buco da coprire mentre l'applicazione gira.
+
+## Le librerie di i18n
+
+Scrivere a mano il meccanismo serve a capirlo. In un prodotto si usa quasi sempre una libreria, perché i casi difficili (venti lingue, dizionari caricati a richiesta, frasi con dentro un link) sono già risolti. Le due più diffuse nel mondo React sono i18next e FormatJS. Hanno gli stessi quattro pezzi della figura precedente, con nomi e scelte diverse.
+
+### i18next e react-i18next
+
+**i18next** è una libreria JavaScript generica: non sa niente di React, e funziona anche su un server o in un'app senza framework. **react-i18next** è il pezzo che la collega a React: fornisce l'hook `useTranslation()` e fa ridisegnare i componenti quando la lingua cambia. Si installano insieme.
+
+La configurazione si fa una volta, all'avvio:
+
+```ts
+import i18next from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+i18next.use(initReactI18next).init({
+  lng: 'it',                 // lingua corrente
+  fallbackLng: 'it',         // lingua di riserva, se una chiave manca
+  keySeparator: false,       // le nostre chiavi hanno il punto nel nome
+  interpolation: { escapeValue: false },   // React protegge già dall'HTML
+  resources: {
+    it: { translation: { 'azione.salva': 'Salva', ordini_one: '{{count}} ordine aperto', ordini_other: '{{count}} ordini aperti' } },
+    en: { translation: { 'azione.salva': 'Save', ordini_one: '{{count}} open order', ordini_other: '{{count}} open orders' } },
+  },
+});
+```
+
+E nei componenti si usa così:
+
+```tsx
+import { useTranslation } from 'react-i18next';
+
+function Riepilogo({ n }: { n: number }) {
+  const { t, i18n } = useTranslation();
+  return (
+    <>
+      <p>{t('ordini', { count: n })}</p>
+      <Button onClick={() => i18n.changeLanguage('en')}>{t('azione.salva')}</Button>
+    </>
+  );
+}
+```
+
+Le cose da sapere:
+
+- **Le variabili si scrivono con due graffe**, `{{count}}`, non una.
+- **Il plurale è un suffisso della chiave.** Si chiede `t('ordini', { count: 3 })` e la libreria cerca `ordini_one` o `ordini_other`, scegliendo con le stesse regole di `Intl.PluralRules`. È lo schema che abbiamo copiato nel repository con `.one` e `.other`.
+- **Il punto nelle chiavi ha un significato.** Per i18next `azione.salva` vuol dire "la voce `salva` dentro l'oggetto `azione`". Se le chiavi sono piatte, come le nostre, si spegne con `keySeparator: false`; altrimenti si scrive il dizionario a oggetti annidati.
+- **I namespace** dividono il dizionario in più file (`comune`, `ordini`, `fatture`), da caricare solo dove servono.
+- **I plugin** aggiungono i pezzi facoltativi: `i18next-browser-languagedetector` sceglie la lingua iniziale dal browser, `i18next-http-backend` scarica i dizionari a richiesta, `i18next-icu` fa leggere i messaggi in formato ICU.
+- **Il componente `Trans`** traduce le frasi che contengono elementi, per esempio un link in mezzo al testo, senza spezzarle in tre chiavi.
+- **I tipi** si collegano dichiarando il dizionario di partenza nel tipo `CustomTypeOptions` della libreria: da quel momento `t('azione.slava')` non compila, come con il nostro tipo `Chiave`.
+
+È la scelta più comune quando serve flessibilità: tanti plugin, tanti framework, molta documentazione.
+
+### FormatJS e react-intl
+
+**FormatJS** è una famiglia di librerie costruite attorno agli standard: il formato dei messaggi ICU e l'API `Intl`. **react-intl** è la sua parte per React.
+
+La differenza principale è il formato del messaggio. Con FormatJS il plurale non sta in due chiavi: sta dentro il testo, scritto nella sintassi ICU.
+
+```tsx
+import { FormattedMessage, IntlProvider, useIntl } from 'react-intl';
+
+const it = {
+  'azione.salva': 'Salva',
+  'ordini': '{n, plural, one {# ordine aperto} other {# ordini aperti}}',
+};
+
+function Riepilogo({ n }: { n: number }) {
+  const intl = useIntl();
+  return (
+    <>
+      <p><FormattedMessage id="ordini" values={{ n }} /></p>
+      <Button>{intl.formatMessage({ id: 'azione.salva' })}</Button>
+    </>
+  );
+}
+
+<IntlProvider locale="it" defaultLocale="it" messages={it}>
+  <Riepilogo n={3} />
+</IntlProvider>
+```
+
+Le cose da sapere:
+
+- **`IntlProvider`** è il corrispondente del nostro `LinguaProvider`: riceve il *locale* e il dizionario di quella lingua. Per cambiare lingua si cambiano le due proprietà.
+- **Due modi di tradurre**: il componente `<FormattedMessage>` dentro il JSX, e la funzione `intl.formatMessage()` dove serve una stringa, per esempio per un `aria-label` o per la proprietà `label` di un `Input`.
+- **Il traduttore vede la frase intera.** Con ICU tutte le forme del plurale stanno in un solo testo: chi traduce in polacco aggiunge le forme che servono alla sua lingua senza toccare il codice.
+- **Componenti per i formati**: `<FormattedNumber>`, `<FormattedDate>`, `<FormattedRelativeTime>` sono involucri di `Intl`.
+- **Estrazione dei messaggi.** Il testo di partenza si può scrivere accanto alla chiave, nel codice (`defaultMessage`), e uno strumento a riga di comando lo estrae in un file per i traduttori. È comodo, ma è l'opposto della nostra regola: qui il testo sta solo nel dizionario.
+
+È la scelta naturale quando le traduzioni passano da un'agenzia o da una piattaforma di traduzione: ICU è il formato che quegli strumenti conoscono.
+
+### Le altre
+
+- **Lingui**: messaggi ICU come FormatJS, ma scritti nel codice con macro (`<Trans>Salva</Trans>`) ed estratti in cataloghi. I cataloghi vengono compilati prima della pubblicazione, e la parte che arriva al browser è piccola.
+- **Le librerie dei framework**: chi usa Next.js trova `next-intl`, che aggiunge a questi stessi concetti gli indirizzi per lingua (`/it/ordini`, `/de/bestellungen`) e la traduzione sul server.
+- **MessageFormat 2**: la nuova versione dello standard Unicode per i messaggi, pensata per sostituire la sintassi ICU. C'è una proposta per portarla nel linguaggio come `Intl.MessageFormat`, ma i browser non la offrono ancora. Per ora è una cosa da conoscere, non da usare.
+
+### Confronto
+
+| | Il nostro meccanismo | i18next + react-i18next | FormatJS (react-intl) |
+|---|---|---|---|
+| Variabile | `{n}` | `{{count}}` | `{n}` |
+| Plurale | due chiavi: `ordini.one`, `ordini.other` | due chiavi: `ordini_one`, `ordini_other` | un messaggio ICU |
+| Chi sceglie la forma | `Intl.PluralRules` | `Intl.PluralRules` | `Intl.PluralRules` |
+| Lingua corrente | `LinguaProvider` | `i18n.changeLanguage()` | `IntlProvider locale` |
+| Traduzione | `useTraduttore()`: `t()` | `useTranslation()`: `t()` | `useIntl()`: `formatMessage()` |
+| Lingua di riserva | no: le chiavi mancanti non compilano | sì, `fallbackLng` | sì, `defaultLocale` e `defaultMessage` |
+| Dizionari a richiesta | no | sì, con un plugin | sì, li carica l'applicazione |
+| Chiavi controllate dai tipi | sì, tipo `Chiave` | sì, da configurare | sì, da configurare |
+| Date e numeri | `Intl` direttamente | `Intl` direttamente, o formati nei messaggi | componenti e funzioni su `Intl` |
+
+La riga "chi sceglie la forma" è la più istruttiva: sotto, tutte usano il browser. Le librerie non contengono le regole delle lingue; organizzano i dizionari e chiamano `Intl`.
+
+### Perché qui nessuna libreria, e quando aggiungerla
+
+In questo repository non ne aggiungiamo nessuna, per due ragioni. La regola 7 di `CLAUDE.md` chiede conferma per ogni dipendenza nuova. E con tre lingue e una decina di chiavi il meccanismo a mano basta, e si legge in una pagina.
+
+I segnali che è ora di passare a una libreria:
+
+- le lingue non stanno più in un file solo, e vanno caricate a richiesta;
+- servono frasi con elementi dentro (un link, un grassetto);
+- le traduzioni le fa qualcuno fuori dal gruppo, con i suoi strumenti e i suoi formati;
+- serve una lingua di riserva, perché le traduzioni arrivano dopo il rilascio.
+
+Il passaggio costa poco se le regole di questo capitolo sono state rispettate. Le chiavi restano le stesse, i dizionari cambiano poco (le graffe delle variabili, il nome delle chiavi dei plurali), e `useTraduttore()` diventa `useTranslation()` o `useIntl()`. I componenti del design system non cambiano affatto, perché ricevono testi già tradotti: è il vantaggio di non aver messo la traduzione dentro i componenti.
 
 ## I testi dentro i componenti
 
@@ -76,8 +251,8 @@ Nelle storie, invece, i testi sono già chiavi. `Button.stories.tsx` non scrive 
 
 ```tsx
 function PulsanteTradotto({ chiave, variant, disabled }: ArgomentiTradotti) {
-  const t = useTraduttore();
-  return <Button variant={variant} disabled={disabled}>{t.t(chiave)}</Button>;
+  const { t } = useTraduttore();
+  return <Button variant={variant} disabled={disabled}>{t(chiave)}</Button>;
 }
 ```
 
@@ -105,11 +280,39 @@ Il codice sostituisce `{n}`, e la frase resta intera: il traduttore può spostar
 
 ### Plurali
 
-Il plurale non è "uno" o "più di uno". L'inglese ha due forme; l'italiano e il tedesco ne hanno due, ma le regole differiscono; altre lingue ne hanno sei. Il formato standard per questo è **ICU** (*International Components for Unicode*), che scrive tutte le forme in una sola chiave:
+Il plurale non è "uno" o "più di uno". Lo standard Unicode prevede sei categorie: `zero`, `one`, `two`, `few`, `many`, `other`. Ogni lingua ne usa alcune:
+
+| Lingua | Categorie | Esempio |
+|---|---|---|
+| Inglese, tedesco | `one`, `other` | 1 order, 3 orders |
+| Italiano | `one`, `many`, `other` | 1 ordine, 3 ordini; `many` solo per i milioni tondi |
+| Russo, polacco | `one`, `few`, `many`, `other` | in russo 1 è `one`, 3 è `few`, 5 è `many` |
+| Arabo | tutte e sei | |
+| Giapponese | solo `other` | nessun plurale |
+
+`other` esiste in ogni lingua: è la forma di riserva. Attenzione ai nomi: `one` non vuol dire "il numero 1". In russo anche 21 è `one`, e in italiano 0 è `other` ("0 ordini").
+
+Queste regole non si scrivono a mano. Le conosce il browser, e si interrogano con `Intl.PluralRules`:
+
+```ts
+new Intl.PluralRules('it').select(1);   // "one"
+new Intl.PluralRules('it').select(0);   // "other"
+new Intl.PluralRules('ru').select(3);   // "few"
+```
+
+Il formato più diffuso per scrivere i messaggi con plurali è **ICU MessageFormat** (ICU sta per *International Components for Unicode*). Mette tutte le forme in un solo testo; `#` è il numero, già formattato:
 
 ```text
 {n, plural, one {# ordine aperto} other {# ordini aperti}}
 ```
+
+Lo stesso formato gestisce le scelte che non dipendono da un numero, con `select`. Serve per il genere, e in generale per ogni frase che cambia secondo un valore:
+
+```text
+{genere, select, femminile {Benvenuta} maschile {Benvenuto} other {Ti diamo il benvenuto}}
+```
+
+Anche qui c'è `other`, obbligatorio: è il testo per quando il valore non è noto. Spesso la soluzione migliore è scrivere la frase in modo che il genere non serva.
 
 Nel repository il formato è più semplice: due chiavi, `.one` e `.other`, e il browser sceglie la forma con `Intl.PluralRules`. È la stessa logica, con meno sintassi da imparare:
 
@@ -120,22 +323,43 @@ export function plurale(base: ChiavePlurale, n: number): string {
 }
 ```
 
-Il browser conosce le regole di ogni lingua. Non le scriviamo noi: `new Intl.PluralRules('ru').select(3)` restituisce la categoria giusta per il russo, anche se noi non ne traduciamo le forme.
+Se la forma chiesta dal browser non c'è nel dizionario, `plurale()` usa `.other`. Succede in italiano con un milione, che il browser classifica come `many`: noi non abbiamo scritto `ordini.many`, e compare la forma `ordini.other`, che in questo caso è corretta. Per aggiungere il russo basterebbe scrivere le chiavi `ordini.few` e `ordini.many` nel suo dizionario: il codice non cambierebbe.
 
 ### Date, numeri, valute
 
-Le date e i numeri non si scrivono a mano: si formattano con **`Intl`**, l'API del browser per i formati locali.
+Le date e i numeri non si scrivono a mano: si formattano con **`Intl`**. È l'API di internazionalizzazione del linguaggio JavaScript: è già nel browser e in Node, non si installa. I dati che usa (nomi dei mesi, separatori, simboli delle valute, regole dei plurali) vengono da un archivio pubblico curato dal consorzio Unicode, il CLDR, lo stesso che usano i sistemi operativi. Per questo il formato che produce è quello che l'utente vede nel resto del suo computer.
+
+Si usa sempre nello stesso modo: si crea un formattatore con la lingua e le opzioni, poi gli si passa il valore.
 
 ```ts
-new Intl.DateTimeFormat('de', { dateStyle: 'long' }).format(data);   // "13. Dezember 2026"
-new Intl.NumberFormat('it', { style: 'currency', currency: 'EUR' }).format(1120); // "1.120,00 €"
+new Intl.DateTimeFormat('de', { dateStyle: 'long' }).format(data);                 // "13. Dezember 2026"
+new Intl.NumberFormat('it', { style: 'currency', currency: 'EUR' }).format(1120);  // "1120,00 €"
+new Intl.NumberFormat('de', { style: 'currency', currency: 'EUR' }).format(1120);  // "1.120,00 €"
+new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(1120); // "€1,120.00"
 ```
 
-La storia `Traduzioni/Formati` mostra le tre cose nella lingua scelta: il plurale, la data e l'importo. Con `n` a 1 compare "1 ordine", con 3 "3 ordini aperti", con 0 la forma `other`. Il separatore delle migliaia cambia da una lingua all'altra, e lo decide il browser, non il nostro codice.
+La valuta e la lingua sono due cose separate: l'importo resta in euro, cambia come lo si scrive. E i dettagli sorprendono: in italiano il separatore delle migliaia compare solo da 10.000 in su, come ricorda un commento nell'applicazione di esempio. Sono regole che a mano si sbagliano.
+
+I formattatori disponibili:
+
+| Formattatore | Che cosa fa | Esempio in italiano |
+|---|---|---|
+| `Intl.DateTimeFormat` | date e ore | `13 dicembre 2026` |
+| `Intl.NumberFormat` | numeri, valute, percentuali, unità | `12,5 km` |
+| `Intl.PluralRules` | categoria del plurale | `one`, `other` |
+| `Intl.RelativeTimeFormat` | tempo relativo | `ieri`, `tra 3 giorni` |
+| `Intl.ListFormat` | elenchi dentro una frase | `Italia, Francia e Germania` |
+| `Intl.Collator` | confronto per l'ordine alfabetico | |
+| `Intl.DisplayNames` | nomi di lingue, paesi e valute | `tedesco` per `de` |
+| `Intl.Segmenter` | divisione del testo in parole e caratteri | |
+
+`Intl.ListFormat` merita attenzione: la virgola e la "e" finale sono testi, e scriverli a mano con `join(', ')` è un'altra forma di concatenazione.
+
+La storia `Traduzioni/Formati` mostra le tre cose nella lingua scelta: il plurale, la data e l'importo. Con `n` a 1 compare "1 ordine", con 3 "3 ordini aperti", con 0 la forma `other`. I separatori cambiano da una lingua all'altra, e li decide il browser, non il nostro codice.
 
 ### Ordinamento e ricerca
 
-Anche l'ordine alfabetico dipende dalla lingua. In svedese la *ä* viene dopo la *z*; in tedesco la *ö* si ordina come la *o*. Per ordinare una lista si usa `localeCompare` con la lingua corrente, o `Intl.Collator(lingua)` quando i confronti sono molti. La tabella del repository ordina con `localeCompare`, ma la lingua è fissa: `'it'`, scritto nel componente. È un testo nascosto nel codice, come le etichette della combo box, e chi usa la tabella in inglese ordina secondo le regole italiane. Anche questo passa dal contesto della lingua, e va corretto con lo stesso metodo.
+Anche l'ordine alfabetico dipende dalla lingua. In svedese la *ä* viene dopo la *z*: "apple, zebra, äpple". In tedesco la *ä* si ordina insieme alla *a*: "apple, äpple, zebra". La ricerca ha lo stesso problema: chi scrive "citta" si aspetta di trovare "città", e `Intl.Collator` con l'opzione `sensitivity: 'base'` confronta ignorando accenti e maiuscole. Per ordinare una lista si usa `localeCompare` con la lingua corrente, o `Intl.Collator(lingua)` quando i confronti sono molti. La tabella del repository ordina con `localeCompare`, ma la lingua è fissa: `'it'`, scritto nel componente. È un testo nascosto nel codice, come le etichette della combo box, e chi usa la tabella in inglese ordina secondo le regole italiane. Anche questo passa dal contesto della lingua, e va corretto con lo stesso metodo.
 
 ## L'interfaccia che si adatta
 
@@ -160,6 +384,23 @@ Le icone richiedono una scelta. Una freccia "avanti" si specchia in arabo; un or
 ### L'attributo lang
 
 Il browser e lo screen reader usano l'attributo `lang` per scegliere la pronuncia e per sillabare correttamente le parole. Una pagina in inglese con un testo in italiano dentro deve avere `lang="it"` su quel testo. Nel repository l'attributo è sul contenitore di ogni storia: il decoratore di `preview.tsx` lo imposta con la lingua scelta. In un'applicazione vera va messo sull'elemento `html` al cambio di lingua.
+
+### La pseudo-localizzazione
+
+Per scoprire i problemi di layout non serve aspettare le traduzioni. La **pseudo-localizzazione** è una lingua finta, generata da un programma a partire dalla lingua di partenza: ogni lettera è sostituita da una simile con un accento, il testo è allungato di un terzo e chiuso tra parentesi quadre.
+
+```text
+Salva                →  [Šàļvà···]
+3 ordini aperti      →  [3 öŕðîñî àþéŕţî······]
+```
+
+Il testo resta leggibile per chi sviluppa, e mostra tre difetti a colpo d'occhio:
+
+- un testo **senza accenti** è scritto nel codice e non passa dal dizionario;
+- un testo **senza la parentesi di chiusura** è troncato dal layout;
+- una frase con **parentesi a metà** è stata costruita unendo più pezzi.
+
+Per convenzione la lingua finta ha il codice `en-XA`, e ne esiste una per la direzione da destra a sinistra, `ar-XB`. Nel repository non c'è ancora: aggiungerla al selettore di Storybook è l'ultimo esercizio in fondo al capitolo.
 
 ## Il selettore di lingua in Storybook
 
@@ -323,7 +564,16 @@ La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 ## Domande frequenti
 
 **Perché non usiamo i18next?**
-Perché aggiungere una dipendenza richiede la conferma, come dice la regola 7 di `CLAUDE.md`. Il meccanismo di questo capitolo è piccolo e spiegabile in una pagina. Con i18next la struttura è la stessa: chiavi, dizionari, una funzione `t()`.
+Perché aggiungere una dipendenza richiede la conferma, come dice la regola 7 di `CLAUDE.md`, e con tre lingue il meccanismo a mano basta. Con i18next la struttura è la stessa: chiavi, dizionari, una funzione `t()`. La sezione "Le librerie di i18n" elenca i segnali che dicono quando passare a una libreria.
+
+**Meglio i18next o FormatJS?**
+Dipende da chi traduce. Se le traduzioni passano da un'agenzia o da una piattaforma, il formato ICU di FormatJS è quello che i loro strumenti conoscono. Se serve flessibilità, con dizionari caricati a richiesta e molti plugin, i18next è la scelta più comune. Per il design system la scelta è indifferente: i componenti ricevono testi già tradotti.
+
+**Che differenza c'è tra `it` e `it-IT`?**
+`it` è la lingua, `it-IT` è la lingua in un paese. Le parole sono quasi sempre le stesse; cambiano i formati. `it-CH`, l'italiano della Svizzera, scrive i numeri e le valute in modo diverso da `it-IT`. Si parte dalla sola lingua, e si aggiunge il paese quando un mercato lo richiede.
+
+**`Intl` funziona in tutti i browser?**
+Sì, per i formattatori di questo capitolo: sono nel linguaggio da anni. Il risultato può cambiare leggermente da una versione all'altra del browser, perché i dati delle lingue vengono aggiornati. Per questo un test non dovrebbe confrontare una data formattata con una stringa fissa.
 
 **Posso tenere i testi in un database?**
 Sì, per i contenuti che cambiano senza un rilascio, come le descrizioni di un catalogo. I testi dell'interfaccia restano nei file del repository, perché cambiano insieme al codice e devono essere verificati con il codice.
@@ -356,6 +606,8 @@ Aggiungi una quarta lingua, il francese (`fr`), per le sole chiavi di `Button` e
 
 Poi scrivi la segnalazione per il `ComboBox`, come chiede la regola 10 di `CLAUDE.md`: quali testi dentro il componente andrebbero passati come proprietà (`emptyMessage` esiste già; le etichette "Rimuovi …" e "… scelte" no), quale sarebbe il nuovo tipo, e come cambierebbe la storia `Lista Aperta`. Non modificare il componente: la segnalazione è il risultato dell'esercizio.
 
+Come terzo passo, più lungo, aggiungi la pseudo-localizzazione: una funzione che trasforma il dizionario italiano nella lingua finta `en-XA`, senza toccare le variabili tra graffe, e una voce in più nel selettore di Storybook. Poi guarda le storie di `ComboBox` e `Table` con quella lingua: i testi rimasti senza accenti sono quelli ancora scritti nel codice.
+
 ## Riepilogo
 
-Tradurre un'applicazione comincia dalla struttura. Il codice conosce chiavi, non testi; i testi stanno in un dizionario per lingua, con l'italiano come lingua di partenza. Il tipo `Dizionario` impedisce di dimenticare una chiave, e `Intl` formatta date, numeri, valute e plurali secondo la lingua. Il selettore in Storybook mostra ogni storia in ogni lingua, e il controllo `check:i18n` verifica chiavi e variabili. L'AI traduce le chiavi mancanti con il glossario e il contesto di ogni chiave, ma una persona rivede i testi legali, i messaggi critici e il tono. I componenti del design system non cambiano: il `ComboBox` ha ancora testi in italiano, e la segnalazione è il prossimo passo.
+Tradurre un'applicazione comincia dalla struttura, cioè dall'internazionalizzazione. Ogni sistema di i18n ha quattro pezzi: la lingua corrente, un dizionario per lingua, una funzione `t()` e i formati, che vengono da `Intl`. Le librerie come i18next e FormatJS organizzano questi pezzi e aggiungono la lingua di riserva e il caricamento a richiesta; qui il meccanismo è scritto a mano, e passare a una libreria non cambierebbe le chiavi né i componenti. Il codice conosce chiavi, non testi; i testi stanno in un dizionario per lingua, con l'italiano come lingua di partenza. Il tipo `Dizionario` impedisce di dimenticare una chiave, e `Intl` formatta date, numeri, valute e plurali secondo la lingua. Il selettore in Storybook mostra ogni storia in ogni lingua, e il controllo `check:i18n` verifica chiavi e variabili. L'AI traduce le chiavi mancanti con il glossario e il contesto di ogni chiave, ma una persona rivede i testi legali, i messaggi critici e il tono. I componenti del design system non cambiano: il `ComboBox` ha ancora testi in italiano, e la segnalazione è il prossimo passo.

@@ -22,17 +22,17 @@ type ArgomentiTradotti = {
 // Wrapper di storia: traduce la chiave e passa il testo al componente Button, che non cambia.
 // Con soloIcona, la chiave diventa l'aria-label: il nome accessibile è tradotto come il testo.
 function PulsanteTradotto({ chiave, variant, disabled, soloIcona }: ArgomentiTradotti) {
-  const t = useTraduttore();
+  const { t } = useTraduttore();
   if (soloIcona) {
     return (
-      <Button variant={variant} disabled={disabled} iconOnly aria-label={t.t(chiave)}>
+      <Button variant={variant} disabled={disabled} iconOnly aria-label={t(chiave)}>
         <span aria-hidden="true">×</span>
       </Button>
     );
   }
   return (
     <Button variant={variant} disabled={disabled}>
-      {t.t(chiave)}
+      {t(chiave)}
     </Button>
   );
 }

@@ -15,13 +15,13 @@ type ArgomentiTradotti = {
 };
 
 function CampoTradotto({ etichetta, aiuto, errore, valore, disabled, readOnly }: ArgomentiTradotti) {
-  const t = useTraduttore();
+  const { t } = useTraduttore();
   return (
     <Input
       name="email"
-      label={t.t(etichetta)}
-      hint={aiuto ? t.t(aiuto) : undefined}
-      error={errore ? t.t(errore) : undefined}
+      label={t(etichetta)}
+      hint={aiuto ? t(aiuto) : undefined}
+      error={errore ? t(errore) : undefined}
       defaultValue={valore}
       disabled={disabled}
       readOnly={readOnly}
