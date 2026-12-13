@@ -1,0 +1,63 @@
+/*
+ * Componente: Button
+ * Usa solo variabili di tokens.css. Nessun valore fisso di colore, spaziatura o font.
+ * Varianti: primary, secondary, danger. Stati: default, hover, focus-visible, disabled.
+ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-body);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Variante primary: azione principale della schermata */
+.button--primary {
+  background-color: var(--color-brand-600);
+  color: var(--color-white);
+}
+.button--primary:hover {
+  background-color: var(--color-brand-700);
+}
+
+/* Variante secondary: azione secondaria, bordo neutro */
+.button--secondary {
+  background-color: var(--color-white);
+  color: var(--color-neutral-700);
+  border-color: var(--color-neutral-300);
+}
+.button--secondary:hover {
+  background-color: var(--color-neutral-100);
+}
+
+/* Variante danger: azioni distruttive (eliminare, rimuovere) */
+.button--danger {
+  background-color: var(--color-danger-600);
+  color: var(--color-white);
+}
+.button--danger:hover {
+  background-color: var(--color-danger-700);
+}
+
+/* Focus da tastiera: sempre visibile */
+.button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Disabilitato: non cliccabile, contrasto ridotto ma leggibile */
+.button:disabled,
+.button[aria-disabled="true"] {
+  background-color: var(--color-neutral-100);
+  color: var(--color-neutral-500);
+  border-color: var(--color-neutral-300);
+  cursor: not-allowed;
+}
