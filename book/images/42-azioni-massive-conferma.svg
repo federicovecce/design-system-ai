@@ -10,7 +10,7 @@
   <line x1="250" y1="115" x2="290" y2="115" stroke="#1f6f78" stroke-width="2"/>
   <rect x="290" y="40" width="240" height="150" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
   <text x="410" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">2. Conferma con il focus</text>
-  <text x="410" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Eliminati 2 ordini selezionati?</text>
+  <text x="410" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Verranno eliminati 2 ordini.</text>
   <rect x="306" y="102" width="150" height="30" rx="4" fill="#b42318"/>
   <text x="381" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ffffff">Elimina 2 ordini</text>
   <rect x="466" y="102" width="50" height="30" rx="4" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
