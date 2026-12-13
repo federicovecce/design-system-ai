@@ -6,6 +6,8 @@ Questo capitolo costruisce una schermata di esempio, la lista degli ordini, usan
 
 Versione del design system: `design-system/capitolo-12/`. Applicazione: `example-app/`, pagina `enterprise.html`.
 
+La versione parte da quella del capitolo 11: ha già le traduzioni del capitolo 10 e i temi del capitolo 11. La schermata li usa: ogni testo è una chiave, e ogni colore è un ruolo che cambia con il tema.
+
 ![Anatomia della schermata Ordini: titolo, filtri, azioni di gruppo sopra la tabella, pannello di dettaglio a destra e regione di stato](images/40-anatomia-schermata-enterprise.svg)
 
 ## Dai componenti ai modelli di schermata
@@ -48,7 +50,7 @@ const filtrati = useMemo(() => {
   );
 }, [ordini, cerca, statiScelti]);
 
-<Table caption={`Ordini (${filtrati.length})`} columns={colonne} rows={filtrati} getRowKey={(o) => o.id} />
+<Table caption={t('elenco.didascalia', { n: filtrati.length })} columns={colonne} rows={filtrati} getRowKey={(o) => o.id} />
 ```
 
 Due scelte in questo codice meritano una spiegazione.
@@ -85,21 +87,33 @@ Un'azione che elimina più dati chiede sempre conferma. Nell'esempio la conferma
 
 ```tsx
 {confermaAperta && (
-  <Card title="Confermi l'eliminazione?" level={3}>
-    <p>Verranno eliminati {scelti.length} ordini selezionati. L'azione non si può annullare.</p>
+  <Card title={t('elenco.confermaTitolo')} level={3}>
+    <p>{plurale('elenco.confermaTesto', scelti.length)}</p>
     <Button variant="danger" ref={confermaRef} onClick={eliminaScelti}>
-      Elimina {scelti.length} ordini
+      {plurale('elenco.confermaElimina', scelti.length)}
     </Button>
     <Button variant="secondary" onClick={annullaElimina}>
-      Annulla
+      {t('azione.annulla')}
     </Button>
   </Card>
 )}
 ```
 
-Due regole dal capitolo 3 e dal capitolo 8 si applicano qui. Il pulsante di conferma è `danger` e ha un testo che dice che cosa elimina, non "Sì". E il pulsante `primary` è uno solo: "Segna come spediti" è l'azione principale, "Elimina" è `danger`, che non è primario.
+Due regole del capitolo 3 si applicano qui. Il pulsante di conferma è `danger` e ha un testo che dice che cosa elimina, non "Sì". E il pulsante `primary` è uno solo: "Segna come spediti" è l'azione principale, "Elimina" è `danger`, che non è primario.
 
 Dove la selezione tocca i dati, conviene ricordare il confine: la pagina tiene le righe selezionate e decide che cosa fare; la casella non sa nulla dei dati.
+
+## Testi e temi nella schermata
+
+La regola 12 di `CLAUDE.md`, arrivata con il capitolo 10, vieta i testi scritti nel codice. La schermata la rispetta: titoli, etichette, pulsanti e messaggi sono chiavi di `src/i18n/messaggi.ts`, in italiano, inglese e tedesco. Le chiavi della schermata cominciano con `elenco.` e `dettaglio.`, quelle della casella con `selezione.`, gli stati dell'ordine con `stato.`.
+
+Tre casi della schermata mostrano perché le chiavi non bastano da sole.
+
+- **I conteggi sono plurali.** "1 ordine eliminato." e "3 ordini eliminati." sono due chiavi, `elenco.eliminati.one` e `elenco.eliminati.other`, e le sceglie `plurale()` con le regole della lingua. Una frase costruita con `n + ' ordini'` sarebbe sbagliata con 1 in italiano, e in altre lingue anche con altri numeri.
+- **Lo stato è un codice nei dati.** Nei dati l'ordine ha `stato: 'spedito'`, non il testo "Spedito". Il testo viene da `stato.spedito`. Così il filtro e l'azione "Segna come spediti" confrontano codici, e non smettono di funzionare quando cambia la lingua. Il limite è l'ordinamento: `Table` ordina per il valore dei dati, cioè per codice, e in italiano l'ordine coincide con quello dei testi solo per caso. È uno dei punti che la regola 12 elenca come non ancora convertiti.
+- **I dati non si traducono.** "Rossi Srl" e "1042" sono dati, non testi dell'interfaccia: non hanno chiavi. Importi e date li scrive `Intl` nel formato della lingua.
+
+Per i temi non c'è nulla da fare nella pagina: usa solo ruoli semantici, quindi cambia con `data-theme`. La casella nuova va però verificata sul fondo scuro, come chiede la regola 15. Il bordo del riquadro ha un contrasto di 3,75 a 1 sul fondo scuro. Il riquadro selezionato arriva a 3,06 a 1, appena sopra la soglia di 3 a 1, e la spunta bianca dentro il riquadro ha 5,83 a 1. Con il marchio 2 il riquadro selezionato scende a 2,42 a 1 sul fondo scuro: è lo stesso limite noto dei pulsanti, e lo stato si riconosce dalla spunta bianca, che ha 7,38 a 1. La casella disabilitata ha un contrasto basso per scelta, come ogni controllo disabilitato.
 
 ## Pannelli e dettaglio
 
@@ -134,11 +148,13 @@ La regola per le notifiche è questa: se un messaggio conferma un'azione, va nel
 
 Quando si chiede una schermata, la richiesta deve dire quattro cose: i dati, le azioni, gli stati, i permessi. Un esempio:
 
-> Crea una schermata di elenco ordini in `design-system/capitolo-12/example-app/`, come `enterprise.tsx`. Dati: numero, cliente, stato, data, totale. Filtri: ricerca per cliente e stato a scelta multipla. Ordinamento sulle colonne dei dati, con `aria-sort`. Selezione: una casella per riga e "Seleziona tutti" nell'intestazione. Azione principale: "Segna come spediti" sulle righe selezionate. Azione distruttiva: "Elimina i selezionati", con conferma. Stati: pieno, nessun risultato. Usa solo i componenti di `src/` e le classi di layout del tema. Se manca un componente, dimmelo e non crearlo.
+> Crea una schermata di elenco ordini in `design-system/capitolo-12/example-app/`, come `enterprise.tsx`. Dati: numero, cliente, stato, data, totale. Filtri: ricerca per cliente e stato a scelta multipla. Ordinamento sulle colonne dei dati, con `aria-sort`. Selezione: una casella per riga e "Seleziona tutti" nell'intestazione. Azione principale: "Segna come spediti" sulle righe selezionate. Azione distruttiva: "Elimina i selezionati", con conferma. Stati: pieno, nessun risultato. Ogni testo è una chiave in `src/i18n/messaggi.ts`, in italiano, inglese e tedesco, con i plurali per i conteggi. Usa solo i componenti di `src/` e le classi di layout del tema. Se manca un componente, dimmelo e non crearlo.
 
 Dopo il risultato, rileggi la schermata con una checklist:
 
 - ogni valore di colore, spaziatura e font viene da un token o da una classe del tema;
+- nessun testo è scritto nel codice: ogni testo è una chiave, e i conteggi usano il plurale;
+- nessuna condizione sul tema o sul marchio, e nessuna variante `dark:`;
 - c'è un solo pulsante `primary`;
 - i pulsanti distruttivi chiedono conferma e dicono che cosa eliminano;
 - le tabelle hanno una didascalia e intestazioni `th`, con `aria-sort` sulle colonne ordinabili;
@@ -150,20 +166,21 @@ Il file `ai/prompt-di-esempio.md` ha il prompt completo per la schermata di elen
 
 ## Regole per l'AI
 
-`CLAUDE.md` ha ora una regola per le schermate: la regola 12. Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, o dichiara quali di questi stati non gestisce e perché. Le schermate usano i modelli documentati in `docs/schermate-enterprise.md`. Le regole raccolte finora sono in `CLAUDE.md`; il capitolo 13 le riordinerà.
+`CLAUDE.md` ha ora una regola per le schermate: la regola 16. Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, o dichiara quali di questi stati non gestisce e perché. Le schermate usano i modelli documentati in `docs/schermate-enterprise.md`. La regola 12, sui testi, ora dice che `example-app/enterprise.tsx` è già convertita alle chiavi, mentre `main.tsx` resta in italiano. Le regole raccolte finora sono in `CLAUDE.md`; il capitolo 13 le riordinerà.
 
 ## Il repository dopo questo capitolo
 
-La versione attiva del design system è `design-system/capitolo-12/`. Rispetto al capitolo 9 cambiano:
+La versione attiva del design system è `design-system/capitolo-12/`. Rispetto al capitolo 11 cambiano:
 
 - `example-app/enterprise.tsx` ed `example-app/enterprise.html`: la schermata di elenco ordini, con filtri, tabella ordinabile, selezione di righe, azioni di gruppo, conferma, pannello di dettaglio e stato vuoto.
 - `vite.config.ts`: la build ha due pagine, `index.html` (capitolo 8) e `enterprise.html`. Il controllo `npm run check` compila entrambe.
 - `docs/schermate-enterprise.md`: il modello di schermata di elenco, con i componenti da usare, gli stati e i casi da evitare.
-- `CLAUDE.md`: la versione attiva è il capitolo 12, la regola 12 sulle schermate, e tra le versioni storiche c'è anche `capitolo-09`.
+- `src/i18n/messaggi.ts` e `src/i18n/glossario.md`: le chiavi della schermata, della casella e degli stati dell'ordine nelle tre lingue, e i termini "Spedito" e "Cliente" nel glossario.
+- `CLAUDE.md`: la versione attiva è il capitolo 12, la regola 16 sulle schermate, e `capitolo-11` diventa una versione storica.
 - `ai/prompt-di-esempio.md`: il prompt per una schermata di elenco.
 - `README.md` e `design-system/README.md`: indici aggiornati.
 
-`src/ui/Checkbox.tsx` è il componente nuovo di questo capitolo, con le sue storie e il suo README in `components/checkbox/`, aggiunto dopo conferma. `src/ui/Table.tsx` cambia in un punto solo: una colonna può avere un'intestazione diversa dal testo e può essere non ordinabile (`sortable: false`). Serve per la casella "seleziona tutti", e ha la storia `ConSelezione`. Gli altri componenti non cambiano. La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
+`src/ui/Checkbox.tsx` è il componente nuovo di questo capitolo, con le sue storie e il suo README in `components/checkbox/`, aggiunto dopo conferma. `src/ui/Table.tsx` cambia in un punto solo: una colonna può avere un'intestazione diversa dal testo e può essere non ordinabile (`sortable: false`). Serve per la casella "seleziona tutti", e ha la storia `ConSelezione`. Gli altri componenti non cambiano. La cartella `design-system/capitolo-11/` non cambia: resta la versione storica.
 
 ## Prova
 
@@ -192,13 +209,15 @@ La versione attiva del design system è `design-system/capitolo-12/`. Rispetto a
 
 8. Spunta "Seleziona tutti" nell'intestazione della prima colonna: il pulsante "Elimina i selezionati (8)" si attiva. Clicca "Elimina i selezionati": compare la card di conferma e il focus va sul pulsante "Elimina 8 ordini". Premi Tab: il focus passa a "Annulla". Premi Invio su "Annulla": la card scompare, il focus torna su "Elimina i selezionati" e gli ordini restano.
 
-9. Crea la build e il controllo completo:
+9. Avvia il catalogo con `npm run storybook` e apri `Componenti / Checkbox / Gruppo Con Selezione Tutti`. Scegli Deutsch nel selettore Lingua: "Seleziona tutti" diventa "Alle auswählen". Poi apri `Stati Tema Scuro` e guarda il pannello Accessibility: zero violazioni.
+
+10. Crea la build e il controllo completo:
 
    ```powershell
    npm run check
    ```
 
-   Il controllo deve terminare senza errori. Compila i token, il CSS, i tipi, le due pagine e Storybook.
+   Il controllo deve terminare senza errori. Verifica i token e le traduzioni, poi compila il CSS, i tipi, le due pagine e Storybook.
 
 ## Errori tipici
 
@@ -208,6 +227,8 @@ La versione attiva del design system è `design-system/capitolo-12/`. Rispetto a
 - **La tabella ordina, ma lo screen reader non lo dice.** Controlla che l'intestazione abbia `aria-sort`: `Table` lo imposta da solo quando l'utente usa il pulsante dell'intestazione. Se la pagina cambia l'ordine per conto suo, lo stato va aggiornato a mano.
 - **Il filtro nasconde tutto e l'utente non capisce perché.** Manca lo stato "Nessun risultato", o il testo di aiuto che spiega il filtro vuoto.
 - **Il focus si perde dopo la conferma.** Quando la card di conferma sparisce, il focus torna al `body`. Nell'esempio, dopo l'eliminazione il focus va al titolo "Elenco", e "Annulla" riporta il focus al pulsante che ha aperto la conferma. Fa' lo stesso in ogni azione che fa sparire il suo pulsante.
+- **`check:i18n` segnala una chiave mancante.** Una chiave nuova va scritta in tutte e tre le lingue, con le stesse variabili. Se manca in tedesco, il compilatore lo dice prima ancora del controllo.
+- **"1 ordini eliminati."** La frase è costruita con una sola chiave. I conteggi hanno due chiavi, `.one` e `.other`, e si scrivono con `plurale()`.
 - **La build fallisce con più pagine.** La voce in `rollupOptions.input` deve elencare ogni pagina HTML. Una pagina nuova senza voce non viene compilata, e in sviluppo funziona: l'errore compare solo nella build.
 
 ## Domande frequenti
@@ -237,7 +258,8 @@ Il capitolo è completo quando:
 - "Seleziona tutti" è indeterminato con alcune righe scelte, e i pulsanti di gruppo mostrano il conteggio giusto;
 - la conferma riceve il focus, e "Annulla" lascia i dati com'erano;
 - il pannello Accessibility di Storybook mostra zero violazioni sulle storie dei componenti usati, cioè `Button`, `Checkbox`, `Input`, `ComboBox`, `Card` e `Table`;
-- `npm run check` termina senza errori.
+- le storie di `Checkbox` e `Table/ConSelezione` si leggono in italiano, inglese e tedesco, e nel tema scuro;
+- `npm run check` termina senza errori, compreso `check:i18n`.
 
 ## Esercizio
 
@@ -247,4 +269,4 @@ Come variante più piccola, rendi ordinabile di nuovo la colonna dei numeri d'or
 
 ## Riepilogo
 
-Una schermata enterprise è una composizione di componenti che già conosci: filtri in una pagina, una tabella che ordina, un pannello che mostra il dettaglio, azioni di gruppo con conferma. La parte difficile è tenere insieme gli stati, il focus e l'accessibilità in un punto solo, e dirlo all'AI con un modello documentato. Dove il sistema non ha un componente (la paginazione, il caricamento, l'errore, la notifica), il capitolo lo segnala e non lo inventa: è la regola 10 di `CLAUDE.md` applicata a una schermata intera. La casella di spunta, invece, è entrata nel sistema solo dopo la proposta e la conferma.
+Una schermata enterprise è una composizione di componenti che già conosci: filtri in una pagina, una tabella che ordina, un pannello che mostra il dettaglio, azioni di gruppo con conferma. La parte difficile è tenere insieme gli stati, il focus, i testi tradotti e l'accessibilità in un punto solo, e dirlo all'AI con un modello documentato. Dove il sistema non ha un componente (la paginazione, il caricamento, l'errore, la notifica), il capitolo lo segnala e non lo inventa: è la regola 10 di `CLAUDE.md` applicata a una schermata intera. La casella di spunta, invece, è entrata nel sistema solo dopo la proposta e la conferma.

@@ -24,6 +24,8 @@ Quando usarlo: un elenco di dati che l'utente deve cercare, filtrare, ordinare, 
 
 ### Regole
 
+- **Nessun testo nel codice.** Titoli, etichette, pulsanti e messaggi sono chiavi di `src/i18n/messaggi.ts`. I conteggi usano `plurale()`, con le chiavi `.one` e `.other`. Gli stati nei dati sono codici, e il testo viene da una chiave.
+- **Nessuna condizione sul tema.** La schermata usa solo ruoli semantici: cambia con `data-theme` e `data-brand` senza codice.
 - **I filtri stanno nella pagina.** La tabella riceve solo le righe filtrate e ordina quelle. Non filtrare dentro la tabella.
 - **La selezione vale per le righe visibili.** Cambiando filtro, le righe nascoste si deselezionano.
 - **Il filtro vuoto non filtra, e lo dice.** Il testo di aiuto scrive che senza scelte compaiono tutti gli elementi.
@@ -41,6 +43,8 @@ Quando usarlo: un elenco di dati che l'utente deve cercare, filtrare, ordinare, 
 | Un `div` cliccabile nella cella come azione | `Button` `secondary` con `aria-label` |
 | Azione distruttiva senza conferma | Card di conferma con `danger` |
 | Il focus che torna al `body` dopo una conferma | Focus sul titolo o sul pulsante di partenza |
+| `n + ' ordini eliminati'` | `plurale('elenco.eliminati', n)`: con 1 la frase cambia |
+| `stato: 'Spedito'` nei dati, confrontato nel codice | Un codice (`'spedito'`) e la chiave `stato.spedito` per il testo |
 | Un toast per confermare l'eliminazione | `<p role="status">`: il toast sparisce prima che lo screen reader lo legga |
 | Casella fatta a mano con `input` e `label` senza stili | `Checkbox`, con etichetta visibile |
 

@@ -52,4 +52,4 @@ Per un gruppo con "seleziona tutti": vedi la storia `GruppoConSelezioneTutti`.
 
 ## Storie
 
-Il componente React `Checkbox` ha le sue storie in `src/ui/Checkbox.stories.tsx`: una per stato, più il gruppo con "seleziona tutti". Si aprono con `npm run storybook`, nel gruppo `Componenti/Checkbox`.
+Il componente React `Checkbox` ha le sue storie in `src/ui/Checkbox.stories.tsx`: una per stato, il gruppo con "seleziona tutti" e tutti gli stati nei due temi. Le etichette delle storie sono chiavi di `src/i18n/messaggi.ts`: si leggono in ogni lingua del selettore. Si aprono con `npm run storybook`, nel gruppo `Componenti/Checkbox`.
