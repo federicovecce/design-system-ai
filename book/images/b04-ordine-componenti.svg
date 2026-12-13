@@ -55,6 +55,6 @@
   <line x1="410" y1="235" x2="392" y2="235" stroke="#64748b" stroke-width="1.5"/>
   <line x1="220" y1="235" x2="202" y2="235" stroke="#64748b" stroke-width="1.5"/>
 
-  <text x="30" y="324" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Verde: componente e storie presenti in design-system/capitolo-09/. Tratteggiato: da aggiungere con lo stesso schema:</text>
+  <text x="30" y="324" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Verde: componente e storie presenti in design-system/capitolo-11/. Tratteggiato: da aggiungere con lo stesso schema:</text>
   <text x="30" y="342" font-family="system-ui, sans-serif" font-size="11" fill="#475569">tipi, stati, README, CSS, HTML di esempio e storie. Le varianti si concordano prima (regole 3 e 10 di CLAUDE.md).</text>
 </svg>

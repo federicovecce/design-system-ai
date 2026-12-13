@@ -4,7 +4,7 @@ I capitoli costruiscono il design system un pezzo alla volta, spiegando ogni sce
 
 Niente spiegazioni lunghe. Per ogni passo ci sono tre cose: che cosa fare, come verificare che sia fatto, e il rimando al capitolo che lo motiva.
 
-Riferimento: `design-system/capitolo-09/`. Questa appendice non introduce una versione nuova del design system. I file e i comandi di quella cartella sono citati con il loro nome. Tutto ciò che in quella cartella non esiste, e che scrivi tu, è segnato con la dicitura **da aggiungere**: il codice è riportato per intero ed è stato provato su una copia della cartella, ma non è nel repository del libro.
+Riferimento: `design-system/capitolo-11/`, la versione attiva dopo i capitoli 10 e 11: ha già tre lingue, il tema scuro e un secondo marchio. Questa appendice non introduce una versione nuova del design system. I file e i comandi di quella cartella sono citati con il loro nome. Tutto ciò che in quella cartella non esiste, e che scrivi tu, è segnato con la dicitura **da aggiungere**: il codice è riportato per intero ed è stato provato su una copia della cartella, ma non è nel repository del libro.
 
 ![I sette passi, dalla cartella vuota al design system, con la manutenzione in fondo](images/b01-sette-passi.svg)
 
@@ -26,7 +26,7 @@ Queste scelte cambiano i passi successivi. Scrivile in un file, per esempio `doc
 | --- | --- | --- |
 | Nome | Come si chiama il pacchetto? Con uno scope aziendale, per esempio `@mia-azienda/design-system`? | passi 1 e 6 |
 | Marchio | Qual è il colore dell'azione principale? Quale font? | passo 2 |
-| Lingue | Quali lingue, e qual è quella di partenza? | passo 4 |
+| Lingue | Quali lingue, e qual è quella di partenza? | passi 3 e 4 |
 | Temi | Serve il tema scuro? Ci sono più marchi? | passo 4 |
 | Applicazioni | Quante applicazioni lo useranno, e con quale stack? | passi 3 e 7 |
 | Registro | Il pacchetto va su un registro privato o pubblico? | passo 6 |
@@ -42,16 +42,17 @@ Sullo stack: il libro usa React, TypeScript e Tailwind. I passi 1, 2, 5 e 6 valg
 
 ### Che cosa c'è già e che cosa aggiungi
 
-La cartella di riferimento copre i primi tre passi. Il resto si aggiunge, e questa appendice dice come.
+La cartella di riferimento copre i primi quattro passi, tranne due componenti. Il resto si aggiunge, e questa appendice dice come.
 
-| Che cosa | In `design-system/capitolo-09/` | In questa appendice |
+| Che cosa | In `design-system/capitolo-11/` | In questa appendice |
 | --- | --- | --- |
 | Token in formato DTCG, build e controlli | sì, in `tokens/` | passo 2 |
-| Controllo automatico dei contrasti | no | script da aggiungere, passo 2 |
+| Controllo automatico dei contrasti | no: nei capitoli 2 e 11 il contrasto si calcola a mano | script da aggiungere, passo 2 |
 | Button, Input, Card, Grid, ComboBox, Table | sì, con storie, in `src/ui/` | passo 3 |
 | Dialogo e notifica | no | codice da aggiungere, passo 3 |
-| Lingue | no: arrivano con il capitolo 10 | passo 4 |
-| Tema scuro e marchi | no: arrivano con il capitolo 11 | passo 4 |
+| Lingue | sì: italiano, inglese e tedesco, in `src/i18n/` (capitolo 10) | passi 3 e 4 |
+| Tema scuro e secondo marchio | sì: `themes.dark` e `brands.marchio-2` in `tokens.json` (capitolo 11) | passo 4 |
+| Densità compatta | no: nel capitolo 11 resta una proposta | passo 4 |
 | Istruzioni per l'AI | sì, `CLAUDE.md` nella radice del repository | modelli nel passo 5 e nel passo 7 |
 | Controlli con un solo comando | sì, `npm run check` | passo 5 |
 | Pipeline di integrazione continua | no | file da aggiungere, passo 5 |
@@ -109,24 +110,27 @@ Apri `package.json`. Metti il nome deciso in apertura, aggiungi `"type": "module
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build -o storybook-static",
     "typecheck": "tsc",
-    "check": "npm run check:tokens && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook"
+    "check": "npm run check:tokens && npm run check:i18n && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook",
+    "check:i18n": "node src/i18n/controlla.mjs"
   }
 }
 ```
 
 ### Crea la struttura
 
-![Le cartelle del repository di riferimento: CLAUDE.md, tokens, components, src, docs, example-app, styles e .storybook](images/b02-struttura-repository.svg)
+![Le cartelle del repository di riferimento: CLAUDE.md, tokens, components, src con ui e i18n, docs, example-app, styles e .storybook](images/b02-struttura-repository.svg)
 
 | Cartella o file | Contenuto | Da dove parte |
 | --- | --- | --- |
 | `tokens/` | `tokens.json` e gli script `lib.mjs`, `validate.mjs`, `build.mjs`, `usage.mjs` | gli script si copiano; `tokens.json` si scrive nel passo 2 |
 | `components/` | per ogni componente: `README.md`, CSS, HTML di esempio | vuota, si riempie nel passo 3 |
-| `src/` | `index.ts` e `ui/` con i componenti React e le storie | vuota, si riempie nel passo 3 |
+| `src/ui/` | i componenti React e le storie | vuota, si riempie nel passo 3 |
+| `src/i18n/` | `index.tsx` (traduttore e contesto della lingua), `controlla.mjs`, `messaggi.ts`, `glossario.md` | i primi due si copiano; dizionari e glossario si scrivono nei passi 3 e 4 |
+| `src/index.ts` | il solo punto da cui le applicazioni importano | si scrive nel passo 3 |
 | `docs/` | `regole-d-uso.md`, `breakpoint.md` | si copiano e si adattano |
 | `example-app/` | `index.html` e `main.tsx`: l'applicazione di prova | si scrive nel passo 3 |
 | `styles/` | `app.css` (ingresso di Tailwind) e `lint.mjs` (controllo delle classi) | si copiano |
-| `.storybook/` | `main.ts` e `preview.tsx` | si copiano |
+| `.storybook/` | `main.ts` e `preview.tsx`, con i selettori Lingua, Tema e Marchio | si copiano |
 | `tsconfig.json`, `vite.config.ts` | TypeScript e Vite | si copiano |
 | `.gitignore`, `.gitattributes` | file esclusi e file generati | si copiano |
 
@@ -136,7 +140,7 @@ Il `package.json` di riferimento non configura un linter né un formattatore per
 
 ### Scrivi il primo `CLAUDE.md`
 
-All'inizio è corto. Dice dove stanno le cose e fissa le due regole che valgono dal primo giorno:
+All'inizio è corto. Dice dove stanno le cose e fissa le tre regole che valgono dal primo giorno:
 
 ```markdown
 # Istruzioni per l'assistente AI
@@ -146,11 +150,13 @@ All'inizio è corto. Dice dove stanno le cose e fissa le due regole che valgono 
 - Token: `tokens/tokens.json`. I file `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`
   sono generati: non si modificano a mano.
 - Componenti: `src/ui/`. Prima di creare un elemento nuovo, controlla se esiste già.
+- Testi dell'interfaccia: `src/i18n/messaggi.ts`.
 
 ## Regole
 
 1. Usa solo token: nessun valore fisso di colore, spaziatura o font.
-2. Niente dipendenze nuove senza conferma.
+2. Nessun testo nel codice: ogni testo è una chiave di `messaggi.ts`.
+3. Niente dipendenze nuove senza conferma.
 
 ## Come lavorare
 
@@ -162,7 +168,7 @@ All'inizio è corto. Dice dove stanno le cose e fissa le due regole che valgono 
 
 In questo passo non c'è ancora nulla da controllare: `tsc` si ferma se non trova file, e `check:tokens` legge la cartella `components/`, che è vuota. I primi controlli arrivano nel passo 2. Fai il primo commit.
 
-Riferimenti: [capitolo 1](01-perche-un-design-system.md) per il ruolo del file di istruzioni; [capitolo 6](06-dai-token-al-codice.md) per gli script dei token; [capitolo 7](07-tailwind-css.md) per `styles/`; [capitolo 8](08-componenti-react.md) per TypeScript, Vite e la cartella `src/`.
+Riferimenti: [capitolo 1](01-perche-un-design-system.md) per il ruolo del file di istruzioni; [capitolo 6](06-dai-token-al-codice.md) per gli script dei token; [capitolo 7](07-tailwind-css.md) per `styles/`; [capitolo 8](08-componenti-react.md) per TypeScript, Vite e la cartella `src/`; [capitolo 10](10-traduzioni.md) per `src/i18n/`.
 
 ## Passo 2: i token
 
@@ -170,11 +176,13 @@ Riferimenti: [capitolo 1](01-perche-un-design-system.md) per il ruolo del file d
 
 Il primo lavoro non è di codice. Servono tre elenchi:
 
-1. **I primitivi**: i colori del marchio e una scala di grigi, la scala delle spaziature, i raggi, il font con dimensioni, pesi e altezza di riga. Il file di riferimento ha undici colori, cinque spaziature (da `xs` a `xl`), due raggi (`sm`, `md`) e quattro dimensioni di font.
+1. **I primitivi**: i colori del marchio e una scala di grigi, la scala delle spaziature, i raggi, il font con dimensioni, pesi e altezza di riga. Il file di riferimento ha quindici colori (sette grigi, due del marchio, il bianco, tre rossi e due del secondo marchio), cinque spaziature (da `xs` a `xl`), due raggi (`sm`, `md`) e quattro dimensioni di font.
 2. **I ruoli semantici**: a che cosa serve ogni colore. Non "blu" ma `action.primary`. Il file di riferimento ne ha quindici, in quattro gruppi: `action`, `text`, `surface`, `border`, più `focus`.
 3. **Le coppie**: quale testo sta su quale sfondo. Servono subito per il contrasto.
 
 Parti dai ruoli di riferimento e cambia i primitivi a cui puntano: è il modo più rapido per avere un sistema completo con il tuo marchio.
+
+Il file di riferimento ha anche i gruppi `themes` e `brands`, con il tema scuro e il secondo marchio: li adatti nel passo 4. Se non ti servono puoi toglierli, insieme ai primitivi che usano solo loro: la validazione passa anche senza.
 
 ### Scrivi `tokens.json`
 
@@ -225,7 +233,7 @@ npm run validate:tokens
 npm run build:tokens
 ```
 
-- `validate:tokens` controlla il file prima della build: tipi ammessi, riferimenti che esistono, colori coerenti, una `$description` per ogni ruolo, nomi CSS non duplicati.
+- `validate:tokens` controlla il file prima della build: tipi ammessi, riferimenti che esistono, colori coerenti, una `$description` per ogni ruolo, nomi CSS non duplicati. Per temi e marchi controlla che ogni sostituzione riguardi un ruolo esistente e punti a un primitivo.
 - `build:tokens` valida, poi scrive `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
 
 Il terzo comando, `npm run check:tokens`, verifica anche che i file generati siano aggiornati e che i componenti usino solo variabili esistenti. Legge la cartella `components/`: funziona dal passo 3, quando c'è il primo componente.
@@ -236,20 +244,21 @@ I file generati non si modificano a mano. Se un controllo fallisce, correggi `to
 
 ### Controlla il contrasto
 
-Nella cartella di riferimento il contrasto è calcolato nel capitolo 2 ma non è verificato da uno script. Questo script è **da aggiungere**. Usa le funzioni di `tokens/lib.mjs`, senza dipendenze nuove. Salvalo come `tokens/contrast.mjs`:
+Nella cartella di riferimento il contrasto è calcolato a mano: nel capitolo 2 per il tema chiaro, nel capitolo 11 per il tema scuro e per il secondo marchio. Il capitolo 11 lo indica come controllo da automatizzare. Questo script è **da aggiungere**. Usa le funzioni di `tokens/lib.mjs`, senza dipendenze nuove, e ripete il calcolo per ogni combinazione di marchio e tema. Salvalo come `tokens/contrast.mjs`:
 
 ```js
-// Controlla il contrasto delle coppie di ruoli che vanno insieme (WCAG 2.2, livello AA).
+// Controlla il contrasto delle coppie di ruoli che vanno insieme (WCAG 2.2, livello AA),
+// in ogni tema e con ogni marchio.
 // Uso: node tokens/contrast.mjs
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { collectTokens, indexByPath, resolveValue } from './lib.mjs';
+import { collectTokens, collectOverrides, indexByPath, resolveValue } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const tokens = collectTokens(JSON.parse(readFileSync(join(here, 'tokens.json'), 'utf8')));
-const byPath = indexByPath(tokens);
+const root = JSON.parse(readFileSync(join(here, 'tokens.json'), 'utf8'));
+const base = collectTokens(root);
 
 // Primo piano, sfondo e soglia: 4.5 per il testo, 3 per bordi e focus necessari a capire l'interfaccia.
 // Le coppie esentate (per esempio il testo di un controllo disabilitato) non stanno in questa lista.
@@ -264,31 +273,46 @@ const PAIRS = [
   ['text.muted', 'surface.default', 4.5],
   ['text.danger', 'surface.default', 4.5],
   ['border.input', 'surface.default', 3],
+  // Il campo in sola lettura: bordo del campo sopra la superficie attenuata
+  ['border.input', 'surface.subtle', 3],
   ['border.danger', 'surface.default', 3],
   ['focus', 'surface.default', 3],
 ];
 
+// Ogni combinazione: nessun marchio o un marchio, tema chiaro (i valori di base) o un tema.
+// Le sostituzioni del tema si applicano dopo quelle del marchio: sullo stesso ruolo vince il tema.
+const brands = [{ name: 'predefinito', tokens: [] }, ...collectOverrides(root, 'brands')];
+const themes = [{ name: 'chiaro', tokens: [] }, ...collectOverrides(root, 'themes')];
+
 // Luminanza relativa di un colore sRGB, dai componenti tra 0 e 1.
-function luminance(path) {
+function luminance(byPath, path) {
   const { components } = resolveValue(byPath, `semantic.color.${path}`);
   const [r, g, b] = components.map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
 let failed = 0;
-for (const [fg, bg, min] of PAIRS) {
-  const [hi, lo] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
-  const ratio = (hi + 0.05) / (lo + 0.05);
-  const ok = ratio >= min;
-  if (!ok) failed++;
-  console.log(`${ok ? 'passa    ' : 'NON PASSA'} ${ratio.toFixed(2)}:1 (soglia ${min}:1)  ${fg} su ${bg}`);
+let checked = 0;
+for (const brand of brands) {
+  for (const theme of themes) {
+    const byPath = indexByPath([...base, ...brand.tokens, ...theme.tokens]);
+    console.log(`\nMarchio ${brand.name}, tema ${theme.name}`);
+    for (const [fg, bg, min] of PAIRS) {
+      const [hi, lo] = [luminance(byPath, fg), luminance(byPath, bg)].sort((a, b) => b - a);
+      const ratio = (hi + 0.05) / (lo + 0.05);
+      const ok = ratio >= min;
+      checked++;
+      if (!ok) failed++;
+      console.log(`${ok ? 'passa    ' : 'NON PASSA'} ${ratio.toFixed(2)}:1 (soglia ${min}:1)  ${fg} su ${bg}`);
+    }
+  }
 }
 
 if (failed) {
-  console.error(`${failed} coppie sotto la soglia: correggi il ruolo in tokens.json, non il componente.`);
+  console.error(`\n${failed} coppie sotto la soglia: correggi il ruolo in tokens.json, nel tema o nel marchio, non il componente.`);
   process.exit(1);
 }
-console.log(`Contrasto: ${PAIRS.length} coppie sopra la soglia.`);
+console.log(`\nContrasto: ${checked} coppie sopra la soglia, in ${brands.length * themes.length} combinazioni di marchio e tema.`);
 ```
 
 Aggiungi lo script a `package.json` e mettilo dentro `check`, dopo `check:tokens`:
@@ -297,9 +321,15 @@ Aggiungi lo script a `package.json` e mettilo dentro `check`, dopo `check:tokens
 "check:contrast": "node tokens/contrast.mjs"
 ```
 
-Sui token di riferimento lo script stampa dodici coppie sopra la soglia, con gli stessi rapporti della tabella del capitolo 2 (per esempio 5,83:1 per il testo bianco su `action.primary` e 4,76:1 per `text.muted` su bianco). La lista `PAIRS` è la parte da tenere aggiornata: ogni volta che un componente accosta due ruoli nuovi, la coppia entra nella lista.
+Sui token di riferimento lo script stampa 52 coppie sopra la soglia: tredici per ognuna delle quattro combinazioni di marchio e tema. I rapporti sono quelli dei capitoli 2 e 11: 5,83:1 per il testo bianco su `action.primary`, 6,45:1 per `text.danger` sul fondo scuro, 3,07:1 per il bordo del campo in sola lettura nel tema scuro, 7,38:1 per il testo bianco sul colore del secondo marchio.
 
-Due casi restano fuori dalla lista, per le ragioni spiegate nel capitolo 2: il testo dei controlli disabilitati, che le WCAG esentano, e il bordo `border.default`, che non è necessario a riconoscere il pulsante.
+La lista `PAIRS` è la parte da tenere aggiornata: ogni volta che un componente accosta due ruoli nuovi, la coppia entra nella lista. Un tema o un marchio nuovo entra nel controllo da solo.
+
+Tre casi restano fuori dalla lista:
+
+- il testo dei controlli disabilitati, che le WCAG esentano (capitolo 2);
+- il bordo `border.default`, che non è necessario a riconoscere il pulsante (capitolo 2);
+- la forma dei pulsanti contro il fondo. Nel tema scuro di riferimento è vicina ai 3 a 1 o sotto, e si regge sul testo: è un limite dichiarato nel capitolo 11. Con quelle coppie nella lista, lo script fallirebbe sui token di riferimento.
 
 ### Verifica
 
@@ -307,7 +337,7 @@ Due casi restano fuori dalla lista, per le ragioni spiegate nel capitolo 2: il t
 - `npm run build:tokens` scrive i tre file generati;
 - `node tokens/contrast.mjs` termina senza coppie sotto la soglia.
 
-Riferimenti: [capitolo 2](02-token-di-design.md) per primitivi, ruoli, nomi e contrasto; [appendice A](appendice-a-dtcg.md) per il formato, tipo per tipo; [capitolo 5](05-responsive.md) per le unità e le soglie; [capitolo 6](06-dai-token-al-codice.md) per la build e i file generati; [capitolo 7](07-tailwind-css.md) per il tema di Tailwind.
+Riferimenti: [capitolo 2](02-token-di-design.md) per primitivi, ruoli, nomi e contrasto; [capitolo 11](11-temi-multi-brand.md) per il contrasto nel tema scuro; [appendice A](appendice-a-dtcg.md) per il formato, tipo per tipo; [capitolo 5](05-responsive.md) per le unità e le soglie; [capitolo 6](06-dai-token-al-codice.md) per la build e i file generati; [capitolo 7](07-tailwind-css.md) per il tema di Tailwind.
 
 ## Passo 3: i componenti
 
@@ -332,7 +362,7 @@ Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultim
 
 1. **CSS, HTML e README** in `components/<nome>/`. Il `README.md` dice quando usare il componente, quali varianti e stati ha, e le regole. Il CSS usa solo variabili di `tokens.css`. L'HTML mostra tutte le varianti.
 2. **Il componente React** in `src/ui/<Nome>.tsx`. Le varianti sono tipi: una stringa non prevista non compila. Dove l'accessibilità chiede un attributo, il tipo lo rende obbligatorio: in `Button`, `iconOnly` senza `aria-label` non compila.
-3. **Le storie** in `src/ui/<Nome>.stories.tsx`: una per variante e per stato, più i casi difficili (testo lungo, nessun dato, errore). Una variante senza storia non è finita.
+3. **Le storie** in `src/ui/<Nome>.stories.tsx`: una per variante e per stato, più i casi difficili (testo lungo, nessun dato, errore) e almeno una nel tema scuro. Una variante senza storia non è finita. I testi delle storie sono chiavi di `src/i18n/messaggi.ts`, non frasi scritte nel file: così ogni storia si vede in ogni lingua.
 4. **L'esportazione** in `src/index.ts`, il solo punto da cui le applicazioni importano.
 
 Per ogni componente, il lavoro si chiude con questa lista:
@@ -340,13 +370,16 @@ Per ogni componente, il lavoro si chiude con questa lista:
 - [ ] il README elenca varianti e stati;
 - [ ] il CSS non contiene valori fissi di colore, spaziatura o font;
 - [ ] si usa da tastiera, e il focus è visibile;
-- [ ] c'è una storia per ogni variante e stato;
+- [ ] c'è una storia per ogni variante e stato, e almeno una nel tema scuro;
+- [ ] i testi delle storie sono chiavi, presenti in ogni lingua;
 - [ ] il pannello Accessibility di Storybook non segnala violazioni;
-- [ ] `npm run check:tokens`, `npm run lint:css` e `npm run typecheck` passano.
+- [ ] `npm run check:tokens`, `npm run check:i18n`, `npm run lint:css` e `npm run typecheck` passano.
 
 ### Il token che non c'è
 
-Prima o poi un componente ha bisogno di un valore che i token non hanno. Il dialogo ne è un esempio: serve una larghezza massima. La procedura è sempre la stessa: non scrivere il valore nel CSS, proponi il token, e dopo la conferma aggiungilo a `tokens.json` con la sua descrizione. Nel gruppo `layout`:
+Prima o poi un componente ha bisogno di un valore che i token non hanno. Il dialogo ne chiede due: una larghezza massima, e un colore per il velo che copre la pagina. La procedura è sempre la stessa: non scrivere il valore nel CSS, proponi il token, e dopo la conferma aggiungilo a `tokens.json` con la sua descrizione.
+
+Il primo va nel gruppo `layout`:
 
 ```json
 "dialog": {
@@ -358,7 +391,19 @@ Prima o poi un componente ha bisogno di un valore che i token non hanno. Il dial
 }
 ```
 
-Dopo `npm run build:tokens` esiste la variabile `--layout-dialog-max`.
+Il secondo è un ruolo nuovo, in `semantic.color.surface`:
+
+```json
+"overlay": {
+  "$value": "{color.neutral.900}",
+  "$type": "color",
+  "$description": "Velo sopra la pagina quando è aperta una finestra di dialogo. Si usa con opacità. Resta scuro in ogni tema: nessun tema lo sostituisce."
+}
+```
+
+Perché un ruolo nuovo, e non uno esistente? Il candidato più vicino è `text.default`, scuro nel tema chiaro. Ma nel tema scuro diventa quasi bianco, e il velo schiarirebbe la pagina invece di scurirla. È l'errore tipico del capitolo 11 visto dal lato dei ruoli: un ruolo si sceglie per quello che significa, non per il colore che ha oggi.
+
+Dopo `npm run build:tokens` esistono le variabili `--layout-dialog-max` e `--color-surface-overlay`.
 
 ### Il dialogo (da aggiungere)
 
@@ -392,9 +437,9 @@ Si costruisce sull'elemento nativo `<dialog>`. Aperto con `showModal()`, il brow
   line-height: var(--line-height-body);
 }
 
-/* Il velo sopra la pagina: stesso colore del testo, reso trasparente */
+/* Il velo sopra la pagina: un ruolo che resta scuro in ogni tema, reso trasparente */
 .dialog::backdrop {
-  background-color: var(--color-text-default);
+  background-color: var(--color-surface-overlay);
   opacity: 0.5;
 }
 
@@ -460,89 +505,126 @@ export function Dialog({ open, title, children, actions, onClose }: DialogProps)
 }
 ```
 
-Tre scelte da scrivere nel README del componente:
+Quattro scelte da scrivere nel README del componente:
 
 - **Il titolo è una domanda che nomina l'oggetto**: "Eliminare l'ordine 1042?", non "Sei sicuro?".
 - **Il primo pulsante è quello che non fa danni.** Il browser porta il focus sul primo elemento attivabile: con "Annulla" per primo, un Invio premuto per errore non elimina nulla.
+- **Nessun testo suo.** Titolo, testo e pulsanti arrivano come proprietà, già tradotti: il componente non ha frasi predefinite da tradurre.
 - **Nessuna variante.** Il dialogo ha un solo aspetto. Se serve un pannello laterale o una finestra a tutto schermo, è un componente diverso, da proporre.
 
-Le storie usano un piccolo componente di appoggio con `useState`, come quelle di `ComboBox` nel capitolo 9: lo stato aperto o chiuso vive nella storia, come nell'applicazione.
+I testi delle storie sono chiavi. Vanno aggiunte a `src/i18n/messaggi.ts`, prima in italiano con il commento che dà il contesto, poi nelle altre lingue con le stesse variabili. Queste servono al dialogo, alla notifica e alla pagina del passo 7:
+
+```ts
+  // Pulsante di pericolo nella scheda di un ordine: apre la finestra di conferma.
+  'azione.eliminaOrdine': 'Elimina ordine',
+  // Titolo della pagina di un ordine. {numero} è il numero dell'ordine.
+  'ordine.titolo': 'Ordine {numero}',
+  // Finestra di conferma. Il titolo è una domanda che nomina l'oggetto. {numero} è il numero dell'ordine.
+  'ordine.eliminaTitolo': "Eliminare l'ordine {numero}?",
+  // Testo sotto il titolo: dice la conseguenza. Due frasi brevi.
+  'ordine.eliminaTesto': "L'ordine viene eliminato per sempre. L'azione non si può annullare.",
+  // Messaggio che resta nella pagina dopo l'eliminazione. Lo legge anche lo screen reader.
+  'ordine.eliminato': 'Ordine {numero} eliminato.',
+  // Messaggio di errore nella pagina: dice che cosa non è successo e che cosa fare.
+  'ordine.eliminaErrore': "L'ordine {numero} non è stato eliminato. Controlla la connessione e riprova tra qualche minuto.",
+```
+
+In inglese:
+
+```ts
+  'azione.eliminaOrdine': 'Delete order',
+  'ordine.titolo': 'Order {numero}',
+  'ordine.eliminaTitolo': 'Delete order {numero}?',
+  'ordine.eliminaTesto': 'The order is deleted permanently. This action cannot be undone.',
+  'ordine.eliminato': 'Order {numero} deleted.',
+  'ordine.eliminaErrore': 'Order {numero} was not deleted. Check your connection and try again in a few minutes.',
+```
+
+In tedesco, con "Bestellung" e la forma di cortesia, come chiede il glossario:
+
+```ts
+  'azione.eliminaOrdine': 'Bestellung löschen',
+  'ordine.titolo': 'Bestellung {numero}',
+  'ordine.eliminaTitolo': 'Bestellung {numero} löschen?',
+  'ordine.eliminaTesto': 'Die Bestellung wird endgültig gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.',
+  'ordine.eliminato': 'Bestellung {numero} gelöscht.',
+  'ordine.eliminaErrore': 'Die Bestellung {numero} wurde nicht gelöscht. Prüfen Sie die Verbindung und versuchen Sie es in einigen Minuten erneut.',
+```
+
+Le traduzioni sono state scritte con il glossario e controllate da `npm run check:i18n`, non riviste da una persona madrelingua: è il passo che il capitolo 10 lascia a chi parla la lingua.
+
+Le storie usano un wrapper, come quelle di `Button` nel capitolo 10: traduce le chiavi e tiene lo stato aperto o chiuso, come farebbe l'applicazione. Il componente `Dialog` non cambia. `src/ui/Dialog.stories.tsx`:
 
 ```tsx
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from './Button';
 import { Dialog } from './Dialog';
+import { useTraduttore } from '../i18n';
 
-const meta = {
-  title: 'Componenti/Dialog',
-  component: Dialog,
-  args: {
-    open: true,
-    title: "Eliminare l'ordine 1042?",
-    children: "L'ordine viene eliminato per sempre. L'azione non si può annullare.",
-    actions: null,
-    onClose: () => {},
-  },
-  argTypes: {
-    title: { control: 'text' },
-    children: { control: 'text' },
-    open: { control: 'boolean' },
-  },
-} satisfies Meta<typeof Dialog>;
+type Argomenti = {
+  // Numero dell'ordine: è un dato, non un testo da tradurre
+  numero: string;
+  iniziale: boolean;
+};
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-// La finestra vive con il suo stato, come nell'applicazione: un pulsante la apre,
-// Annulla, Elimina e il tasto Esc la chiudono.
-function ConPulsante({ title, children, iniziale }: { title: string; children: string; iniziale: boolean }) {
+// Wrapper di storia. La finestra vive con il suo stato, come nell'applicazione: un pulsante la apre,
+// Annulla, Elimina e il tasto Esc la chiudono. I testi sono chiavi: la storia si vede in ogni lingua.
+function DialogoTradotto({ numero, iniziale }: Argomenti) {
+  const { t } = useTraduttore();
   const [aperta, setAperta] = useState(iniziale);
   const chiudi = () => setAperta(false);
   return (
     <>
       <Button variant="danger" onClick={() => setAperta(true)}>
-        Elimina ordine
+        {t('azione.eliminaOrdine')}
       </Button>
       <Dialog
         open={aperta}
-        title={title}
+        title={t('ordine.eliminaTitolo', { numero })}
         onClose={chiudi}
         actions={
           <>
             <Button variant="secondary" onClick={chiudi}>
-              Annulla
+              {t('azione.annulla')}
             </Button>
             <Button variant="danger" onClick={chiudi}>
-              Elimina
+              {t('azione.elimina')}
             </Button>
           </>
         }
       >
-        {children}
+        {t('ordine.eliminaTesto')}
       </Dialog>
     </>
   );
 }
 
-export const Aperta: Story = {
-  render: (args) => <ConPulsante title={args.title} children={String(args.children)} iniziale />,
-};
-
-export const Chiusa: Story = {
-  render: (args) => <ConPulsante title={args.title} children={String(args.children)} iniziale={false} />,
-};
-
-// Titolo e testo lunghi: la finestra non deve uscire dallo schermo.
-export const TestoLungo: Story = {
-  args: {
-    title: 'Eliminare tutti gli ordini del cliente Rossi Srl ancora da confermare?',
-    children:
-      "Gli ordini vengono eliminati per sempre, insieme alle note e agli allegati. Il cliente non riceve un avviso. L'azione non si può annullare.",
+const meta = {
+  title: 'Componenti/Dialog',
+  component: DialogoTradotto,
+  args: { numero: '1042', iniziale: true },
+  argTypes: {
+    numero: { control: 'text' },
+    iniziale: { control: 'boolean' },
   },
-  render: (args) => <ConPulsante title={args.title} children={String(args.children)} iniziale />,
-};
+} satisfies Meta<typeof DialogoTradotto>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Aperta: Story = {};
+
+export const Chiusa: Story = { args: { iniziale: false } };
+
+// Numero lungo: il titolo va a capo e la finestra non esce dallo schermo. Da guardare in tedesco.
+export const TestoLungo: Story = { args: { numero: '2026-000-104-200-318-442' } };
+
+// Tema scuro: la finestra legge gli stessi ruoli, con i valori del tema.
+export const TemaScuro: Story = { parameters: { tema: 'scuro' } };
 ```
+
+La storia `TemaScuro` non contiene nulla che riguardi i colori: fissa il tema con `parameters`, e il decoratore di `.storybook/preview.tsx` mette l'attributo `data-theme` sul contenitore.
 
 ### La notifica (da aggiungere)
 
@@ -608,11 +690,63 @@ export function Notice({ tone = 'neutral', children }: NoticeProps) {
 }
 ```
 
-Le storie sono quattro: `Neutra`, `Errore`, `Vuota` e `TestoLungo`. Hanno la stessa forma di quelle di `Button`, con `tone` come `inline-radio` e `children` come testo.
+`src/ui/Notice.stories.tsx`:
+
+```tsx
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Notice, type NoticeTone } from './Notice';
+import { useTraduttore, type Chiave } from '../i18n';
+
+type Argomenti = {
+  tone: NoticeTone;
+  // Senza chiave la regione resta vuota
+  chiave?: Chiave;
+  numero: string;
+};
+
+// Wrapper di storia: traduce la chiave e passa il testo al componente Notice, che non cambia.
+function NotificaTradotta({ tone, chiave, numero }: Argomenti) {
+  const { t } = useTraduttore();
+  return <Notice tone={tone}>{chiave ? t(chiave, { numero }) : null}</Notice>;
+}
+
+const meta = {
+  title: 'Componenti/Notice',
+  component: NotificaTradotta,
+  args: { tone: 'neutral', chiave: 'ordine.eliminato', numero: '1042' },
+  argTypes: {
+    tone: { control: 'inline-radio', options: ['neutral', 'danger'] },
+    chiave: { control: 'select', options: ['ordine.eliminato', 'ordine.eliminaErrore'] },
+    numero: { control: 'text' },
+  },
+} satisfies Meta<typeof NotificaTradotta>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Neutra: Story = {};
+
+// Il testo dell'errore è anche il più lungo: va a capo dentro il riquadro, in ogni lingua.
+export const Errore: Story = { args: { tone: 'danger', chiave: 'ordine.eliminaErrore' } };
+
+// Senza testo la regione esiste ma non si vede.
+export const Vuota: Story = { args: { chiave: undefined } };
+
+// Tema scuro: le due varianti insieme. Il rosso del testo viene dal tema.
+export const TemaScuro: Story = {
+  parameters: { tema: 'scuro' },
+  render: (args) => (
+    <div className="flex flex-col gap-sm">
+      <NotificaTradotta tone="neutral" chiave="ordine.eliminato" numero={args.numero} />
+      <NotificaTradotta tone="danger" chiave="ordine.eliminaErrore" numero={args.numero} />
+    </div>
+  ),
+};
+```
 
 Le varianti sono due perché i token di riferimento hanno due ruoli adatti: il testo normale e `text.danger`. Una variante di successo chiede un colore che non c'è: è l'esercizio "aggiungi un colore di successo" del capitolo 2, e segue la procedura del token che non c'è.
 
-Infine le due righe in `src/index.ts`:
+Infine le due righe in `src/index.ts`, accanto agli altri componenti:
 
 ```ts
 export { Dialog } from './ui/Dialog';
@@ -645,41 +779,73 @@ npm run storybook
 
 Il primo comando esegue tutti i controlli. Il secondo apre il catalogo su `http://localhost:6006`: per ogni storia, prova la tastiera a mano e guarda il pannello Accessibility.
 
-Sulla copia di prova, con dialogo e notifica aggiunti, `npm run check` passa, le storie del dialogo e tre delle quattro della notifica, aperte nel catalogo, non hanno violazioni nel pannello Accessibility, il dialogo porta il focus su "Annulla" all'apertura e lo riporta su "Elimina ordine" alla chiusura.
+Sulla copia di prova, con dialogo e notifica aggiunti:
 
-Riferimenti: [capitolo 3](03-componenti-base.md) per pulsante, campo e card; [capitolo 4](04-componenti-avanzati.md) per griglia, combo box e tabella; [capitolo 8](08-componenti-react.md) per i tipi e l'applicazione di esempio; [capitolo 9](09-storybook.md) per le storie; capitolo 12 per la regola su conferme e notifiche nelle schermate.
+- `npm run check` passa, con 54 token e 19 chiavi in tre lingue;
+- le otto storie nuove non hanno violazioni nel pannello Accessibility, comprese le due nel tema scuro;
+- il dialogo porta il focus su "Annulla" all'apertura; il tasto Esc lo chiude e riporta il focus su "Elimina ordine";
+- nel tema scuro il velo resta scuro, e in tedesco il titolo lungo va a capo dentro la finestra.
+
+Riferimenti: [capitolo 3](03-componenti-base.md) per pulsante, campo e card; [capitolo 4](04-componenti-avanzati.md) per griglia, combo box e tabella; [capitolo 8](08-componenti-react.md) per i tipi e l'applicazione di esempio; [capitolo 9](09-storybook.md) per le storie; [capitolo 10](10-traduzioni.md) per le chiavi e il wrapper delle storie; [capitolo 11](11-temi-multi-brand.md) per le storie nel tema scuro; capitolo 12 per la regola su conferme e notifiche nelle schermate.
 
 ## Passo 4: lingue e temi
 
-Questo passo viene dopo i componenti perché lingue e temi li toccano tutti. La cartella di riferimento non ha né le une né gli altri: arrivano con le versioni dei capitoli 10 e 11, che contengono il codice completo. Qui c'è l'ordine dei lavori.
+Lingue e temi toccano tutti i componenti. Per questo il meccanismo c'è dal primo giorno: la cartella di riferimento lo contiene già, e nel passo 3 le storie lo usano. In questo passo lo adatti alle tue scelte: le tue lingue, il tuo tema scuro, i tuoi marchi. Il codice è spiegato nei capitoli 10 e 11; qui c'è l'ordine dei lavori.
 
-![Ogni lingua va controllata in ogni tema. Le celle tratteggiate sono il tema scuro, da creare nei token](images/b05-lingue-e-temi-in-storybook.svg)
+![Tre lingue per due temi: tre celle da aprire sempre nel catalogo, le altre solo quando cambia un ruolo o un testo](images/b05-lingue-e-temi-in-storybook.svg)
 
 ### Le lingue
 
-1. **Scegli la lingua di partenza.** È l'unica che una persona scrive a mano. Le altre hanno le stesse chiavi.
-2. **Sposta i testi in un dizionario.** Nel capitolo 10 è il file `src/i18n/messaggi.ts`: una chiave per testo, con un nome che dice il ruolo (`azione.salva`), non il contenuto.
-3. **Dai un tipo al dizionario.** Le altre lingue sono dichiarate con il tipo della lingua di partenza: una chiave mancante non compila.
-4. **Cerca i testi dentro i componenti.** I componenti che ricevono il testo come proprietà (`Button`, `Input`) sono già a posto. Quelli con un testo predefinito scritto dentro vanno segnalati: nella cartella di riferimento è il caso di `ComboBox`, con "Nessun risultato." e le etichette dei chip. Il dialogo e la notifica di questa appendice ricevono tutti i testi come proprietà.
-5. **Aggiungi il selettore di lingua a Storybook**, in `.storybook/preview.tsx`, così ogni storia si vede in ogni lingua senza scrivere una storia per lingua.
-6. **Aggiungi il controllo** delle chiavi e delle variabili. Nel capitolo 10 è lo script `check:i18n`, che entra in `check`.
+1. **Scegli la lingua di partenza.** È l'unica che una persona scrive a mano. Nel riferimento è l'italiano: il dizionario `it` di `src/i18n/messaggi.ts`. Le altre lingue hanno le stesse chiavi, e il tipo `Dizionario` non compila se ne manca una.
+2. **Dichiara le tue lingue.** In `src/i18n/index.tsx` sono tre punti: il tipo `Lingua`, l'elenco `lingue` e l'oggetto `dizionari`. Il selettore di Storybook legge l'elenco, e il controllo trova i dizionari da solo. Per togliere una lingua si tolgono le stesse tre voci e il suo dizionario.
+3. **Scrivi il glossario prima di tradurre.** È `src/i18n/glossario.md`: i termini del prodotto con una traduzione fissa, e il tono di ogni lingua.
+4. **Dai un contesto a ogni chiave.** Il commento sopra la chiave, nel dizionario di partenza, dice dove compare il testo, chi lo legge e quanto può essere lungo. Il nome della chiave dice il ruolo (`azione.salva`), non il contenuto.
+5. **Traduci con l'AI, rivedi a mano.** Scrivi solo la lingua di partenza; `npm run check:i18n` elenca le chiavi che mancano nelle altre; l'assistente le traduce con il glossario e i commenti; una persona rivede i testi legali, gli errori critici e il tono. Il prompt è nel capitolo 10.
+6. **Non concatenare.** Una frase con un numero è una chiave con una variabile, e il plurale passa da `plurale()`. Date, numeri e valute si formattano con `Intl`.
+7. **Cerca i testi rimasti nel codice.** I componenti che ricevono il testo come proprietà sono a posto: `Button`, `Input`, e il dialogo e la notifica di questa appendice. Nel riferimento restano in italiano i testi interni di `ComboBox` ("Nessun risultato." e le etichette dei chip), la lingua di ordinamento di `Table`, le storie di `Card`, `Grid`, `Table` e `ComboBox`, ed `example-app/`. La regola 12 di `CLAUDE.md` li elenca come non ancora convertiti. In un sistema che nasce ora conviene chiuderli prima della seconda lingua. Per `ComboBox` servono proprietà nuove: è la segnalazione dell'esercizio del capitolo 10.
 
-Le librerie di traduzione (il capitolo 10 ne cita due) sono dipendenze nuove: si decidono, non si aggiungono di passaggio.
+Con una sola lingua tieni comunque le chiavi, e lascia un solo dizionario. La seconda lingua sarà un file in più, non una ricerca in ogni schermata.
+
+Le librerie di traduzione (il capitolo 10 presenta i18next e FormatJS) sono dipendenze nuove: si decidono, non si aggiungono di passaggio. Il capitolo elenca i segnali che dicono quando servono.
 
 ### I temi
 
-1. **Elenca i ruoli che cambiano**, non i colori. Nel capitolo 11 il tema scuro cambia le superfici, i testi, i bordi e il focus, e lascia uguali le azioni.
-2. **Scrivi il tema nei token** come sostituzione di ruoli esistenti, con riferimenti a primitivi e mai con valori fissi. Nel capitolo 11 è il gruppo `themes` di `tokens.json`.
-3. **Estendi la build**: per ogni tema un blocco CSS con un selettore di attributo, `[data-theme="dark"]`. Gli script estesi sono nella versione del capitolo 11.
-4. **Ripeti il controllo del contrasto per ogni tema.** Un colore che passa sul bianco può non passare sul fondo scuro. Nello script del passo 2 significa una seconda lista di coppie, calcolata con i valori del tema.
-5. **Non toccare i componenti.** Se un componente cambia colore solo dopo una modifica al suo CSS, conteneva un valore fisso o un primitivo.
-6. **Un marchio in più è un altro gruppo di sostituzioni**, non una copia dei componenti.
+1. **Elenca i ruoli che cambiano**, non i colori. Nel riferimento il tema scuro dichiara dieci ruoli: superfici, testi, bordi e focus. Otto cambiano valore; due bordi restano uguali, ma sono dichiarati perché il loro contrasto sul fondo scuro sia scritto. Le azioni non cambiano.
+2. **Scrivi il tema in `tokens.json`**, nel gruppo `themes`. Ogni voce sostituisce un ruolo che esiste già in `semantic`, con un riferimento a un primitivo: mai un valore fisso, mai un altro ruolo. Il tema dichiara in `$extensions` se è chiaro o scuro. La validazione controlla ognuna di queste cose.
+3. **Rigenera** con `npm run build:tokens`. La build del riferimento scrive già un blocco `[data-theme="dark"]` in `tokens/tokens.css` e in `tokens/theme.css`: non va estesa.
+4. **Controlla il contrasto in ogni tema** con `npm run check:contrast`, lo script del passo 2. Un ruolo che non passa si corregge nel tema, non nel componente. Se nessun primitivo va bene, se ne propone uno nuovo: nel capitolo 11 è la storia di `color.neutral.800`.
+5. **Non toccare i componenti.** Se un componente cambia colore solo dopo una modifica al suo CSS, conteneva un valore fisso o un primitivo. Nel codice non ci sono condizioni sul tema, e con Tailwind non si usa la variante `dark:`: `npm run lint:css` la rifiuta.
+6. **Aggiungi una storia scura per componente**, sugli stati più a rischio. Si fissa con `parameters: { tema: 'scuro' }`, come nelle storie del passo 3.
+7. **Attiva il tema nell'applicazione.** Il tema è l'attributo `data-theme="dark"` su `<html>` o su un contenitore. L'attributo cambia le variabili, non dipinge niente: il contenitore deve avere `surface.default` come sfondo e `text.default` come colore del testo. Lo script che ricorda la scelta dell'utente è descritto nel capitolo 11, e non è nel repository.
+
+### I marchi
+
+Un marchio in più è una voce in `brands`, non una copia dei componenti. Sostituisce pochi ruoli con primitivi suoi: nel riferimento `marchio-2` cambia `action.primary`, `action.primaryHover` e `focus`. La build lo scrive come blocco `[data-brand="marchio-2"]`.
+
+Tre cose da sapere prima di aggiungerne uno:
+
+- **Dagli il nome vero.** `marchio-2` è un nome da esempio.
+- **Se tema e marchio sostituiscono lo stesso ruolo, vince il tema**, anche quando stanno su elementi diversi. Lo garantisce un blocco generato dalla build.
+- **Un marchio ha gli stessi valori in ogni tema.** Se un marchio chiede colori diversi nel tema scuro, questo meccanismo non basta: il capitolo 11 spiega il limite e la strada del Resolver.
+
+Con un solo marchio togli `brands` e i primitivi `brand2`: la validazione passa anche senza.
+
+### La densità
+
+Nel capitolo 11 la densità compatta è una proposta, non codice: servirebbero token nuovi e una validazione estesa. Nella cartella di riferimento non c'è niente da copiare. Se ti serve, la proposta del capitolo è il punto di partenza.
 
 ### Verifica
 
-Non serve aprire tutte le combinazioni. Il criterio del capitolo 11: si verifica ogni combinazione che cambia un ruolo usato dal componente. Per le lingue, guarda le storie `TestoLungo` nella lingua con le parole più lunghe.
+- `npm run check:i18n` stampa il numero di chiavi e di lingue, senza errori;
+- `npm run check:tokens` valida temi e marchi e controlla i file generati;
+- `npm run check:contrast` non trova coppie sotto la soglia, in nessuna combinazione;
+- nel catalogo i selettori Lingua, Tema e Marchio cambiano le storie senza cambiare i componenti.
 
-Riferimenti: capitolo 10 per chiavi, plurali, formati, lingue da destra a sinistra e traduzione con l'AI; capitolo 11 per tema scuro, marchi e densità.
+Non serve aprire tutte le combinazioni. Il criterio del capitolo 11: si verifica una combinazione quando cambia un ruolo che il componente usa. Per le lingue, guarda le storie `TestoLungo` nella lingua con le parole più lunghe: nel riferimento è il tedesco.
+
+Sulla copia di prova: togliendo il tedesco dai tre punti e dal file dei dizionari, `tsc` e `check:i18n` passano con due lingue; togliendo `brands` e i primitivi `brand2`, oppure anche `themes`, `tokens/validate.mjs` passa.
+
+Riferimenti: [capitolo 10](10-traduzioni.md) per chiavi, plurali, formati, lingue da destra a sinistra, librerie e traduzione con l'AI; [capitolo 11](11-temi-multi-brand.md) per tema scuro, marchi e densità.
 
 ## Passo 5: regole e controlli
 
@@ -689,14 +855,15 @@ Il file del passo 1 cresce insieme al sistema: ogni capitolo del libro chiude co
 
 | Sezione | Che cosa contiene |
 | --- | --- |
-| Fonti di verità | dove stanno token, componenti e regole d'uso; quali file sono generati |
-| Regole da rispettare | le regole numerate: token, riuso, varianti, accessibilità, testi, dipendenze, Tailwind, React, storie |
+| Fonti di verità | dove stanno token, componenti, regole d'uso, testi e glossario; quali file sono generati |
+| Regole da rispettare | le regole numerate: token, riuso, varianti, accessibilità, testi, dipendenze, Tailwind, React, storie, traduzioni, temi, marchi e contrasto per tema |
 | Come lavorare | che cosa leggere prima di una modifica; come si propone un token; che cosa non fare senza richiesta |
 | Esempio | una richiesta, con il codice da fare e quello da non fare |
 
-Tre criteri per scriverlo:
+Quattro criteri per scriverlo:
 
-- **Ogni regola ha un controllo o un esempio.** "Usa solo token" è verificata da `check:tokens`; "testi chiari" ha l'esempio "Salva", non "OK". Una regola senza l'uno né l'altro viene ignorata.
+- **Ogni regola ha un controllo o un esempio.** "Usa solo token" è verificata da `check:tokens`; "testi chiari" ha l'esempio "Salva", non "OK". Una regola senza l'uno né l'altro viene ignorata. Nel riferimento la regola 15, sul contrasto per tema, non ha un controllo: con lo script del passo 2 lo ottiene.
+- **Dice anche quello che non è finito.** La regola 12 elenca i file con i testi ancora in italiano: così l'assistente non li prende per un modello da copiare.
 - **I percorsi sono veri.** Se il file dice `src/ui/`, la cartella esiste. Un percorso sbagliato fa perdere fiducia in tutto il resto.
 - **Corto.** Il dettaglio sta in `docs/regole-d-uso.md` e nei README dei componenti; `CLAUDE.md` li indica.
 
@@ -707,8 +874,9 @@ Il metodo completo, con gli esempi di cosa fare e cosa non fare, è il tema del 
 | Comando | Che cosa controlla | Nella cartella di riferimento |
 | --- | --- | --- |
 | `npm run check:tokens` | token validi, file generati aggiornati, variabili esistenti | sì |
-| `npm run check:contrast` | contrasto delle coppie di ruoli | da aggiungere (passo 2) |
-| `npm run lint:css` | le classi esistono nel tema, nessun valore arbitrario | sì |
+| `npm run check:contrast` | contrasto delle coppie di ruoli, in ogni tema e marchio | da aggiungere (passo 2) |
+| `npm run check:i18n` | stesse chiavi e stesse variabili in ogni lingua | sì |
+| `npm run lint:css` | le classi esistono nel tema, nessun valore arbitrario, nessuna variante `dark:` | sì |
 | `npm run typecheck` | tipi di componenti, storie e applicazione di prova | sì |
 | `npm run build:app` | l'applicazione di prova compila | sì |
 | `npm run build:storybook` | il catalogo si costruisce | sì |
@@ -745,7 +913,7 @@ jobs:
 
 Con un altro servizio cambia il file, non i comandi: `npm ci` in un ambiente pulito, poi `npm run check`. La regola da impostare nel servizio è una: una modifica non entra nel ramo principale se `check` fallisce.
 
-Riferimenti: [capitolo 6](06-dai-token-al-codice.md) per i controlli sui token; [capitolo 7](07-tailwind-css.md) per `lint:css`; [capitolo 9](09-storybook.md) per i quattro livelli di test; capitolo 13 per le regole; capitolo 14 per test visivi e lista di verifica.
+Riferimenti: [capitolo 6](06-dai-token-al-codice.md) per i controlli sui token; [capitolo 7](07-tailwind-css.md) per `lint:css`; [capitolo 9](09-storybook.md) per i quattro livelli di test; [capitolo 10](10-traduzioni.md) per `check:i18n`; [capitolo 11](11-temi-multi-brand.md) per le regole 13, 14 e 15; capitolo 13 per le regole; capitolo 14 per test visivi e lista di verifica.
 
 ## Passo 6: pubblicare
 
@@ -757,15 +925,17 @@ Tutto questo passo è **da aggiungere**: il `package.json` di riferimento ha `"p
 
 | Contenuto | File | A chi serve |
 | --- | --- | --- |
-| Componenti compilati | `dist-lib/index.js` | all'applicazione |
+| Componenti compilati, traduttore e dizionari | `dist-lib/index.js` | all'applicazione |
 | Tipi | `dist-lib/types/` | a TypeScript e all'AI, che ci legge le proprietà |
 | Stili dei componenti | `dist-lib/components.css` | all'applicazione |
-| Variabili dei token | `tokens/tokens.css` | ai componenti |
-| Tema di Tailwind | `tokens/theme.css` | alle utility dell'applicazione |
+| Variabili dei token, con i blocchi di temi e marchi | `tokens/tokens.css` | ai componenti |
+| Tema di Tailwind, con gli stessi blocchi | `tokens/theme.css` | alle utility dell'applicazione |
 | Token sorgente | `tokens/tokens.json` | all'AI, che ci legge le descrizioni |
 | Regole | `docs/`, `CLAUDE.md` | alle persone e all'AI |
 
 Restano fuori le storie, l'applicazione di prova e gli script.
+
+I dizionari entrano nel pacchetto perché `src/index.ts` esporta `LinguaProvider` e `useTraduttore`. È il meccanismo del capitolo 10, con un limite che qui si vede: il dizionario è uno solo, dentro il design system. I testi di prodotto di un'applicazione vivono nell'applicazione, con le stesse regole. Il capitolo 10 elenca i segnali che dicono quando conviene passare a una libreria.
 
 ### La build della libreria
 
@@ -854,7 +1024,7 @@ npm run build:lib
 npm pack --dry-run
 ```
 
-Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono diciotto file per circa 12 kB: i componenti, i tipi, i tre file dei token, i due documenti e `CLAUDE.md`. Se nell'elenco compaiono le storie o `example-app/`, correggi `files`.
+Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono venti file per circa 19 kB: i componenti, i tipi, i tre file dei token, i due documenti e `CLAUDE.md`. Se nell'elenco compaiono le storie o `example-app/`, correggi `files`.
 
 ### Il registro
 
@@ -908,7 +1078,7 @@ npm run build:storybook
 
 Il risultato è la cartella `storybook-static/`: un sito statico, da pubblicare su qualunque servizio che ospita file. Pubblicalo a ogni versione, allo stesso indirizzo: è il posto dove designer, sviluppatori e chi fa i test guardano i componenti senza installare nulla. Chi ha l'indirizzo vede il catalogo: se i componenti sono riservati, serve un servizio con accesso controllato.
 
-Riferimenti: [capitolo 9](09-storybook.md) per il catalogo; capitolo 15 per l'evoluzione del sistema.
+Riferimenti: [capitolo 9](09-storybook.md) per il catalogo; [capitolo 10](10-traduzioni.md) per il confine tra i testi del design system e quelli dell'applicazione; capitolo 15 per l'evoluzione del sistema.
 
 ## Passo 7: usarlo in una nuova applicazione
 
@@ -940,63 +1110,75 @@ import '@mia-azienda/design-system/tokens.css';
 import '@mia-azienda/design-system/components.css';
 ```
 
-I tre file fanno cose diverse: `theme.css` dà a Tailwind i nomi delle utility (`p-md`, `bg-action-primary`), `tokens.css` definisce le variabili che i componenti leggono, `components.css` contiene gli stili dei componenti. Se un componente appare senza stile, manca uno degli ultimi due.
+I tre file fanno cose diverse: `theme.css` dà a Tailwind i nomi delle utility (`p-md`, `bg-action-primary`), `tokens.css` definisce le variabili che i componenti leggono, `components.css` contiene gli stili dei componenti. Se un componente appare senza stile, manca uno degli ultimi due. I blocchi del tema scuro e dei marchi sono dentro i primi due: non c'è un file in più da importare.
 
 ### Usa i componenti
 
-```tsx
-import { useState } from 'react';
-import { Button, Card, Dialog, Notice } from '@mia-azienda/design-system';
+Il resto di `src/main.tsx`, sotto gli import degli stili:
 
-export function Ordine() {
+```tsx
+import { StrictMode, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Button, Dialog, LinguaProvider, Notice, useTraduttore } from '@mia-azienda/design-system';
+
+function Ordine({ numero }: { numero: string }) {
+  const { t } = useTraduttore();
   const [aperta, setAperta] = useState(false);
-  const [messaggio, setMessaggio] = useState('');
+  const [eliminato, setEliminato] = useState(false);
   const chiudi = () => setAperta(false);
 
   return (
     <main className="mx-auto flex max-w-(--container-sm) flex-col gap-lg p-lg">
-      <h1 className="text-xl font-semibold">Ordini</h1>
-      <Card
-        title="Ordine 1042"
-        level={2}
-        actions={
-          <Button variant="danger" onClick={() => setAperta(true)}>
-            Elimina ordine
-          </Button>
-        }
-      >
-        <p>Rossi Srl, spedito.</p>
-      </Card>
-      <Notice>{messaggio}</Notice>
+      <h1 className="text-xl font-semibold">{t('ordine.titolo', { numero })}</h1>
+      <Notice>{eliminato ? t('ordine.eliminato', { numero }) : null}</Notice>
+      <div>
+        <Button variant="danger" onClick={() => setAperta(true)}>
+          {t('azione.eliminaOrdine')}
+        </Button>
+      </div>
       <Dialog
         open={aperta}
-        title="Eliminare l'ordine 1042?"
+        title={t('ordine.eliminaTitolo', { numero })}
         onClose={chiudi}
         actions={
           <>
             <Button variant="secondary" onClick={chiudi}>
-              Annulla
+              {t('azione.annulla')}
             </Button>
             <Button
               variant="danger"
               onClick={() => {
                 chiudi();
-                setMessaggio('Ordine 1042 eliminato.');
+                setEliminato(true);
               }}
             >
-              Elimina
+              {t('azione.elimina')}
             </Button>
           </>
         }
       >
-        L'azione non si può annullare.
+        {t('ordine.eliminaTesto')}
       </Dialog>
     </main>
   );
 }
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <LinguaProvider lingua="it">
+      <Ordine numero="1042" />
+    </LinguaProvider>
+  </StrictMode>,
+);
 ```
 
-La pagina non contiene colori, misure o font: le classi di layout vengono dal tema, tutto il resto dai componenti. La regione `Notice` esiste dall'inizio, vuota, e riceve il testo dopo l'eliminazione.
+La pagina non contiene colori, misure, font né frasi: le classi di layout vengono dal tema, i testi dal dizionario, tutto il resto dai componenti. La regione `Notice` esiste dall'inizio, vuota, e riceve il testo dopo l'eliminazione.
+
+Tre cose legano la pagina ai capitoli 10 e 11:
+
+- **La lingua** arriva da `LinguaProvider`. L'attributo `lang` va sull'elemento `<html>`, e cambia insieme alla lingua.
+- **Il tema** è un attributo: `<html data-theme="dark">`. Perché si veda, il `<body>` ha `class="bg-surface-default text-text-default"`.
+- **I testi** di questa pagina sono chiavi del dizionario del design system, aggiunte nel passo 3. In un prodotto vero i testi di prodotto stanno nel dizionario dell'applicazione: è il limite detto nel passo 6.
 
 ### Porta le istruzioni per l'AI
 
@@ -1026,6 +1208,9 @@ Questa applicazione usa il design system `@mia-azienda/design-system`.
 4. Un pulsante primario per schermata, quando possibile.
 5. Le azioni distruttive chiedono conferma con `Dialog`; l'esito di un'azione va in `Notice`.
 6. Niente dipendenze nuove per stili o componenti senza conferma.
+7. Nessun testo nel codice: ogni testo è una chiave, tradotta con `t()`. Mai unire pezzi di frase.
+8. Nessun colore legato a un tema o a un marchio, nessuna condizione sul tema nel codice, nessuna
+   variante `dark:`: il tema è l'attributo `data-theme`, il marchio è `data-brand`.
 ```
 
 Le regole di accessibilità, dei testi e di Tailwind del `CLAUDE.md` del libro valgono anche qui: copiale e togli quelle che parlano di file che l'applicazione non ha.
@@ -1038,11 +1223,13 @@ Quando la prima applicazione funziona, tienine una copia ridotta all'essenziale:
 
 Una richiesta completa dice quattro cose: i dati, le azioni, gli stati, i permessi. E chiude con la frase che evita le invenzioni:
 
-> Crea la schermata di elenco degli ordini. Dati: numero, cliente, stato, totale. Azione principale: "Nuovo ordine". Azione distruttiva: "Elimina", con conferma in un `Dialog` e l'esito in un `Notice`. Stati: elenco pieno, nessun ordine. Usa solo i componenti di `@mia-azienda/design-system` e le utility del tema. Se manca un componente, dimmelo e non crearlo.
+> Crea la schermata di elenco degli ordini. Dati: numero, cliente, stato, totale. Azione principale: "Nuovo ordine". Azione distruttiva: "Elimina", con conferma in un `Dialog` e l'esito in un `Notice`. Stati: elenco pieno, nessun ordine. Usa solo i componenti di `@mia-azienda/design-system` e le utility del tema. I testi sono chiavi nuove: proponile prima in italiano. Se manca un componente, dimmelo e non crearlo.
 
 Poi rileggi il risultato con la lista di controllo:
 
 - [ ] ogni colore, spaziatura e font viene da un token o da una utility del tema;
+- [ ] ogni testo è una chiave, e nessuna frase è costruita unendo pezzi;
+- [ ] la schermata si legge anche nel tema scuro, senza classi `dark:`;
 - [ ] c'è un solo pulsante `primary`;
 - [ ] i pulsanti distruttivi chiedono conferma e dicono che cosa eliminano;
 - [ ] il focus va dove l'utente se lo aspetta dopo ogni azione;
@@ -1051,7 +1238,7 @@ Poi rileggi il risultato con la lista di controllo:
 
 Altri prompt di esempio sono nel file `ai/prompt-di-esempio.md` del repository del libro.
 
-Riferimenti: [capitolo 7](07-tailwind-css.md) per il tema e le utility; [capitolo 8](08-componenti-react.md) per l'applicazione di esempio; capitolo 12 per le schermate con filtri, tabelle e azioni di gruppo.
+Riferimenti: [capitolo 7](07-tailwind-css.md) per il tema e le utility; [capitolo 8](08-componenti-react.md) per l'applicazione di esempio; [capitolo 10](10-traduzioni.md) per `LinguaProvider` e `lang`; [capitolo 11](11-temi-multi-brand.md) per `data-theme` e la scelta dell'utente; capitolo 12 per le schermate con filtri, tabelle e azioni di gruppo.
 
 ## Mantenerlo nel tempo
 
@@ -1109,19 +1296,23 @@ Passo 2, i token:
 
 - [ ] `tokens.json` in formato DTCG, con una `$description` per ogni ruolo.
 - [ ] `npm run validate:tokens` e `npm run build:tokens` passano.
-- [ ] `node tokens/contrast.mjs` non trova coppie sotto la soglia.
+- [ ] `node tokens/contrast.mjs` non trova coppie sotto la soglia, in nessun tema e con nessun marchio.
 
 Passo 3, i componenti:
 
-- [ ] Ogni componente ha README, CSS, tipi e una storia per variante e stato.
+- [ ] Ogni componente ha README, CSS, tipi e una storia per variante e stato, più una nel tema scuro.
+- [ ] I testi delle storie sono chiavi, presenti in ogni lingua.
 - [ ] Ogni componente si usa da tastiera, con il focus visibile.
 - [ ] Il pannello Accessibility non segnala violazioni.
 - [ ] L'applicazione di prova usa tutti i componenti.
 
-Passo 4, lingue e temi (se previsti):
+Passo 4, lingue e temi:
 
-- [ ] Nessun testo scritto dentro i componenti; dizionari con le stesse chiavi.
-- [ ] Ogni tema è nei token, e il contrasto è verificato per ogni tema.
+- [ ] Lingue dichiarate, glossario scritto, un commento per ogni chiave.
+- [ ] `npm run check:i18n` passa; i testi ancora nel codice sono elencati in `CLAUDE.md`.
+- [ ] Ogni tema e ogni marchio è nei token, con riferimenti a primitivi.
+- [ ] Il contrasto è verificato per ogni tema e per ogni marchio.
+- [ ] Nessun componente è stato modificato per un tema.
 
 Passo 5, regole e controlli:
 
