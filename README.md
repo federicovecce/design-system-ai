@@ -95,7 +95,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [ ] Capitolo 14: verifica
 - [ ] Capitolo 15: evoluzione
 - [ ] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
-- [ ] Appendice B: un design system da zero
+- [ ] [Appendice B: un design system da zero](book/appendice-b-design-system-da-zero.md)
 
 ## Come viene usata l'intelligenza artificiale
 
