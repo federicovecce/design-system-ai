@@ -71,7 +71,7 @@ export const it = {
   'ordini.other': '{n} ordini aperti',
 };
 
-export type Dizionario = typeof it;
+export type Testi = typeof it;
 
 export const en: Dizionario = {
   'azione.salva': 'Save',
@@ -84,7 +84,7 @@ export const en: Dizionario = {
 Due dettagli contano:
 
 - **Il nome dice il ruolo, non il contenuto.** `azione.salva` resta valido anche se domani il pulsante dice "Conferma". `pulsante.salva-ora` invecchia con il testo. È lo stesso principio dei token del capitolo 2: `--color-action-primary` dice a cosa serve, non che colore è.
-- **Il tipo protegge le chiavi.** `Dizionario` è il tipo del dizionario italiano. Il dizionario inglese è dichiarato con quel tipo: se manca una chiave, o se ne ha una che l'italiano non ha, il compilatore si ferma. Una chiave che non esiste non compila, come una variante di `Button` che non esiste.
+- **Il tipo protegge le chiavi.** `Testi` è il tipo del dizionario italiano. Il dizionario inglese è dichiarato con il tipo `Dizionario`, costruito sulle chiavi dell'italiano: se manca una chiave, o se ne ha una che l'italiano non ha, il compilatore si ferma. Una chiave che non esiste non compila, come una variante di `Button` che non esiste.
 
 Questo meccanismo è scritto a mano, in poche decine di righe: un dizionario per lingua, una funzione `t()`, un contesto React con la lingua corrente. Le applicazioni vere usano di solito una libreria, e la sezione "Le librerie di i18n" più avanti le presenta e spiega perché qui non ne abbiamo aggiunta una.
 
@@ -250,11 +250,20 @@ Nel nostro `ComboBox` ci sono testi scritti dentro il componente: il messaggio d
 Nelle storie, invece, i testi sono già chiavi. `Button.stories.tsx` non scrive "Salva": scrive `chiave: 'azione.salva'`, e un piccolo wrapper traduce la chiave e passa il testo al `Button`:
 
 ```tsx
-function PulsanteTradotto({ chiave, variant, disabled }: ArgomentiTradotti) {
+function PulsanteTradotto({ chiave, variant, disabled, soloIcona }: ArgomentiTradotti) {
   const { t } = useTraduttore();
+  if (soloIcona) {
+    return (
+      <Button variant={variant} disabled={disabled} iconOnly aria-label={t(chiave)}>
+        <span aria-hidden="true">×</span>
+      </Button>
+    );
+  }
   return <Button variant={variant} disabled={disabled}>{t(chiave)}</Button>;
 }
 ```
+
+Con `soloIcona` la chiave non diventa testo visibile ma `aria-label`: il nome che legge lo screen reader è tradotto come tutto il resto.
 
 Lo stesso schema vale per `Input.stories.tsx`, con etichetta, suggerimento ed errore. Il componente `Button` e il componente `Input` restano uguali a prima: non ricevono nulla di nuovo.
 
