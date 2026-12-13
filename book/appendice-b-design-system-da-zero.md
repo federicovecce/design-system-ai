@@ -32,7 +32,7 @@ Queste scelte cambiano i passi successivi. Scrivile in un file, per esempio `doc
 | Registro | Il pacchetto va su un registro privato o pubblico? | passo 6 |
 | Responsabile | Chi approva un token o un componente nuovo? | manutenzione |
 
-Sullo stack: il libro usa React, TypeScript e Tailwind. I passi 1, 2, 5 e 6 valgono per qualunque stack; il passo 3 cambia se i componenti non sono in React.
+Sullo stack: il libro usa React, TypeScript e Tailwind. I passi 2 e 5, cioè token, regole e controlli, valgono per qualunque stack. Gli altri no: il passo 1 installa React e Storybook per React, il passo 3 scrive componenti React, il passo 6 costruisce una libreria React. Con un altro stack resta l'ordine dei lavori, e cambiano gli strumenti.
 
 ### Strumenti
 
@@ -363,7 +363,7 @@ Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultim
 
 ### Le quattro parti di un componente
 
-1. **CSS, HTML e README** in `components/<nome>/`. Il `README.md` dice quando usare il componente, quali varianti e stati ha, e le regole. Il CSS usa solo variabili di `tokens.css`. L'HTML mostra tutte le varianti.
+1. **CSS e README** in `components/<nome>/`, più una pagina HTML di esempio dove un esempio statico basta. Il `README.md` dice quando usare il componente, quali varianti e stati ha, e le regole. Il CSS usa solo variabili di `tokens.css`. L'HTML mostra le varianti senza React: nel riferimento lo hanno i componenti dei capitoli 3 e 4, non `Checkbox`, che ha uno stato impostabile solo dal codice. Anche dialogo e notifica ne fanno a meno: il primo si apre con `showModal()`, la seconda ha senso solo quando il testo cambia. I loro esempi sono le storie.
 2. **Il componente React** in `src/ui/<Nome>.tsx`. Le varianti sono tipi: una stringa non prevista non compila. Dove l'accessibilità chiede un attributo, il tipo lo rende obbligatorio: in `Button`, `iconOnly` senza `aria-label` non compila.
 3. **Le storie** in `src/ui/<Nome>.stories.tsx`: una per variante e per stato, più i casi difficili (testo lungo, nessun dato, errore) e almeno una nel tema scuro. Una variante senza storia non è finita. I testi delle storie sono chiavi di `src/i18n/messaggi.ts`, non frasi scritte nel file: così ogni storia si vede in ogni lingua.
 4. **L'esportazione** in `src/index.ts`, il solo punto da cui le applicazioni importano.
@@ -414,7 +414,7 @@ Il dialogo chiede una decisione e blocca il resto della pagina. Si usa per le co
 
 Nel capitolo 12 la conferma è una card dentro la pagina, perché il sistema non ha un dialogo. La card ha un prezzo, che il capitolo dichiara: il resto della pagina resta attivo, e la pagina deve chiudere la card da sola quando la selezione si svuota. Il dialogo toglie quel lavoro. `docs/schermate-enterprise.md` lo elenca tra i componenti mancanti, da proporre: in questa appendice la proposta è accettata, e il componente segue le regole della card.
 
-![A sinistra il dialogo: titolo, testo con il conteggio, azioni, con il focus sulla conferma. A destra la notifica nelle due varianti, che resta nella pagina](images/b07-dialogo-e-notifica.svg)
+![A sinistra il dialogo: titolo, testo con il conteggio, azioni, con il focus sulla conferma. A destra la notifica nelle due varianti, che resta nella pagina](images/b05-dialogo-e-notifica.svg)
 
 Si costruisce sull'elemento nativo `<dialog>`. Aperto con `showModal()`, il browser fa tre cose che altrimenti andrebbero scritte a mano: tiene il focus dentro la finestra, la chiude con Esc, e alla chiusura riporta il focus sul pulsante che l'aveva aperta.
 
@@ -523,6 +523,49 @@ Le scelte da scrivere nel README del componente vengono dal modello del capitolo
 - **Dopo la conferma il focus è compito della pagina.** Alla chiusura il browser lo riporta sul pulsante che ha aperto la finestra. Se quel pulsante è sparito o si è disabilitato, la pagina porta il focus sul titolo dell'elenco: mai sul `body`.
 - **Nessun testo suo.** Titolo, testo e pulsanti arrivano come proprietà, già tradotti: il componente non ha frasi predefinite da tradurre.
 - **Nessuna variante.** Il dialogo ha un solo aspetto. Se serve un pannello laterale o una finestra a tutto schermo, è un componente diverso, da proporre.
+
+Il file `components/dialog/README.md`, per intero:
+
+```markdown
+# Dialog
+
+Finestra di dialogo modale: chiede una decisione e blocca il resto della pagina finché non arriva.
+
+## Quando usarla
+
+- Per confermare un'azione distruttiva: eliminare, annullare un ordine.
+
+Non usarla per dire che cosa è successo: per quello c'è `Notice`. Non usarla per un form lungo o per un pannello di dettaglio: sono componenti diversi, da proporre.
+
+## Anatomia
+
+1. **Finestra** (`dialog.dialog`): l'elemento nativo, aperto con `showModal()`.
+2. **Titolo** (`.dialog__title`): una domanda. Dà il nome alla finestra (`aria-labelledby`).
+3. **Testo** (`.dialog__body`): quanti elementi e che cosa succede. Viene letto all'apertura (`aria-describedby`).
+4. **Azioni** (`.dialog__actions`): prima la conferma, poi "Annulla".
+
+## Stati
+
+| Stato | Come si riconosce | Note |
+|---|---|---|
+| Chiusa | non si vede | la proprietà `open` è `false` |
+| Aperta | finestra al centro, velo sulla pagina | il focus va sul primo pulsante; Esc la chiude |
+
+Nessuna variante.
+
+## Regole
+
+- **Il pulsante di conferma dice che cosa fa**: "Elimina 3 ordini", non "Sì". È `danger`, mai `primary`.
+- **La conferma è il primo pulsante**, e riceve il focus. Vale per tutte le schermate.
+- **Titolo, testo e pulsanti arrivano già tradotti.** Il componente non ha testi suoi.
+- **`onClose` è obbligatoria**: la finestra si chiude anche con Esc, e la pagina deve saperlo.
+- **Dopo la conferma il focus è compito della pagina**, se il pulsante che ha aperto la finestra è sparito o disabilitato.
+- **Limite noto.** Nel tema scuro la finestra ha lo stesso colore della pagina, e si distingue per il bordo e per il velo.
+
+## Storie
+
+`src/ui/Dialog.stories.tsx`: aperta, chiusa, un solo ordine, schermo stretto, tema scuro. I testi sono chiavi di `src/i18n/messaggi.ts`.
+```
 
 I testi delle storie sono chiavi. Quelle della conferma esistono già in `src/i18n/messaggi.ts`: sono le chiavi `elenco.*` della schermata del capitolo 12, con i plurali per i conteggi. Ne serve una sola nuova, per il messaggio di errore della notifica. In italiano, con il commento che dà il contesto:
 
@@ -738,6 +781,42 @@ export const TemaScuro: Story = {
 };
 ```
 
+Il file `components/notice/README.md`, per intero:
+
+```markdown
+# Notice
+
+Messaggio che resta nella pagina e dice che cosa è successo. Lo screen reader lo annuncia quando il testo cambia.
+
+## Quando usarla
+
+- Per l'esito di un'azione: "3 ordini eliminati."
+- Per un errore che riguarda la pagina, non un campo: "L'eliminazione non è riuscita."
+
+Non usarla per chiedere una decisione: per quello c'è `Dialog`. Non usarla per l'errore di un campo: lo mostra `Input`. Non è una notifica temporanea (toast): non sparisce da sola.
+
+## Varianti
+
+| Variante | Aspetto | Ruolo |
+|---|---|---|
+| `neutral` | bordo e testo normali | `role="status"`: annunciata senza interrompere |
+| `danger` | bordo e testo di pericolo | `role="alert"`: annunciata subito |
+
+Nessuno stato interattivo. Senza testo la regione resta nella pagina e non occupa spazio.
+
+## Regole
+
+- **La regione esiste sempre**, anche vuota: mettila nella pagina dall'inizio e cambia solo il testo.
+- **Una regione per variante.** Non cambiare `tone` a una regione che ha già un testo: cambia anche il ruolo, e l'annuncio non è garantito.
+- **Il testo arriva già tradotto**, con il plurale giusto. Il componente non ha testi suoi.
+- **Un errore dice che cosa non è successo e che cosa fare.**
+- **Limite noto.** Due testi uguali di seguito non vengono riannunciati.
+
+## Storie
+
+`src/ui/Notice.stories.tsx`: neutra, errore, vuota, tema scuro. I testi sono chiavi di `src/i18n/messaggi.ts`.
+```
+
 Le varianti sono due perché i token di riferimento hanno due ruoli adatti: il testo normale e `text.danger`. Una variante di successo chiede un colore che non c'è: è l'esercizio "aggiungi un colore di successo" del capitolo 2, e segue la procedura del token che non c'è.
 
 Poi le due righe in `src/index.ts`, accanto agli altri componenti:
@@ -748,6 +827,8 @@ export { Notice, type NoticeTone } from './ui/Notice';
 ```
 
 Infine la documentazione, che è parte del componente. `docs/schermate-enterprise.md` dice ancora che la conferma è una `Card` e che i messaggi sono un `<p role="status">`. Con i due componenti nuovi vanno aggiornate tre cose: la riga "Conferma" e la riga "Messaggi" della tabella dei componenti, e l'elenco dei componenti mancanti, da cui esce la finestra di dialogo. La notifica temporanea resta nell'elenco.
+
+Va aggiornata anche la regola 16 di `CLAUDE.md`. Oggi nomina "il messaggio di notifica" tra i componenti che mancano, e chiede di segnalarlo e di non crearlo: un assistente che la legge rifiuterebbe di usare `Notice`. Dopo la modifica nomina solo la paginazione, il segnaposto di caricamento e la notifica temporanea, e dice che le conferme usano `Dialog` e gli esiti `Notice`. Una regola rimasta indietro rispetto al codice è peggio di una regola che manca.
 
 ### Quando fermarsi
 
@@ -783,10 +864,11 @@ Il primo comando esegue tutti i controlli. Il secondo apre il catalogo su `http:
 
 Sulla copia di prova, con dialogo e notifica aggiunti:
 
-- `npm run check` passa, con 54 token e 53 chiavi in tre lingue;
+- `npm run check` passa, con 54 token e 55 chiavi in tre lingue;
 - le nove storie nuove non hanno violazioni nel pannello Accessibility, comprese le due nel tema scuro e quella a 360 px in tedesco;
 - il dialogo porta il focus sulla conferma, "Elimina 3 ordini"; il tasto Esc lo chiude e riporta il focus su "Elimina i selezionati (3)"; titolo e testo sono collegati alla finestra con `aria-labelledby` e `aria-describedby`;
-- nel tema scuro il velo resta scuro, e a 360 px in tedesco i due pulsanti vanno a capo dentro la finestra.
+- a 360 px in tedesco i due pulsanti vanno a capo dentro la finestra;
+- nel tema scuro il velo resta scuro e attenua la pagina. C'è un limite: `surface.overlay` e il fondo scuro sono lo stesso primitivo, `neutral.900`, quindi la finestra ha il colore della pagina che copre e si distingue per il bordo. Per staccarla di più servirebbe un ruolo di superficie rialzata, che i token non hanno: è una proposta, non una correzione da fare nel CSS.
 
 Riferimenti: [capitolo 3](03-componenti-base.md) per pulsante, campo e card; [capitolo 4](04-componenti-avanzati.md) per griglia, combo box e tabella; [capitolo 8](08-componenti-react.md) per i tipi e l'applicazione di esempio; [capitolo 9](09-storybook.md) per le storie; [capitolo 10](10-traduzioni.md) per le chiavi e il wrapper delle storie; [capitolo 11](11-temi-multi-brand.md) per le storie nel tema scuro; [capitolo 12](12-schermate-enterprise.md) per la casella di spunta, il modello di conferma, la regione di stato e i componenti mancanti.
 
@@ -794,7 +876,7 @@ Riferimenti: [capitolo 3](03-componenti-base.md) per pulsante, campo e card; [ca
 
 Lingue e temi toccano tutti i componenti. Per questo il meccanismo c'è dal primo giorno: la cartella di riferimento lo contiene già, e nel passo 3 le storie lo usano. In questo passo lo adatti alle tue scelte: le tue lingue, il tuo tema scuro, i tuoi marchi. Il codice è spiegato nei capitoli 10 e 11; qui c'è l'ordine dei lavori.
 
-![Tre lingue per due temi: tre celle da aprire sempre nel catalogo, le altre solo quando cambia un ruolo o un testo](images/b05-lingue-e-temi-in-storybook.svg)
+![Tre lingue per due temi: tre celle da aprire sempre nel catalogo, le altre solo quando cambia un ruolo o un testo](images/b06-lingue-e-temi-in-storybook.svg)
 
 ### Le lingue
 
@@ -892,7 +974,7 @@ Due cose che `check` non fa:
 
 ### La pipeline di integrazione continua
 
-La cartella di riferimento non ha una pipeline. Questo file è **da aggiungere**, ed è un esempio per GitHub Actions: salvalo come `.github/workflows/check.yml`. Non è stato eseguito per questa appendice; i due comandi che lancia sì.
+La cartella di riferimento non ha una pipeline. Questo file è **da aggiungere**, ed è un esempio per GitHub Actions: salvalo come `.github/workflows/check.yml`. Non è stato eseguito per questa appendice; i due comandi che lancia sì. I numeri dopo la chiocciola (`@v4`) sono le versioni delle due azioni: prima di salvarlo, controlla nelle loro pagine qual è l'ultima.
 
 ```yaml
 name: check
@@ -921,7 +1003,7 @@ Riferimenti: [capitolo 6](06-dai-token-al-codice.md) per i controlli sui token; 
 
 Tutto questo passo è **da aggiungere**: il `package.json` di riferimento ha `"private": true` e non dichiara che cosa esporre. La configurazione che segue è stata provata su una copia della cartella: il pacchetto si costruisce, si impacchetta e si installa in un'applicazione nuova.
 
-![Dalle sorgenti al pacchetto, e dal codice al catalogo Storybook](images/b06-pacchetto-e-catalogo.svg)
+![Dalle sorgenti al pacchetto, e dal codice al catalogo Storybook](images/b07-pacchetto-e-catalogo.svg)
 
 ### Che cosa entra nel pacchetto
 
@@ -933,11 +1015,14 @@ Tutto questo passo è **da aggiungere**: il `package.json` di riferimento ha `"p
 | Variabili dei token, con i blocchi di temi e marchi | `tokens/tokens.css` | ai componenti |
 | Tema di Tailwind, con gli stessi blocchi | `tokens/theme.css` | alle utility dell'applicazione |
 | Token sorgente | `tokens/tokens.json` | all'AI, che ci legge le descrizioni |
-| Regole e modello di schermata | `docs/`, `CLAUDE.md` | alle persone e all'AI |
+| Regole, modello di schermata e istruzioni per le applicazioni | `docs/` | alle persone e all'AI |
+| Glossario | `src/i18n/glossario.md` | a chi traduce i testi dell'applicazione |
 
 Restano fuori le storie, l'applicazione di prova e gli script.
 
-I dizionari entrano nel pacchetto perché `src/index.ts` esporta `LinguaProvider` e `useTraduttore`. È il meccanismo del capitolo 10, con un limite che qui si vede: il dizionario è uno solo, dentro il design system. I testi di prodotto di un'applicazione vivono nell'applicazione, con le stesse regole. Il capitolo 10 elenca i segnali che dicono quando conviene passare a una libreria.
+I dizionari entrano nel pacchetto perché `src/index.ts` esporta `LinguaProvider` e `useTraduttore`. È il meccanismo del capitolo 10, con un limite che qui si vede: il dizionario è uno solo, dentro il design system. I testi di prodotto di un'applicazione vivono nell'applicazione, con le stesse regole. Il `t()` del pacchetto però accetta solo le chiavi del design system: un'applicazione non può aggiungerne. Le serve un dizionario suo, con un traduttore suo. Le strade sono due: copiare `src/i18n/index.tsx` e `controlla.mjs` nell'applicazione, con un file `messaggi.ts` dei testi di prodotto, oppure una libreria. Il capitolo 10 elenca i segnali che dicono quando conviene la seconda.
+
+Nel pacchetto entra anche `src/i18n/glossario.md`: chi traduce i testi dell'applicazione usa gli stessi termini del design system.
 
 ### La build della libreria
 
@@ -987,7 +1072,7 @@ Togli `"private": true` e aggiungi questi campi. Il nome è quello deciso in ape
 {
   "name": "@mia-azienda/design-system",
   "version": "1.0.0",
-  "files": ["dist-lib", "tokens/tokens.css", "tokens/theme.css", "tokens/tokens.json", "docs", "CLAUDE.md"],
+  "files": ["dist-lib", "tokens/tokens.css", "tokens/theme.css", "tokens/tokens.json", "docs", "src/i18n/glossario.md"],
   "exports": {
     ".": { "types": "./dist-lib/types/index.d.ts", "import": "./dist-lib/index.js" },
     "./components.css": "./dist-lib/components.css",
@@ -1012,9 +1097,9 @@ E due script:
 
 `prepublishOnly` gira da solo prima di ogni pubblicazione: un pacchetto che non passa i controlli non esce.
 
-### Il `CLAUDE.md` del pacchetto
+### Le istruzioni per le applicazioni
 
-Il `CLAUDE.md` del repository parla a chi modifica il design system. Quello che entra nel pacchetto parla a chi lo usa, e ha percorsi diversi. Nel repository conviene tenerli separati: quello per chi modifica resta nella radice, quello per chi usa si scrive nel passo 7 e si copia nelle applicazioni. Nel campo `files` metti il secondo.
+Il `CLAUDE.md` nella radice del repository parla a chi modifica il design system: non entra nel pacchetto, e infatti non è nel campo `files`. A chi usa il sistema serve un file diverso, con percorsi diversi. Scrivilo come `docs/istruzioni-applicazione.md`: il testo è nel passo 7. Entra nel pacchetto insieme al resto di `docs/`, e ogni applicazione lo copia nella propria radice con il nome `CLAUDE.md`.
 
 ### Controlla prima di pubblicare
 
@@ -1026,7 +1111,7 @@ npm run build:lib
 npm pack --dry-run
 ```
 
-Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono 22 file per circa 22 kB: i componenti, i tipi, i tre file dei token, i tre documenti e `CLAUDE.md`. Se nell'elenco compaiono le storie o `example-app/`, correggi `files`.
+Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono 23 file per circa 21 kB: i componenti, i tipi, i tre file dei token, i quattro documenti e il glossario. Se nell'elenco compaiono le storie o `example-app/`, correggi `files`.
 
 ### Il registro
 
@@ -1190,12 +1275,12 @@ Quattro cose legano la pagina ai capitoli 10, 11 e 12:
 
 - **La lingua** arriva da `LinguaProvider`. L'attributo `lang` va sull'elemento `<html>`, e cambia insieme alla lingua.
 - **Il tema** è un attributo: `<html data-theme="dark">`. Perché si veda, il `<body>` ha `class="bg-surface-default text-text-default"`.
-- **I testi** sono le chiavi `elenco.*` della schermata del capitolo 12, già nel dizionario del design system, con `plurale()` per i conteggi. In un prodotto vero i testi di prodotto stanno nel dizionario dell'applicazione: è il limite detto nel passo 6.
+- **I testi** sono le chiavi `elenco.*` della schermata del capitolo 12, già nel dizionario del design system, con `plurale()` per i conteggi. In un prodotto vero i testi di prodotto stanno nel dizionario dell'applicazione, con il suo traduttore: è il limite detto nel passo 6.
 - **Il focus** non si perde. Dopo l'eliminazione il pulsante che ha aperto la finestra si disabilita, e la pagina porta il focus sul titolo.
 
 ### Porta le istruzioni per l'AI
 
-Senza un file di istruzioni nella radice dell'applicazione, l'assistente non sa che il design system esiste, e scrive pulsanti suoi. Il file per chi usa il sistema è diverso da quello per chi lo modifica: indica i file dentro il pacchetto installato.
+Senza un file di istruzioni nella radice dell'applicazione, l'assistente non sa che il design system esiste, e scrive pulsanti suoi. Il file per chi usa il sistema è diverso da quello per chi lo modifica: indica i file dentro il pacchetto installato. È il file `docs/istruzioni-applicazione.md` del passo 6: copialo da `node_modules/@mia-azienda/design-system/docs/` nella radice dell'applicazione, con il nome `CLAUDE.md`.
 
 ```markdown
 # Istruzioni per l'assistente AI
@@ -1223,6 +1308,8 @@ Questa applicazione usa il design system `@mia-azienda/design-system`.
 5. Le azioni distruttive chiedono conferma con `Dialog`; l'esito di un'azione va in `Notice`.
 6. Niente dipendenze nuove per stili o componenti senza conferma.
 7. Nessun testo nel codice: ogni testo è una chiave, tradotta con `t()`. Mai unire pezzi di frase.
+   I testi di prodotto stanno nel dizionario dell'applicazione, non in quello del design system.
+   Per tradurre usa i termini di `node_modules/@mia-azienda/design-system/src/i18n/glossario.md`.
 8. Nessun colore legato a un tema o a un marchio, nessuna condizione sul tema nel codice, nessuna
    variante `dark:`: il tema è l'attributo `data-theme`, il marchio è `data-brand`.
 9. Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, oppure dichiara quali non
@@ -1262,7 +1349,7 @@ Riferimenti: [capitolo 7](07-tailwind-css.md) per il tema e le utility; [capitol
 
 ### Aggiornare le applicazioni
 
-Ogni applicazione dichiara la versione che usa. Con l'intervallo predefinito di npm (`^1.4.2`) riceve da sola correzioni e aggiunte, e mai una versione che rompe.
+Ogni applicazione dichiara la versione che usa. L'intervallo predefinito di npm (`^1.4.2`) ammette correzioni e aggiunte, e mai una versione che rompe. Ammettere non è ricevere: la versione installata è quella scritta in `package-lock.json`, e resta quella finché qualcuno non esegue `npm update @mia-azienda/design-system`. Un'applicazione che nessuno aggiorna resta ferma anche con l'intervallo giusto.
 
 Per una versione che rompe, la sequenza è questa:
 
