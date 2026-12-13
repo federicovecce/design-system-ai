@@ -4,12 +4,12 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 
 ## Fonti di verità
 
-- **Versione attiva: `design-system/capitolo-11/`.** Usa solo questa cartella. Tutte le altre cartelle `design-system/capitolo-NN/` sono versioni storiche: non modificarle.
-- Colori, spaziature, font e raggi: `design-system/capitolo-11/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
-- Componenti disponibili: `design-system/capitolo-11/src/ui/` (React e TypeScript), con il loro CSS in `design-system/capitolo-11/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
-- Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-11/docs/regole-d-uso.md`.
-- Testi dell'interfaccia: `design-system/capitolo-11/src/i18n/messaggi.ts` (italiano, inglese, tedesco). Termini con traduzione fissa e tono: `design-system/capitolo-11/src/i18n/glossario.md`.
-- **File generati: `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css` non si modificano a mano.** Per cambiare un token modifica `tokens/tokens.json`, poi esegui `npm run build:tokens` dalla cartella `design-system/capitolo-11/`, e infine `npm run check`. Se un controllo fallisce, correggi `tokens.json` o il componente, mai i file generati.
+- **Versione attiva: `design-system/capitolo-12/`.** Usa solo questa cartella. Tutte le altre cartelle `design-system/capitolo-NN/` sono versioni storiche: non modificarle.
+- Colori, spaziature, font e raggi: `design-system/capitolo-12/tokens/tokens.json`. Da questo file si generano `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
+- Componenti disponibili: `design-system/capitolo-12/src/ui/` (React e TypeScript), con il loro CSS in `design-system/capitolo-12/components/`. Prima di creare un elemento nuovo, controlla se esiste già.
+- Regole d'uso dettagliate e casi da evitare: `design-system/capitolo-12/docs/regole-d-uso.md`.
+- Testi dell'interfaccia: `design-system/capitolo-12/src/i18n/messaggi.ts` (italiano, inglese, tedesco). Termini con traduzione fissa e tono: `design-system/capitolo-12/src/i18n/glossario.md`.
+- **File generati: `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css` non si modificano a mano.** Per cambiare un token modifica `tokens/tokens.json`, poi esegui `npm run build:tokens` dalla cartella `design-system/capitolo-12/`, e infine `npm run check`. Se un controllo fallisce, correggi `tokens.json` o il componente, mai i file generati.
 
 ## Regole da rispettare
 
@@ -28,6 +28,7 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 13. **Temi e marchi nei componenti.** Nei componenti e nelle pagine non compare un colore legato a un tema o a un marchio: si usano solo i ruoli semantici, come sempre. Nel codice non ci sono condizioni sul tema o sul marchio, come `if (tema === 'scuro')`: il tema è l'attributo `data-theme` che il CSS legge, e il marchio è `data-brand`. Con Tailwind non usare la variante `dark:`: le utility dei ruoli (`bg-surface-default`) cambiano già con il tema, e `npm run lint:css` la rifiuta.
 14. **Temi e marchi nei token.** Un tema (`themes`) o un marchio (`brands`) in `tokens.json` sostituisce solo ruoli già presenti in `semantic`, e ogni sostituzione è un riferimento a un primitivo, mai un valore fisso né un altro ruolo. Un tema dichiara in `$extensions` se è chiaro o scuro (`"design-system-ai.color-scheme": "dark"`). Un marchio nuovo è una voce in `brands`: non si copiano componenti. Se tema e marchio sostituiscono lo stesso ruolo, vince il tema, anche quando `data-brand` sta su un elemento dentro quello con `data-theme`: lo garantisce un blocco generato dalla build, non l'ordine degli attributi nella pagina. `themes` e `brands` sono una convenzione di questo progetto, non dello standard DTCG. I primitivi nuovi si propongono prima, come ogni token.
 15. **Contrasto per tema.** Un ruolo o un colore cambiato nel tema scuro si verifica con il suo contrasto sul fondo scuro: testo almeno 4,5 a 1, bordi dei campi e focus almeno 3 a 1. Un ruolo che non passa si corregge nel tema, non nel componente. Il pannello Accessibility non vede tutte le coppie: calcola anche un bordo sopra `surface.subtle` (il campo in sola lettura) e la forma di un pulsante contro il fondo. Nel tema scuro `surface.subtle` è `neutral.800` proprio perché con `neutral.700` il bordo del campo in sola lettura non passava. Limiti noti, da non correggere senza chiedere: la forma dei pulsanti primario e di pericolo sul fondo scuro è vicina o sotto i 3 a 1 e si regge sul testo. Un marchio nuovo si verifica anche sul fondo scuro.
+16. **Schermate.** Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, oppure dichiara quali non gestisce e perché. Le schermate seguono i modelli in `docs/schermate-enterprise.md`, e usano solo i componenti di `src/`. Se manca un componente (per esempio la casella di spunta, la paginazione o il messaggio di notifica), segnalalo e non crearlo.
 
 ## Come lavorare
 
