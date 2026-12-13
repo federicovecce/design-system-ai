@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t34 d34">
+  <title id="t34">Il selettore di lingua nella barra degli strumenti di Storybook</title>
+  <desc id="d34">La barra degli strumenti in alto con il pulsante Lingua aperto, che elenca Italiano, English e Deutsch. Sotto, la stessa storia del pulsante Salva in tre lingue: Salva, Save, Speichern.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <rect x="30" y="20" width="740" height="46" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="50" y="48" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Ricarica · Griglia · Sfondo · Viewport · Filtro visivo</text>
+  <rect x="520" y="26" width="200" height="34" rx="6" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="536" y="48" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Lingua: Italiano ▾</text>
+  <rect x="520" y="66" width="200" height="104" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="536" y="92" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1f6f78">✓ Italiano</text>
+  <text x="536" y="118" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">English</text>
+  <text x="536" y="144" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">Deutsch</text>
+  <text x="50" y="200" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Storia Componenti / Button / Primario, in ogni lingua</text>
+  <rect x="50" y="216" width="200" height="60" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="150" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">it: Salva</text>
+  <rect x="300" y="216" width="200" height="60" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="400" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">en: Save</text>
+  <rect x="550" y="216" width="200" height="60" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="650" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">de: Speichern</text>
+  <text x="50" y="304" font-family="system-ui, sans-serif" font-size="12" fill="#334155">La lingua cambia il testo del componente senza cambiare il componente: la storia passa una chiave.</text>
+</svg>
