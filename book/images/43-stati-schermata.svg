@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t43 d43">
+  <title id="t43">Gli stati della schermata: che cosa c'è e che cosa manca</title>
+  <desc id="d43">Quattro righe, una per stato. Pieno e nessun risultato sono nell'esempio, con il componente Card e un pulsante per uscire dallo stato. Caricamento ed errore non hanno un componente nel sistema: vanno segnalati, non inventati. L'accesso negato è rimandato a una decisione di prodotto.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <rect x="30" y="20" width="740" height="56" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="50" y="45" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Pieno</text>
+  <text x="50" y="64" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Tabella con le righe filtrate, pannello di dettaglio, azioni di gruppo</text>
+  <text x="700" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1f6f78">nell'esempio</text>
+  <rect x="30" y="92" width="740" height="56" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="50" y="117" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Nessun risultato</text>
+  <text x="50" y="136" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Card con il motivo e il pulsante Rimuovi i filtri, al posto della tabella</text>
+  <text x="700" y="117" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1f6f78">nell'esempio</text>
+  <rect x="30" y="164" width="740" height="56" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="50" y="189" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Caricamento ed errore</text>
+  <text x="50" y="208" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Nessun componente per segnaposto o messaggio di errore: da proporre, regola 10</text>
+  <text x="700" y="189" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#b42318">componente mancante</text>
+  <rect x="30" y="236" width="740" height="46" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="50" y="256" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Accesso negato</text>
+  <text x="50" y="274" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Nascondere o disabilitare l'azione: decisione di prodotto, non di componente</text>
+  <text x="700" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#475569">rimandato</text>
+</svg>

@@ -1,0 +1,296 @@
+import { StrictMode, useEffect, useMemo, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import '../styles/app.css';
+import '../tokens/tokens.css';
+import {
+  Button,
+  Card,
+  Checkbox,
+  ComboBox,
+  Input,
+  LinguaProvider,
+  Table,
+  useTraduttore,
+  type Chiave,
+  type Column,
+  type ComboOption,
+} from '../src';
+
+// Schermata enterprise di esempio (capitolo 12): elenco ordini con filtri, ordinamento,
+// selezione di righe, pannello di dettaglio e azioni di gruppo.
+// Usa solo i componenti di src/ e classi di layout del tema. Ogni testo dell'interfaccia è una chiave
+// di src/i18n/messaggi.ts; i nomi dei clienti e i numeri d'ordine sono dati.
+
+// Lo stato è un codice nei dati: il testo che si legge viene dalla chiave `stato.<codice>`.
+type Stato = 'daConfermare' | 'inPreparazione' | 'spedito';
+type Ordine = { id: string; cliente: string; stato: Stato; data: string; totale: number };
+
+const ordiniIniziali: Ordine[] = [
+  { id: '1042', cliente: 'Rossi Srl', stato: 'spedito', data: '2026-11-03', totale: 249 },
+  { id: '1043', cliente: 'Bianchi', stato: 'inPreparazione', data: '2026-11-05', totale: 38.5 },
+  { id: '1044', cliente: 'Verdi SpA', stato: 'daConfermare', data: '2026-11-08', totale: 1120 },
+  { id: '1045', cliente: 'Neri & Figli', stato: 'spedito', data: '2026-11-12', totale: 7430 },
+  { id: '1046', cliente: 'Gialli Srl', stato: 'daConfermare', data: '2026-11-14', totale: 96 },
+  { id: '1047', cliente: 'Blu Logistica', stato: 'inPreparazione', data: '2026-11-20', totale: 2180.5 },
+  { id: '1048', cliente: 'Rossi Srl', stato: 'spedito', data: '2026-11-22', totale: 12.9 },
+  { id: '1049', cliente: 'Viola Tessuti', stato: 'daConfermare', data: '2026-11-27', totale: 540 },
+];
+
+const stati: Stato[] = ['daConfermare', 'inPreparazione', 'spedito'];
+const chiaveStato = (stato: Stato): Chiave => `stato.${stato}`;
+
+function SchermataOrdini() {
+  const { t, plurale, lingua } = useTraduttore();
+  const [ordini, setOrdini] = useState(ordiniIniziali);
+  const [cerca, setCerca] = useState('');
+  const [statiScelti, setStatiScelti] = useState<string[]>([]);
+  const [selezionati, setSelezionati] = useState<string[]>([]);
+  const [dettaglioId, setDettaglioId] = useState<string | null>(null);
+  const [confermaAperta, setConfermaAperta] = useState(false);
+  const [messaggio, setMessaggio] = useState('');
+  const confermaRef = useRef<HTMLButtonElement>(null);
+  const eliminaRef = useRef<HTMLButtonElement>(null);
+  const elencoRef = useRef<HTMLHeadingElement>(null);
+
+  // Importi e date nel formato della lingua: Intl li scrive, non il codice a mano.
+  const euro = new Intl.NumberFormat(lingua, { style: 'currency', currency: 'EUR' });
+  const formatoData = new Intl.DateTimeFormat(lingua, { day: '2-digit', month: '2-digit', year: 'numeric' });
+  // La data resta AAAA-MM-GG nei dati, così l'ordinamento di testo è anche cronologico.
+  const dataLeggibile = (iso: string) => {
+    const [anno, mese, giorno] = iso.split('-').map(Number);
+    return formatoData.format(new Date(anno, mese - 1, giorno));
+  };
+
+  const opzioniStato: ComboOption[] = stati.map((s) => ({ value: s, label: t(chiaveStato(s)) }));
+
+  // Il filtro vive nella pagina: la tabella riceve solo le righe che passano.
+  // Con statiScelti vuoto non si filtra per stato.
+  const filtrati = useMemo(() => {
+    const q = cerca.trim().toLowerCase();
+    return ordini.filter(
+      (o) =>
+        (statiScelti.length === 0 || statiScelti.includes(o.stato)) &&
+        (q === '' || o.cliente.toLowerCase().includes(q) || o.id.includes(q)),
+    );
+  }, [ordini, cerca, statiScelti]);
+
+  // La selezione vale solo per le righe visibili: cambiando filtro, le righe nascoste si deselezionano
+  useEffect(() => {
+    setSelezionati((prev) => prev.filter((id) => filtrati.some((o) => o.id === id)));
+  }, [filtrati]);
+
+  // Il dettaglio segue l'ordine ancora presente: se un'azione lo elimina, il pannello si chiude da solo
+  const dettaglio = ordini.find((o) => o.id === dettaglioId) ?? null;
+
+  // Chi conferma un'eliminazione trova il focus sul pulsante di conferma
+  useEffect(() => {
+    if (confermaAperta) confermaRef.current?.focus();
+  }, [confermaAperta]);
+
+  // Le azioni di gruppo lavorano sulle righe selezionate tra quelle visibili
+  const scelti = filtrati.filter((o) => selezionati.includes(o.id));
+  const daSpedire = scelti.filter((o) => o.stato !== 'spedito');
+
+  const tutti = filtrati.length > 0 && scelti.length === filtrati.length;
+  const alcuni = scelti.length > 0 && !tutti;
+
+  function segnaSpediti() {
+    const ids = new Set(daSpedire.map((o) => o.id));
+    setOrdini((prev) => prev.map((o) => (ids.has(o.id) ? { ...o, stato: 'spedito' } : o)));
+    setMessaggio(plurale('elenco.spediti', ids.size));
+  }
+
+  function eliminaScelti() {
+    const ids = new Set(scelti.map((o) => o.id));
+    setOrdini((prev) => prev.filter((o) => !ids.has(o.id)));
+    setSelezionati((prev) => prev.filter((id) => !ids.has(id)));
+    setMessaggio(plurale('elenco.eliminati', ids.size));
+    setConfermaAperta(false);
+    // Il pulsante che ha aperto la conferma sparisce con la card: il focus va al titolo dell'elenco
+    elencoRef.current?.focus();
+  }
+
+  function annullaElimina() {
+    setConfermaAperta(false);
+    eliminaRef.current?.focus();
+  }
+
+  function rimuoviFiltri() {
+    setCerca('');
+    setStatiScelti([]);
+  }
+
+  function selezionaTutti(scelta: boolean) {
+    setSelezionati(scelta ? filtrati.map((o) => o.id) : []);
+  }
+
+  function alternaRiga(id: string, scelta: boolean) {
+    setSelezionati((prev) => (scelta ? [...prev, id] : prev.filter((v) => v !== id)));
+  }
+
+  const colonne: Column<Ordine>[] = [
+    {
+      key: 'id',
+      // Niente ordinamento su questa colonna: la sua intestazione è la casella "seleziona tutti"
+      sortable: false,
+      header: (
+        <Checkbox
+          className="whitespace-nowrap"
+          label={t('selezione.tutti')}
+          name="seleziona-tutti"
+          checked={tutti}
+          indeterminate={alcuni}
+          onChange={(e) => selezionaTutti(e.target.checked)}
+        />
+      ),
+      render: (o) => (
+        <Checkbox
+          className="whitespace-nowrap"
+          label={o.id}
+          name="ordine"
+          value={o.id}
+          checked={selezionati.includes(o.id)}
+          onChange={(e) => alternaRiga(o.id, e.target.checked)}
+        />
+      ),
+    },
+    {
+      key: 'cliente',
+      header: t('elenco.colonnaCliente'),
+      render: (o) => (
+        <Button
+          variant="secondary"
+          aria-label={t('elenco.apriDettaglio', { cliente: o.cliente, id: o.id })}
+          onClick={() => setDettaglioId(o.id)}
+        >
+          {o.cliente}
+        </Button>
+      ),
+    },
+    // L'ordinamento usa il codice dello stato, non il testo tradotto: vedi la regola 12 di CLAUDE.md
+    { key: 'stato', header: t('elenco.stato'), render: (o) => t(chiaveStato(o.stato)) },
+    { key: 'data', header: t('formato.data'), render: (o) => dataLeggibile(o.data) },
+    { key: 'totale', header: t('elenco.colonnaTotale'), align: 'end', render: (o) => euro.format(o.totale) },
+  ];
+
+  return (
+    <main className="mx-auto flex max-w-(--container-md) flex-col gap-lg p-lg">
+      <h1 className="text-xl font-semibold">{t('elenco.titolo')}</h1>
+
+      <section aria-labelledby="filtri-titolo" className="flex flex-col gap-md">
+        <h2 id="filtri-titolo" className="text-lg font-semibold">
+          {t('elenco.filtri')}
+        </h2>
+        <div className="flex flex-col gap-md md:flex-row">
+          <div className="flex-1">
+            <Input
+              label={t('elenco.cerca')}
+              name="cerca"
+              type="search"
+              value={cerca}
+              onChange={(e) => setCerca(e.target.value)}
+              hint={t('elenco.cercaAiuto')}
+            />
+          </div>
+          <div className="flex-1">
+            <ComboBox
+              multiple
+              label={t('elenco.stato')}
+              name="stati"
+              options={opzioniStato}
+              value={statiScelti}
+              onChange={setStatiScelti}
+              hint={t('elenco.statoAiuto')}
+              emptyMessage={t('elenco.statoVuoto')}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Lo stato dei risultati e dei messaggi di azione: lo screen reader annuncia il testo che cambia */}
+      <p role="status">{messaggio}</p>
+
+      <div className="flex flex-col gap-lg lg:flex-row">
+        <section aria-labelledby="elenco-titolo" className="flex flex-1 flex-col gap-md">
+          <h2 id="elenco-titolo" ref={elencoRef} tabIndex={-1} className="text-lg font-semibold">
+            {t('elenco.sezione')}
+          </h2>
+
+          <div className="flex flex-wrap gap-sm">
+            <Button variant="primary" type="button" onClick={segnaSpediti} disabled={daSpedire.length === 0}>
+              {t('elenco.segnaSpediti', { n: daSpedire.length })}
+            </Button>
+            <Button
+              variant="danger"
+              type="button"
+              ref={eliminaRef}
+              onClick={() => setConfermaAperta(true)}
+              disabled={scelti.length === 0}
+            >
+              {t('elenco.eliminaSelezionati', { n: scelti.length })}
+            </Button>
+          </div>
+
+          {confermaAperta && (
+            <Card title={t('elenco.confermaTitolo')} level={3}>
+              <p>{plurale('elenco.confermaTesto', scelti.length)}</p>
+              <div className="flex flex-wrap gap-sm">
+                <Button variant="danger" ref={confermaRef} onClick={eliminaScelti}>
+                  {plurale('elenco.confermaElimina', scelti.length)}
+                </Button>
+                <Button variant="secondary" onClick={annullaElimina}>
+                  {t('azione.annulla')}
+                </Button>
+              </div>
+            </Card>
+          )}
+
+          {filtrati.length === 0 ? (
+            <Card title={t('elenco.vuotoTitolo')} level={3}>
+              <p>{t('elenco.vuotoTesto')}</p>
+              <Button variant="secondary" onClick={rimuoviFiltri}>
+                {t('elenco.rimuoviFiltri')}
+              </Button>
+            </Card>
+          ) : (
+            <Table
+              caption={t('elenco.didascalia', { n: filtrati.length })}
+              columns={colonne}
+              rows={filtrati}
+              getRowKey={(o) => o.id}
+            />
+          )}
+        </section>
+
+        <aside aria-labelledby="dettaglio-titolo" className="flex flex-col gap-md lg:max-w-(--container-sm)">
+          <Card title={t('dettaglio.titolo')} level={2}>
+            {dettaglio ? (
+              <div className="flex flex-col gap-sm">
+                <p>{t('dettaglio.ordine', { id: dettaglio.id })}</p>
+                <p>{t('dettaglio.cliente', { cliente: dettaglio.cliente })}</p>
+                <p>{t('dettaglio.stato', { stato: t(chiaveStato(dettaglio.stato)) })}</p>
+                <p>{t('dettaglio.totale', { totale: euro.format(dettaglio.totale) })}</p>
+                <div>
+                  <Button variant="secondary" onClick={() => setDettaglioId(null)}>
+                    {t('dettaglio.chiudi')}
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <p>{t('dettaglio.vuoto')}</p>
+            )}
+          </Card>
+        </aside>
+      </div>
+    </main>
+  );
+}
+
+// La pagina dichiara la lingua: i testi arrivano dal dizionario italiano, come dice <html lang="it">.
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <LinguaProvider lingua="it">
+      <SchermataOrdini />
+    </LinguaProvider>
+  </StrictMode>,
+);

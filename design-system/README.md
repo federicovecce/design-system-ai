@@ -15,6 +15,7 @@ Il design system evolve insieme al libro. Ogni capitolo ha la sua versione compl
 | [`capitolo-10/`](capitolo-10/) | 10: traduzioni e localizzazione | Testi per chiave in `src/i18n/` (italiano, inglese, tedesco), plurali e formati con `Intl`, selettore di lingua in Storybook, controllo `check:i18n` |
 | [`capitolo-07/`](capitolo-07/) | 7: Tailwind CSS | `theme.css` generato per `@theme`, utility dai token, controllo dei valori arbitrari |
 | [`capitolo-11/`](capitolo-11/) | 11: temi e multi-brand | Tema scuro (`[data-theme="dark"]`) e marchio 2 (`[data-brand="marchio-2"]`) come sostituzioni dei ruoli semantici, selettore di tema e marchio in Storybook, storie nei due temi |
+| [`capitolo-12/`](capitolo-12/) | 12: schermate enterprise | Modelli di schermata in `docs/schermate-enterprise.md`, componente `Checkbox`, colonna di selezione in `Table`, schermata di elenco con filtri, ordinamento e azioni di gruppo in `example-app/enterprise.tsx`, con i testi nelle tre lingue |
 
 ## Come è organizzata ogni versione
 
