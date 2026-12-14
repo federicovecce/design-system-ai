@@ -1,6 +1,6 @@
 # Capitolo 16: regole per l'AI
 
-Le regole per l'assistente sono cresciute un capitolo alla volta: ogni volta che il sistema ha guadagnato un pezzo, `CLAUDE.md` ha guadagnato una regola. Oggi nella versione pubblicata ce ne sono sedici, nell'ordine in cui sono nate, e alcune sono già rimaste indietro rispetto al codice. Nei branch dei capitoli 11, 12 e 13 ce ne sono altre, sui formati, le date e i fusi orari: le useremo come esempi, perché mostrano due modi diversi di aggiungere una regola.
+Le regole per l'assistente sono cresciute un capitolo alla volta: ogni volta che il sistema ha guadagnato un pezzo, `CLAUDE.md` ha guadagnato una regola. Oggi ce ne sono diciassette, numerate nell'ordine in cui sono nate, più due sezioni senza numero sulle date e sui fusi orari; alcune sono già rimaste indietro rispetto al codice. Le regole dei capitoli 11, 12 e 13 ci serviranno come esempi, perché mostrano due modi diversi di aggiungere una regola: con un numero, o con una sezione.
 
 Questo capitolo non aggiunge regole. Le riordina, spiega come si scrive una regola che l'assistente segue davvero, e come capire se funziona. Non crea una cartella di versione: il capitolo non aggiunge codice, quindi la versione attiva resta `design-system/capitolo-15/`. Lo dichiarano anche il `design-system/README.md` e il testo qui sotto.
 
@@ -37,7 +37,7 @@ Una regola sta in un posto solo. Il file di istruzioni dice quale regola vale, e
 
 | Che cosa | Dove sta | Che cosa contiene |
 |---|---|---|
-| Regole e modo di lavorare | `CLAUDE.md` | le sedici regole, le fonti di verità, un esempio |
+| Regole e modo di lavorare | `CLAUDE.md` | le diciassette regole, le sezioni sulle date e sui fusi, le fonti di verità, un esempio |
 | Dettaglio e casi da evitare | `design-system/capitolo-15/docs/regole-d-uso.md` | le ragioni e gli errori comuni |
 | Modelli di schermata | `design-system/capitolo-15/docs/schermate-enterprise.md` | struttura, componenti e regole per le schermate |
 | Uso di un componente | `README.md` nella cartella del componente | proprietà, stati, varianti |
@@ -89,7 +89,7 @@ Dopo:
 
 La seconda versione è più lunga, e non ha un controllo. Lo dichiara, invece di fingere che ci sia.
 
-**Regola 17, formati (nel branch del capitolo 11).**
+**Regola 17, formati (capitolo 11).**
 
 Prima:
 
@@ -134,17 +134,17 @@ Oggi le regole sono in ordine di nascita. Per leggerle conviene un ordine per ar
 - **Schermate:** regola 16.
 - **Lavoro quotidiano:** regole 4 e 7.
 
-Il riordino però cambia i numeri, e i numeri sono già citati nel libro. I capitoli 9, 10, 14 e 15, e l'appendice B, rimandano alle regole 7, 10, 11, 12, 15 e 16. Cambiare numero a una regola senza aggiornare quei capitoli produce rimandi sbagliati, cioè esattamente il tipo di errore che una regola sbagliata produce nell'assistente.
+Il riordino però cambia i numeri, e i numeri sono già citati nel libro. I capitoli da 9 a 15 e l'appendice B rimandano alle regole 7, 10, 11, 12, 13, 15, 16 e 17. Cambiare numero a una regola senza aggiornare quei capitoli produce rimandi sbagliati, cioè esattamente il tipo di errore che una regola sbagliata produce nell'assistente.
 
 **Proposta.** Per ora niente riordino dei numeri. Ogni regola ha un nome stabile, e l'indice (in cima a `CLAUDE.md`, o in una tabella) raggruppa le regole per argomento. Il numero resta come rimando interno. Le citazioni nel libro restano vere finché i numeri restano uguali.
 
-### Il conflitto di numerazione con i capitoli 11–13
+### Regole con un numero e sezioni senza numero
 
-Il branch del capitolo 11 aggiunge la regola **17**, sui formati. Il branch del capitolo 12 aggiunge le regole sulle date come sezione intitolata "Date (capitolo 12)", senza numero. Il branch del capitolo 13 aggiunge la sezione "Date e fusi orari (capitoli 12 e 13)", anch'essa senza numero.
+Il capitolo 11 ha aggiunto la regola **17**, sui formati, in fondo all'elenco numerato. I capitoli 12 e 13 hanno scelto un'altra strada: le regole sulle date e sui fusi orari sono due sezioni a parte, "Date (capitolo 12)" e "Fusi orari (capitolo 13)", con un elenco puntato e senza numero. Sono regole come le altre, ma il libro non può citarle con un numero.
 
-Oggi quindi non c'è un conflitto di numeri: 1–16 sono le regole già pubblicate, 17 è quella dei formati. Il conflitto arriverebbe se le sezioni sulle date ricevessero un numero. Devono ricevere **18** e **19**, non 17 né un numero già usato. Se si assegnano numeri, la scelta va decisa prima della fusione dei branch, e va scritta nel `CLAUDE.md` di quel branch.
+Oggi quindi non c'è un conflitto di numeri: 1–17 sono le regole numerate, e le due sezioni hanno solo un titolo. Il conflitto arriverebbe se le sezioni ricevessero un numero. Devono ricevere **18** e **19**, non un numero già usato, e la scelta va scritta in `CLAUDE.md` nello stesso commit che aggiorna i capitoli che le citano.
 
-Va notato anche un limite della sezione sulle date: il branch del capitolo 13 dice che le sue regole valgono per il codice nuovo nella cartella `design-system/capitolo-13/`, perché la versione attiva, il capitolo 15, non le contiene. È una regola che dipende da una versione, e lo dice nel testo. È il tipo di eccezione che l'assistente deve trovare scritta, non dedurre.
+Un tempo la sezione sulle date aveva anche un limite scritto nel testo: valeva solo per una cartella, perché la versione attiva di allora non conteneva il codice delle date. Era una regola che dipendeva da una versione, e lo diceva. È il tipo di eccezione che l'assistente deve trovare scritta, non dedurre; e quando la versione attiva è stata ricostruita sopra il capitolo 13, la nota è stata tolta nello stesso commit, come chiede la sezione che segue.
 
 ## Le regole che invecchiano
 
