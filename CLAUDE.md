@@ -31,6 +31,18 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 16. **Schermate.** Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, oppure dichiara quali non gestisce e perché. Le schermate seguono i modelli in `docs/schermate-enterprise.md`, e usano solo i componenti di `src/`. Se manca un componente (per esempio la paginazione, il segnaposto di caricamento o il messaggio di notifica), segnalalo e non crearlo.
 17. **Formati.** Numeri, importi, percentuali, date e ore si formattano e si leggono solo con le funzioni di `src/i18n/formati.ts` (`useFormati()`), mai con `Intl` né con codici di lingua scritti a mano (`'it-IT'`). La lingua dei testi (`LinguaProvider`) e il formato dell'utente (`FormatoProvider`) sono due scelte separate: non si deduce uno dall'altro. I valori si salvano in forma neutra: il numero con il punto decimale, la data come valore, non come testo formattato. Un numero o una data digitati dall'utente si leggono con `leggiNumero` o `leggiData`, non con `parseFloat` o `new Date(testo)`. Il controllo è `npm run check:formati`. La regola vale dalla versione attiva che contiene `formati.ts` (capitolo 11).
 
+## Date (capitolo 12)
+
+Queste regole valgono per il codice che lavora con le date. La versione attiva (`capitolo-15`) non ha ancora il modulo delle date: quando il libro la attiverà, le regole si applicano lì.
+
+- Nei dati e negli scambi le date sono solo ISO: `AAAA-MM-GG` per i giorni, RFC 3339 per gli istanti. Il modulo di riferimento è `design-system/capitolo-12/src/date/iso.ts`.
+- Ogni campo che contiene una data dichiara il suo tipo: `DataIso` per il giorno di calendario, `IstanteIso` per l'istante con fuso, `DataOraLocale` per una data e ora senza fuso. Il tipo non cambia lungo il percorso.
+- Non scrivere `new Date(stringa)` né `Date.parse` su una data: per un giorno usa `dateDaDataIso`, per riconoscere un testo che arriva da un'API usa `parseDataIso`, `parseIstanteIso` o `parseDataOraLocale`. Un testo digitato dall'utente si legge con `leggiData`.
+- Non mettere un `Date` nei dati che si salvano o si mandano: `JSON.stringify` lo scrive come istante UTC e può spostare il giorno. Non usare `toISOString()` per ricavare il giorno, né `valueAsDate` di un campo data.
+- La visualizzazione passa dai formattatori (`useFormati`: `data`, `ora`, `dataOra`) e dal componente `Data`. Non comporre data e ora concatenando testi. In un campo di testo la data si scrive con `dataPerCampo`, che `leggiData` rilegge.
+- "Oggi" si ottiene con `oggi()`; nei test e nelle storie si passa un orologio fisso. I calcoli sul calendario usano le funzioni di `iso.ts` (`aggiungiGiorni`, `aggiungiMesi`, `aggiungiGiorniLavorativi`), con le festività passate come lista.
+- Il controllo è `npm run check:date`.
+
 ## Come lavorare
 
 - Prima di modificare un componente, leggi il suo `README.md`.
