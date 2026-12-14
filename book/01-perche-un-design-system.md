@@ -13,7 +13,7 @@ Per seguire il libro ti servono:
 - un editor di testo, ad esempio Visual Studio Code;
 - un browser moderno, per aprire le pagine di esempio;
 - Node.js nella versione LTS, che useremo dal capitolo 6 con la build dei token e poi con l'applicazione di esempio;
-- una conoscenza di base di HTML e CSS. JavaScript, TypeScript e React servono dal capitolo 6 in poi, e il libro spiega quanto basta.
+- una conoscenza di base di HTML e CSS. JavaScript e TypeScript servono dal capitolo 6, React dal capitolo 8, e il libro spiega quanto basta.
 
 Per questo capitolo non devi installare nulla. Basta il browser.
 

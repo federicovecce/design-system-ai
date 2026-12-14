@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from 'react';
 import '../../components/table/table.css';
+import { useFormati } from '../i18n';
 
 export type Column<T> = {
   key: keyof T & string;
@@ -17,20 +18,15 @@ type TableProps<T extends object> = {
   getRowKey: (row: T) => string;
 };
 
-// Ordina per numero se entrambi i valori sono numeri, altrimenti per testo in italiano.
-// numeric: true confronta le cifre dentro il testo come numeri: "999" prima di "1100".
-function compare(a: unknown, b: unknown): number {
-  if (typeof a === 'number' && typeof b === 'number') return a - b;
-  return String(a).localeCompare(String(b), 'it', { numeric: true });
-}
-
 export function Table<T extends object>({ caption, columns, rows, getRowKey }: TableProps<T>) {
   const captionId = useId();
   const [sort, setSort] = useState<SortState<T>>(null);
+  // Il confronto segue la lingua e la regione correnti, non una lingua fissa.
+  const { confronta } = useFormati();
 
   const sorted = sort
     ? [...rows].sort((x, y) => {
-        const result = compare(x[sort.key], y[sort.key]);
+        const result = confronta(x[sort.key], y[sort.key]);
         return sort.direction === 'ascending' ? result : -result;
       })
     : rows;

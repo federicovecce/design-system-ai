@@ -417,13 +417,11 @@ Le regole da aggiungere sono queste:
 - La visualizzazione passa dai formattatori (`data`, `ora`, `dataOra`) e dal componente `Data`. Non si compongono data e ora concatenando testi. In un campo di testo la data si scrive con `dataPerCampo`, la forma che `leggiData` rilegge.
 - "Oggi" si ottiene con `oggi()`, e nei test con un orologio fisso.
 
-Nel repository la versione attiva resta quella del capitolo 15. Le regole entrano in `CLAUDE.md` come sezione a parte, che rimanda a `design-system/capitolo-12/src/date/iso.ts`: diventano regole piene quando il libro attiverà la versione con le date.
+Le regole entrano in `CLAUDE.md` come sezione a parte, "Date", e da qui valgono per ogni versione attiva: tutte le versioni successive, fino alla 15, contengono `src/date/iso.ts` e il controllo `check:date`.
 
 Il prompt di esempio per il form con una data di scadenza sta in `ai/prompt-di-esempio.md`. Dice esplicitamente che il form non esiste e va creato in un file nuovo: un prompt che rimanda a un file inesistente porta l'assistente a inventarlo o a modificare quello sbagliato. Il prompt chiede un campo che produce un `DataIso`, rifiuta le date che non si leggono con la chiave `campo.dataErrore`, calcola il limite con `aggiungiGiorniLavorativi` e `oggi()`, e non tocca altri file.
 
-## Sezioni di chiusura
-
-### Il repository dopo questo capitolo
+## Il repository dopo questo capitolo
 
 La versione del capitolo 12 è in `design-system/capitolo-12/`. Parte dal capitolo 11 e aggiunge:
 
@@ -436,7 +434,7 @@ La versione del capitolo 12 è in `design-system/capitolo-12/`. Parte dal capito
 
 Le versioni precedenti non cambiano.
 
-### Prova
+## Prova
 
 Apri `design-system/capitolo-12/` e lancia `npm run check:date`. Il comando deve dire che non ci sono usi diretti che spostano il giorno, e tutti i test devono passare.
 
@@ -446,7 +444,7 @@ Prova poi un fuso lontano. Su macOS o Linux, `TZ=Pacific/Kiritimati npm run chec
 
 Infine apri Storybook (`npm run storybook`) e cerca la storia `Componenti/Data`. Confronta `Giorno` con `FineAnno`: il 13 e il 31 dicembre. Cambia il formato dal selettore: il testo cambia, la data resta la stessa. Apri `Istante` e `OraLocale` con il formato `en-US` e poi `it-IT`: cambiano l'ordine di giorno e mese e il ciclo delle ore, e data e ora restano unite come vuole la regione.
 
-### Errori tipici
+## Errori tipici
 
 **Usare `new Date('2026-12-13')` per un giorno.** È mezzanotte UTC, e a ovest di Greenwich è il giorno prima. Il bug compare solo per alcuni utenti. La soluzione è `dateDaDataIso`.
 
@@ -474,7 +472,7 @@ Infine apri Storybook (`npm run storybook`) e cerca la storia `Componenti/Data`.
 
 **Mettere le festività nel codice.** Cambiano per paese e per azienda. Vanno passate come lista.
 
-### Domande frequenti
+## Domande frequenti
 
 **Perché non usiamo `Temporal`?** Perché Node 22, la versione minima del repository, non lo ha, e nei browser il supporto va verificato. Quando il supporto ci sarà dove serve, la scelta si rifà con l'utente; i tre tipi del repository corrispondono già ai tipi di `Temporal`.
 
@@ -492,7 +490,7 @@ Infine apri Storybook (`npm run storybook`) e cerca la storia `Componenti/Data`.
 
 **Un `DataIso` è sicuro anche se arriva da un `as DataIso`?** No. Il compilatore si fida della forzatura. Fuori da `iso.ts` una data si ottiene solo dalle funzioni che la controllano.
 
-### Verifica
+## Verifica
 
 - Un campo data salva un `DataIso`, non un testo nel formato dell'utente e non un `Date`?
 - Ogni campo data dichiara il suo tipo tra giorno, istante e data e ora locali?
@@ -505,10 +503,10 @@ Infine apri Storybook (`npm run storybook`) e cerca la storia `Componenti/Data`.
 - I test delle conversioni girano in più fusi?
 - `npm run check:date` passa?
 
-### Esercizio
+## Esercizio
 
 Aggiungi al form di un ordine il campo "data di consegna prevista", che deve cadere almeno tre giorni lavorativi dopo la data dell'ordine. Il campo salva un `DataIso`. Il limite si calcola con `aggiungiGiorniLavorativi`, con la lista delle festività passata come parametro; la data dell'ordine viene da `oggi()`, con un orologio fisso nei test. Il valore `31/02/2026` e il valore `13/12/26` producono il messaggio della chiave `campo.dataErrore`. Scrivi un test per un ordine del 23 dicembre, con Natale e Santo Stefano tra le festività, e uno per un ordine del venerdì.
 
-### Riepilogo
+## Riepilogo
 
 Le date hanno due forme: il dato, sempre ISO, e il testo per la persona, che dipende dalla regione. Il tipo di dato si sceglie per ogni campo: giorno di calendario, istante con fuso, data e ora locali, ognuno con il suo tipo in TypeScript e la sua funzione di lettura. `Date` serve a mostrare, non a calcolare sui giorni né a scambiare dati: `new Date(stringa)`, `toISOString()`, `valueAsDate` e `JSON.stringify` spostano il giorno, e il repository li controlla dove può. La validazione controlla ogni parte, perché `Date.parse` accetta date che non esistono. Le conversioni passano da poche funzioni, in entrambe le direzioni, e i test le provano in più fusi. Data e ora si uniscono con `dataOra`, non concatenando testi. Il componente `Data` scrive l'elemento `time` con l'attributo ISO, che serve ai programmi; per le persone conta il testo. Il capitolo 13 riprende il problema dei fusi, dove il tipo dell'istante diventa decisivo.

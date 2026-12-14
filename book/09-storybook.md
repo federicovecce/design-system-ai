@@ -53,13 +53,13 @@ Storybook è installato nel pacchetto del design system, come la build dei token
 
 Gli script nuovi sono:
 
-```powershell
+```
 npm run storybook
 ```
 
 Avvia il catalogo su `http://localhost:6006`.
 
-```powershell
+```
 npm run build:storybook
 ```
 
@@ -257,7 +257,7 @@ Leggi il codice come una sequenza:
 
 - `within(canvasElement)` limita la ricerca all'anteprima della storia, non a tutta la pagina del catalogo;
 - `getByRole('combobox', { name: 'Paese' })` trova il campo come lo troverebbe uno screen reader: per ruolo e per nome, non per classe CSS. Se il nome cambia, la storia se ne accorge;
-- `userEvent` simula l'azione: un clic, un tasto. Qui le lettere `fr` non passano da `userEvent`: le scrive il setter nativo del campo, per il motivo spiegato qui sotto. Le azioni sono asincrone, quindi ogni `await` è obbligatorio;
+- `userEvent` simula l'azione: un clic, un tasto. In questa versione le lettere `fr` non passano da `userEvent`: le scrive il setter nativo del campo, per il motivo spiegato qui sotto. Le azioni sono asincrone, quindi ogni `await` è obbligatorio;
 - `expect` controlla lo stato. `toHaveValue` legge il campo di testo; l'ultima riga legge il campo nascosto `paese`, cioè il valore che il form invierebbe;
 - `waitFor` aspetta che React aggiorni la pagina prima di controllare. Senza, l'asserzione può leggere lo stato precedente.
 
@@ -267,9 +267,11 @@ Quando un controllo fallisce, il pannello indica il passo, il valore atteso e qu
 
 Nella prova di questo capitolo, `userEvent.keyboard('fr')` scriveva le lettere nel campo, ma la lista non si apriva: il pannello mostrava `Received: aria-expanded="false"`. La stessa sequenza con la tastiera vera, nel browser, funzionava. Il setter nativo del campo (le tre righe mostrate nella storia qui sopra) faceva arrivare la modifica a React, e la storia passava.
 
-Non abbiamo ancora individuato la causa esatta, quindi non la descriviamo come certa. Prima di cambiare una storia che fallisce, fai la prova con la tastiera vera nel browser: se funziona lì, il difetto sta nella simulazione o nella storia, non nel componente.
+Il setter nativo è un ripiego, e ha un costo: la storia non simula più una persona che scrive lettera per lettera, quindi verifica un po' meno di quello che promette.
 
-Il setter nativo è un ripiego, e ha un costo: la storia non simula più una persona che scrive lettera per lettera, quindi verifica un po' meno di quello che promette. Va sostituito con `userEvent.type` appena la causa è chiara. Il clic, il tasto Invio e tutti i controlli restano quelli veri.
+Durante la revisione del libro abbiamo rifatto la prova con le stesse versioni di Storybook e React, sia nel catalogo pubblicato sia con `npm run storybook`. Questa volta `userEvent.keyboard('fr')` dopo il clic e `userEvent.type(campo, 'fr')` aprivano la lista, e la storia passava. Il difetto non si è ripresentato e la causa resta sconosciuta: non la descriviamo come certa. Per questo le versioni attive (14 e 15) sono tornate a `userEvent.type`, mentre la cartella di questo capitolo conserva il ripiego così com'era.
+
+La lezione resta valida. Prima di cambiare una storia che fallisce, fai la prova con la tastiera vera nel browser: se funziona lì, il difetto sta nella simulazione o nella storia, non nel componente. E un ripiego come il setter nativo va tolto appena la simulazione vera torna a passare.
 
 #### Quando la funzione `play` gira
 
@@ -334,14 +336,14 @@ La cartella `design-system/capitolo-08/` non cambia: resta la versione storica.
 
 1. Entra nella cartella del design system e installa le dipendenze, se non l'hai già fatto:
 
-   ```powershell
+   ```
    cd design-system/capitolo-09
    npm ci
    ```
 
 2. Avvia il catalogo:
 
-   ```powershell
+   ```
    npm run storybook
    ```
 
@@ -362,7 +364,7 @@ La cartella `design-system/capitolo-08/` non cambia: resta la versione storica.
 
 9. Ferma il catalogo con Ctrl+C. Poi crea la versione statica:
 
-   ```powershell
+   ```
    npm run build:storybook
    ```
 
@@ -370,7 +372,7 @@ La cartella `design-system/capitolo-08/` non cambia: resta la versione storica.
 
 10. Esegui il controllo completo:
 
-    ```powershell
+    ```
     npm run check
     ```
 

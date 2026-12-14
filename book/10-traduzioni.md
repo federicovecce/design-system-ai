@@ -30,7 +30,7 @@ Internazionalizzare non vuol dire solo "togliere i testi dal codice". Sono sei c
 Ogni lingua si indica con un codice standard, lo stesso dell'attributo `lang` dell'HTML (lo standard si chiama BCP 47). Il codice ha una parte obbligatoria e una facoltativa:
 
 - `it`, `en`, `de`: solo la lingua.
-- `it-CH`, `en-GB`, `de-CH`: la lingua e il paese. Il paese non cambia le parole, o le cambia poco, ma cambia i formati: lo stesso importo in euro è `1.120,00 €` in `de` e `EUR 1’120.00` in `de-CH`; la stessa data è `13/12/26` in `it` e `12/13/26` in `en-US`.
+- `it-CH`, `en-GB`, `de-CH`: la lingua e il paese. Il paese non cambia le parole, o le cambia poco, ma cambia i formati: lo stesso importo in euro è `1.120,00 €` in `de` e `EUR 1'120.00` in `de-CH` (con l'apostrofo della tastiera nei dati Unicode recenti, con quello tipografico `’` nei precedenti: il capitolo 11 racconta il cambio); la stessa data è `13/12/26` in `it` e `12/13/26` in `en-US`.
 
 La coppia lingua e paese si chiama ***locale***. È la parola che si incontra in tutte le librerie: `locale="it"`, `lng: 'de'`. In questo capitolo usiamo tre codici senza paese, `it`, `en` e `de`: bastano finché il prodotto non deve distinguere, per esempio, la Germania dalla Svizzera.
 
@@ -602,14 +602,14 @@ La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 
 1. Entra nella cartella del design system e installa le dipendenze, se non l'hai già fatto:
 
-   ```powershell
+   ```
    cd design-system/capitolo-10
    npm ci
    ```
 
 2. Controlla i dizionari:
 
-   ```powershell
+   ```
    npm run check:i18n
    ```
 
@@ -617,7 +617,7 @@ La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 
 3. Avvia il catalogo:
 
-   ```powershell
+   ```
    npm run storybook
    ```
 
@@ -635,7 +635,7 @@ La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 
 10. Esegui il controllo completo:
 
-    ```powershell
+    ```
     npm run check
     ```
 
@@ -665,7 +665,7 @@ Dipende da chi traduce. Se le traduzioni passano da un'agenzia o da una piattafo
 `it` è la lingua, `it-IT` è la lingua in un paese. Le parole sono quasi sempre le stesse; cambiano i formati. `it-CH`, l'italiano della Svizzera, scrive i numeri e le valute in modo diverso da `it-IT`. Si parte dalla sola lingua, e si aggiunge il paese quando un mercato lo richiede.
 
 **`Intl` funziona in tutti i browser?**
-Sì, per i formattatori di questo capitolo: sono nel linguaggio da anni. Il risultato può cambiare leggermente da una versione all'altra del browser, perché i dati delle lingue vengono aggiornati. Per questo un test non dovrebbe confrontare una data formattata con una stringa fissa.
+Sì, per i formattatori di questo capitolo: sono nel linguaggio da anni. Il risultato può cambiare leggermente da una versione all'altra del browser, perché i dati delle lingue vengono aggiornati. Per questo un test non dovrebbe confrontare una data formattata con una stringa fissa senza sapere che quella stringa può cambiare: il capitolo 11 mostra come scrivere questi test e cosa fare quando falliscono dopo un aggiornamento.
 
 **Posso tenere i testi in un database?**
 Sì, per i contenuti che cambiano senza un rilascio, come le descrizioni di un catalogo. I testi dell'interfaccia restano nei file del repository, perché cambiano insieme al codice e devono essere verificati con il codice.

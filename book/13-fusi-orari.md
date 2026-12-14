@@ -297,13 +297,13 @@ Un'avvertenza sulla regola: il design system non calcola mai uno scostamento fis
 
 ## La schermata Ordini
 
-La schermata Ordini del capitolo 15, quando sarà ricostruita sopra questa versione, ha una colonna con la data e l'ora di creazione. Il dato è un istante. La colonna mostra l'ora nel fuso dell'utente, con il componente `Data`, e il fuso è scritto una volta nell'intestazione:
+La schermata Ordini del capitolo 15 mostra la data dell'ordine, che è un giorno di calendario (`DataIso`) e non ha fuso. Quando la schermata avrà anche la data e l'ora di creazione, quel dato sarà un istante. La sua colonna mostrerà l'ora nel fuso dell'utente, con il componente `Data`, e il fuso scritto una volta nell'intestazione:
 
 ```tsx
 <Data tipo="istante" valore={ordine.creato} stile="corto" />
 ```
 
-Nel dettaglio dell'ordine c'è una seconda riga: l'ora del cliente, nel fuso del cliente, con il nome del fuso. Serve al personale che risponde al telefono: "ha ordinato alle 23:40 da Londra". La riga usa `fuso={ordine.fusoCliente}` e `conFuso`. Il fuso del cliente è un dato dell'ordine, salvato accanto all'istante, perché il fuso del browser del personale non lo dice. Il filtro "Ordini di oggi" manda al server l'intervallo di `intervalloGiornoNelFuso` nel fuso dell'utente, e l'esportazione CSV scrive l'istante in UTC per i programmi, o l'ora di Roma con il fuso nell'intestazione per le persone.
+Nel dettaglio dell'ordine servirà una seconda riga: l'ora del cliente, nel fuso del cliente, con il nome del fuso. Serve al personale che risponde al telefono: "ha ordinato alle 23:40 da Londra". La riga userà `fuso={ordine.fusoCliente}` e `conFuso`. Il fuso del cliente è un dato dell'ordine, salvato accanto all'istante, perché il fuso del browser del personale non lo dice. Il filtro "Ordini di oggi" manda al server l'intervallo di `intervalloGiornoNelFuso` nel fuso dell'utente, e l'esportazione CSV scrive l'istante in UTC per i programmi, o l'ora di Roma con il fuso nell'intestazione per le persone.
 
 Questo è il punto in cui il capitolo 12 e il capitolo 13 si incontrano. La data della fattura è un giorno (`tipo: 'giorno'`), l'ora della creazione è un istante, l'ora di consegna concordata con il cliente è un'ora locale con il suo fuso. Il componente li distingue per il tipo, e il lettore vede la differenza.
 
@@ -341,9 +341,7 @@ Un assistente AI che scrive codice con date e ore ripete gli stessi errori: usa 
 
 Il prompt di esempio è una schermata con appuntamenti tra sedi in fusi diversi. Il testo è in [`ai/prompt-di-esempio.md`](../ai/prompt-di-esempio.md): chiede all'assistente di usare il fuso dell'evento per l'orario, quello dell'utente per il promemoria, di segnalare le ore che non esistono nel giorno del cambio d'ora, e di fermarsi a proporre prima di creare un campo o un selettore di fuso.
 
-## Sezioni di chiusura
-
-### Il repository dopo questo capitolo
+## Il repository dopo questo capitolo
 
 La versione del capitolo 13 è in `design-system/capitolo-13/`. Parte dal capitolo 12 e aggiunge:
 
@@ -354,9 +352,9 @@ La versione del capitolo 13 è in `design-system/capitolo-13/`. Parte dal capito
 - In `src/date/controlla-date.mjs`: le regole su `getTimezoneOffset`, sugli scostamenti scritti a mano e sul giorno in millisecondi.
 - Il selettore Fuso nella barra di Storybook e le storie del componente `Data` con il fuso.
 
-Rispetto al capitolo 12 cambiano il modo di mostrare un istante e le funzioni che lo convertono; il tema e i componenti esistenti restano quelli. Le versioni 14 e 15 del design system partono ancora dalla versione del capitolo 10: ricostruirle sopra il capitolo 13 è un lavoro a parte.
+Rispetto al capitolo 12 cambiano il modo di mostrare un istante e le funzioni che lo convertono; il tema e i componenti esistenti restano quelli. Le versioni 14 e 15 partono da questa: i temi e la schermata Ordini trovano già formati, date e fusi.
 
-### Prova
+## Prova
 
 Per verificare che il capitolo funzioni, si fanno quattro prove.
 
@@ -365,7 +363,7 @@ Per verificare che il capitolo funzioni, si fanno quattro prove.
 3. Impostare il fuso del sistema operativo a `Europe/Rome`, poi a `America/New_York`, e riaprire la storia dell'istante con un fuso scelto nella barra. Il risultato deve restare quello del fuso scelto, non quello del sistema. Con "Fuso del browser" invece segue il sistema, ed è giusto così.
 4. Chiamare `esitoOra('2026-03-29T02:30', 'Europe/Rome')` e poi `istanteDaOraSpostata` con lo stesso valore: il primo deve dire `inesistente`, il secondo deve restituire `2026-03-29T01:30:00.000Z`. Un campo che accetta un'ora locale deve fare lo stesso controllo prima di salvarla.
 
-### Errori tipici
+## Errori tipici
 
 - **L'ora del server.** `new Date(ordine.creato).getHours()` restituisce l'ora del fuso in cui gira il codice, non quella dell'utente. La regola è usare `Data` con `tipo: 'istante'`.
 - **Lo scostamento fisso.** Salvare `+01:00` per un luogo sbaglia da fine marzo a fine ottobre. Salvare il fuso `Europe/Rome` è corretto.
@@ -379,7 +377,7 @@ Per verificare che il capitolo funzioni, si fanno quattro prove.
 - **L'evento futuro come istante.** Un appuntamento tra un anno salvato solo in UTC si sposta se il paese cambia le regole. Salvare l'ora locale e il fuso.
 - **Il lavoro notturno alle 02:30.** Nei giorni del cambio d'ora non gira, o gira due volte. I lavori tecnici si pianificano in UTC.
 
-### Domande frequenti
+## Domande frequenti
 
 **Perché non salvare tutto in ora locale dell'utente?** Perché l'utente cambia fuso (viaggi, trasferimenti) e il dato resterebbe con l'etichetta sbagliata. Un istante in UTC significa lo stesso per tutti; l'ora locale significa qualcosa solo con il suo fuso.
 
@@ -397,7 +395,7 @@ Per verificare che il capitolo funzioni, si fanno quattro prove.
 
 **Che cosa succede se l'Unione europea abolisce l'ora legale?** Il dibattito c'è da anni. Se succede, l'archivio pubblicherà le regole nuove, e i dati salvati come questo capitolo chiede resteranno giusti: gli istanti passati non cambiano, gli eventi futuri sono ore locali con il fuso, e le ricorrenze sono regole. Gli unici dati da ricalcolare sono le colonne derivate.
 
-### Verifica
+## Verifica
 
 - Uno stesso istante letto da tre fusi mostra tre ore diverse, e il dato non cambia.
 - I fusi nei dati sono nomi IANA nella forma di `fusoCanonico`: nessuno scostamento e nessuna sigla.
@@ -408,7 +406,7 @@ Per verificare che il capitolo funzioni, si fanno quattro prove.
 - Nel codice non compaiono scostamenti scritti a mano, `getTimezoneOffset` o un giorno in millisecondi: `npm run check:date` lo conferma.
 - `npm run check` nella cartella `design-system/capitolo-13/` termina senza errori.
 
-### Esercizio
+## Esercizio
 
 Un'azienda con sedi a Milano, Londra e New York organizza una riunione ricorrente ogni martedì alle 15:00 di Milano. La prima è il 17 marzo 2026. Scrivere la regola, calcolare con `prossimeOccorrenze` le prime tre date in UTC, e controllare che la terza, il 31 marzo, valga 13:00 UTC: lì l'ora legale è già in vigore e la regola resta alle 15:00 di Milano.
 
@@ -416,7 +414,7 @@ Poi decidere quale orario scrivere nell'invito per New York. Tra l'8 e il 29 mar
 
 Per finire, aggiungere Sydney all'elenco delle sedi. A che ora è la riunione per Sydney il 31 marzo, e a che ora il 7 aprile? Perché cambia, se a Milano tra le due date l'orologio non si è mosso?
 
-### Riepilogo
+## Riepilogo
 
 - Un istante si salva in UTC e si mostra nel fuso di chi guarda o in quello del luogo dell'evento.
 - Lo scostamento è il valore di un istante; il fuso è la regola del luogo, e si salva come nome IANA nella forma di `fusoCanonico`.

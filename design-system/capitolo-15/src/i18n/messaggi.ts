@@ -11,6 +11,10 @@
 // essere lungo. Lo legge chi traduce, persona o AI. I termini fissi stanno in `glossario.md`.
 
 export const it = {
+  // Campo data del modulo: messaggio sotto il campo quando la data non si legge. Vale per una data
+  // che non esiste (31/02), per un formato diverso e per l'anno a due cifre (13/12/26): per questo
+  // non dice "che esiste" ma "valida". {esempio} è una data già nel formato dell'utente.
+  'campo.dataErrore': "Scrivi una data valida, con l'anno a quattro cifre, per esempio {esempio}.",
   // Pulsanti di azione. Verbo all'infinito, una o due parole.
   'azione.salva': 'Salva',
   // Pulsante secondario accanto a "Salva": abbandona le modifiche, non annulla un ordine.
@@ -27,6 +31,12 @@ export const it = {
   'formato.ordini': 'Ordini',
   'formato.data': 'Data',
   'formato.importo': 'Importo',
+  // Etichette della scheda di esempio dei formati: un sostantivo ciascuna, senza due punti.
+  'formato.numero': 'Numero',
+  'formato.ora': 'Ora',
+  'formato.percentuale': 'Percentuale',
+  'formato.relativo': 'Tempo relativo',
+  'formato.letto': 'Numero letto dall\'input',
 
   // Campo email del modulo d'ordine: etichetta, suggerimento sotto il campo, errore di formato.
   'campo.email': 'Email',
@@ -112,6 +122,7 @@ type BasePlurale = { [K in keyof Testi]: K extends `${infer Base}.other` ? Base 
 export type Dizionario = Testi & { [K in `${BasePlurale}.${'zero' | 'two' | 'few' | 'many'}`]?: string };
 
 export const en: Dizionario = {
+  'campo.dataErrore': 'Enter a valid date with a four-digit year, for example {esempio}.',
   'azione.salva': 'Save',
   'azione.annulla': 'Cancel',
   'azione.elimina': 'Delete',
@@ -120,6 +131,11 @@ export const en: Dizionario = {
   'formato.ordini': 'Orders',
   'formato.data': 'Date',
   'formato.importo': 'Amount',
+  'formato.numero': 'Number',
+  'formato.ora': 'Time',
+  'formato.percentuale': 'Percentage',
+  'formato.relativo': 'Relative time',
+  'formato.letto': 'Number read from the input',
 
   'campo.email': 'Email',
   'campo.emailAiuto': 'We only write to you about your order.',
@@ -175,6 +191,7 @@ export const en: Dizionario = {
 };
 
 export const de: Dizionario = {
+  'campo.dataErrore': 'Geben Sie ein gültiges Datum mit vierstelliger Jahreszahl ein, zum Beispiel {esempio}.',
   'azione.salva': 'Speichern',
   'azione.annulla': 'Abbrechen',
   'azione.elimina': 'Löschen',
@@ -183,6 +200,11 @@ export const de: Dizionario = {
   'formato.ordini': 'Bestellungen',
   'formato.data': 'Datum',
   'formato.importo': 'Betrag',
+  'formato.numero': 'Zahl',
+  'formato.ora': 'Uhrzeit',
+  'formato.percentuale': 'Prozent',
+  'formato.relativo': 'Relative Zeit',
+  'formato.letto': 'Aus der Eingabe gelesene Zahl',
 
   'campo.email': 'E-Mail',
   'campo.emailAiuto': 'Wir schreiben Ihnen nur wegen der Bestellung.',

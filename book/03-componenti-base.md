@@ -472,4 +472,4 @@ Poi chiedi lo stesso campo a un assistente AI, prima senza indicazioni e poi ind
 - La card non è cliccabile nel suo insieme: le azioni stanno dentro, come pulsanti o link, e rispettano la regola del primario unico.
 - Ciò che manca non si inventa: si propone, con il caso, la forma minima, i token e la documentazione.
 
-Nel prossimo capitolo passiamo ai componenti avanzati: la combo box, per scegliere un valore da un elenco lungo, con le sue regole di tastiera, e una griglia per disporre i componenti nella pagina.
+Nel prossimo capitolo passiamo ai componenti avanzati: una griglia per disporre i componenti nella pagina, la combo box, per scegliere un valore da un elenco lungo, con le sue regole di tastiera, e la tabella di dati, per confrontare valori riga per riga.
