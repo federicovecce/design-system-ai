@@ -20,6 +20,9 @@ Queste regole valgono per chiunque scriva interfacce in questo progetto, persone
 | Più pulsanti `primary` nella stessa schermata | Un `primary` e gli altri `secondary` |
 | Pulsante "Clicca qui" o "OK" | Testo che descrive l'azione: "Salva", "Invia" |
 | Rimuovere `outline` sul focus | Lasciare il focus visibile |
+| `new Intl.NumberFormat('it-IT', …)` in un componente o in una pagina | `useFormati()` da `src/i18n`: il formato viene dal contesto delle preferenze |
+| `parseFloat('1.234,5')` o `new Date(testo)` su un campo digitato | `leggiNumero(testo, regione)` e `leggiData(testo, regione)` da `src/i18n/formati.ts` |
+| Importo salvato come `"1.120,00 €"` | Il numero `1120` e la valuta `EUR`: il formato lo scrive il contesto |
 
 ## Come cambiare il design system
 
@@ -51,11 +54,26 @@ Il controllo è `npm run lint:css`.
 | `combo-box` | Molte opzioni note, con filtro mentre si scrive | Poche opzioni: usa un `<select class="input">` | Spostare il focus sull'opzione invece di usare `aria-activedescendant` |
 | `table` | Dati da confrontare riga per riga | Card o layout di pagina: usa la griglia | Intestazioni scritte come `td`, o un ordinamento senza `aria-sort` |
 
+## Date e fusi orari (capitoli 12 e 13)
+
+- Un istante si salva in UTC (`IstanteIso`) e si mostra nel fuso dell'utente o dell'evento. Il giorno di calendario (`DataIso`) e la data e ora locali (`DataOraLocale`) non si convertono e non si mostrano nel fuso delle preferenze.
+- Il fuso si salva come nome IANA nella forma di `fusoCanonico`: `Europe/Rome`, non `+01:00`, `CET` o `europe/rome`.
+- Ogni ora mostrata dichiara il suo fuso: con `conFuso` se appartiene a un altro luogo, o una volta nell'etichetta della colonna o del campo se è quello dell'utente. Per un luogo lontano il nome lungo (`nomeFuso(..., 'lungo')`) è più chiaro della sigla, che è ambigua e che un lettore di schermo legge lettera per lettera.
+- Quando due ore della stessa riga cadono in giorni diversi, la seconda lo segnala ("00:30 (+1)").
+- Un appuntamento futuro nel luogo si salva come ora locale con il fuso, mai come sola ora UTC. Una ricorrenza si salva come regola (giorno, ora, fuso): `prossimeOccorrenze`.
+- Nessuno scostamento scritto a mano (`+01:00`), nessun `getTimezoneOffset` e nessun giorno in millisecondi (`86_400_000`): `npm run check:date` li segnala. Un'ora in millisecondi è ammessa per una durata ("tra due ore").
+- "Domani alla stessa ora" è `stessaOraDomani`, mai una somma di 24 ore: nei giorni del cambio d'ora ne durano 23 o 25.
+- Un campo che accetta un'ora locale dichiara il fuso nell'etichetta e controlla `esitoOra` prima di salvarla: un'ora inesistente si segnala, un'ora ripetuta si decide con `istanteDaOra(..., 'prima' | 'dopo')`.
+- Un filtro "oggi" o una scadenza usano `intervalloGiornoNelFuso` e mandano al server due istanti, non un giorno.
+- Un'esportazione per una persona scrive le ore in un fuso solo, dichiarato nell'intestazione; per un programma scrive gli istanti in UTC con la `Z`.
+- I lavori tecnici pianificati usano UTC; quelli legati alla giornata di un luogo evitano la fascia tra l'01:00 e le 03:00.
+- Casi da evitare: l'ora del server mostrata all'utente, `new Date().getHours()` per un'ora che va mostrata, `toISOString().slice(0, 10)` come giorno di calendario, una sigla di fuso salvata nei dati.
+
 ## Testi e traduzioni (capitolo 10)
 
 - Nessun testo nuovo dell'interfaccia scritto direttamente in un componente, una storia o una pagina: si usa una chiave di `src/i18n/messaggi.ts`.
 - Ogni chiave ha un commento con il contesto: dove compare il testo, chi lo legge, quanto può essere lungo. I termini con una traduzione fissa e il tono di ogni lingua stanno in `src/i18n/glossario.md`.
-- Non ancora convertiti, e quindi ancora in italiano: le storie di `Card`, `Grid`, `Table` e `ComboBox`, i testi interni del `ComboBox` ("Nessun risultato.", "Rimuovi …", "… scelte"), la lingua di ordinamento della `Table` e `example-app/`.
+- Non ancora convertiti, e quindi ancora in italiano: le storie di `Card`, `Grid`, `Table` e `ComboBox`, i testi interni del `ComboBox` ("Nessun risultato.", "Rimuovi …", "… scelte") e `example-app/`.
 - Le chiavi si chiamano per ruolo (`azione.salva`, `campo.emailErrore`), non per contenuto.
 - Ogni chiave esiste in italiano, inglese e tedesco, con le stesse variabili. `npm run check:i18n` lo verifica.
 - Le date, i numeri, le valute e i plurali si formattano con `Intl` e la lingua corrente, mai a mano.

@@ -1,6 +1,6 @@
 {
   "name": "design-system-capitolo-15",
-  "version": "0.12.0",
+  "version": "0.15.0",
   "private": true,
   "type": "module",
   "description": "Design system del capitolo 15: schermate enterprise, casella di spunta e selezione in tabella",
@@ -15,8 +15,11 @@
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build -o storybook-static",
     "typecheck": "tsc",
-    "check": "npm run check:tokens && npm run check:i18n && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook",
-    "check:i18n": "node src/i18n/controlla.mjs"
+    "check": "npm run check:tokens && npm run check:i18n && npm run check:formati && npm run check:date && npm run check:fusi && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook",
+    "check:i18n": "node src/i18n/controlla.mjs",
+    "check:formati": "node src/i18n/controlla-formati.mjs && node --test src/i18n/formati.test.mjs",
+    "check:date": "node src/date/controlla-date.mjs && node --test src/date/iso.test.mjs",
+    "check:fusi": "node --test src/date/fusi.test.mjs"
   },
   "engines": {
     "node": ">=22.18"

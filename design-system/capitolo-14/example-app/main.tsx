@@ -2,7 +2,7 @@ import { StrictMode, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../styles/app.css';
 import '../tokens/tokens.css';
-import { Button, Card, ComboBox, Grid, Input, Table, type Column, type ComboOption } from '../src';
+import { Button, Card, ComboBox, Grid, Input, Table, useFormati, type Column, type ComboOption } from '../src';
 
 type Ordine = { id: string; cliente: string; stato: string; totale: number };
 
@@ -12,9 +12,10 @@ const ordini: Ordine[] = [
   { id: '1044', cliente: 'Verdi SpA', stato: 'Da confermare', totale: 1120 },
 ];
 
-// Intl formatta come si scrive in italiano: virgola decimale e simbolo dopo la cifra.
-// Per l'italiano le migliaia si separano da 10.000 in su: 1120,00 €, ma 12.500,00 €.
-const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+// L'importo lo formatta il design system secondo le preferenze dell'utente, non il codice.
+function Importo({ valore }: { valore: number }) {
+  return <>{useFormati().importo(valore, 'EUR')}</>;
+}
 
 const colonne: Column<Ordine>[] = [
   { key: 'id', header: 'Ordine' },
@@ -24,7 +25,7 @@ const colonne: Column<Ordine>[] = [
     key: 'totale',
     header: 'Totale',
     align: 'end',
-    render: (o) => euro.format(o.totale),
+    render: (o) => <Importo valore={o.totale} />,
   },
 ];
 

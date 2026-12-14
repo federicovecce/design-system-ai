@@ -1,7 +1,15 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
 import '../styles/app.css';
 import '../tokens/tokens.css';
-import { LinguaProvider, lingue, type Lingua } from '../src';
+import { FormatoProvider, LinguaProvider, lingue, regioni, type Lingua, type Regione } from '../src';
+
+// Fusi per la barra di Storybook. Il valore vuoto è il fuso del browser (la scelta predefinita).
+const fusiDemo = [
+  { codice: '', nome: 'Fuso del browser' },
+  { codice: 'Europe/Rome', nome: 'Milano (Europe/Rome)' },
+  { codice: 'Europe/London', nome: 'Londra (Europe/London)' },
+  { codice: 'America/New_York', nome: 'New York (America/New_York)' },
+];
 
 // Larghezze del selettore Viewport: una sotto la prima soglia e una per ogni soglia del capitolo 5
 // (30, 48 e 64 rem, cioè 480, 768 e 1024 px con il carattere predefinito di 16 px).
@@ -30,25 +38,31 @@ const decoratoreTema: Decorator = (Story, context) => {
   );
 };
 
-// La lingua scelta nella barra arriva ai componenti con LinguaProvider.
+// La lingua scelta nella barra arriva ai componenti con LinguaProvider; il formato e il fuso,
+// scelti a parte, con FormatoProvider. Sono tre scelte separate, come nell'applicazione.
 const decoratoreLingua: Decorator = (Storia, contesto) => {
   // Il valore può arrivare anche dall'indirizzo (?globals=lingua:de): se non è una lingua
   // prevista, per esempio per un errore di battitura, vale l'italiano.
   const scelta = lingue.find((l) => l.codice === contesto.globals.lingua);
   const lingua: Lingua = scelta ? scelta.codice : 'it';
+  // Il formato segue la stessa logica: un valore non previsto vale l'italiano.
+  const formato = regioni.find((r) => r.codice === contesto.globals.formato);
+  const regione: Regione = formato ? formato.codice : 'it-IT';
   // L'attributo lang sul contenitore: il browser e lo screen reader sanno in che lingua è il testo.
   return (
     <LinguaProvider lingua={lingua}>
-      <div lang={lingua}>
-        <Storia />
-      </div>
+      <FormatoProvider regione={regione} fuso={contesto.globals.fuso || undefined}>
+        <div lang={lingua}>
+          <Storia />
+        </div>
+      </FormatoProvider>
     </LinguaProvider>
   );
 };
 
 // Stesso CSS dell'applicazione: ogni storia appare con i token reali.
 const preview: Preview = {
-  // Tre selettori nella barra degli strumenti: il valore arriva a ogni storia in context.globals.
+  // Cinque selettori nella barra degli strumenti: il valore arriva a ogni storia in context.globals.
   globalTypes: {
     lingua: {
       description: 'Lingua dei testi',
@@ -58,6 +72,28 @@ const preview: Preview = {
         icon: 'globe',
         dynamicTitle: true,
         items: lingue.map((l) => ({ value: l.codice, title: l.nome })),
+      },
+    },
+    // Il fuso decide in quale orologio si mostrano le ore: è separato dalla lingua e dal formato.
+    fuso: {
+      description: 'Fuso orario in cui si mostrano le ore',
+      defaultValue: '',
+      toolbar: {
+        title: 'Fuso',
+        icon: 'clock',
+        dynamicTitle: true,
+        items: fusiDemo.map((f) => ({ value: f.codice, title: f.nome })),
+      },
+    },
+    // Il formato è separato dalla lingua: regione, ore e separatori per i numeri e le date.
+    formato: {
+      description: 'Formato di numeri, date e ore',
+      defaultValue: 'it-IT',
+      toolbar: {
+        title: 'Formato',
+        icon: 'ruler',
+        dynamicTitle: true,
+        items: regioni.map((r) => ({ value: r.codice, title: r.nome })),
       },
     },
     tema: {
@@ -87,7 +123,7 @@ const preview: Preview = {
       },
     },
   },
-  // Il primo decoratore sta più vicino alla storia: la lingua dentro, tema e marchio fuori.
+  // Il primo decoratore sta più vicino alla storia: lingua, formato e fuso dentro, tema e marchio fuori.
   decorators: [decoratoreLingua, decoratoreTema],
   parameters: {
     controls: { matchers: { date: /Date$/i } },

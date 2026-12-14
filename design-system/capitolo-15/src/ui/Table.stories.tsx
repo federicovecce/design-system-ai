@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Table, type Column } from './Table';
 import { Checkbox } from './Checkbox';
-import { useTraduttore } from '../i18n';
+import { useFormati, useTraduttore } from '../i18n';
 
 type Ordine = { id: string; cliente: string; stato: string; totale: number };
 
@@ -12,14 +12,17 @@ const ordini: Ordine[] = [
   { id: '1044', cliente: 'Verdi SpA', stato: 'Da confermare', totale: 1120 },
 ];
 
-// Stesso formato dell'applicazione di esempio: la valuta la scrive Intl, non il codice a mano.
-const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+// L'importo segue le preferenze di formato dell'utente (il selettore Formato di Storybook),
+// e la valuta è quella del dato. Il componente usa il formattatore del contesto, non una chiamata diretta.
+function Importo({ valore }: { valore: number }) {
+  return <>{useFormati().importo(valore, 'EUR')}</>;
+}
 
 const colonne: Column<Ordine>[] = [
   { key: 'id', header: 'Ordine' },
   { key: 'cliente', header: 'Cliente' },
   { key: 'stato', header: 'Stato' },
-  { key: 'totale', header: 'Totale', align: 'end', render: (o) => euro.format(o.totale) },
+  { key: 'totale', header: 'Totale', align: 'end', render: (o) => <Importo valore={o.totale} /> },
 ];
 
 const meta = {

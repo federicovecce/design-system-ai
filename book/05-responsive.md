@@ -4,7 +4,7 @@ Nel capitolo 4 la griglia si è adattata da sola: le colonne hanno una larghezza
 
 Questo capitolo aggiunge il responsive al sistema. Non come una lista di media query, ma come un insieme di decisioni: dove vive la soglia, quali token cambiano, quando serve cambiare la struttura, e come verificare il risultato. Le regole che ne derivano sono in fondo al capitolo; il capitolo 16 le riprende insieme alle altre regole per l'AI.
 
-Il codice è in `design-system/capitolo-05/`. Rispetto al capitolo 4, cambiano i token di tipografia (da `px` a `rem`), si aggiungono il token `target.min` e il file `docs/breakpoint.md`. I componenti restano quelli del capitolo 4, con una sola modifica: il pulsante ha un'altezza minima di 44 px invece di un'altezza che dipende solo dal testo.
+Il codice è in `design-system/capitolo-05/`. Rispetto al capitolo 4, cambiano i token di tipografia (da `px` a `rem`), si aggiungono il token `target.min`, le tre soglie `layout.breakpoint.sm`, `md` e `lg` e il file `docs/breakpoint.md`. I componenti restano quelli del capitolo 4, con una sola modifica: il pulsante ha un'altezza minima di 44 px invece di un'altezza che dipende solo dal testo.
 
 ## Lo stesso componente, in posti diversi
 
@@ -35,7 +35,7 @@ Il contenitore (`.card-slot`) dichiara `container-type: inline-size`: il browser
 
 Le container query sono supportate dai browser moderni. Per un sistema che deve durare anni conviene però verificare il supporto del pubblico reale prima di usarle ovunque, e tenere una versione semplice come fallback: una colonna sola funziona sempre.
 
-## Le soglie non sono token
+## Una soglia non entra in una media query
 
 Qui il libro incontra un limite concreto. Nel capitolo 2 abbiamo detto che i valori devono stare nei token. Proviamo a scrivere un breakpoint come token:
 
@@ -75,7 +75,7 @@ Il file `docs/breakpoint.md` ha una tabella con le soglie del sistema. Così chi
 | `layout.breakpoint.md` | 48rem (768 px) | Navigazione, colonne laterali |
 | `layout.breakpoint.lg` | 64rem (1024 px) | Layout a più colonne della pagina |
 
-Il valore è copiato a mano nel CSS, come i colori in `tokens.css`. Dal capitolo 7 le pagine scritte con Tailwind prendono le soglie dai token; per le media query scritte a mano il controllo arriva nel capitolo 17. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
+Le soglie sono comunque token: stanno in `tokens.json` come `layout.breakpoint.sm`, `md` e `lg`, ciascuna con una `$description`, e diventano variabili in `tokens.css`. Il nome e il valore hanno quindi una fonte sola. Quello che il token non può fare è entrare in una `@media`: lì il valore è copiato a mano nel CSS, come i colori in `tokens.css` fino al capitolo 6. Dal capitolo 7 le pagine scritte con Tailwind prendono le soglie dai token; per le media query scritte a mano il controllo arriva nel capitolo 17. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
 
 ## Il limite dello standard: niente valori fluidi
 
@@ -91,11 +91,11 @@ Lo standard DTCG (appendice A) non ha un tipo per questo. Una `dimension` ha un 
 
 Le strade sono tre, e nessuna è perfetta:
 
-- **Scala a passi fissi.** Il token ha un valore per schermo: `font-size.md` vale 1 rem sul telefono e 1,125 rem sul desktop. Il cambio avviene a una soglia, nel file dei token CSS. È il percorso scelto in questo libro: il file JSON resta valido, e il comportamento è leggibile.
+- **Scala a passi fissi.** Il token ha un valore per schermo: per esempio `font-size.md` varrebbe 1 rem sul telefono e 1,125 rem sul desktop, con il cambio a una soglia, in un blocco del file dei token CSS. È la strada che questo libro consiglia quando serve: il file JSON resta valido, e il comportamento è leggibile.
 - **Un'estensione.** `$extensions` può contenere i dati dello strumento, ma il valore fluido resterebbe fuori dal formato e nessuno strumento lo leggerebbe in modo standard.
 - **`clamp()` scritto a mano.** Rompe la regola "usa solo token" e ogni pagina può inventare la propria curva.
 
-La scelta ha un costo: i passi fissi cambiano a scatti, e la scala deve essere pensata con cura. Ma tiene la regola del sistema, e il file dei token resta la fonte di verità.
+Il nostro sistema, per ora, non ne ha bisogno: la scala dei font è una sola a ogni larghezza, e chi vuole il testo più grande lo ottiene con il carattere del browser o con lo zoom, perché i font sono in `rem` (lo vediamo tra poco). Il giorno in cui servirà, i passi fissi avranno un costo: cambiano a scatti, e la scala va pensata con cura. Ma tengono la regola del sistema, e il file dei token resta la fonte di verità.
 
 ## Dai px ai rem
 
@@ -212,7 +212,7 @@ Poi controlla con lo zoom al 200% la pagina dell'ordine del capitolo 3. Annota o
 
 - Un componente reagisce allo spazio che ha, non allo schermo: per questo usa container query.
 - Le media query non leggono le variabili CSS. Le soglie di pagina stanno in `docs/breakpoint.md` e si copiano a mano, come i colori.
-- Lo standard DTCG non ha valori fluidi: il sistema usa passi fissi per schermo, in un punto solo.
+- Lo standard DTCG non ha valori fluidi. Oggi la scala dei font è una sola; se servirà una scala per schermo, saranno passi fissi a una soglia, in un punto solo.
 - Le dimensioni del testo sono in `rem`, per rispettare le preferenze dell'utente e lo zoom.
 - Quando cambia la struttura (menu, colonna laterale) serve una soglia. Quando cambia solo il numero di elementi, basta la griglia.
 - I controlli toccabili hanno una dimensione minima dichiarata come token.

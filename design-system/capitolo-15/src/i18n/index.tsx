@@ -1,5 +1,6 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { de, en, it, type Dizionario, type Testi } from './messaggi';
+import { creaFormatori, preferenzeDi, type Formatori, type Preferenze, type Regione } from './formati';
 
 // Le lingue supportate. Aggiungerne una significa aggiungere il dizionario, la voce qui sotto
 // e la sua voce nel selettore di Storybook: il compilatore segnala quello che manca.
@@ -59,4 +60,49 @@ export function useLingua(): Lingua {
 
 export function useTraduttore(): Traduttore {
   return creaTraduttore(useLingua());
+}
+
+// Le preferenze di formato (regione, ore, valuta, primo giorno) sono un contesto a parte: la lingua
+// non le decide. Un utente può leggere i testi in inglese e vedere date e importi di Milano.
+const ContestoFormato = createContext<Preferenze>(preferenzeDi('it-IT'));
+
+// Le preferenze mancanti vengono dai valori predefiniti della regione. Il provider crea i
+// formattatori una volta per cambio di preferenze, non a ogni riga.
+// Il fuso (facoltativo) è quello in cui si mostrano le ore: senza, vale il fuso del browser.
+export function FormatoProvider({
+  regione,
+  ora,
+  valuta,
+  primoGiorno,
+  fuso,
+  children,
+}: {
+  regione: Regione;
+  ora?: Preferenze['ora'];
+  valuta?: string;
+  primoGiorno?: Preferenze['primoGiorno'];
+  fuso?: string;
+  children: ReactNode;
+}) {
+  const valore = useMemo(
+    () => ({
+      ...preferenzeDi(regione),
+      ...(ora && { ora }),
+      ...(valuta && { valuta }),
+      ...(primoGiorno && { primoGiorno }),
+      ...(fuso && { fuso }),
+    }),
+    [regione, ora, valuta, primoGiorno, fuso],
+  );
+  return <ContestoFormato.Provider value={valore}>{children}</ContestoFormato.Provider>;
+}
+
+export function usePreferenzeFormato(): Preferenze {
+  return useContext(ContestoFormato);
+}
+
+// I formattatori delle preferenze correnti: numeri, importi, date, ore e confronto per ordinare.
+export function useFormati(): Formatori {
+  const preferenze = useContext(ContestoFormato);
+  return useMemo(() => creaFormatori(preferenze), [preferenze]);
 }

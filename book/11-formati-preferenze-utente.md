@@ -291,11 +291,9 @@ Ogni parte della regola risponde a un errore visto nel capitolo. Il divieto di `
 
 Il prompt di esempio nel repository chiede una tabella con importi e date nel formato dell'utente. È in `ai/prompt-di-esempio.md`, e dice all'assistente di passare dai formattatori senza scrivere le regioni a mano.
 
-Una nota sulla versione attiva: la regola 17 vale dalla versione attiva che contiene `formati.ts`. Il `CLAUDE.md` indica ancora la versione del capitolo 15, che non ha questo modulo, e spostare la versione attiva è una decisione che il repository rimanda a chi pubblica il capitolo successivo.
+La regola 17 entra in `CLAUDE.md` con questo capitolo, e da qui vale per ogni versione attiva: tutte le versioni successive, fino alla 15, contengono `formati.ts` e il controllo `check:formati`.
 
-## Sezioni di chiusura
-
-### Il repository dopo questo capitolo
+## Il repository dopo questo capitolo
 
 Il repository ha una nuova versione, `design-system/capitolo-11/`, copia della versione del capitolo 10 con il modulo dei formati. Cambia poco per chi usa i componenti: `Table` ordina con la regione corrente, e `Table.stories.tsx` e `example-app/main.tsx` formattano gli importi con `useFormati()` invece di `Intl`. Nessun componente nuovo, nessuna dipendenza nuova.
 
@@ -303,11 +301,11 @@ Restano fuori, e il capitolo li segnala come proposte: il campo importo, il cale
 
 Il modulo nuovo è `src/i18n/formati.ts`. I provider e gli hook stanno in `src/i18n/index.tsx`, e il controllo in `src/i18n/controlla-formati.mjs`. Le figure del capitolo sono in `book/images/51-…` e `52-…`.
 
-### Prova
+## Prova
 
 Dalla cartella `design-system/capitolo-11/`:
 
-```powershell
+```
 npm install
 npm run check:formati
 npm run storybook
@@ -315,7 +313,7 @@ npm run storybook
 
 Nel catalogo apri `Traduzioni/Formati`. Con il selettore Lingua su inglese e Formato su `de-DE`, la data deve comparire come `13.12.2026`, e il numero con la virgola. Poi cambia Formato su `en-US`: la data diventa `Dec 13, 2026` e l'ora `5:05 PM`, mentre i testi restano in inglese. Infine riporta Formato su `it-IT` con la lingua inglese: la data è `13 dic 2026`, con il mese in italiano, come spiega la sezione sul formato che porta con sé una lingua.
 
-### Errori tipici
+## Errori tipici
 
 - **Un `Intl.NumberFormat('it-IT')` nel componente.** Il formato è fissato nel codice, e cambiare regione richiede di cercarlo. Usa `useFormati()`, o passa il formattatore come proprietà se il componente non sta sotto un provider.
 - **Una data ordinata come testo.** Funziona finché le date sono nello stesso anno e nello stesso formato. Ordina il valore `Date`, come fa `confronta`.
@@ -328,7 +326,7 @@ Nel catalogo apri `Traduzioni/Formati`. Con il selettore Lingua su inglese e For
 - **`toISOString()` su una data letta da `leggiData`.** In Italia il giorno salvato è quello prima. Il capitolo 12 spiega come salvare un giorno di calendario.
 - **Il tempo relativo in una pagina aperta a lungo.** "Oggi" resta "oggi" finché la pagina non si ridisegna. Ricalcolalo a intervalli, o mostra la data esatta.
 
-### Domande frequenti
+## Domande frequenti
 
 **Perché `1.5` in italiano è rifiutato e non letto come 1,5?** Perché il sistema non può sapere se chi scrive intende 1,5 o 15. Un messaggio di errore con un esempio è meglio di un importo sbagliato.
 
@@ -342,7 +340,7 @@ Nel catalogo apri `Traduzioni/Formati`. Con il selettore Lingua su inglese e For
 
 **Serve una libreria per le date?** Non in questo capitolo. `Intl` copre la formattazione, la lettura con le regole della regione e il tempo relativo. Una libreria di date diventa utile per i calcoli, come i fusi orari e le ricorrenze, che sono il tema del capitolo 13.
 
-### Verifica
+## Verifica
 
 - Ogni data, ora, importo e numero del componente passa da `useFormati()` o da `formati.ts`.
 - Nessun codice di regione è scritto a mano fuori dal modulo, se non come valore predefinito.
@@ -353,11 +351,11 @@ Nel catalogo apri `Traduzioni/Formati`. Con il selettore Lingua su inglese e For
 - Mail, PDF ed esportazioni per le persone usano le preferenze dell'utente; i file per altri programmi usano la forma neutra.
 - `npm run check:formati` passa.
 
-### Esercizio
+## Esercizio
 
 Aggiungi una colonna "Consegna" alla tabella degli ordini, con una data per riga. Mostrala in formato `medio`, e quando la data è entro sei giorni mostrala come tempo relativo. Ordina la colonna per data, non per testo, e verifica che la tabella funzioni con `Lingua` su tedesco e `Formato` su `en-US`. Poi aggiungi un test in `formati.test.mjs` per la data che attraversa l'anno (28 dicembre - 3 gennaio): che cosa stampa `intervallo`?
 
-### Riepilogo
+## Riepilogo
 
 - Lingua e formato sono due scelte separate, con due provider separati: `LinguaProvider` e `FormatoProvider`. Il formato porta con sé i nomi dei mesi della sua lingua.
 - Le preferenze di formato sono regione, ore, valuta e primo giorno; si scelgono in un ordine preciso e non si salvano dal browser.

@@ -7,14 +7,20 @@ import {
   Card,
   Checkbox,
   ComboBox,
+  Data,
+  FormatoProvider,
   Input,
   LinguaProvider,
   Table,
+  comeDataIso,
   lingue,
+  regioni,
+  useFormati,
   useTraduttore,
   type Chiave,
   type Column,
   type ComboOption,
+  type DataIso,
 } from '../src';
 
 // Schermata enterprise di esempio (capitolo 15): elenco ordini con filtri, ordinamento,
@@ -24,17 +30,19 @@ import {
 
 // Lo stato è un codice nei dati: il testo che si legge viene dalla chiave `stato.<codice>`.
 type Stato = 'daConfermare' | 'inPreparazione' | 'spedito';
-type Ordine = { id: string; cliente: string; stato: Stato; data: string; totale: number };
+// La data è un giorno di calendario (capitolo 12): un DataIso, AAAA-MM-GG, mai un Date né un testo formattato.
+// Nella forma ISO l'ordinamento del testo è anche cronologico, quindi la tabella la ordina senza conversioni.
+type Ordine = { id: string; cliente: string; stato: Stato; data: DataIso; totale: number };
 
 const ordiniIniziali: Ordine[] = [
-  { id: '1042', cliente: 'Rossi Srl', stato: 'spedito', data: '2026-11-03', totale: 249 },
-  { id: '1043', cliente: 'Bianchi', stato: 'inPreparazione', data: '2026-11-05', totale: 38.5 },
-  { id: '1044', cliente: 'Verdi SpA', stato: 'daConfermare', data: '2026-11-08', totale: 1120 },
-  { id: '1045', cliente: 'Neri & Figli', stato: 'spedito', data: '2026-11-12', totale: 7430 },
-  { id: '1046', cliente: 'Gialli Srl', stato: 'daConfermare', data: '2026-11-14', totale: 96 },
-  { id: '1047', cliente: 'Blu Logistica', stato: 'inPreparazione', data: '2026-11-20', totale: 2180.5 },
-  { id: '1048', cliente: 'Rossi Srl', stato: 'spedito', data: '2026-11-22', totale: 12.9 },
-  { id: '1049', cliente: 'Viola Tessuti', stato: 'daConfermare', data: '2026-11-27', totale: 540 },
+  { id: '1042', cliente: 'Rossi Srl', stato: 'spedito', data: comeDataIso('2026-11-03'), totale: 249 },
+  { id: '1043', cliente: 'Bianchi', stato: 'inPreparazione', data: comeDataIso('2026-11-05'), totale: 38.5 },
+  { id: '1044', cliente: 'Verdi SpA', stato: 'daConfermare', data: comeDataIso('2026-11-08'), totale: 1120 },
+  { id: '1045', cliente: 'Neri & Figli', stato: 'spedito', data: comeDataIso('2026-11-12'), totale: 7430 },
+  { id: '1046', cliente: 'Gialli Srl', stato: 'daConfermare', data: comeDataIso('2026-11-14'), totale: 96 },
+  { id: '1047', cliente: 'Blu Logistica', stato: 'inPreparazione', data: comeDataIso('2026-11-20'), totale: 2180.5 },
+  { id: '1048', cliente: 'Rossi Srl', stato: 'spedito', data: comeDataIso('2026-11-22'), totale: 12.9 },
+  { id: '1049', cliente: 'Viola Tessuti', stato: 'daConfermare', data: comeDataIso('2026-11-27'), totale: 540 },
 ];
 
 const stati: Stato[] = ['daConfermare', 'inPreparazione', 'spedito'];
@@ -52,7 +60,9 @@ function filtra(ordini: Ordine[], cerca: string, statiScelti: string[]): Ordine[
 const chiaveStato = (stato: Stato): Chiave => `stato.${stato}`;
 
 function SchermataOrdini() {
-  const { t, plurale, lingua } = useTraduttore();
+  const { t, plurale } = useTraduttore();
+  // Importi e date nel formato scelto dall'utente, che non dipende dalla lingua (capitolo 11).
+  const formati = useFormati();
   const [ordini, setOrdini] = useState(ordiniIniziali);
   const [cerca, setCerca] = useState('');
   const [statiScelti, setStatiScelti] = useState<string[]>([]);
@@ -66,15 +76,6 @@ function SchermataOrdini() {
   const dettaglioRef = useRef<HTMLElement>(null);
   // Il pulsante che ha aperto il dettaglio: alla chiusura il focus torna lì
   const apriRef = useRef<HTMLButtonElement | null>(null);
-
-  // Importi e date nel formato della lingua: Intl li scrive, non il codice a mano.
-  const euro = new Intl.NumberFormat(lingua, { style: 'currency', currency: 'EUR' });
-  const formatoData = new Intl.DateTimeFormat(lingua, { day: '2-digit', month: '2-digit', year: 'numeric' });
-  // La data resta AAAA-MM-GG nei dati, così l'ordinamento di testo è anche cronologico.
-  const dataLeggibile = (iso: string) => {
-    const [anno, mese, giorno] = iso.split('-').map(Number);
-    return formatoData.format(new Date(anno, mese - 1, giorno));
-  };
 
   const opzioniStato: ComboOption[] = stati.map((s) => ({ value: s, label: t(chiaveStato(s)) }));
 
@@ -220,8 +221,8 @@ function SchermataOrdini() {
     },
     // L'ordinamento usa il codice dello stato, non il testo tradotto: vedi la regola 12 di CLAUDE.md
     { key: 'stato', header: t('elenco.stato'), render: (o) => t(chiaveStato(o.stato)) },
-    { key: 'data', header: t('formato.data'), render: (o) => dataLeggibile(o.data) },
-    { key: 'totale', header: t('elenco.colonnaTotale'), align: 'end', render: (o) => euro.format(o.totale) },
+    { key: 'data', header: t('formato.data'), render: (o) => <Data tipo="giorno" valore={o.data} stile="corto" /> },
+    { key: 'totale', header: t('elenco.colonnaTotale'), align: 'end', render: (o) => formati.importo(o.totale, 'EUR') },
   ];
 
   return (
@@ -327,7 +328,7 @@ function SchermataOrdini() {
                 <p>{t('dettaglio.ordine', { id: dettaglio.id })}</p>
                 <p>{t('dettaglio.cliente', { cliente: dettaglio.cliente })}</p>
                 <p>{t('dettaglio.stato', { stato: t(chiaveStato(dettaglio.stato)) })}</p>
-                <p>{t('dettaglio.totale', { totale: euro.format(dettaglio.totale) })}</p>
+                <p>{t('dettaglio.totale', { totale: formati.importo(dettaglio.totale, 'EUR') })}</p>
                 <div>
                   <Button variant="secondary" onClick={chiudiDettaglio}>
                     {t('dettaglio.chiudi')}
@@ -344,17 +345,21 @@ function SchermataOrdini() {
   );
 }
 
-// Lingua e tema si provano dall'indirizzo: enterprise.html?lingua=de&tema=scuro.
-// Un'applicazione vera li prende dalle preferenze dell'utente (capitoli 10 e 14).
+// Lingua, formato e tema si provano dall'indirizzo: enterprise.html?lingua=en&formato=de-DE&tema=scuro.
+// Sono tre scelte separate: la lingua non decide il formato (capitolo 11). Un valore non previsto
+// vale il predefinito (la prima regione dell'elenco, l'Italia). Un'applicazione vera le prende dalle preferenze dell'utente (capitoli 10, 11 e 14).
 const parametri = new URLSearchParams(location.search);
 const lingua = lingue.find((l) => l.codice === parametri.get('lingua'))?.codice ?? 'it';
+const regione = regioni.find((r) => r.codice === parametri.get('formato'))?.codice ?? regioni[0].codice;
 document.documentElement.lang = lingua;
 if (parametri.get('tema') === 'scuro') document.documentElement.dataset.theme = 'dark';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LinguaProvider lingua={lingua}>
-      <SchermataOrdini />
+      <FormatoProvider regione={regione}>
+        <SchermataOrdini />
+      </FormatoProvider>
     </LinguaProvider>
   </StrictMode>,
 );

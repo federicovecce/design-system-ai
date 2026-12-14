@@ -6,7 +6,7 @@ Questo capitolo costruisce una schermata di esempio, la lista degli ordini, usan
 
 Versione del design system: `design-system/capitolo-15/`. Applicazione: `example-app/`, pagina `enterprise.html`.
 
-La versione parte da quella del capitolo 14: ha già le traduzioni del capitolo 10 e i temi del capitolo 14. La schermata li usa: ogni testo è una chiave, e ogni colore è un ruolo che cambia con il tema.
+La versione parte da quella del capitolo 14: ha già le traduzioni del capitolo 10, i formati dell'utente, le date e i fusi dei capitoli 11, 12 e 13, e i temi del capitolo 14. La schermata li usa: ogni testo è una chiave, ogni importo e ogni data passano dai formati dell'utente, e ogni colore è un ruolo che cambia con il tema.
 
 ![Anatomia della schermata Ordini: titolo, filtri, azioni di gruppo sopra la tabella, pannello di dettaglio a destra e regione di stato](images/50-anatomia-schermata-enterprise.svg)
 
@@ -69,7 +69,7 @@ Il campo di ricerca è un `Input` di tipo `search`, con etichetta e testo di aiu
 
 La tabella dell'esempio ha cinque colonne. La prima colonna ha nell'intestazione la casella "Seleziona tutti", e in ogni riga una casella con il numero dell'ordine come etichetta: serve a selezionare la riga. Per questo la colonna non si ordina: la sua intestazione è una casella, e `Table` non mette un pulsante di ordinamento dentro una casella. La colonna `Cliente` è un pulsante che apre il dettaglio. Il suo nome accessibile è "Rossi Srl: apri i dettagli dell'ordine 1042": contiene il testo visibile, come richiede la regola sul nome visibile nell'etichetta, e dice anche quale ordine è. La casella ha la classe `whitespace-nowrap`, così il numero non va a capo in una colonna stretta.
 
-Le altre colonne seguono le regole di `components/table/README.md`: intestazioni `th`, importi allineati a destra con `align: 'end'`, la data scritta nel formato della lingua corrente ma ordinata come testo ISO. Il formato `AAAA-MM-GG` nei dati fa sì che l'ordinamento alfabetico sia anche cronologico.
+Le altre colonne seguono le regole di `components/table/README.md`: intestazioni `th`, importi allineati a destra con `align: 'end'`. La data dell'ordine è un giorno di calendario, quindi nei dati è un `DataIso` (capitolo 12), e la cella la mostra con il componente `Data` nel formato dell'utente. La tabella ordina il valore dei dati, non il testo mostrato: nella forma `AAAA-MM-GG` l'ordine alfabetico è anche cronologico, in qualunque formato l'utente legga la data.
 
 Il resto dei punti dell'elenco degli argomenti non è in questo esempio, e conviene dirlo chiaramente:
 
@@ -116,12 +116,12 @@ La regola 12 di `CLAUDE.md`, arrivata con il capitolo 10, vieta i testi scritti 
 Tre casi della schermata mostrano perché le chiavi non bastano da sole.
 
 - **I conteggi sono plurali.** "1 ordine eliminato." e "3 ordini eliminati." sono due chiavi, `elenco.eliminati.one` e `elenco.eliminati.other`, e le sceglie `plurale()` con le regole della lingua. Una frase costruita con `n + ' ordini'` sarebbe sbagliata con 1 in italiano, e in altre lingue anche con altri numeri.
-- **Lo stato è un codice nei dati.** Nei dati l'ordine ha `stato: 'spedito'`, non il testo "Spedito". Il testo viene da `stato.spedito`. Così il filtro e l'azione "Segna come spediti" confrontano codici, e non smettono di funzionare quando cambia la lingua. Il limite è l'ordinamento: `Table` ordina per il valore dei dati, cioè per codice, e in italiano l'ordine coincide con quello dei testi solo per caso. È un limite vicino a quello che la regola 12 elenca per la `Table`, la lingua di ordinamento fissa: nessuno dei due è ancora risolto.
-- **I dati non si traducono.** "Rossi Srl" e "1042" sono dati, non testi dell'interfaccia: non hanno chiavi. Importi e date li scrive `Intl` nel formato della lingua.
+- **Lo stato è un codice nei dati.** Nei dati l'ordine ha `stato: 'spedito'`, non il testo "Spedito". Il testo viene da `stato.spedito`. Così il filtro e l'azione "Segna come spediti" confrontano codici, e non smettono di funzionare quando cambia la lingua. Il limite è l'ordinamento: `Table` ordina per il valore dei dati, cioè per codice, e in italiano l'ordine coincide con quello dei testi solo per caso. Dal capitolo 11 la `Table` confronta i testi con la lingua e la regione correnti, ma qui riceve codici, non testi: il confronto è corretto, solo che riguarda la cosa sbagliata. Ordinare per il testo mostrato è una modifica del componente, da proporre.
+- **I dati non si traducono, ma si formattano.** "Rossi Srl" e "1042" sono dati, non testi dell'interfaccia: non hanno chiavi. Importi e date restano valori neutri nei dati (un numero, un `DataIso`) e li scrivono `useFormati().importo` e il componente `Data`, nel formato scelto dall'utente. Il formato non dipende dalla lingua, come chiede la regola 17: la schermata si può leggere in inglese con le date e gli importi tedeschi. Nella prima versione di questo capitolo la pagina chiamava `Intl` con il codice della lingua, e `npm run check:formati` l'ha fermata.
 
 Per i temi i componenti non chiedono niente: usano solo ruoli semantici, quindi cambiano con `data-theme`. La pagina però deve fare la sua parte, quella che il capitolo 14 chiama "l'attributo non dipinge niente". Il `<body>` di `enterprise.html` ha le classi `bg-surface-default text-text-default`. Senza, nel tema scuro la pagina prende lo sfondo scuro predefinito del browser, per effetto di `color-scheme`: sembra funzionare, ma il fondo non è `surface.default`, e le card risultano di un colore diverso dalla pagina che le contiene.
 
-Lingua e tema si provano dall'indirizzo: `enterprise.html?lingua=de&tema=scuro`. La pagina legge i due parametri all'avvio, passa la lingua al `LinguaProvider` e scrive `lang` e `data-theme` sull'elemento `html`. È un modo per provare, non un selettore: un'applicazione vera prende lingua e tema dalle preferenze dell'utente, come dicono i capitoli 10 e 14.
+Lingua, formato e tema si provano dall'indirizzo: `enterprise.html?lingua=en&formato=de-DE&tema=scuro`. La pagina legge i tre parametri all'avvio, passa la lingua al `LinguaProvider` e la regione al `FormatoProvider`, e scrive `lang` e `data-theme` sull'elemento `html`. Un valore che non conosce vale il predefinito: l'italiano e il formato italiano. È un modo per provare, non un selettore: un'applicazione vera prende lingua, formato e tema dalle preferenze dell'utente, come dicono i capitoli 10, 11 e 14.
 
 La casella nuova va però verificata sul fondo scuro, come chiede la regola 15. Il bordo del riquadro ha un contrasto di 3,75 a 1 sul fondo scuro. Il riquadro selezionato arriva a 3,06 a 1, appena sopra la soglia di 3 a 1, e la spunta bianca dentro il riquadro ha 5,83 a 1. Con il marchio 2 il riquadro selezionato scende a 2,42 a 1 sul fondo scuro: è lo stesso limite noto dei pulsanti, e lo stato si riconosce dalla spunta bianca, che ha 7,38 a 1. La casella disabilitata ha un contrasto basso per scelta, come ogni controllo disabilitato.
 
@@ -162,11 +162,12 @@ La regola per le notifiche è questa: se un messaggio conferma un'azione, va nel
 
 Quando si chiede una schermata, la richiesta deve dire quattro cose: i dati, le azioni, gli stati, i permessi. Un esempio:
 
-> Crea una schermata di elenco ordini in `design-system/capitolo-15/example-app/`, come `enterprise.tsx`. Dati: numero, cliente, stato, data, totale. Filtri: ricerca per cliente e stato a scelta multipla. Ordinamento sulle colonne dei dati, con `aria-sort`. Selezione: una casella per riga e "Seleziona tutti" nell'intestazione. Azione principale: "Segna come spediti" sulle righe selezionate. Azione distruttiva: "Elimina i selezionati", con conferma. Stati: pieno, nessun risultato. Ogni testo è una chiave in `src/i18n/messaggi.ts`, in italiano, inglese e tedesco, con i plurali per i conteggi. Usa solo i componenti di `src/` e le classi di layout del tema. Se manca un componente, dimmelo e non crearlo.
+> Crea una schermata di elenco ordini in `design-system/capitolo-15/example-app/`, come `enterprise.tsx`. Dati: numero, cliente, stato, data, totale. Filtri: ricerca per cliente e stato a scelta multipla. Ordinamento sulle colonne dei dati, con `aria-sort`. Selezione: una casella per riga e "Seleziona tutti" nell'intestazione. Azione principale: "Segna come spediti" sulle righe selezionate. Azione distruttiva: "Elimina i selezionati", con conferma. Stati: pieno, nessun risultato. Ogni testo è una chiave in `src/i18n/messaggi.ts`, in italiano, inglese e tedesco, con i plurali per i conteggi. La data è un `DataIso` mostrato con il componente `Data`; gli importi passano da `useFormati`. Usa solo i componenti di `src/` e le classi di layout del tema. Se manca un componente, dimmelo e non crearlo.
 
 Dopo il risultato, rileggi la schermata con una checklist:
 
 - ogni valore di colore, spaziatura e font viene da un token o da una classe del tema;
+- importi e date passano da `useFormati` e dal componente `Data`, mai da `Intl`, e le date nei dati sono `DataIso`;
 - nessun testo è scritto nel codice: ogni testo è una chiave, e i conteggi usano il plurale;
 - nessuna condizione sul tema o sul marchio, e nessuna variante `dark:`;
 - c'è un solo pulsante `primary`;
@@ -186,7 +187,7 @@ Il file `ai/prompt-di-esempio.md` ha il prompt completo per la schermata di elen
 
 La versione attiva del design system è `design-system/capitolo-15/`. Rispetto al capitolo 14 cambiano:
 
-- `example-app/enterprise.tsx` ed `example-app/enterprise.html`: la schermata di elenco ordini, con filtri, tabella ordinabile, selezione di righe, azioni di gruppo, conferma, pannello di dettaglio e stato vuoto. Il `body` usa i ruoli di sfondo e di testo, e la pagina legge lingua e tema dall'indirizzo.
+- `example-app/enterprise.tsx` ed `example-app/enterprise.html`: la schermata di elenco ordini, con filtri, tabella ordinabile, selezione di righe, azioni di gruppo, conferma, pannello di dettaglio e stato vuoto. Il `body` usa i ruoli di sfondo e di testo, e la pagina legge lingua, formato e tema dall'indirizzo. Importi e date passano da `useFormati` e dal componente `Data`.
 - `vite.config.ts`: la build ha due pagine, `index.html` (capitolo 8) e `enterprise.html`. Il controllo `npm run check` compila entrambe.
 - `docs/schermate-enterprise.md`: il modello di schermata di elenco, con i componenti da usare, gli stati e i casi da evitare.
 - `src/i18n/messaggi.ts` e `src/i18n/glossario.md`: le chiavi della schermata, della casella e degli stati dell'ordine nelle tre lingue, e i termini "Spedito" e "Cliente" nel glossario.
@@ -200,14 +201,14 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
 
 1. Entra nella cartella del capitolo e installa le dipendenze:
 
-   ```powershell
+   ```
    cd design-system/capitolo-15
    npm ci
    ```
 
 2. Avvia l'applicazione:
 
-   ```powershell
+   ```
    npm run dev
    ```
 
@@ -223,17 +224,17 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
 
 8. Spunta "Seleziona tutti" nell'intestazione della prima colonna: il pulsante "Elimina i selezionati (8)" si attiva. Clicca "Elimina i selezionati": compare la card di conferma e il focus va sul pulsante "Elimina 8 ordini". Premi Tab: il focus passa a "Annulla". Premi Invio su "Annulla": la card scompare, il focus torna su "Elimina i selezionati" e gli ordini restano.
 
-9. Apri `http://localhost:5173/enterprise.html?lingua=de&tema=scuro`: la schermata è in tedesco, con date e importi nel formato tedesco, e tutta la pagina è scura, non solo le card. Stringi la finestra sotto i 1024 px e clicca un cliente: il pannello di dettaglio, che ora sta sotto l'elenco, entra in vista.
+9. Apri `http://localhost:5173/enterprise.html?lingua=de&tema=scuro`: la schermata è in tedesco, ma date e importi restano nel formato italiano (`03/11/26`, `249,00 €`), perché il formato non segue la lingua. Aggiungi `&formato=en-US`: le date diventano `11/3/26` e gli importi `€249.00`, con i testi sempre in tedesco. Tutta la pagina è scura, non solo le card. Stringi la finestra sotto i 1024 px e clicca un cliente: il pannello di dettaglio, che ora sta sotto l'elenco, entra in vista.
 
 10. Avvia il catalogo con `npm run storybook` e apri `Componenti / Checkbox / Gruppo Con Selezione Tutti`. Scegli Deutsch nel selettore Lingua: "Seleziona tutti" diventa "Alle auswählen". Poi apri `Stati Tema Scuro` e guarda il pannello Accessibility: zero violazioni.
 
 11. Crea la build e il controllo completo:
 
-   ```powershell
+   ```
    npm run check
    ```
 
-   Il controllo deve terminare senza errori. Verifica i token e le traduzioni, poi compila il CSS, i tipi, le due pagine e Storybook.
+   Il controllo deve terminare senza errori. Verifica i token, le traduzioni, i formati, le date e i fusi, poi compila il CSS, i tipi, le due pagine e Storybook.
 
 ## Errori tipici
 
@@ -279,6 +280,7 @@ Il capitolo è completo quando:
 - dopo ogni azione il focus è su un elemento della pagina, mai sul `body`: prova "Rimuovi i filtri", "Chiudi dettaglio" e "Segna come spediti";
 - la regione di stato dice quanti ordini restano dopo un filtro;
 - con `?tema=scuro` lo sfondo della pagina è `surface.default`, lo stesso delle card;
+- con `?lingua=en&formato=de-DE` i testi sono in inglese e date e importi in formato tedesco;
 - il pannello Accessibility di Storybook mostra zero violazioni sulle storie dei componenti usati, cioè `Button`, `Checkbox`, `Input`, `ComboBox`, `Card` e `Table`;
 - la storia di `Checkbox` si legge in italiano, inglese e tedesco, e nel tema scuro; in `Table/ConSelezione` sono tradotte l'etichetta della casella e la didascalia, mentre intestazioni e dati restano in italiano;
 - `npm run check` termina senza errori, compreso `check:i18n`.

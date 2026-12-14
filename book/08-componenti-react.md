@@ -209,7 +209,7 @@ Il messaggio "Nessun paese trovato" è una regione `role="status"` sempre presen
 
 ### Costruire o riusare?
 
-La combo box è difficile da scrivere bene: tastiera, annuncio agli screen reader, posizionamento della lista, gestione del focus. Esistono librerie che fanno questo lavoro senza imporre lo stile, per esempio React Aria e Radix. Il libro non le usa: la combo box è scritto a mano perché il libro vuole mostrare il contratto. Per un progetto reale, la scelta giusta è spesso una libreria di comportamento sotto i propri componenti. Lo stile resta del design system; il comportamento difficile lo fa la libreria. Questa scelta va fatta con il team e va scritta nel README del componente.
+La combo box è difficile da scrivere bene: tastiera, annuncio agli screen reader, posizionamento della lista, gestione del focus. Esistono librerie che fanno questo lavoro senza imporre lo stile, per esempio React Aria e Radix. Il libro non le usa: la combo box è scritta a mano perché il libro vuole mostrare il contratto. Per un progetto reale, la scelta giusta è spesso una libreria di comportamento sotto i propri componenti. Lo stile resta del design system; il comportamento difficile lo fa la libreria. Questa scelta va fatta con il team e va scritta nel README del componente.
 
 ## L'applicazione di esempio
 
@@ -276,40 +276,9 @@ Annulla è un `type="reset"`. Il reset nativo però non basta: i campi controlla
 
 Il controllo è fatto a mano. Il form ha `noValidate`, quindi il browser non mostra i suoi messaggi: quelli che si vedono sono del design system, con `aria-invalid` e `aria-describedby` collegati al campo.
 
-### Cosa mostra ciascun componente
-
-- **Input.** L'`id` nasce da `useId`. Il suggerimento e l'errore sono collegati al campo con `aria-describedby`, e con un errore compare `aria-invalid="true"`.
-- **ComboBox.** La modalità la decide il tipo. Con `multiple` il valore è una lista, e il componente scrive un campo nascosto `name="lingue"` per ogni scelta. In singola il valore è una stringa o `null`, e un solo campo nascosto `name="paese"` porta il valore. In entrambi i casi il form riceve i valori, non le etichette.
-- **Table.** Le colonne sono tipizzate (`key: keyof Ordine`): `key: 'totle'` non compila. Il confronto è numerico per i numeri e in italiano per il testo, con le cifre lette come numeri.
-
-### Il file di errori attesi
-
-`example-app/esempi-errori.tsx` contiene tre usi sbagliati, ciascuno preceduto da `@ts-expect-error`:
-
-- `variant="tertiary"` sul pulsante;
-- `<Button iconOnly>` senza `aria-label`;
-- `ComboBox` a scelta singola con `value={['it']}`.
-
-`npm run typecheck` passa solo se ciascuno dà un errore. Se uno smettesse di darlo, il `@ts-expect-error` diventerebbe inutile e il controllo fallirebbe. Il file non viene mai eseguito.
-
-### Cosa si verifica nel browser
-
-Con il server avviato si provano questi comportamenti:
-
-- il focus su "Paese di residenza" non apre l'elenco; la freccia giù sì;
-- combo a scelta singola: scrivere "fr", Invio, testo "Francia", lista chiusa, e nel form `paese=fr`;
-- cambiando il testo dopo la scelta, il valore si azzera e Salva segnala "Scegli un paese dall'elenco.", con il focus sul campo;
-- scrivendo "zz" compare "Nessun paese trovato";
-- modalità multipla: Invio su "Italiano" crea il chip e il campo nascosto `lingue=it`, la voce resta nell'elenco con `aria-selected="true"`, un secondo Invio la toglie; Backspace a campo vuoto toglie l'ultima scelta;
-- email vuota: "Inserisci un indirizzo email valido." con `aria-invalid="true"`, e il focus sul campo email;
-- Annulla svuota email, paese, lingue ed errori, anche quando il paese era stato scritto senza essere scelto;
-- ordinamento su Totale: 38,50 €, 249,00 €, 1120,00 €, con `aria-sort="ascending"`.
-
-Elimina e Chiudi non fanno nulla: sono lì per mostrare la variante `danger` e la regola del pulsante con sola icona.
-
 ### Reset del form
 
-Annulla è un `type="reset"`, e il reset nativo non basta: i campi controllati vivono in React, e il browser non sa riportare il testo di un componente React al valore iniziale. Il componente quindi ascolta l'evento `reset` del suo form. Quando arriva, svuota il testo, chiude l'elenco e, se c'è una scelta, la toglie: `null` per la singola, lista vuota per la multipla.
+La pagina rimette a posto i suoi valori, ma una parte dello stato non è della pagina: il testo scritto nella combo box vive dentro il componente, e né il browser né la pagina lo raggiungono. Per questo anche il componente ascolta l'evento `reset` del suo form. Quando arriva, svuota il testo, chiude l'elenco e, se c'è una scelta, la toglie: `null` per la singola, lista vuota per la multipla.
 
 ```tsx
 useEffect(() => {
@@ -331,7 +300,38 @@ useEffect(() => {
 
 Il listener è sul form, non sul pulsante, perché il reset arriva dal form. Il campo ha due riferimenti: quello della pagina, che arriva con `ref`, e quello interno, che serve a raggiungere il form. Il componente li unisce in una sola funzione `setInputRef`.
 
-Il primo tentativo nel browser è andato a vuoto per un motivo banale: il clic su Annulla arrivava quando l'elenco era aperto, e il primo clic lo chiudeva senza premere il pulsante. Con l'elenco chiuso il reset funziona.
+Per provarlo nel browser, chiudi prima l'elenco con Esc. Finché è aperto, l'elenco sta sopra la parte di pagina sotto il campo (capitolo 4), pulsanti compresi: nella modalità multipla resta aperto dopo ogni scelta, e un clic nel punto in cui c'è Annulla arriva all'opzione che lo copre, che viene scelta o tolta. Non è un difetto del reset, ma è un effetto dell'elenco sovrapposto da conoscere.
+
+### Cosa mostra ciascun componente
+
+- **Input.** L'`id` nasce da `useId`. Il suggerimento e l'errore sono collegati al campo con `aria-describedby`, e con un errore compare `aria-invalid="true"`.
+- **ComboBox.** La modalità la decide il tipo. Con `multiple` il valore è una lista, e il componente scrive un campo nascosto `name="lingue"` per ogni scelta. In singola il valore è una stringa o `null`, e un solo campo nascosto `name="paese"` porta il valore. In entrambi i casi il form riceve i valori, non le etichette.
+- **Table.** Le colonne sono tipizzate (`key: keyof Ordine`): `key: 'totle'` non compila. Il confronto è numerico per i numeri e in italiano per il testo, con le cifre lette come numeri.
+
+### Il file di errori attesi
+
+`example-app/esempi-errori.tsx` contiene tre usi sbagliati, ciascuno preceduto da `@ts-expect-error`:
+
+- `variant="tertiary"` sul pulsante;
+- `<Button iconOnly>` senza `aria-label`;
+- `ComboBox` a scelta singola con `value={['it']}`.
+
+`npm run typecheck` passa solo se ciascuno dà un errore. Se uno smettesse di darlo, il `@ts-expect-error` diventerebbe inutile e il controllo fallirebbe. Il file non viene mai eseguito.
+
+### Cosa si verifica nel browser
+
+Con il server avviato si provano questi comportamenti:
+
+- il focus su "Paese di residenza" non apre l'elenco; la freccia giù sì;
+- combo box a scelta singola: scrivere "fr", Invio, testo "Francia", lista chiusa, e nel form `paese=fr`;
+- cambiando il testo dopo la scelta, il valore si azzera e Salva segnala "Scegli un paese dall'elenco.", con il focus sul campo;
+- scrivendo "zz" compare "Nessun paese trovato";
+- modalità multipla: Invio su "Italiano" crea il chip e il campo nascosto `lingue=it`, la voce resta nell'elenco con `aria-selected="true"`, un secondo Invio la toglie; Backspace a campo vuoto toglie l'ultima scelta;
+- email vuota: "Inserisci un indirizzo email valido." con `aria-invalid="true"`, e il focus sul campo email;
+- Annulla svuota email, paese, lingue ed errori, anche quando il paese era stato scritto senza essere scelto;
+- ordinamento su Totale: 38,50 €, 249,00 €, 1120,00 €, con `aria-sort="ascending"`.
+
+Elimina e Chiudi non fanno nulla: sono lì per mostrare la variante `danger` e la regola del pulsante con sola icona.
 
 ## Documentazione
 
@@ -405,7 +405,7 @@ Apri un terminale nella cartella `design-system/capitolo-08/`.
 
 **Id scritti a mano nei campi.** `id="email"` ripetuto in due punti della pagina rompe `aria-describedby`. Il componente usa `useId`.
 
-**Un valore che non corrisponde al testo.** Nel combo a scelta singola, il valore va azzerato quando il testo cambia, e il testo va aggiornato quando il valore cambia da fuori. Nel componente lo fanno il gestore del campo e il confronto con il valore precedente, ma chi scrive una combo nuova deve ricordarsene.
+**Un valore che non corrisponde al testo.** Nella combo box a scelta singola, il valore va azzerato quando il testo cambia, e il testo va aggiornato quando il valore cambia da fuori. Nel componente lo fanno il gestore del campo e il confronto con il valore precedente, ma chi scrive una combo nuova deve ricordarsene.
 
 **Un messaggio di stato che compare dal nulla.** `{salvato && <p role="status">…</p>}` crea la regione insieme al messaggio, e lo screen reader spesso non lo legge. La regione va scritta sempre, e cambia solo il testo.
 
@@ -429,7 +429,7 @@ Apri un terminale nella cartella `design-system/capitolo-08/`.
 
 - [ ] `npm run check` passa: token, CSS, classi, tipi e build.
 - [ ] `esempi-errori.tsx` ha tre `@ts-expect-error`, e togliendone uno il typecheck fallisce.
-- [ ] Il combo a scelta singola azzera il valore quando il testo cambia, mostra il valore che riceve dalla pagina e invia il valore, non l'etichetta.
+- [ ] La combo box a scelta singola azzera il valore quando il testo cambia, mostra il valore che riceve dalla pagina e invia il valore, non l'etichetta.
 - [ ] Nella modalità multipla le voci scelte hanno `aria-selected="true"`, Invio le toglie, e Backspace a campo vuoto toglie l'ultima scelta.
 - [ ] Dopo un invio con errori il focus è sul primo campo sbagliato.
 - [ ] "Dati salvati." compare in una regione `role="status"` già presente nella pagina.
