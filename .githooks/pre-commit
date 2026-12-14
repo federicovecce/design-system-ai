@@ -1,0 +1,11 @@
+#!/bin/sh
+# Controllo prima del commit (capitolo 17). Si attiva una volta per copia del repository:
+#   git config core.hooksPath .githooks
+# Esegue gli stessi controlli che chiede CLAUDE.md prima di chiudere un lavoro.
+# Si può saltare con git commit --no-verify: per questo non sostituisce una pipeline.
+set -e
+radice=$(git rev-parse --show-toplevel)
+cd "$radice"
+node ai/controlla-regole.mjs
+cd design-system/capitolo-15
+npm run check --silent

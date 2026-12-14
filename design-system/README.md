@@ -21,6 +21,8 @@ Il design system evolve insieme al libro. Ogni capitolo ha la sua versione compl
 | [`capitolo-15/`](capitolo-15/) | 15: schermate enterprise | Modelli di schermata in `docs/schermate-enterprise.md`, componente `Checkbox`, colonna di selezione in `Table`, schermata di elenco con filtri, ordinamento e azioni di gruppo in `example-app/enterprise.tsx`, con i testi nelle tre lingue e importi e date nel formato dell'utente (`useFormati`, `Data`) |
 | — (nessuna cartella) | 16: regole per l'AI | Nessun codice nuovo nel design system: il capitolo riordina `CLAUDE.md` (indice per argomento, regole responsive, che cosa entra nel design system, esempio in React) e aggiunge in `ai/` il controllo dei rimandi (`controlla-regole.mjs`) e le richieste di prova. La versione attiva resta `capitolo-15/`, con una riga di `docs/regole-d-uso.md` corretta |
 
+Il capitolo 17 (verifica) non ha una cartella `capitolo-17/`. I controlli che descrive sono in `capitolo-15/` e si eseguono con `npm run check`; i due che aggiunge stanno nella versione attiva, dentro `check:tokens`: `tokens/fixed-colors.mjs` (colori scritti a mano) e `tokens/contrast.mjs` (contrasto per tema e marchio). Il controllo prima del commit è `.githooks/pre-commit`, nella radice, da attivare con `git config core.hooksPath .githooks`. Ne fanno parte anche i controlli dei capitoli 11, 12 e 13 (`check:formati`, `check:date`, `check:fusi`). Il controllo dei rimandi di `CLAUDE.md` (capitolo 16) è a parte: `node ai/controlla-regole.mjs`, dalla radice del repository.
+
 ## Come è organizzata ogni versione
 
 ```

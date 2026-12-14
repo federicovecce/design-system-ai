@@ -47,7 +47,7 @@ La cartella di riferimento copre i primi quattro passi, tranne due componenti. I
 | Che cosa | In `design-system/capitolo-15/` | In questa appendice |
 | --- | --- | --- |
 | Token in formato DTCG, build e controlli | sì, in `tokens/` | passo 2 |
-| Controllo automatico dei contrasti | no: nei capitoli 2 e 14 il contrasto si calcola a mano | script da aggiungere, passo 2 |
+| Controllo automatico dei contrasti | sì: `tokens/contrast.mjs`, dentro `check:tokens` (capitolo 17) | script da copiare o adattare, passo 2 |
 | Button, Input, Checkbox, Card, Grid, ComboBox, Table | sì, con storie, in `src/ui/` | passo 3 |
 | Dialogo e notifica | no: il capitolo 15 li elenca tra i componenti mancanti | codice da aggiungere, passo 3 |
 | Paginazione, segnaposto di caricamento, errore con azione per riprovare | no: mancanti anche nel capitolo 15 | non coperti: vanno proposti (passo 3) |
@@ -60,7 +60,7 @@ La cartella di riferimento copre i primi quattro passi, tranne due componenti. I
 | Pipeline di integrazione continua | no | file da aggiungere, passo 5 |
 | Pacchetto pubblicabile | no: `"private": true`, nessun `exports` | configurazione da aggiungere, passo 6 |
 | Test di interazione eseguiti in automatico | no: l'addon di Vitest non è installato (capitolo 9) | passo 5 |
-| Test visivi | no: sono argomento del capitolo 17 | passo 5 |
+| Test visivi | no: il capitolo 17 li lascia come decisione aperta | passo 5 |
 
 Una nota sulla licenza. Il codice del repository del libro è distribuito con la licenza GPL v3 (file `LICENSE`). Se copi gli script nel tuo repository e poi lo distribuisci, valgono i termini di quella licenza. Se il tuo design system deve avere una licenza diversa, usa gli script come esempio e riscrivili.
 
@@ -246,7 +246,7 @@ I file generati non si modificano a mano. Se un controllo fallisce, correggi `to
 
 ### Controlla il contrasto
 
-Nella cartella di riferimento il contrasto è calcolato a mano: nel capitolo 2 per il tema chiaro, nel capitolo 14 per il tema scuro e per il secondo marchio. Il capitolo 14 lo indica come controllo da automatizzare. Questo script è **da aggiungere**. Usa le funzioni di `tokens/lib.mjs`, senza dipendenze nuove, e ripete il calcolo per ogni combinazione di marchio e tema. Salvalo come `tokens/contrast.mjs`:
+Nei capitoli 2 e 14 il contrasto è calcolato a mano. Il capitolo 17 ha aggiunto alla cartella di riferimento `tokens/contrast.mjs`, dentro `check:tokens`: ha più coppie di questo, ed elenca le forme dei pulsanti come limiti noti invece di lasciarle fuori. Lo script qui sotto è la versione più corta, **da aggiungere** al tuo design system. Usa le funzioni di `tokens/lib.mjs`, senza dipendenze nuove, e ripete il calcolo per ogni combinazione di marchio e tema. Salvalo come `tokens/contrast.mjs`:
 
 ```js
 // Controlla il contrasto delle coppie di ruoli che vanno insieme (WCAG 2.2, livello AA),

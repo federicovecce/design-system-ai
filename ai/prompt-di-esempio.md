@@ -14,6 +14,10 @@ Prompt da usare con un assistente AI che legge `CLAUDE.md` nella radice del repo
 
 > Controlla questa schermata rispetto a `design-system/capitolo-15/docs/regole-d-uso.md`. Elenca i valori fuori dai token, i pulsanti che non usano il componente `button`, i testi scritti direttamente nel codice invece che come chiavi, e i problemi di focus. Non modificare nulla, solo l'elenco.
 
+## Rilettura con la checklist
+
+> Rileggi questo componente o questa schermata con la checklist di rilettura in `book/17-verifica.md`, sezione "La checklist di rilettura" (la parte per componente o quella per schermata). Per ogni voce scrivi sì, no o non verificabile, e per i no la riga di codice. Non modificare nulla, solo l'elenco. Le voci sulla tastiera e sul lettore di schermo restano non verificabili: non puoi provarle.
+
 ## Traduzione di una chiave nuova
 
 > Ho aggiunto la chiave `azione.archivia` in italiano in `design-system/capitolo-15/src/i18n/messaggi.ts`. Traducila in inglese e in tedesco con lo stesso ruolo, senza cambiare le variabili. Usa i termini e il tono di `design-system/capitolo-15/src/i18n/glossario.md` e il commento sopra la chiave. Se un termine del prodotto manca dal glossario, segnalalo invece di inventarlo. Poi esegui `npm run check:i18n` dalla cartella `design-system/capitolo-15/` e correggi quello che segnala. Non toccare altri file.
