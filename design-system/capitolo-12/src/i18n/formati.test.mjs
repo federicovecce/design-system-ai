@@ -18,6 +18,8 @@ test('numeri e importi seguono la regione, non la lingua dei testi', () => {
   assert.equal(sp(it.importo(12500)), '12.500,00 €');
   assert.equal(sp(gb.importo(1120, 'GBP')), '£1,120.00');
   assert.equal(sp(us.importo(38.5)), '$38.50');
+  assert.equal(sp(it.importo(1500, 'JPY')), '1500 JPY', 'lo yen non ha decimali');
+  assert.equal(sp(it.importo(38.5, 'USD')), '38,50 USD', 'in italiano il dollaro si scrive con il codice');
 });
 
 test('percentuali e notazione compatta', () => {
@@ -29,7 +31,8 @@ test('percentuali e notazione compatta', () => {
 test('ore: 24 o 12 ore dalle preferenze, indipendenti dalla regione', () => {
   const d = new Date(2026, 11, 13, 17, 5);
   assert.equal(it.ora(d), '17:05');
-  assert.equal(us.ora(d), '05:05 PM');
+  assert.equal(us.ora(d), '5:05 PM', 'nelle 12 ore l\'ora non ha lo zero davanti');
+  assert.equal(it.ora(new Date(2026, 11, 13, 9, 5)), '09:05', 'nelle 24 ore sì');
   const usore24 = creaFormatori({ ...preferenzeDi('en-US'), ora: '24' });
   assert.equal(usore24.ora(d), '17:05');
 });
@@ -58,6 +61,9 @@ test('leggiNumero: il separatore dipende dalla regione dell\'utente', () => {
   assert.equal(leggiNumero('1.5', 'it-IT'), null, 'un gruppo di migliaia ha tre cifre');
   assert.equal(leggiNumero(' 1 234 ', 'it-IT'), 1234, 'gli spazi sono ammessi');
   assert.equal(leggiNumero('abc', 'it-IT'), null);
+  assert.equal(leggiNumero('1.234,50 €', 'it-IT'), 1234.5, 'il testo scritto da importo() si rilegge');
+  assert.equal(leggiNumero('\u221212,5', 'it-IT'), -12.5, 'il meno tipografico vale come meno');
+  assert.equal(leggiNumero('1.234', 'en-US'), 1.234, 'lo stesso testo, un altro numero: va mostrato');
 });
 
 test('leggiData: l\'ordine di giorno e mese viene dalla regione, e le date impossibili sono rifiutate', () => {
@@ -71,6 +77,7 @@ test('leggiData: l\'ordine di giorno e mese viene dalla regione, e le date impos
 test('normalizzaPerRicerca ignora maiuscole e accenti', () => {
   assert.equal(normalizzaPerRicerca('Perché'), normalizzaPerRicerca('perche'));
   assert.equal(normalizzaPerRicerca('Müller'), 'muller');
+  assert.notEqual(normalizzaPerRicerca('Mueller'), normalizzaPerRicerca('Müller'), 'non traslittera');
 });
 
 test('confronta ordina numeri e date per valore e il testo come la regione', () => {

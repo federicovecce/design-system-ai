@@ -60,19 +60,53 @@ export function creaFormatori(p: Preferenze) {
 
   const stili = { corto: 'short', medio: 'medium', esteso: 'long' } as const;
 
+  // I formattatori che dipendono da un argomento (i decimali, la valuta, lo stile della data) si
+  // creano al primo uso e si tengono in memoria: una tabella di mille righe in dollari ne crea uno.
+  function memo<T>(crea: (chiave: string) => T): (chiave: string) => T {
+    const cache = new Map<string, T>();
+    return (chiave) => {
+      let valore = cache.get(chiave);
+      if (valore === undefined) {
+        valore = crea(chiave);
+        cache.set(chiave, valore);
+      }
+      return valore;
+    };
+  }
+  const numeriConDecimali = memo(
+    (decimali) =>
+      new Intl.NumberFormat(p.regione, {
+        minimumFractionDigits: Number(decimali),
+        maximumFractionDigits: Number(decimali),
+      }),
+  );
+  const valute = memo((valuta) => new Intl.NumberFormat(p.regione, { style: 'currency', currency: valuta }));
+  const date = memo(
+    (stile) => new Intl.DateTimeFormat(p.regione, { dateStyle: stili[stile as keyof typeof stili] }),
+  );
+  // Nelle 24 ore l'ora ha due cifre (09:05); nelle 12 no (9:05 PM), come si scrive dove si usano.
+  const ore = memo(
+    (secondi) =>
+      new Intl.DateTimeFormat(p.regione, {
+        hour: p.ora === '24' ? '2-digit' : 'numeric',
+        minute: '2-digit',
+        second: secondi === 'si' ? '2-digit' : undefined,
+        hourCycle: cicloOre,
+      }),
+  );
+  const intervalli = new Intl.DateTimeFormat(p.regione, { dateStyle: 'medium' });
+
   // Il numero con i decimali indicati. Senza decimali, Intl sceglie quelli della regione.
   function numero(n: number, decimali?: number): string {
     if (decimali === undefined) return numeri.format(n);
-    return new Intl.NumberFormat(p.regione, {
-      minimumFractionDigits: decimali,
-      maximumFractionDigits: decimali,
-    }).format(n);
+    return numeriConDecimali(String(decimali)).format(n);
   }
 
   // L'importo: la valuta è del dato (passata per riga o predefinita), il formato è dell'utente.
-  // 1120 con EUR diventa "1.120,00 €" per it-IT e "€1,120.00" per en-GB.
+  // 1120 con EUR diventa "1120,00 €" per it-IT e "€1,120.00" per en-GB. I decimali sono quelli
+  // della valuta, non sempre due: 1500 JPY non ha decimali, 1500 KWD ne ha tre.
   function importo(n: number, valuta: string = p.valuta): string {
-    return new Intl.NumberFormat(p.regione, { style: 'currency', currency: valuta }).format(n);
+    return valute(valuta).format(n);
   }
 
   // Una frazione diventa una percentuale: 0,125 diventa 12,5 %. Come in Intl, il valore è una frazione.
@@ -87,22 +121,17 @@ export function creaFormatori(p: Preferenze) {
 
   // La data: `corto` è 13/12/26, `medio` è 13 dic 2026, `esteso` è 13 dicembre 2026 (per it-IT).
   function data(d: Date, stile: keyof typeof stili = 'medio'): string {
-    return new Intl.DateTimeFormat(p.regione, { dateStyle: stili[stile] }).format(d);
+    return date(stile).format(d);
   }
 
   // L'ora, senza data. I secondi solo se servono (un log, una scadenza).
   function ora(d: Date, conSecondi = false): string {
-    return new Intl.DateTimeFormat(p.regione, {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: conSecondi ? '2-digit' : undefined,
-      hourCycle: cicloOre,
-    }).format(d);
+    return ore(conSecondi ? 'si' : 'no').format(d);
   }
 
-  // Un intervallo di date in forma compatta: "3–5 dic 2026" invece di due date complete.
+  // Un intervallo di date in forma compatta: "03–05 dic 2026" invece di due date complete.
   function intervallo(da: Date, a: Date): string {
-    return new Intl.DateTimeFormat(p.regione, { dateStyle: 'medium' }).formatRange(da, a);
+    return intervalli.formatRange(da, a);
   }
 
   // Il tempo relativo per le date vicine: "ieri", "domani", "tra 3 giorni". Oltre una settimana
@@ -152,16 +181,23 @@ export function separatoriDi(regione: Regione): { gruppo: string; decimale: stri
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const spazi = /[\s  ]/g;
+// Il segno meno tipografico (U+2212), che Intl scrive per esempio in svedese e in norvegese.
+const menoTipografico = /\u2212/g;
+// I simboli di valuta (€, $, £…): il testo di un campo importo può contenerli, e il valore no.
+const simboliValuta = /\p{Sc}/gu;
 
 // Legge un numero digitato dall'utente, secondo i separatori della sua regione.
 // "1.234,5" è 1234.5 in it-IT, ma "1,234.5" in en-US; "1.234,5" in en-US non è un numero valido
 // e restituisce null. Un gruppo di migliaia deve avere esattamente tre cifre: "1.5" in it-IT non
 // è 1,5, e va segnalato. Restituisce null se il testo non è un numero in quella regione.
+// Il simbolo della valuta e il meno tipografico sono ammessi, così il testo che importo() ha
+// scritto nel campo si rilegge. Attenzione: "1.234" è 1234 in it-IT e 1,234 in en-US, ed entrambe
+// le letture sono valide. La funzione non può accorgersene: l'interfaccia mostra il valore letto.
 export function leggiNumero(testo: string, regione: Regione): number | null {
   const { gruppo: gruppoGrezzo, decimale } = separatoriDi(regione);
   // Gli spazi (anche quello sottile o non separabile) sono sempre ammessi come separatori di gruppo.
   const gruppo = gruppoGrezzo.replace(spazi, '');
-  const t = testo.trim().replace(spazi, '');
+  const t = testo.replace(simboliValuta, '').replace(menoTipografico, '-').replace(spazi, '');
   const parteIntera = gruppo ? `(?:\\d{1,3}(?:${escape(gruppo)}\\d{3})+|\\d+)` : '\\d+';
   const forma = new RegExp(`^-?${parteIntera}(?:${escape(decimale)}\\d+)?$`);
   if (!forma.test(t)) return null;
@@ -189,7 +225,8 @@ export function leggiData(testo: string, regione: Regione): Date | null {
   return valida ? d : null;
 }
 
-// Per cercare: ignora maiuscole e accenti, così "perche" trova "perché" e "Mueller" trova "Müller".
+// Per cercare: ignora maiuscole e accenti, così "perche" trova "perché" e "Muller" trova "Müller".
+// Non traslittera: "Mueller", la grafia tedesca senza dieresi, non trova "Müller".
 export function normalizzaPerRicerca(testo: string): string {
   return testo.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 }
