@@ -99,7 +99,7 @@ Le soglie di pagina sono i token `layout.breakpoint.*` (30, 48 e 64 rem), descri
 - Se un token non copre il caso che ti serve, non inventarne uno al volo: segnalalo e proponi l'aggiunta. Dopo la conferma, aggiungilo solo a `tokens.json`, con la `$description`, e rigenera.
 - Modifica un token esistente solo dopo aver verificato dove è usato.
 - Non pubblicare, committare o fare push senza una richiesta esplicita dell'utente.
-- Prima di chiudere un lavoro che tocca codice, esegui `npm run check` dalla cartella `design-system/capitolo-15/` e riporta l'esito, anche se è verde. Se un controllo fallisce, correggi la fonte, mai il file generato. Non modificare uno script di controllo (`tokens/`, `styles/lint.mjs`, `src/i18n/controlla.mjs`) né una sua soglia senza chiedere.
+- Prima di chiudere un lavoro che tocca codice, esegui `npm run check` dalla cartella `design-system/capitolo-15/` e riporta l'esito, anche se è verde. Se un controllo fallisce, correggi la fonte, mai il file generato. Non modificare uno script di controllo (`tokens/`, `styles/lint.mjs`, `src/i18n/controlla.mjs`, `src/i18n/controlla-formati.mjs`, `src/date/controlla-date.mjs`, i test `*.test.mjs`, `ai/controlla-regole.mjs`) né una sua soglia o un suo elenco di eccezioni senza chiedere.
 
 ## Esempio
 
