@@ -2,6 +2,24 @@
 
 Queste regole valgono per ogni modifica a interfacce in questo repository. Leggile prima di scrivere codice.
 
+## Indice per argomento
+
+Le regole numerate sono in ordine di nascita, e il libro le cita con il numero: i numeri non cambiano. Questo indice le raggruppa per argomento.
+
+- **Fonti di verità:** la sezione "Fonti di verità", qui sotto.
+- **Token e valori:** regole 1, 8, 9.
+- **Componenti e React:** regole 2, 3, 4, 10, 11.
+- **Accessibilità:** regola 5.
+- **Testi:** regole 6 e 12.
+- **Responsive:** la sezione "Responsive (capitolo 5)".
+- **Formati, date e fusi:** regola 17 e le sezioni "Date (capitolo 12)" e "Fusi orari (capitolo 13)".
+- **Temi e marchi:** regole 13, 14, 15.
+- **Schermate:** regola 16.
+- **Che cosa entra nel design system:** la sezione "Che cosa entra nel design system".
+- **Azioni da chiedere prima:** regole 3, 7 e 10, e la sezione "Come lavorare". Sono permessi, non stile: nessun controllo li verifica, e nel dubbio ci si ferma e si chiede.
+
+Il controllo dei rimandi è `node ai/controlla-regole.mjs`, dalla radice del repository: verifica che ogni percorso e ogni `npm run` citati in questo file esistano.
+
 ## Fonti di verità
 
 - **Versione attiva: `design-system/capitolo-15/`.** Usa solo questa cartella. Tutte le altre cartelle `design-system/capitolo-NN/` sono versioni storiche: non modificarle.
@@ -59,6 +77,22 @@ Queste regole valgono per ogni schermata che mostra o salva date e ore. Le funzi
 - Il campo per inserire un'ora con il fuso e il selettore del fuso non esistono ancora: se servono, segnalalo e non crearli. Lo stesso vale per nuove proprietà del componente `Data` (forma del nome del fuso, indicatore del giorno dopo).
 - I controlli sono `npm run check:date` e `npm run check:fusi`.
 
+## Responsive (capitolo 5)
+
+Le soglie di pagina sono i token `layout.breakpoint.*` (30, 48 e 64 rem), descritti in `docs/breakpoint.md`.
+
+- Un componente non scrive soglie di schermo. Se deve cambiare in base allo spazio che ha, usa una container query, con la soglia nel suo CSS.
+- Una pagina usa le soglie di `docs/breakpoint.md`: con Tailwind `sm:`, `md:`, `lg:`; in una media query scritta a mano il valore copiato, con un commento che nomina il token. Mai un numero scelto a caso.
+- Prima di una media query, controlla se basta una griglia (`Grid`) o un `flex-wrap`.
+- Le dimensioni del testo sono token in `rem`. Nessun `font-size` in `px` nei componenti.
+- Un pulsante non ha larghezza né altezza fisse, e il testo può andare a capo. L'unico minimo è l'altezza `var(--target-min)`, che il componente ha già.
+- Nessun controllo verifica queste regole: si verificano in revisione, restringendo la pagina nel browser.
+
+## Che cosa entra nel design system
+
+- Una struttura diventa componente quando compare in tre schermate con lo stesso comportamento. Prima di allora resta nella pagina che la usa, scritta con i componenti esistenti. Se la vedi ripetuta per la terza volta, segnalalo e proponi il componente: non crearlo.
+- Il design system copre l'aspetto e il comportamento dell'interfaccia. La logica di business (calcoli, permessi, chiamate al server) resta nel codice dell'applicazione, non in un componente di `src/ui/`.
+
 ## Come lavorare
 
 - Prima di modificare un componente, leggi il suo `README.md`.
@@ -70,16 +104,20 @@ Queste regole valgono per ogni schermata che mostra o salva date e ore. Le funzi
 
 Richiesta: "Aggiungi un pulsante per confermare l'ordine."
 
-Da fare:
+Da fare: aggiungi la chiave `azione.confermaOrdine` in `src/i18n/messaggi.ts` (italiano, poi inglese e tedesco, con un commento che dice dove compare), e nella pagina:
 
-```html
-<button class="button button--primary" type="button">Conferma ordine</button>
+```tsx
+import { Button, useTraduttore } from '../src';
+
+const { t } = useTraduttore();
+
+<Button variant="primary" onClick={confermaOrdine}>{t('azione.confermaOrdine')}</Button>
 ```
 
 Da non fare:
 
-```html
-<div style="background:#1f6f78;color:#fff;padding:12px;border-radius:6px" onclick="confirmOrder()">Conferma</div>
+```tsx
+<div style={{ background: '#1f6f78', color: '#fff', padding: 12, borderRadius: 6 }} onClick={confermaOrdine}>Conferma</div>
 ```
 
-Il secondo esempio ha colori fissi, un `div` al posto di un `button`, nessun focus da tastiera e un testo generico.
+Il secondo esempio ha colori fissi (regola 1), un `div` al posto del componente `Button` (regole 2 e 10), nessun focus da tastiera (regola 5), un testo generico (regola 6) e scritto nel codice (regola 12).

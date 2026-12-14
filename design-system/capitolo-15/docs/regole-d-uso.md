@@ -76,7 +76,7 @@ Il controllo è `npm run lint:css`.
 - Non ancora convertiti, e quindi ancora in italiano: le storie di `Card`, `Grid`, `Table` e `ComboBox`, i testi interni del `ComboBox` ("Nessun risultato.", "Rimuovi …", "… scelte") e `example-app/main.tsx` (`example-app/enterprise.tsx` usa già le chiavi).
 - Le chiavi si chiamano per ruolo (`azione.salva`, `campo.emailErrore`), non per contenuto.
 - Ogni chiave esiste in italiano, inglese e tedesco, con le stesse variabili. `npm run check:i18n` lo verifica.
-- Le date, i numeri, le valute e i plurali si formattano con `Intl` e la lingua corrente, mai a mano.
+- I plurali si scrivono con `plurale()` di `useTraduttore()`, mai con un `if` sul numero. Date, numeri e valute si formattano con `useFormati()`, nel formato scelto dall'utente e non nella lingua dei testi: vedi la sezione sui formati (regola 17).
 - Il layout si progetta sul testo più lungo tra le lingue supportate: niente larghezze fisse per le etichette.
 - Casi da evitare: concatenare frasi con variabili (`'Hai ' + n + ' ordini'`), scrivere una frase in due parti, fissare la lingua di un ordinamento (`localeCompare(…, 'it')`).
 
