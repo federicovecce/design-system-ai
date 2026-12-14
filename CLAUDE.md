@@ -36,9 +36,12 @@ Queste regole valgono per ogni modifica a interfacce in questo repository. Leggi
 Queste regole valgono per il codice che lavora con le date. La versione attiva (`capitolo-15`) non ha ancora il modulo delle date: quando il libro la attiverà, le regole si applicano lì.
 
 - Nei dati e negli scambi le date sono solo ISO: `AAAA-MM-GG` per i giorni, RFC 3339 per gli istanti. Il modulo di riferimento è `design-system/capitolo-12/src/date/iso.ts`.
-- Non scrivere `new Date(stringa)` su una data senza ora: per un giorno usa `dateDaDataIso`, per leggere un testo usa `parseDataIso`.
-- Ogni campo che contiene una data dichiara il suo tipo: `DataIso` per il giorno di calendario, `IstanteIso` per l'istante con fuso. Il tipo non cambia lungo il percorso.
-- La visualizzazione passa dai formattatori (`useFormati`) e dal componente `Data`. Non usare `toISOString()` per ricavare il giorno di calendario.
+- Ogni campo che contiene una data dichiara il suo tipo: `DataIso` per il giorno di calendario, `IstanteIso` per l'istante con fuso, `DataOraLocale` per una data e ora senza fuso. Il tipo non cambia lungo il percorso.
+- Non scrivere `new Date(stringa)` né `Date.parse` su una data: per un giorno usa `dateDaDataIso`, per riconoscere un testo che arriva da un'API usa `parseDataIso`, `parseIstanteIso` o `parseDataOraLocale`. Un testo digitato dall'utente si legge con `leggiData`.
+- Non mettere un `Date` nei dati che si salvano o si mandano: `JSON.stringify` lo scrive come istante UTC e può spostare il giorno. Non usare `toISOString()` per ricavare il giorno, né `valueAsDate` di un campo data.
+- La visualizzazione passa dai formattatori (`useFormati`: `data`, `ora`, `dataOra`) e dal componente `Data`. Non comporre data e ora concatenando testi. In un campo di testo la data si scrive con `dataPerCampo`, che `leggiData` rilegge.
+- "Oggi" si ottiene con `oggi()`; nei test e nelle storie si passa un orologio fisso. I calcoli sul calendario usano le funzioni di `iso.ts` (`aggiungiGiorni`, `aggiungiMesi`, `aggiungiGiorniLavorativi`), con le festività passate come lista.
+- Il controllo è `npm run check:date`.
 
 ## Come lavorare
 

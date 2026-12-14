@@ -2,9 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  aggiungiGiorni, aggiungiMesi, comeDataIso, dataIsoDaDate, dateDaDataIso, differenzaGiorni,
-  esisteData, fineMese, giorniLavorativi, inizioMese, inizioSettimana, nelIntervallo,
-  parseDataIso, parseIstanteIso,
+  aggiungiGiorni, aggiungiGiorniLavorativi, aggiungiMesi, anniCompiuti, comeDataIso, dataIsoDaDate,
+  dateDaDataIso, dateDaDataOraLocale, differenzaGiorni, fineMese, giorniLavorativi, inizioMese,
+  inizioSettimana, nelIntervallo, oggi, parseDataIso, parseDataOraLocale, parseIstanteIso, settimanaIso,
 } from './iso.ts';
 
 test('una data ISO deve esistere davvero', () => {
@@ -75,4 +75,85 @@ test('gli istanti devono avere il fuso', () => {
   assert.equal(parseIstanteIso('2026-12-13T09:30:00Z'), '2026-12-13T09:30:00Z');
   assert.equal(parseIstanteIso('2026-12-13T09:30:00+01:00'), '2026-12-13T09:30:00+01:00');
   assert.equal(parseIstanteIso('2026-12-13T09:30'), null, 'senza fuso è un\'ora locale');
+});
+
+test('settimana ISO: l\'anno della settimana non è sempre l\'anno della data', () => {
+  assert.deepEqual(settimanaIso('2026-12-14'), { anno: 2026, settimana: 51 });
+  assert.deepEqual(settimanaIso('2027-01-01'), { anno: 2026, settimana: 53 }, 'venerdì 1 gennaio');
+  assert.deepEqual(settimanaIso('2029-12-31'), { anno: 2030, settimana: 1 }, 'lunedì 31 dicembre');
+});
+
+test('anni compiuti, anche per chi è nato il 29 febbraio', () => {
+  assert.equal(anniCompiuti('2000-12-14', '2026-12-13'), 25);
+  assert.equal(anniCompiuti('2000-12-14', '2026-12-14'), 26);
+  assert.equal(anniCompiuti('2028-02-29', '2029-02-28'), 0);
+  assert.equal(anniCompiuti('2028-02-29', '2029-03-01'), 1);
+});
+
+test('giorni lavorativi dopo una data: il giorno di partenza non conta', () => {
+  assert.equal(aggiungiGiorniLavorativi('2026-12-11', 3), '2026-12-16', 'da venerdì a mercoledì');
+  assert.equal(aggiungiGiorniLavorativi('2026-12-23', 2, ['2026-12-25']), '2026-12-28', 'Natale e Santo Stefano');
+  assert.equal(aggiungiGiorniLavorativi('2026-12-14', -1), '2026-12-11', 'all\'indietro');
+  assert.equal(aggiungiGiorniLavorativi('2026-12-10', 1, [], [5, 6]), '2026-12-13', 'fine settimana venerdì e sabato');
+  assert.equal(giorniLavorativi('2026-12-13', '2026-12-07'), 0, 'intervallo al contrario');
+});
+
+test('gli istanti devono esistere davvero, non solo avere la forma giusta', () => {
+  for (const testo of ['2026-02-30T10:00:00Z', '2026-12-13T24:00:00Z', '2026-12-13T09:60:00Z', '2026-12-13T09:30:00+25:00', '2026-12-13']) {
+    assert.equal(parseIstanteIso(testo), null, testo);
+  }
+  assert.equal(parseIstanteIso('2026-12-13T09:30:00.123Z'), '2026-12-13T09:30:00.123Z');
+});
+
+test('data e ora locali: senza fuso, e con un\'ora che esiste', () => {
+  assert.equal(parseDataOraLocale('2026-12-14T09:00'), '2026-12-14T09:00');
+  assert.equal(parseDataOraLocale('2026-12-14T09:00Z'), null, 'con la Z è un istante');
+  assert.equal(parseDataOraLocale('2026-12-14T25:00'), null);
+  const d = dateDaDataOraLocale('2026-12-14T09:00');
+  assert.equal(d.getHours(), 9);
+  assert.equal(dataIsoDaDate(d), '2026-12-14');
+});
+
+test('oggi usa l\'orologio che riceve', () => {
+  assert.equal(oggi(() => new Date(2026, 11, 13, 23, 59)), '2026-12-13');
+});
+
+test('gli anni da 0 a 99 non diventano 1900 e qualcosa', () => {
+  assert.equal(aggiungiGiorni('0050-01-01', 1), '0050-01-02');
+  assert.equal(parseDataIso('0100-02-29'), null, 'il 100 non è bisestile');
+  assert.equal(dataIsoDaDate(dateDaDataIso('0050-06-15')), '0050-06-15');
+});
+
+// Esegue una funzione con il fuso del processo cambiato, e poi lo ripristina. In Node assegnare
+// process.env.TZ cambia il fuso di Date subito, su ogni sistema operativo.
+function conFuso(fuso, prova) {
+  const originale = process.env.TZ;
+  process.env.TZ = fuso;
+  try {
+    prova();
+  } finally {
+    if (originale === undefined) delete process.env.TZ;
+    else process.env.TZ = originale;
+  }
+}
+
+test('JSON.stringify di un Date scrive un istante UTC, non il giorno', () => {
+  // Il motivo per cui nei dati va la DataIso e non il Date: a Roma la mezzanotte del 13 è il 12 in UTC.
+  conFuso('Europe/Rome', () => {
+    assert.equal(JSON.stringify(new Date(2026, 11, 13)), '"2026-12-12T23:00:00.000Z"');
+    assert.equal(JSON.stringify(dataIsoDaDate(new Date(2026, 11, 13))), '"2026-12-13"');
+  });
+});
+
+// Le conversioni vanno provate in più fusi: in Italia molti errori non si vedono.
+const fusi = ['Europe/Rome', 'America/Los_Angeles', 'Pacific/Kiritimati', 'Asia/Kolkata', 'America/Sao_Paulo'];
+test('andata e ritorno tra DataIso e Date restano sullo stesso giorno in ogni fuso', () => {
+  for (const fuso of fusi) {
+    conFuso(fuso, () => {
+      for (const dato of ['2026-01-01', '2026-03-29', '2026-10-25', '2026-12-31', '2028-02-29']) {
+        assert.equal(dataIsoDaDate(dateDaDataIso(dato)), dato, `${fuso} ${dato}`);
+      }
+      assert.equal(aggiungiGiorni('2026-03-28', 1), '2026-03-29', fuso);
+    });
+  }
 });

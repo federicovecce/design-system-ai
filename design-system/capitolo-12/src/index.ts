@@ -7,7 +7,11 @@ export { Table, type Column } from './ui/Table';
 export { ComboBox, type ComboOption } from './ui/ComboBox';
 // Date: il valore nei dati è ISO (capitolo 12); il testo per la persona passa dal componente Data.
 export { Data, type DataProps } from './ui/Data';
-export { parseDataIso, comeDataIso, dataIsoDaDate, dateDaDataIso, type DataIso, type IstanteIso } from './date/iso';
+export {
+  parseDataIso, comeDataIso, dataIsoDaDate, dateDaDataIso, oggi,
+  parseIstanteIso, parseDataOraLocale, dateDaDataOraLocale,
+  type DataIso, type IstanteIso, type DataOraLocale,
+} from './date/iso';
 // Traduzioni: la lingua è un contesto, i testi arrivano dai dizionari in src/i18n/.
 export { LinguaProvider, lingue, useLingua, useTraduttore, type Chiave, type Lingua } from './i18n';
 // Formati: regione, ore e valuta sono preferenze dell'utente, separate dalla lingua dei testi.

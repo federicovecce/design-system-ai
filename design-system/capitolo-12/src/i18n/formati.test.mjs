@@ -37,6 +37,24 @@ test('ore: 24 o 12 ore dalle preferenze, indipendenti dalla regione', () => {
   assert.equal(usore24.ora(d), '17:05');
 });
 
+test('data e ora in un formattatore solo: la regione decide come si uniscono', () => {
+  const d = new Date(2026, 11, 13, 10, 30);
+  assert.equal(sp(it.dataOra(d)), '13 dic 2026, 10:30');
+  assert.equal(sp(us.dataOra(d)), 'Dec 13, 2026, 10:30 AM', 'con la virgola, che data() + ora() non metteva');
+  assert.equal(sp(us.dataOra(d, 'esteso')), 'December 13, 2026 at 10:30 AM');
+});
+
+test('la data per un campo si rilegge con leggiData', () => {
+  const d = new Date(2026, 11, 13);
+  assert.equal(it.dataPerCampo(d), '13/12/2026');
+  assert.equal(us.dataPerCampo(d), '12/13/2026');
+  assert.equal(creaFormatori(preferenzeDi('de-DE')).dataPerCampo(d), '13.12.2026');
+  for (const [f, regione] of [[it, 'it-IT'], [us, 'en-US']]) {
+    assert.equal(leggiData(f.dataPerCampo(d), regione)?.getTime(), d.getTime(), regione);
+  }
+  assert.equal(leggiData(it.data(d, 'corto'), 'it-IT'), null, 'lo stile corto ha l\'anno a due cifre');
+});
+
 test('date nei tre stili, con il mese scritto per esteso o in breve', () => {
   const d = new Date(2026, 11, 13);
   assert.equal(it.data(d, 'corto'), '13/12/26');

@@ -95,6 +95,18 @@ export function creaFormatori(p: Preferenze) {
       }),
   );
   const intervalli = new Intl.DateTimeFormat(p.regione, { dateStyle: 'medium' });
+  // La data nella forma che leggiData sa leggere: numeri, anno a quattro cifre (13/12/2026).
+  const dateNumeriche = new Intl.DateTimeFormat(p.regione, { day: '2-digit', month: '2-digit', year: 'numeric' });
+  // Data e ora in un formattatore solo: l'ordine delle parti e la punteggiatura tra data e ora
+  // cambiano con la regione ("13 dic 2026, 10:30", "December 13, 2026 at 10:30 AM").
+  const dateOre = memo(
+    (stile) =>
+      new Intl.DateTimeFormat(p.regione, {
+        dateStyle: stili[stile as keyof typeof stili],
+        timeStyle: 'short',
+        hourCycle: cicloOre,
+      }),
+  );
 
   // Il numero con i decimali indicati. Senza decimali, Intl sceglie quelli della regione.
   function numero(n: number, decimali?: number): string {
@@ -129,6 +141,19 @@ export function creaFormatori(p: Preferenze) {
     return ore(conSecondi ? 'si' : 'no').format(d);
   }
 
+  // La data con l'ora, per un istante (la creazione di un ordine) o una data e ora locali.
+  // Non si concatenano data() e ora(): la regione decide come si uniscono.
+  function dataOra(d: Date, stile: keyof typeof stili = 'medio'): string {
+    return dateOre(stile).format(d);
+  }
+
+  // La data per un campo di testo: l'esempio nel testo di aiuto e nel messaggio di errore, o il
+  // valore iniziale del campo. È la forma che leggiData rilegge; lo stile corto no, perché ha
+  // l'anno a due cifre.
+  function dataPerCampo(d: Date): string {
+    return dateNumeriche.format(d);
+  }
+
   // Un intervallo di date in forma compatta: "03–05 dic 2026" invece di due date complete.
   function intervallo(da: Date, a: Date): string {
     return intervalli.formatRange(da, a);
@@ -160,6 +185,8 @@ export function creaFormatori(p: Preferenze) {
     compatto,
     data,
     ora,
+    dataOra,
+    dataPerCampo,
     intervallo,
     tempoRelativo,
     confronta,
