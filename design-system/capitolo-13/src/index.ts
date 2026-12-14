@@ -7,7 +7,11 @@ export { Table, type Column } from './ui/Table';
 export { ComboBox, type ComboOption } from './ui/ComboBox';
 // Date: il valore nei dati è ISO (capitolo 12); il testo per la persona passa dal componente Data.
 export { Data, type DataProps } from './ui/Data';
-export { parseDataIso, comeDataIso, dataIsoDaDate, dateDaDataIso, type DataIso, type IstanteIso } from './date/iso';
+export {
+  parseDataIso, comeDataIso, dataIsoDaDate, dateDaDataIso, oggi,
+  parseIstanteIso, parseDataOraLocale, dateDaDataOraLocale,
+  type DataIso, type IstanteIso, type DataOraLocale,
+} from './date/iso';
 // Fusi orari (capitolo 13): l'istante si salva in UTC, il fuso decide come si mostra.
 export {
   fusoDelBrowser,

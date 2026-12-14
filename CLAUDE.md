@@ -43,7 +43,7 @@ Queste regole valgono per il codice che lavora con le date. La versione attiva (
 - "Oggi" si ottiene con `oggi()`; nei test e nelle storie si passa un orologio fisso. I calcoli sul calendario usano le funzioni di `iso.ts` (`aggiungiGiorni`, `aggiungiMesi`, `aggiungiGiorniLavorativi`), con le festività passate come lista.
 - Il controllo è `npm run check:date`.
 
-## Date e fusi orari (capitoli 12 e 13)
+## Fusi orari (capitolo 13)
 
 Queste regole valgono per ogni schermata che mostra o salva date e ore. Le funzioni sono in `src/date/iso.ts` (giorni) e `src/date/fusi.ts` (istanti e fusi), e il componente è `Data` (`src/ui/Data.tsx`).
 

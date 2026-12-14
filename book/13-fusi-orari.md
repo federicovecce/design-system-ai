@@ -97,7 +97,7 @@ Per mostrare un'ora il design system usa `Intl.DateTimeFormat` con l'opzione `ti
 
 ```tsx
 <Data tipo="istante" valore="2026-12-13T08:00:00Z" stile="corto" fuso="America/New_York" conFuso />
-// mostra "13/12/26 03:00 GMT-5" in it-IT: il nome breve del fuso lo scrive Intl
+// mostra "13/12/26, 03:00 GMT-5" in it-IT: il nome breve del fuso lo scrive Intl
 ```
 
 Il nome del fuso accanto all'ora (`conFuso`) serve quando l'ora appartiene a un altro luogo, e va detto da dove viene: "03:00 GMT-5" dice che è un'ora diversa, "03:00" no. Il nome lo dà Intl nella lingua della regione, quindi per Milano in inverno è "CET". Quando l'ora è del luogo dell'utente, il nome è superfluo e ingombra. Il componente lo lascia fuori per default.
