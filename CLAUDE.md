@@ -43,6 +43,24 @@ Queste regole valgono per il codice che lavora con le date. La versione attiva (
 - "Oggi" si ottiene con `oggi()`; nei test e nelle storie si passa un orologio fisso. I calcoli sul calendario usano le funzioni di `iso.ts` (`aggiungiGiorni`, `aggiungiMesi`, `aggiungiGiorniLavorativi`), con le festività passate come lista.
 - Il controllo è `npm run check:date`.
 
+## Fusi orari (capitolo 13)
+
+Queste regole valgono per ogni schermata che mostra o salva date e ore. Le funzioni sono in `src/date/iso.ts` (giorni) e `src/date/fusi.ts` (istanti e fusi), e il componente è `Data` (`src/ui/Data.tsx`).
+
+- Gli istanti si salvano in UTC; l'ora locale si salva solo con il suo fuso (`DataOraLocale` più il fuso), per gli eventi futuri nel luogo. Le ricorrenze si salvano come regola (`prossimeOccorrenze`), mai come lista di istanti.
+- Il fuso si salva come nome IANA nella forma restituita da `fusoCanonico` (`Europe/Rome`, `Europe/Kyiv`), mai come scostamento (`+01:00`) né come sigla (`CET`). Un valore che arriva da fuori passa da `fusoCanonico`.
+- Un'ora di un altro luogo si mostra con il nome del fuso (`conFuso`); un'ora nel fuso dell'utente dichiara il fuso una volta, nell'etichetta della colonna o del campo. Il nome si chiede a `nomeFuso`, che ha quattro forme (`breve`, `generico`, `lungo`, `scostamento`).
+- Il giorno di calendario e la data e ora locali non si mostrano nel fuso delle preferenze: il componente `Data` li mostra come sono scritti. Il fuso delle preferenze vale solo per gli istanti.
+- Mai calcoli con scostamenti fissi, né con `getTimezoneOffset`, né con un giorno in millisecondi (`86_400_000`): usa `scostamentoDi`, `istanteDaOra` e le altre funzioni di `fusi.ts`.
+- L'ora del server non si mostra mai all'utente.
+- "Domani alla stessa ora" è `stessaOraDomani`, mai una somma di 24 ore.
+- Un'ora inesistente o ripetuta (cambio d'ora) si riconosce con `esitoOra` e si gestisce con una scelta scritta (`istanteDaOra` con `'prima'` o `'dopo'`, oppure `istanteDaOraSpostata`), non si salva a caso.
+- Un filtro su un giorno manda al server l'intervallo di `intervalloGiornoNelFuso`, non il giorno.
+- Il campo per inserire un'ora con il fuso e il selettore del fuso non esistono ancora: se servono, segnalalo e non crearli. Lo stesso vale per nuove proprietà del componente `Data` (forma del nome del fuso, indicatore del giorno dopo).
+- I controlli sono `npm run check:date` e `npm run check:fusi`.
+
+Queste regole sono scritte per la versione del capitolo 13. La versione attiva qui sopra è ancora il capitolo 15, che non le contiene: finché non viene ricostruita sopra il capitolo 13, valgono per il codice nuovo nella cartella `design-system/capitolo-13/`.
+
 ## Come lavorare
 
 - Prima di modificare un componente, leggi il suo `README.md`.
