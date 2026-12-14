@@ -5,49 +5,101 @@
 // Il testo per la persona passa da formati.ts; qui ci sono le conversioni e le regole sul tempo.
 //
 // Regola del file: nessuno scostamento scritto a mano, né in ore né in millisecondi. Lo scostamento si
-// ricava dal fuso per l'istante richiesto, perché cambia con l'ora legale.
+// ricava dal fuso per l'istante richiesto, perché cambia con l'ora legale. La sola costante è la
+// lunghezza di un giorno di UTC, che serve a cercare gli scostamenti attorno a un'ora locale.
 
 import { aggiungiGiorni, esisteData, giornoDellaSettimana, istanteIso, type DataIso, type IstanteIso } from './iso.ts';
 
 export type Fuso = string;
 
-const GIORNO_MS = 86_400_000;
+const GIORNO_UTC_MS = 86_400_000;
 
-// Il fuso del computer o del browser. È il valore predefinito quando nessuno lo indica.
+// I nomi che l'archivio IANA ha cambiato e che i motori JavaScript restituiscono ancora nella forma
+// vecchia. I motori seguono gli identificatori del CLDR, che non cambiano mai: chiedendo `Europe/Kyiv`,
+// Node 22 risponde `Europe/Kiev`. Nei dati e nei selettori si usa il nome attuale. La tabella copre i
+// nomi più visibili; un nome che manca resta come lo scrive il runtime, ed è comunque valido.
+const nomiAttuali: Record<string, Fuso> = {
+  'Europe/Kiev': 'Europe/Kyiv',
+  'Asia/Calcutta': 'Asia/Kolkata',
+  'Asia/Saigon': 'Asia/Ho_Chi_Minh',
+  'Asia/Katmandu': 'Asia/Kathmandu',
+  'Asia/Rangoon': 'Asia/Yangon',
+  'America/Godthab': 'America/Nuuk',
+  'Africa/Asmera': 'Africa/Asmara',
+  'America/Buenos_Aires': 'America/Argentina/Buenos_Aires',
+  'Atlantic/Faeroe': 'Atlantic/Faroe',
+  'Pacific/Enderbury': 'Pacific/Kanton',
+  'Pacific/Ponape': 'Pacific/Pohnpei',
+  'Pacific/Truk': 'Pacific/Chuuk',
+  'America/Indianapolis': 'America/Indiana/Indianapolis',
+  'America/Louisville': 'America/Kentucky/Louisville',
+};
+
+const nomeAttuale = (fuso: Fuso): Fuso => nomiAttuali[fuso] ?? fuso;
+
+// Il fuso del computer o del browser, con il nome attuale. È il valore predefinito quando nessuno lo indica.
 export function fusoDelBrowser(): Fuso {
-  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+  return nomeAttuale(Intl.DateTimeFormat().resolvedOptions().timeZone);
 }
 
-// Vero se il nome è un fuso IANA che il runtime conosce. `Europa/Roma` non lo è: va `Europe/Rome`.
-export function fusoValido(fuso: string): boolean {
+// Il nome con cui un fuso si salva, oppure null se il testo non è il fuso di un luogo.
+// Rifiuta quello che Intl accetterebbe ma il design system no: gli scostamenti (+01:00), le sigle
+// (`CET`, `EST`) e i fusi fissi `Etc/GMT+1`, che hanno il segno al contrario. Ammette `UTC`.
+// Corregge maiuscole e nomi vecchi: `europe/rome` diventa `Europe/Rome`, `Asia/Calcutta` `Asia/Kolkata`.
+export function fusoCanonico(testo: string): Fuso | null {
+  const t = testo.trim();
+  if (/^(utc|etc\/utc)$/i.test(t)) return 'UTC';
+  if (!t.includes('/') || /^etc\//i.test(t)) return null;
+  let risolto: string;
   try {
-    new Intl.DateTimeFormat('en-US', { timeZone: fuso });
-    return true;
+    risolto = new Intl.DateTimeFormat('en-US', { timeZone: t }).resolvedOptions().timeZone;
   } catch {
-    return false;
+    return null;
   }
+  return nomeAttuale(risolto);
 }
 
-// L'elenco dei fusi del runtime, per un selettore. Ordinato per nome.
-export function fusiDisponibili(): string[] {
-  return Intl.supportedValuesOf('timeZone');
+// Vero se il nome è già nella forma con cui si salva: `Europe/Rome` sì, `Europa/Roma`, `europe/rome`,
+// `CET` e +01:00 no. Un valore che arriva da fuori si passa prima da `fusoCanonico`.
+export function fusoValido(fuso: string): boolean {
+  return fusoCanonico(fuso) === fuso;
+}
+
+// L'elenco dei fusi del runtime per un selettore, con i nomi attuali e con `UTC`. Ordinato per nome.
+// Il runtime non conosce le città (`Milano` non è un fuso): la ricerca per città va costruita a parte.
+export function fusiDisponibili(): Fuso[] {
+  const nomi = new Set(Intl.supportedValuesOf('timeZone').map(nomeAttuale));
+  nomi.add('UTC');
+  return [...nomi].sort();
 }
 
 type Parti = { anno: number; mese: number; giorno: number; ore: number; minuti: number; secondi: number };
 
+// Un formattatore per fuso, creato al primo uso: crearne uno a ogni conversione costa più della
+// conversione stessa, e una tabella o una ricorrenza ne chiedono centinaia.
+const lettori = new Map<Fuso, Intl.DateTimeFormat>();
+function lettore(fuso: Fuso): Intl.DateTimeFormat {
+  let f = lettori.get(fuso);
+  if (!f) {
+    // La lingua `en-US` serve solo a leggere le parti numeriche: non si mostra a nessuno.
+    f = new Intl.DateTimeFormat('en-US', {
+      timeZone: fuso,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    });
+    lettori.set(fuso, f);
+  }
+  return f;
+}
+
 // L'orologio del fuso nell'istante `t` (millisecondi). Le ore sono sempre 0–23.
-// La lingua `en-US` serve solo a leggere le parti numeriche: non si mostra a nessuno.
 function partiNelFuso(t: number, fuso: Fuso): Parti {
-  const parti = new Intl.DateTimeFormat('en-US', {
-    timeZone: fuso,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hourCycle: 'h23',
-  }).formatToParts(new Date(t));
+  const parti = lettore(fuso).formatToParts(new Date(t));
   const n = (tipo: string) => Number(parti.find((x) => x.type === tipo)?.value);
   return { anno: n('year'), mese: n('month'), giorno: n('day'), ore: n('hour'), minuti: n('minute'), secondi: n('second') };
 }
@@ -63,6 +115,8 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 
 // Lo scostamento come si scrive, con segno e ore: per Roma è uno a dicembre e un altro a luglio.
 // Vale per un istante preciso: lo stesso fuso ha scostamenti diversi in estate e in inverno.
+// È arrotondato al minuto, come lo scrive RFC 3339: prima del 1900 molti fusi avevano l'ora media del
+// luogo, con i secondi (Roma era +00:49:56), e qui diventa +00:50.
 export function scostamentoDi(istante: IstanteIso | Date, fuso: Fuso): string {
   const t = typeof istante === 'string' ? Date.parse(istante) : istante.getTime();
   const minuti = Math.round(scostamento(t, fuso) / 60_000);
@@ -72,7 +126,7 @@ export function scostamentoDi(istante: IstanteIso | Date, fuso: Fuso): string {
 }
 
 // La data e l'ora (HH:mm) di un istante nel fuso indicato. È l'orologio del luogo, non di UTC.
-export function dataENellFuso(istante: IstanteIso | Date, fuso: Fuso): { data: DataIso; ora: string } {
+export function dataEOraNelFuso(istante: IstanteIso | Date, fuso: Fuso): { data: DataIso; ora: string } {
   const t = typeof istante === 'string' ? Date.parse(istante) : istante.getTime();
   const p = partiNelFuso(t, fuso);
   const anno = String(p.anno).padStart(4, '0');
@@ -81,23 +135,28 @@ export function dataENellFuso(istante: IstanteIso | Date, fuso: Fuso): { data: D
 
 // Il giorno di calendario di un istante nel fuso indicato. Il predefinito è il fuso del browser.
 export function giornoNelFuso(istante: IstanteIso | Date, fuso: Fuso = fusoDelBrowser()): DataIso {
-  return dataENellFuso(istante, fuso).data;
+  return dataEOraNelFuso(istante, fuso).data;
 }
 
-// Un'ora scritta come `AAAA-MM-GGTHH:mm`, senza fuso: l'orologio di una persona o di un luogo.
-// Il valore UTC che ne deriva non è ancora noto: lo dice il fuso, con le funzioni sotto.
+// Un'ora scritta come `AAAA-MM-GGTHH:mm` (o con i secondi, `HH:mm:ss`), senza fuso: l'orologio di una
+// persona o di un luogo. Il valore UTC che ne deriva non è ancora noto: lo dice il fuso, con le funzioni sotto.
 function orologioComeUtc(dataOra: string): number {
-  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(dataOra);
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(dataOra);
   if (!m) throw new RangeError(`Ora locale non valida (attesa AAAA-MM-GGTHH:mm): ${dataOra}`);
   const [anno, mese, giorno, ore, minuti] = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4]), Number(m[5])];
-  if (!esisteData(anno, mese, giorno) || ore > 23 || minuti > 59) throw new RangeError(`Ora locale inesistente: ${dataOra}`);
-  return Date.UTC(anno, mese - 1, giorno, ore, minuti);
+  const secondi = Number(m[6] ?? 0);
+  if (!esisteData(anno, mese, giorno) || ore > 23 || minuti > 59 || secondi > 59) {
+    throw new RangeError(`Ora locale inesistente: ${dataOra}`);
+  }
+  const d = new Date(Date.UTC(2000, mese - 1, giorno, ore, minuti, secondi));
+  d.setUTCFullYear(anno);
+  return d.getTime();
 }
 
 // Gli istanti che corrispondono all'orologio dato. Di solito uno; zero se l'ora salta con l'ora
 // legale; due se l'ora si ripete quando torna indietro.
 function candidati(orologio: number, fuso: Fuso): number[] {
-  const scostamenti = new Set([scostamento(orologio - GIORNO_MS, fuso), scostamento(orologio + GIORNO_MS, fuso)]);
+  const scostamenti = new Set([scostamento(orologio - GIORNO_UTC_MS, fuso), scostamento(orologio + GIORNO_UTC_MS, fuso)]);
   return [...scostamenti]
     .map((s) => orologio - s)
     .filter((t) => scostamento(t, fuso) === orologio - t)
@@ -119,19 +178,25 @@ export function istanteDaOra(dataOra: string, fuso: Fuso, scelta: 'prima' | 'dop
   return istanteIso(new Date(scelta === 'prima' ? c[0] : c[c.length - 1]));
 }
 
-// L'istante di un'ora locale come lo fa un calendario (RFC 5545): un'ora che non esiste slitta in avanti
-// di quanto salta l'orologio, quindi le 02:30 del giorno di passaggio all'ora legale diventano le 03:30;
-// un'ora ripetuta vale la prima occorrenza. Non restituisce mai null: è la scelta per le ricorrenze.
-export function istanteDaOraSpostata(dataOra: string, fuso: Fuso): IstanteIso {
-  const orologio = orologioComeUtc(dataOra);
+// L'orologio come istante, alla maniera dei calendari (RFC 5545): un'ora che non esiste slitta in avanti
+// di quanto salta l'orologio, un'ora ripetuta vale la prima occorrenza.
+function istanteSpostato(orologio: number, fuso: Fuso): number {
   const c = candidati(orologio, fuso);
-  if (c.length > 0) return istanteIso(new Date(c[0]));
+  if (c.length > 0) return c[0];
   // Ora inesistente: si usa lo scostamento di prima del salto, e l'istante cade dopo il salto.
-  return istanteIso(new Date(orologio - scostamento(orologio - GIORNO_MS, fuso)));
+  return orologio - scostamento(orologio - GIORNO_UTC_MS, fuso);
+}
+
+// L'istante di un'ora locale come lo fa un calendario: le 02:30 del giorno di passaggio all'ora legale
+// diventano le 03:30; un'ora ripetuta vale la prima occorrenza. Non restituisce mai null: è la scelta
+// per le ricorrenze.
+export function istanteDaOraSpostata(dataOra: string, fuso: Fuso): IstanteIso {
+  return istanteIso(new Date(istanteSpostato(orologioComeUtc(dataOra), fuso)));
 }
 
 // Dove comincia e dove finisce un giorno di calendario in un fuso. L'intervallo è `da` incluso e `a`
 // escluso: un filtro "ordini di oggi" diventa `creato >= da` e `creato < a` sul server.
+// Un giorno che nel fuso non è esistito (Samoa ha saltato il 30 dicembre 2011) ha `da` uguale ad `a`.
 export function intervalloGiornoNelFuso(dato: DataIso, fuso: Fuso): { da: IstanteIso; a: IstanteIso } {
   return {
     da: istanteDaOraSpostata(`${dato}T00:00`, fuso),
@@ -140,19 +205,35 @@ export function intervalloGiornoNelFuso(dato: DataIso, fuso: Fuso): { da: Istant
 }
 
 // Stessa ora, giorno dopo, nel fuso del luogo. Il giorno del calendario avanza; l'istante no:
-// tra un giorno e l'altro con l'ora legale può passare 23 o 25 ore.
+// tra un giorno e l'altro con l'ora legale possono passare 23 o 25 ore. Secondi e millesimi restano.
 export function stessaOraDomani(istante: IstanteIso | Date, fuso: Fuso): IstanteIso {
-  const { data, ora } = dataENellFuso(istante, fuso);
-  return istanteDaOraSpostata(`${aggiungiGiorni(data, 1)}T${ora}`, fuso);
+  const t = typeof istante === 'string' ? Date.parse(istante) : istante.getTime();
+  const p = partiNelFuso(t, fuso);
+  const oggiIso = `${String(p.anno).padStart(4, '0')}-${pad2(p.mese)}-${pad2(p.giorno)}` as DataIso;
+  const domani = aggiungiGiorni(oggiIso, 1);
+  const orologio = orologioComeUtc(`${domani}T${pad2(p.ore)}:${pad2(p.minuti)}:${pad2(p.secondi)}`);
+  const millesimi = ((t % 1000) + 1000) % 1000;
+  return istanteIso(new Date(istanteSpostato(orologio, fuso) + millesimi));
 }
 
 // Un appuntamento ricorrente nel luogo dove si svolge: ogni `giornoSettimana` (0 = domenica, 6 = sabato)
 // alle `ora` (HH:mm) del `fuso`. L'istante UTC cambia con l'ora legale; l'orologio del luogo no.
 export type RegolaRicorrenza = { giornoSettimana: number; ora: string; fuso: Fuso };
 
+// Le prossime `quante` occorrenze a partire dal giorno `da` incluso. La regola si controlla prima del
+// calcolo, così l'errore dice che cosa non va nella regola e non in un'ora costruita all'interno.
 export function prossimeOccorrenze(regola: RegolaRicorrenza, da: DataIso, quante: number): IstanteIso[] {
   if (!Number.isInteger(regola.giornoSettimana) || regola.giornoSettimana < 0 || regola.giornoSettimana > 6) {
     throw new RangeError(`Giorno della settimana non valido: ${regola.giornoSettimana}`);
+  }
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(regola.ora)) {
+    throw new RangeError(`Ora della regola non valida (attesa HH:mm, da 00:00 a 23:59): ${regola.ora}`);
+  }
+  if (!fusoValido(regola.fuso)) {
+    throw new RangeError(`Fuso della regola non valido (atteso un nome IANA come Europe/Rome): ${regola.fuso}`);
+  }
+  if (!Number.isInteger(quante) || quante < 0) {
+    throw new RangeError(`Numero di occorrenze non valido: ${quante}`);
   }
   const occorrenze: IstanteIso[] = [];
   let giorno = da;

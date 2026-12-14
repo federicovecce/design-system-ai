@@ -1,5 +1,5 @@
-// Controllo delle date nel codice: nessuna data fissa passata a `new Date(stringa)` e nessun
-// `toISOString()` per ricavare il giorno. Si esegue con `npm run check:date`.
+// Controllo delle date nel codice: nessuna data fissa passata a `new Date(stringa)`, nessun
+// `toISOString()` per ricavare il giorno, nessuno scostamento né durata del giorno scritti a mano. Si esegue con `npm run check:date`.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -12,6 +12,14 @@ const regole = [
   { nome: 'getTimezoneOffset: lo scostamento viene da scostamentoDi (fusi.ts)', cerca: /getTimezoneOffset\(/, eccetto: new Set(['src/date/fusi.ts']) },
   // Uno scostamento scritto a mano (+01:00) non cambia con l'ora legale.
   { nome: 'scostamento scritto a mano: usa scostamentoDi o un fuso IANA', cerca: /['"`][+-](0\d|1[0-4]):[0-5]\d['"`]/, eccetto: new Set(['src/date/fusi.test.mjs']) },
+  // Un giorno sommato in millisecondi: nei giorni del cambio d'ora il giorno dura 23 o 25 ore.
+  // Un'ora in millisecondi resta ammessa: "tra due ore" è una durata, e un'ora dura sempre un'ora.
+  // fusi.ts usa il giorno di UTC solo per cercare gli scostamenti; i test misurano le durate.
+  {
+    nome: 'un giorno in millisecondi: usa stessaOraDomani, aggiungiGiorni o intervalloGiornoNelFuso',
+    cerca: /\b86_?400_?000\b|24\s*\*\s*60\s*\*\s*60\s*\*\s*1000|24\s*\*\s*3_?600_?000/,
+    eccetto: new Set(['src/date/fusi.ts', 'src/date/fusi.test.mjs']),
+  },
   { nome: 'Date.parse con una data ISO scritta a mano: usa parseDataIso o parseIstanteIso', cerca: /Date\.parse\(\s*['"`]\d{4}-\d{2}-\d{2}/ },
   { nome: 'valueAsDate è la mezzanotte UTC: leggi value con parseDataIso', cerca: /\.valueAsDate\b/ },
 ];

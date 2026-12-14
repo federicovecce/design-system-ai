@@ -56,14 +56,18 @@ Il controllo è `npm run lint:css`.
 
 ## Date e fusi orari (capitoli 12 e 13)
 
-- Un istante si salva in UTC (`IstanteIso`) e si mostra nel fuso dell'utente o dell'evento. Il giorno di calendario (`DataIso`) non si converte mai in un istante.
-- Ogni ora mostrata dichiara il suo fuso: con `conFuso` se appartiene a un altro luogo, o con l'etichetta del campo se è quello dell'utente.
+- Un istante si salva in UTC (`IstanteIso`) e si mostra nel fuso dell'utente o dell'evento. Il giorno di calendario (`DataIso`) e la data e ora locali (`DataOraLocale`) non si convertono e non si mostrano nel fuso delle preferenze.
+- Il fuso si salva come nome IANA nella forma di `fusoCanonico`: `Europe/Rome`, non `+01:00`, `CET` o `europe/rome`.
+- Ogni ora mostrata dichiara il suo fuso: con `conFuso` se appartiene a un altro luogo, o una volta nell'etichetta della colonna o del campo se è quello dell'utente. Per un luogo lontano il nome lungo (`nomeFuso(..., 'lungo')`) è più chiaro della sigla, che è ambigua e che un lettore di schermo legge lettera per lettera.
+- Quando due ore della stessa riga cadono in giorni diversi, la seconda lo segnala ("00:30 (+1)").
 - Un appuntamento futuro nel luogo si salva come ora locale con il fuso, mai come sola ora UTC. Una ricorrenza si salva come regola (giorno, ora, fuso): `prossimeOccorrenze`.
-- Nessuno scostamento scritto a mano (`+01:00`, `3600000`) e nessun `getTimezoneOffset`: lo scostamento viene da `scostamentoDi` o da un fuso IANA. `npm run check:date` lo segnala.
+- Nessuno scostamento scritto a mano (`+01:00`), nessun `getTimezoneOffset` e nessun giorno in millisecondi (`86_400_000`): `npm run check:date` li segnala. Un'ora in millisecondi è ammessa per una durata ("tra due ore").
 - "Domani alla stessa ora" è `stessaOraDomani`, mai una somma di 24 ore: nei giorni del cambio d'ora ne durano 23 o 25.
-- Un campo che accetta un'ora locale controlla `esitoOra` prima di salvarla: un'ora inesistente si segnala, un'ora ripetuta si decide con `istanteDaOra(..., 'prima' | 'dopo')`.
-- Un filtro "oggi" usa `intervalloGiornoNelFuso` e manda al server due istanti, non un giorno.
-- Casi da evitare: l'ora del server mostrata all'utente, `new Date().getHours()` per un'ora che va mostrata, `toISOString().slice(0, 10)` come giorno di calendario.
+- Un campo che accetta un'ora locale dichiara il fuso nell'etichetta e controlla `esitoOra` prima di salvarla: un'ora inesistente si segnala, un'ora ripetuta si decide con `istanteDaOra(..., 'prima' | 'dopo')`.
+- Un filtro "oggi" o una scadenza usano `intervalloGiornoNelFuso` e mandano al server due istanti, non un giorno.
+- Un'esportazione per una persona scrive le ore in un fuso solo, dichiarato nell'intestazione; per un programma scrive gli istanti in UTC con la `Z`.
+- I lavori tecnici pianificati usano UTC; quelli legati alla giornata di un luogo evitano la fascia tra l'01:00 e le 03:00.
+- Casi da evitare: l'ora del server mostrata all'utente, `new Date().getHours()` per un'ora che va mostrata, `toISOString().slice(0, 10)` come giorno di calendario, una sigla di fuso salvata nei dati.
 
 ## Testi e traduzioni (capitolo 10)
 

@@ -103,3 +103,43 @@ test('confronta ordina numeri e date per valore e il testo come la regione', () 
   assert.ok(it.confronta(new Date(2026, 0, 2), new Date(2026, 0, 1)) > 0);
   assert.ok(it.confronta('è', 'f') < 0, 'la è si ordina con la e, non dopo la z');
 });
+
+// Capitolo 13: il fuso è una preferenza come la regione, e un'ora di un altro luogo si mostra con il suo.
+test('lo stesso istante nel fuso delle preferenze o in quello indicato', () => {
+  const istante = new Date('2026-12-13T08:00:00Z');
+  const ny = creaFormatori({ ...preferenzeDi('it-IT'), fuso: 'America/New_York' });
+  assert.equal(ny.dataOra(istante, 'corto'), '13/12/26, 03:00');
+  assert.equal(ny.dataOra(istante, 'corto', 'Europe/Rome'), '13/12/26, 09:00');
+  assert.equal(ny.ora(istante), '03:00');
+  // Lo stesso stile in due fusi: due formattatori diversi, non lo stesso riusato.
+  assert.equal(it.dataOra(istante, 'corto', 'Asia/Tokyo'), '13/12/26, 17:00');
+  assert.equal(it.dataOra(istante, 'corto', 'America/Los_Angeles'), '13/12/26, 00:00');
+});
+
+test('il nome del fuso in quattro forme', () => {
+  const istante = new Date('2026-12-13T08:00:00Z');
+  assert.equal(us.nomeFuso(istante, 'America/Chicago'), 'CST');
+  assert.equal(us.nomeFuso(istante, 'America/Chicago', 'generico'), 'CT');
+  assert.equal(us.nomeFuso(istante, 'America/Chicago', 'lungo'), 'Central Standard Time');
+  assert.equal(us.nomeFuso(istante, 'America/Chicago', 'scostamento'), 'GMT-6');
+  // In italiano Intl non ha una sigla per Chicago: la forma breve è lo scostamento.
+  assert.equal(it.nomeFuso(istante, 'America/Chicago'), 'GMT-6');
+  assert.equal(it.nomeFuso(istante, 'Europe/Rome'), 'CET');
+  assert.equal(it.nomeFuso(istante, 'America/Chicago', 'lungo'), 'Ora standard centrale USA');
+});
+
+test('un giorno di calendario non si mostra nel fuso delle preferenze', () => {
+  // dateDaDataIso costruisce la mezzanotte nel fuso del computer: mostrata in un fuso a ovest diventa
+  // il giorno prima. Per questo il componente Data passa fusoDelBrowser() per i giorni.
+  const originale = process.env.TZ;
+  process.env.TZ = 'Europe/Rome';
+  try {
+    const mezzanotte = new Date(2026, 11, 13);
+    const ny = creaFormatori({ ...preferenzeDi('it-IT'), fuso: 'America/New_York' });
+    assert.equal(ny.data(mezzanotte, 'medio'), '12 dic 2026', 'la trappola');
+    assert.equal(ny.data(mezzanotte, 'medio', 'Europe/Rome'), '13 dic 2026', 'il giorno giusto');
+  } finally {
+    if (originale === undefined) delete process.env.TZ;
+    else process.env.TZ = originale;
+  }
+});

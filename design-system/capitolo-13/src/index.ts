@@ -15,10 +15,11 @@ export {
 // Fusi orari (capitolo 13): l'istante si salva in UTC, il fuso decide come si mostra.
 export {
   fusoDelBrowser,
+  fusoCanonico,
   fusoValido,
   fusiDisponibili,
   giornoNelFuso,
-  dataENellFuso,
+  dataEOraNelFuso,
   scostamentoDi,
   esitoOra,
   istanteDaOra,
@@ -47,5 +48,6 @@ export {
   type Preferenze,
   type Regione,
   type Ora,
+  type FormaNomeFuso,
   type PrimoGiorno,
 } from './i18n/formati';

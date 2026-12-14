@@ -23,6 +23,9 @@ export const regioni: { codice: Regione; nome: string }[] = [
 export type Ora = '12' | '24';
 export type PrimoGiorno = 'lunedi' | 'domenica';
 
+// Le forme del nome di un fuso accanto a un'ora (vedi nomeFuso).
+export type FormaNomeFuso = 'breve' | 'generico' | 'lungo' | 'scostamento';
+
 // Le preferenze dell'utente sui formati. Sono indipendenti dalla lingua dei testi.
 // `fuso` è facoltativo: se manca, le ore si mostrano nel fuso del browser (capitolo 13).
 export type Preferenze = {
@@ -121,9 +124,14 @@ export function creaFormatori(p: Preferenze) {
       timeZone,
     });
   });
-  const nomiFuso = memo(
-    (fuso) => new Intl.DateTimeFormat(p.regione, { timeZoneName: 'short', timeZone: fuso || undefined }),
-  );
+  const formeNomeFuso = { breve: 'short', generico: 'shortGeneric', lungo: 'long', scostamento: 'shortOffset' } as const;
+  const nomiFuso = memo((chiave) => {
+    const { opzione, timeZone } = conChiave(chiave);
+    return new Intl.DateTimeFormat(p.regione, {
+      timeZoneName: formeNomeFuso[opzione as FormaNomeFuso],
+      timeZone,
+    });
+  });
 
   // Il numero con i decimali indicati. Senza decimali, Intl sceglie quelli della regione.
   function numero(n: number, decimali?: number): string {
@@ -174,10 +182,17 @@ export function creaFormatori(p: Preferenze) {
     return dateNumeriche.format(d);
   }
 
-  // Il nome breve del fuso accanto all'ora: "CET", "EST" o "GMT+1" a seconda della regione.
-  // Serve dove l'ora è di un altro luogo e va detto da dove viene.
-  function nomeFuso(d: Date, fuso: string | undefined = p.fuso): string {
-    return nomiFuso(fuso ?? '')
+  // Il nome del fuso accanto all'ora, per dire da dove viene un'ora di un altro luogo. Le forme:
+  // - `breve` (predefinita): "CET", "EST", o "GMT-5" dove la regione non ha una sigla. Le sigle sono
+  //   ambigue (CST è l'ora centrale americana, quella di Cuba e quella della Cina) e un lettore di
+  //   schermo le legge lettera per lettera;
+  // - `generico`: "Ora Chicago", "CT", senza dire se è ora legale o solare;
+  // - `lungo`: "Ora standard centrale USA", la più chiara da leggere e da ascoltare;
+  // - `scostamento`: "GMT-6", senza nome, utile accanto a un'altra ora.
+  // Intl non unisce il nome del fuso a dateStyle e timeStyle nello stesso formattatore: per questo il
+  // nome si chiede a parte, e il componente Data lo aggiunge dopo la data e l'ora.
+  function nomeFuso(d: Date, fuso: string | undefined = p.fuso, forma: FormaNomeFuso = 'breve'): string {
+    return nomiFuso(`${forma}|${fuso ?? ''}`)
       .formatToParts(d)
       .find((x) => x.type === 'timeZoneName')?.value ?? '';
   }
