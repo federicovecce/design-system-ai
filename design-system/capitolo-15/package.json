@@ -7,7 +7,7 @@
   "scripts": {
     "validate:tokens": "node tokens/validate.mjs",
     "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
-    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check && node tokens/usage.mjs",
+    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check && node tokens/usage.mjs && node tokens/fixed-colors.mjs && node tokens/contrast.mjs",
     "build:css": "tailwindcss -i styles/app.css -o dist/app.css",
     "lint:css": "npm run build:css && node styles/lint.mjs",
     "dev": "vite",
