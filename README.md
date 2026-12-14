@@ -102,7 +102,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Capitolo 14: temi e multi-brand](book/14-temi-multi-brand.md) · design system: [`capitolo-14`](design-system/capitolo-14/)
 - [x] [Capitolo 15: schermate enterprise](book/15-schermate-enterprise.md) · design system: [`capitolo-15`](design-system/capitolo-15/)
 - [x] [Capitolo 16: regole per l'AI](book/16-regole-per-ai.md)
-- [ ] Capitolo 17: verifica
+- [x] [Capitolo 17: verifica](book/17-verifica.md)
 - [ ] Capitolo 18: evoluzione
 - [x] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
 - [x] [Appendice B: un design system da zero](book/appendice-b-design-system-da-zero.md)
