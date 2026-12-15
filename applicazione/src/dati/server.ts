@@ -11,6 +11,7 @@ export type OrdineDalServer = {
   totale: number;
   scadenza: string;
   creato: string;
+  dataSpedizione?: string;
 };
 
 // Dodici ordini, così la paginazione (cinque per pagina) ha più di una pagina.
@@ -59,5 +60,34 @@ export function segnaSpediti(ids: string[]): Promise<void> {
       for (const o of ORDINI) if (ids.includes(o.id)) o.stato = 'spedito';
       resolve();
     }, 300);
+  });
+}
+
+// Salva un ordine: crea (id null) o aggiorna. Con lo scenario errore il salvataggio fallisce,
+// così si prova che il form resta aperto con i dati inseriti.
+export type DatiOrdine = Omit<OrdineDalServer, 'id' | 'creato'>;
+
+export function salvaOrdine(id: string | null, dati: DatiOrdine): Promise<OrdineDalServer> {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (scenario === 'errore') {
+        reject(new Error('Server finto: salvataggio fallito'));
+        return;
+      }
+      if (id === null) {
+        const numero = Math.max(...ORDINI.map((o) => Number(o.id.slice(2)))) + 1;
+        const nuovo: OrdineDalServer = { ...dati, id: `O-${numero}`, creato: new Date().toISOString() };
+        ORDINI.push(nuovo);
+        resolve({ ...nuovo });
+        return;
+      }
+      const esistente = ORDINI.find((o) => o.id === id);
+      if (!esistente) {
+        reject(new Error('Server finto: ordine inesistente'));
+        return;
+      }
+      Object.assign(esistente, dati);
+      resolve({ ...esistente });
+    }, 500);
   });
 }

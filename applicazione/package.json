@@ -12,7 +12,7 @@
     "lint:css": "vite build --outDir dist/controllo-css && node scripts/controlla-classi.mjs",
     "check:i18n": "node scripts/controlla-testi.mjs",
     "check": "npm run typecheck && npm run lint:css && npm run check:i18n && npm run test && npm run build",
-    "test": "node --test scripts/richiesta.test.ts scripts/confine.test.ts scripts/filtri.test.ts"
+    "test": "node --test scripts/richiesta.test.ts scripts/confine.test.ts scripts/filtri.test.ts scripts/ordineSchema.test.ts"
   },
   "engines": {
     "node": ">=22.18"
@@ -21,7 +21,8 @@
     "@federicovecce/design-system": "file:../pacchetto/federicovecce-design-system-1.1.0.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^7.18.7"
+    "react-router": "^7.18.7",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

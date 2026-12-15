@@ -13,6 +13,7 @@ export type OrdineDalServer = {
   totale: number;
   scadenza: string;
   creato: string;
+  dataSpedizione?: string;
 };
 export type Ordine = {
   id: string;
@@ -21,6 +22,7 @@ export type Ordine = {
   totale: number;
   scadenza: DataIso;
   creato: IstanteIso;
+  dataSpedizione?: DataIso;
 };
 
 export function leggiOrdine(grezzo: OrdineDalServer): Ordine {
@@ -30,5 +32,6 @@ export function leggiOrdine(grezzo: OrdineDalServer): Ordine {
   if (!scadenza || !creato || !stato || !Number.isFinite(grezzo.totale)) {
     throw new Error(`Ordine ${grezzo.id}: dato non valido dal server`);
   }
-  return { id: grezzo.id, cliente: grezzo.cliente, stato, totale: grezzo.totale, scadenza, creato };
+  const dataSpedizione = grezzo.dataSpedizione ? parseDataIso(grezzo.dataSpedizione) ?? undefined : undefined;
+  return { id: grezzo.id, cliente: grezzo.cliente, stato, totale: grezzo.totale, scadenza, creato, dataSpedizione };
 }

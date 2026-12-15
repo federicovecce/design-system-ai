@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Button } from '@federicovecce/design-system';
 import { useTraduttoreApp } from './i18n/traduttore';
 import { ElencoOrdini } from './pagine/ElencoOrdini';
+import { ModificaOrdine, NuovoOrdine } from './pagine/FormOrdine';
 import { DettaglioOrdine } from './pagine/DettaglioOrdine';
 import { Titolo } from './pagine/Titolo';
 
@@ -55,7 +56,9 @@ export function App() {
       <Route element={<Struttura />}>
         <Route index element={<Navigate to="/ordini" replace />} />
         <Route path="ordini" element={<ElencoOrdini />} />
+        <Route path="ordini/nuovo" element={<NuovoOrdine />} />
         <Route path="ordini/:id" element={<DettaglioOrdine />} />
+        <Route path="ordini/:id/modifica" element={<ModificaOrdine />} />
         <Route path="*" element={<NonTrovata />} />
       </Route>
     </Routes>

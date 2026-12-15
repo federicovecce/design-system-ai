@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import {
   Button,
   Caricamento,
@@ -38,6 +38,7 @@ export function ElencoOrdini() {
   const { plurale } = useTraduttore();
   const { importo } = useFormati();
   const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
   const filtri = leggiFiltri(params);
   const { stato, riprova } = useRichiesta(richiediOrdiniTipizzati);
   const [selezionati, setSelezionati] = useState<string[]>([]);
@@ -70,6 +71,7 @@ export function ElencoOrdini() {
   return (
     <main>
       <Titolo chiave="elenco.titolo" />
+      <Button variant="primary" onClick={() => navigate('/ordini/nuovo')}>{t('elenco.nuovo')}</Button>
       <section aria-labelledby="filtri-titolo">
         <h2 id="filtri-titolo">{t('elenco.filtri')}</h2>
         <Input

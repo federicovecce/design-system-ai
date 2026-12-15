@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { Button, Caricamento, Data, Notifica, useFormati } from '@federicovecce/design-system';
 import { useTraduttoreApp } from '../i18n/traduttore';
 import { richiediOrdiniTipizzati } from '../dati/ordini';
@@ -47,6 +47,7 @@ export function DettaglioOrdine() {
 
 function Scheda({ ordine, importo }: { ordine: Ordine; importo: (n: number) => string }) {
   const { t } = useTraduttoreApp();
+  const navigate = useNavigate();
   return (
     <section aria-label={t('dettaglio.ordine', { id: ordine.id })}>
       <h2>{t('dettaglio.ordine', { id: ordine.id })}</h2>
@@ -59,6 +60,7 @@ function Scheda({ ordine, importo }: { ordine: Ordine; importo: (n: number) => s
         <dt>{t('dettaglio.creatoIl')}</dt>
         <dd><Data tipo="istante" valore={ordine.creato} /></dd>
       </dl>
+      <Button variant="secondary" onClick={() => navigate(`/ordini/${ordine.id}/modifica`)}>{t('dettaglio.modifica')}</Button>
     </section>
   );
 }

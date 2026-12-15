@@ -4,16 +4,17 @@ import '@federicovecce/design-system/components.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router';
+import { RouterProvider, createBrowserRouter } from 'react-router';
 import { LinguaProvider } from '@federicovecce/design-system';
 import { App } from './App';
+
+// Il router con dati serve a bloccare l'uscita da un form con modifiche (passo C10, useBlocker).
+const router = createBrowserRouter([{ path: '*', element: <App /> }]);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LinguaProvider lingua="it">
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+      <RouterProvider router={router} />
     </LinguaProvider>
   </StrictMode>,
 );
