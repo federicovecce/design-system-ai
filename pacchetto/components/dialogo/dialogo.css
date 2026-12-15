@@ -1,0 +1,28 @@
+/*
+ * Componente: Dialogo di conferma. Colori: solo token semantici.
+ * Il riquadro si adatta al contenuto: non ha larghezza fissa, e il testo va a capo.
+ */
+.dialogo {
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-default);
+  color: var(--color-text-default);
+}
+
+.dialogo__titolo {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--font-size-lg);
+}
+
+.dialogo__testo {
+  margin-bottom: var(--space-md);
+  color: var(--color-text-secondary);
+}
+
+.dialogo__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}

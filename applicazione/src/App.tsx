@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router';
-import { Button, Data } from '@federicovecce/design-system';
+import { Button, Caricamento, Data, Notifica } from '@federicovecce/design-system';
 
 import { richiediOrdiniTipizzati } from './dati/ordini';
 import { useRichiesta } from './dati/useRichiesta';
@@ -62,7 +62,7 @@ function ElencoOrdini() {
     return (
       <main>
         <Titolo chiave="elenco.titolo" />
-        <p role="status">{t('caricamento.testo')}</p>
+        <Caricamento />
       </main>
     );
   }
@@ -70,7 +70,7 @@ function ElencoOrdini() {
     return (
       <main>
         <Titolo chiave="elenco.titolo" />
-        <p role="alert">{t('errore.caricamento')}</p>
+        <Notifica tono="errore">{t('errore.caricamento')}</Notifica>
         <Button variant="primary" onClick={riprova}>{t('azione.riprova')}</Button>
       </main>
     );

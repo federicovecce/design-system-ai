@@ -52,3 +52,8 @@ export {
   type FormaNomeFuso,
   type PrimoGiorno,
 } from './i18n/formati';
+// Componenti aggiunti nella versione 1.1.0: paginazione, segnaposto di caricamento, notifica e dialogo di conferma.
+export { Paginazione, type PaginazioneProps } from './ui/Paginazione';
+export { Caricamento } from './ui/Caricamento';
+export { Notifica, type NotificaProps } from './ui/Notifica';
+export { Dialogo, type DialogoProps } from './ui/Dialogo';

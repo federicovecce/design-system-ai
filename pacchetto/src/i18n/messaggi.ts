@@ -108,6 +108,16 @@ export const it = {
   'dettaglio.totale': 'Totale: {totale}',
   'dettaglio.chiudi': 'Chiudi dettaglio',
   'dettaglio.vuoto': 'Scegli un cliente dalla tabella per vederne il dettaglio.',
+  // Navigazione tra le pagine di un elenco. Il nome del blocco è letto dallo screen reader.
+  'paginazione.navigazione': 'Paginazione',
+  // Pulsante che porta alla pagina precedente. Una parola.
+  'paginazione.precedente': 'Precedente',
+  // Pulsante che porta alla pagina successiva. Una parola.
+  'paginazione.successiva': 'Successiva',
+  // Stato accanto ai pulsanti: {n} è la pagina attuale, {totale} il numero di pagine.
+  'paginazione.stato': 'Pagina {n} di {totale}',
+  // Segnaposto mentre una schermata carica i dati. Letto dallo screen reader. Una frase breve.
+  'caricamento.testo': 'Caricamento in corso…',
 };
 
 // Le chiavi le decide l'italiano.
@@ -188,6 +198,11 @@ export const en: Dizionario = {
   'dettaglio.totale': 'Total: {totale}',
   'dettaglio.chiudi': 'Close details',
   'dettaglio.vuoto': 'Choose a customer from the table to see the details.',
+  'paginazione.navigazione': 'Pagination',
+  'paginazione.precedente': 'Previous',
+  'paginazione.successiva': 'Next',
+  'paginazione.stato': 'Page {n} of {totale}',
+  'caricamento.testo': 'Loading…',
 };
 
 export const de: Dizionario = {
@@ -257,4 +272,9 @@ export const de: Dizionario = {
   'dettaglio.totale': 'Gesamt: {totale}',
   'dettaglio.chiudi': 'Details schließen',
   'dettaglio.vuoto': 'Wählen Sie einen Kunden in der Tabelle, um die Details zu sehen.',
+  'paginazione.navigazione': 'Seitennummerierung',
+  'paginazione.precedente': 'Zurück',
+  'paginazione.successiva': 'Weiter',
+  'paginazione.stato': 'Seite {n} von {totale}',
+  'caricamento.testo': 'Wird geladen …',
 };

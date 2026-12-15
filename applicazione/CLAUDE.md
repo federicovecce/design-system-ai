@@ -17,7 +17,7 @@ Le regole 1–17 del design system sono nel `CLAUDE.md` della radice del reposit
 
 ### Dove stanno le cose
 
-Dove le regole del design system citano la cartella `design-system/capitolo-15/`, in questa applicazione il riferimento è il pacchetto installato, `node_modules/@federicovecce/design-system/`, versione 1.0.0 (come dichiarato in `package.json`). Dentro il pacchetto:
+Dove le regole del design system citano la cartella `design-system/capitolo-15/`, in questa applicazione il riferimento è il pacchetto installato, `node_modules/@federicovecce/design-system/`, versione 1.1.0 (come dichiarato in `package.json`). Dentro il pacchetto:
 
 | Che cosa | Dove |
 |---|---|
@@ -65,7 +65,7 @@ Alcune regole del design system parlano di file e comandi che nel pacchetto non 
 
 ### Componenti che mancano
 
-Il pacchetto 1.0.0 non ha paginazione, segnaposto di caricamento né messaggio di errore con nuovo tentativo, e non esporta una finestra di conferma né una notifica. Se una schermata ne ha bisogno, si segnala e non si crea qui: questi componenti si costruiscono nel design system (passo C8), poi si aggiornano nell'applicazione.
+Dalla versione 1.1.0 il pacchetto esporta `Paginazione`, `Caricamento`, `Notifica` e `Dialogo` (passo C8). `Caricamento` e `Notifica` sono già usati nell'elenco. Se una schermata ha bisogno di un componente che non c'è, si segnala e non si crea qui.
 
 ### Dipendenze
 
@@ -76,7 +76,7 @@ Oggi valgono solo le dipendenze di `package.json`. Le candidate (uno schema di v
 - `npm run dev` avvia l'applicazione in sviluppo.
 - `npm run build` controlla i tipi e costruisce l'applicazione. Oggi è la verifica minima.
 - `npm run typecheck` controlla solo i tipi; `npm run preview` mostra la build.
-- Il controllo completo (tipi, classi Tailwind, testi, date, build) arriva con il passo C3. Fino ad allora un controllo che manca non si dichiara verde.
+- Il controllo completo è `npm run check`: tipi, classi Tailwind, testi, test e build (passo C3). Prima di chiudere un lavoro che tocca il codice, eseguilo e riporta l'esito.
 
 ## 4. Come rispondere a una richiesta tipica
 
@@ -103,4 +103,4 @@ const { t } = useTraduttore();
 
 ## 6. Passi ancora da fare
 
-Questo file descrive il punto in cui si trova l'applicazione dopo il passo C2. Restano: i controlli (C3), le pagine con indirizzo (C4), il dizionario dell'applicazione (C5), il server finto (C6), le date al confine (C7), i componenti mancanti nel design system (C8), e poi elenco, dettaglio e form dell'ordine (C9–C10). Quando un passo arriva, questo file si aggiorna con il suo percorso.
+Questo file descrive il punto in cui si trova l'applicazione dopo il passo C8. Sono fatti i controlli (C3), le pagine con indirizzo (C4), il dizionario dell'applicazione (C5), il server finto (C6), le date al confine (C7) e i componenti mancanti (C8). Restano elenco, dettaglio e form dell'ordine (C9–C10), e poi i passi C11–C17. Quando un passo arriva, questo file si aggiorna con il suo percorso.
