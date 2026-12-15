@@ -103,7 +103,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Capitolo 15: schermate enterprise](book/15-schermate-enterprise.md) · design system: [`capitolo-15`](design-system/capitolo-15/)
 - [x] [Capitolo 16: regole per l'AI](book/16-regole-per-ai.md)
 - [x] [Capitolo 17: verifica](book/17-verifica.md)
-- [ ] Capitolo 18: evoluzione
+- [x] [Capitolo 18: evoluzione](book/18-evoluzione.md)
 - [x] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
 - [x] [Appendice B: un design system da zero](book/appendice-b-design-system-da-zero.md)
 - [x] [Appendice C: un'applicazione con il design system](book/appendice-c-applicazione.md)
