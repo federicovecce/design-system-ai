@@ -1,0 +1,37 @@
+/*
+ * Componente: Card (contenitore di un gruppo di informazioni).
+ * Colori: solo token semantici da tokens.css. Spaziature, raggi e tipografia: token di scala.
+ * Nessuno stato interattivo:
+ * le azioni dentro la card sono pulsanti o link (vedi README.md).
+ */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-default);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-sans);
+  line-height: var(--line-height-body);
+}
+
+.card__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-default);
+}
+
+.card__body {
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+/* Le azioni stanno in fondo alla card */
+.card__actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}

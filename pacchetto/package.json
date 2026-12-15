@@ -1,0 +1,67 @@
+{
+  "name": "@federicovecce/design-system",
+  "version": "1.0.0",
+  "description": "Design system del capitolo 15: schermate enterprise, casella di spunta e selezione in tabella",
+  "type": "module",
+  "files": [
+    "dist-lib",
+    "tokens/tokens.css",
+    "tokens/theme.css",
+    "tokens/tokens.json",
+    "docs",
+    "src/i18n/glossario.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist-lib/types/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./components.css": "./dist-lib/components.css",
+    "./tokens.css": "./tokens/tokens.css",
+    "./theme.css": "./tokens/theme.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "scripts": {
+    "validate:tokens": "node tokens/validate.mjs",
+    "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
+    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check && node tokens/usage.mjs && node tokens/fixed-colors.mjs && node tokens/contrast.mjs",
+    "build:css": "tailwindcss -i styles/app.css -o dist/app.css",
+    "lint:css": "npm run build:css && node styles/lint.mjs",
+    "dev": "vite",
+    "build:app": "vite build",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "prepublishOnly": "npm run check && npm run build:lib",
+    "storybook": "storybook dev -p 6006",
+    "build:storybook": "storybook build -o storybook-static",
+    "typecheck": "tsc",
+    "check": "npm run check:tokens && npm run check:i18n && npm run check:formati && npm run check:date && npm run check:fusi && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook",
+    "check:i18n": "node src/i18n/controlla.mjs",
+    "check:formati": "node src/i18n/controlla-formati.mjs && node --test src/i18n/formati.test.mjs",
+    "check:date": "node src/date/controlla-date.mjs && node --test src/date/iso.test.mjs",
+    "check:fusi": "node --test src/date/fusi.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/react-vite": "^11.0.5",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
