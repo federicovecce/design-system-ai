@@ -42,12 +42,14 @@ Ogni passo può diventare una sessione separata, con un brief che contiene il pa
 
 - **Che cosa fare.** Creare il progetto con Vite, React, TypeScript e Tailwind. Installare il pacchetto del design system e importare tema e stili, come nel passo 7 dell'appendice B.
 - **Come verificarlo.** `npm run build` termina senza errori, e una pagina di prova mostra un `Button` con il colore del tema, preso dal pacchetto e non copiato.
+- **Dal passo 7 dell'appendice B.** Il modello di progetto (una copia ridotta della prima applicazione: `package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/app.css`, `src/main.tsx` con una pagina di esempio) era nell'appendice B e ne è stato tolto con la riduzione di P2: va ripreso qui. Il testo originale è nella storia di `main`.
 - **Rimando.** Capitolo 6 (dai token al codice), capitolo 7 (Tailwind), capitolo 8 (componenti React).
 
 ## C2. Il CLAUDE.md dell'applicazione
 
 - **Che cosa fare.** Scrivere il file di istruzioni dell'applicazione: che cosa eredita dal design system (le regole 1–17) e che cosa aggiunge (per esempio le convenzioni delle pagine).
 - **Come verificarlo.** Ogni percorso citato nel file esiste. Una richiesta di prova ("aggiungi un pulsante di conferma") produce il componente `Button` e una chiave di testo, non un `div` con stili.
+- **Dal passo 7 dell'appendice B.** Il modello del file di istruzioni dell'applicazione, con le sue regole sintetiche (usa solo token, riusa i componenti, nessun testo nel codice, schermate con caricamento, vuoto ed errore), era nell'appendice B e ne è stato tolto con P2: va ripreso qui, adattato ai percorsi dell'applicazione.
 - **Rimando.** Capitolo 16 (regole per l'AI).
 
 ## C3. I controlli dell'applicazione
@@ -119,6 +121,7 @@ Il design system non ha paginazione, segnaposto di caricamento né messaggio di 
 
 - **Che cosa fare.** Come si chiede una schermata all'assistente: dati, azioni, stati, permessi. La lista di controllo da rileggere in ogni risposta. Gli errori che l'assistente fa più spesso e la regola che li previene. Il prompt di riferimento è in `ai/prompt-di-esempio.md`.
 - **Come verificarlo.** Una richiesta di prova produce una schermata che passa `npm run check`. Una richiesta che chiede un componente inesistente fa segnalare la mancanza, senza inventarlo.
+- **Dal passo 7 dell'appendice B.** La richiesta della prima schermata (elenco degli ordini, con dati, filtri, selezione, conferma ed esito) era nell'appendice B e ne è stata tolta con P2: va ripresa qui.
 - **Rimando.** Capitolo 16 (regole per l'AI), capitolo 17 (verifica), `ai/prompt-di-esempio.md`.
 
 ## C14. Controlli e test

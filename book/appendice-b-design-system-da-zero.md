@@ -55,7 +55,7 @@ La cartella di riferimento copre i primi quattro passi, tranne due componenti. I
 | Lingue | sì: italiano, inglese e tedesco, in `src/i18n/` (capitolo 10) | passi 3 e 4 |
 | Tema scuro e secondo marchio | sì: `themes.dark` e `brands.marchio-2` in `tokens.json` (capitolo 14) | passo 4 |
 | Densità compatta | no: nel capitolo 14 resta una proposta | passo 4 |
-| Istruzioni per l'AI | sì, `CLAUDE.md` nella radice del repository | modelli nel passo 5 e nel passo 7 |
+| Istruzioni per l'AI | sì, `CLAUDE.md` nella radice del repository | modelli nel passo 5 e in appendice C |
 | Controlli con un solo comando | sì, `npm run check` | passo 5 |
 | Pipeline di integrazione continua | no | file da aggiungere, passo 5 |
 | Pacchetto pubblicabile | no: `"private": true`, nessun `exports` | configurazione da aggiungere, passo 6 |
@@ -1066,11 +1066,11 @@ Aggiungi `dist-lib/` al `.gitignore`.
 
 ### Il `package.json`
 
-Togli `"private": true` e aggiungi questi campi. Il nome è quello deciso in apertura; `@mia-azienda/design-system` è un esempio.
+Togli `"private": true` e aggiungi questi campi. Il nome è quello deciso in apertura: `@federicovecce/design-system` è il nome scelto per il pacchetto.
 
 ```json
 {
-  "name": "@mia-azienda/design-system",
+  "name": "@federicovecce/design-system",
   "version": "1.0.0",
   "files": ["dist-lib", "tokens/tokens.css", "tokens/theme.css", "tokens/tokens.json", "docs", "src/i18n/glossario.md"],
   "exports": {
@@ -1167,16 +1167,18 @@ Il risultato è la cartella `storybook-static/`: un sito statico, da pubblicare 
 
 Riferimenti: [capitolo 9](09-storybook.md) per il catalogo; [capitolo 10](10-traduzioni.md) per il confine tra i testi del design system e quelli dell'applicazione; capitolo 18 per l'evoluzione del sistema.
 
-## Passo 7: usarlo in una nuova applicazione
+## Passo 7: installarlo in una nuova applicazione
 
 Questo passo è stato provato con il pacchetto del passo 6, installato dal file prodotto da `npm pack` in un'applicazione Vite nuova: `tsc` e la build passano.
+
+Il passo dimostra due cose: che il pacchetto si installa, e che il tema arriva. Un'applicazione intera, con più pagine, dati, form, lingue e preferenze, è l'appendice C.
 
 ### Installa
 
 Nell'applicazione, con React, Vite e Tailwind già installati:
 
 ```powershell
-npm install @mia-azienda/design-system
+npm install @federicovecce/design-system
 ```
 
 ### Importa il tema e gli stili
@@ -1186,76 +1188,33 @@ Nel CSS di ingresso dell'applicazione, per esempio `src/app.css`:
 ```css
 /* Tailwind con il tema del design system: le utility nascono dai token. */
 @import "tailwindcss";
-@import "@mia-azienda/design-system/theme.css";
+@import "@federicovecce/design-system/theme.css";
 ```
 
 Nel file di avvio, per esempio `src/main.tsx`, prima dei componenti:
 
 ```tsx
 import './app.css';
-import '@mia-azienda/design-system/tokens.css';
-import '@mia-azienda/design-system/components.css';
+import '@federicovecce/design-system/tokens.css';
+import '@federicovecce/design-system/components.css';
 ```
 
 I tre file fanno cose diverse: `theme.css` dà a Tailwind i nomi delle utility (`p-md`, `bg-action-primary`), `tokens.css` definisce le variabili che i componenti leggono, `components.css` contiene gli stili dei componenti. Se un componente appare senza stile, manca uno degli ultimi due. I blocchi del tema scuro e dei marchi sono dentro i primi due: non c'è un file in più da importare.
 
-### Usa i componenti
+### Una pagina di prova
 
-Il resto di `src/main.tsx`, sotto gli import degli stili. È la conferma del capitolo 15 ridotta all'osso: un pulsante, la finestra, l'esito.
+Il resto di `src/main.tsx`, sotto gli import degli stili: un pulsante primario con il testo preso dal dizionario del design system.
 
 ```tsx
-import { StrictMode, useEffect, useRef, useState } from 'react';
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, Dialog, LinguaProvider, Notice, useTraduttore } from '@mia-azienda/design-system';
+import { Button, LinguaProvider, useTraduttore } from '@federicovecce/design-system';
 
-function Ordini({ selezionati }: { selezionati: number }) {
-  const { t, plurale } = useTraduttore();
-  const [aperta, setAperta] = useState(false);
-  const [eliminati, setEliminati] = useState(0);
-  const titoloRef = useRef<HTMLHeadingElement>(null);
-  const restano = selezionati - eliminati;
-  const chiudi = () => setAperta(false);
-
-  // Dopo l'eliminazione il pulsante che ha aperto la finestra è disabilitato:
-  // il focus va al titolo, non al body.
-  useEffect(() => {
-    if (eliminati > 0) titoloRef.current?.focus();
-  }, [eliminati]);
-
+function Prova() {
+  const { t } = useTraduttore();
   return (
-    <main className="mx-auto flex max-w-(--container-sm) flex-col gap-lg p-lg">
-      <h1 className="text-xl font-semibold" ref={titoloRef} tabIndex={-1}>
-        {t('elenco.titolo')}
-      </h1>
-      <Notice>{eliminati > 0 ? plurale('elenco.eliminati', eliminati) : null}</Notice>
-      <div>
-        <Button variant="danger" disabled={restano === 0} onClick={() => setAperta(true)}>
-          {t('elenco.eliminaSelezionati', { n: restano })}
-        </Button>
-      </div>
-      <Dialog
-        open={aperta}
-        title={t('elenco.confermaTitolo')}
-        onClose={chiudi}
-        actions={
-          <>
-            <Button
-              variant="danger"
-              onClick={() => {
-                chiudi();
-                setEliminati(selezionati);
-              }}
-            >
-              {plurale('elenco.confermaElimina', restano)}
-            </Button>
-            <Button variant="secondary" onClick={chiudi}>
-              {t('azione.annulla')}
-            </Button>
-          </>
-        }
-      >
-        {plurale('elenco.confermaTesto', restano)}
-      </Dialog>
+    <main className="p-lg">
+      <Button variant="primary">{t('azione.salva')}</Button>
     </main>
   );
 }
@@ -1263,87 +1222,17 @@ function Ordini({ selezionati }: { selezionati: number }) {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LinguaProvider lingua="it">
-      <Ordini selezionati={3} />
+      <Prova />
     </LinguaProvider>
   </StrictMode>,
 );
 ```
 
-La pagina non contiene colori, misure, font né frasi: le classi di layout vengono dal tema, i testi dal dizionario, tutto il resto dai componenti. La regione `Notice` esiste dall'inizio, vuota, e riceve il testo dopo l'eliminazione.
+Il passo è finito quando il pulsante appare con il colore dell'azione principale del tema, e non con lo stile predefinito del browser. Se `npm run build` segnala un'utility sconosciuta, manca `theme.css` in `app.css`.
 
-Quattro cose legano la pagina ai capitoli 10, 14 e 15:
+### Che cosa resta fuori
 
-- **La lingua** arriva da `LinguaProvider`. L'attributo `lang` va sull'elemento `<html>`, e cambia insieme alla lingua.
-- **Il tema** è un attributo: `<html data-theme="dark">`. Perché si veda, il `<body>` ha `class="bg-surface-default text-text-default"`.
-- **I testi** sono le chiavi `elenco.*` della schermata del capitolo 15, già nel dizionario del design system, con `plurale()` per i conteggi. In un prodotto vero i testi di prodotto stanno nel dizionario dell'applicazione, con il suo traduttore: è il limite detto nel passo 6.
-- **Il focus** non si perde. Dopo l'eliminazione il pulsante che ha aperto la finestra si disabilita, e la pagina porta il focus sul titolo.
-
-### Porta le istruzioni per l'AI
-
-Senza un file di istruzioni nella radice dell'applicazione, l'assistente non sa che il design system esiste, e scrive pulsanti suoi. Il file per chi usa il sistema è diverso da quello per chi lo modifica: indica i file dentro il pacchetto installato. È il file `docs/istruzioni-applicazione.md` del passo 6: copialo da `node_modules/@mia-azienda/design-system/docs/` nella radice dell'applicazione, con il nome `CLAUDE.md`.
-
-```markdown
-# Istruzioni per l'assistente AI
-
-Questa applicazione usa il design system `@mia-azienda/design-system`.
-
-## Fonti di verità
-
-- Componenti: si importano da `@mia-azienda/design-system`. Le proprietà di ciascuno sono in
-  `node_modules/@mia-azienda/design-system/dist-lib/types/`. Prima di creare un elemento nuovo,
-  controlla se esiste già.
-- Token: `node_modules/@mia-azienda/design-system/tokens/tokens.json`, con la descrizione di ogni ruolo.
-- Regole d'uso: `node_modules/@mia-azienda/design-system/docs/regole-d-uso.md`.
-- Modelli di schermata: `node_modules/@mia-azienda/design-system/docs/schermate-enterprise.md`.
-- Non modificare nulla dentro `node_modules/`. Se un componente non fa quello che serve, segnalalo:
-  la modifica va chiesta a chi mantiene il design system.
-
-## Regole
-
-1. Usa solo token: nessun valore fisso di colore, spaziatura o font. Nelle pagine usa le utility
-   del tema (`p-md`, `gap-sm`, `bg-surface-default`), mai valori arbitrari.
-2. Riusa i componenti: non ricreare pulsanti, campi o finestre con `div` e stili propri.
-3. Non inventare varianti: se serve un aspetto non previsto, chiedi prima.
-4. Un pulsante primario per schermata, quando possibile.
-5. Le azioni distruttive chiedono conferma con `Dialog`; l'esito di un'azione va in `Notice`.
-6. Niente dipendenze nuove per stili o componenti senza conferma.
-7. Nessun testo nel codice: ogni testo è una chiave, tradotta con `t()`. Mai unire pezzi di frase.
-   I testi di prodotto stanno nel dizionario dell'applicazione, non in quello del design system.
-   Per tradurre usa i termini di `node_modules/@mia-azienda/design-system/src/i18n/glossario.md`.
-8. Nessun colore legato a un tema o a un marchio, nessuna condizione sul tema nel codice, nessuna
-   variante `dark:`: il tema è l'attributo `data-theme`, il marchio è `data-brand`.
-9. Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, oppure dichiara quali non
-   gestisce e perché. Segue i modelli di schermata. Se manca un componente, segnalalo e non crearlo.
-```
-
-Le regole di accessibilità, dei testi e di Tailwind del `CLAUDE.md` del libro valgono anche qui: copiale e togli quelle che parlano di file che l'applicazione non ha.
-
-### Un modello di progetto
-
-Quando la prima applicazione funziona, tienine una copia ridotta all'essenziale: `package.json` con il design system tra le dipendenze, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/app.css`, `src/main.tsx` con una pagina di esempio, e `CLAUDE.md`. È il punto di partenza di ogni applicazione successiva. Nella cartella di riferimento il pezzo più vicino è `example-app/`, che però importa i componenti da `src/` e non dal pacchetto.
-
-### La prima schermata generata dall'AI
-
-Una richiesta completa dice quattro cose: i dati, le azioni, gli stati, i permessi. E chiude con la frase che evita le invenzioni. È il prompt del capitolo 15, con il dialogo e la notifica al posto della card e della regione di stato:
-
-> Crea la schermata di elenco degli ordini, seguendo il modello di `docs/schermate-enterprise.md`. Dati: numero, cliente, stato, data, totale. Filtri: ricerca per cliente e stato a scelta multipla. Ordinamento sulle colonne dei dati. Selezione: una casella per riga e "Seleziona tutti" nell'intestazione. Azione principale: "Segna come spediti" sulle righe selezionate. Azione distruttiva: "Elimina i selezionati", con conferma in un `Dialog` e l'esito in un `Notice`. Stati: pieno, nessun risultato; caricamento ed errore non hanno un componente, dichiaralo. Ogni testo è una chiave, in tutte le lingue, con i plurali per i conteggi. Usa solo i componenti di `@mia-azienda/design-system` e le utility del tema. Se manca un componente, dimmelo e non crearlo.
-
-Poi rileggi il risultato con la lista di controllo:
-
-- [ ] ogni colore, spaziatura e font viene da un token o da una utility del tema;
-- [ ] ogni testo è una chiave, e nessuna frase è costruita unendo pezzi;
-- [ ] la schermata si legge anche nel tema scuro, senza classi `dark:`;
-- [ ] c'è un solo pulsante `primary`;
-- [ ] i pulsanti distruttivi chiedono conferma e dicono che cosa eliminano;
-- [ ] le tabelle hanno una didascalia e intestazioni `th`, con `aria-sort` sulle colonne ordinabili;
-- [ ] i filtri hanno un'etichetta e un testo di aiuto, e dicono che cosa succede senza scelte;
-- [ ] il focus va dove l'utente se lo aspetta dopo ogni azione, mai sul `body`;
-- [ ] gli stati vuoto ed errore esistono, o sono segnalati come mancanti;
-- [ ] nessun componente è stato ricreato nella pagina.
-
-Altri prompt di esempio sono nel file `ai/prompt-di-esempio.md` del repository del libro.
-
-Riferimenti: [capitolo 7](07-tailwind-css.md) per il tema e le utility; [capitolo 8](08-componenti-react.md) per l'applicazione di esempio; [capitolo 10](10-traduzioni.md) per `LinguaProvider` e `lang`; [capitolo 14](14-temi-multi-brand.md) per `data-theme` e la scelta dell'utente; [capitolo 15](15-schermate-enterprise.md) per le schermate con filtri, tabelle e azioni di gruppo.
+Pagine, dati, form, testi propri dell'applicazione, preferenze, temi di prodotto e il file di istruzioni per l'assistente dell'applicazione non sono in questo passo. Sono nell'appendice C, passo per passo.
 
 ## Mantenerlo nel tempo
 
@@ -1432,11 +1321,10 @@ Passo 6, pubblicare:
 - [ ] Versione e `CHANGELOG.md` aggiornati.
 - [ ] Pacchetto pubblicato sul registro scelto; catalogo pubblicato.
 
-Passo 7, la prima applicazione:
+Passo 7, la prova di installazione:
 
 - [ ] Il pacchetto è installato; tema, token e stili sono importati.
-- [ ] `CLAUDE.md` dell'applicazione nella radice.
-- [ ] La prima schermata generata dall'AI supera la lista di controllo.
+- [ ] La pagina di prova mostra il pulsante con il colore dell'azione principale del tema.
 
 Manutenzione:
 
