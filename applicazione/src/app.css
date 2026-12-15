@@ -1,3 +1,10 @@
 /* Tailwind con il tema del design system: le utility nascono dai token. */
 @import "tailwindcss";
 @import "@federicovecce/design-system/theme.css";
+
+/* Lo sfondo e il testo della pagina sono ruoli del tema: nel tema scuro senza questa riga
+   il testo chiaro cadrebbe su uno sfondo bianco (controllo con axe-core, passo C17). */
+body {
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+}
