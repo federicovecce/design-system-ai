@@ -3,5 +3,8 @@
   "pagina.nonTrovataTesto": "The address you opened does not exist in the application.",
   "menu.apri": "Menu",
   "errore.caricamento": "Could not load the orders.",
-  "azione.riprova": "Try again"
+  "azione.riprova": "Try again",
+  "elenco.colonnaScadenza": "Due date",
+  "dettaglio.creatoIl": "Created on",
+  "dettaglio.nonTrovato": "This order does not exist."
 }

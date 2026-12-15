@@ -3,5 +3,8 @@
   "pagina.nonTrovataTesto": "L'indirizzo che hai aperto non esiste nell'applicazione.",
   "menu.apri": "Menu",
   "errore.caricamento": "Non sono riuscito a caricare gli ordini.",
-  "azione.riprova": "Riprova"
+  "azione.riprova": "Riprova",
+  "elenco.colonnaScadenza": "Scadenza",
+  "dettaglio.creatoIl": "Creato il",
+  "dettaglio.nonTrovato": "Questo ordine non esiste."
 }

@@ -14,16 +14,16 @@ test('un giorno letto e riscritto non cambia, neanche al cambio d\'anno', () => 
 });
 
 test('la lettura dell\'ordine conserva il giorno e l\'istante del server', () => {
-  const ordine = leggiOrdine({ id: 'O-1', cliente: 'X', scadenza: '2026-12-31', creato: '2026-12-14T23:15:00Z' });
+  const ordine = leggiOrdine({ id: 'O-1', cliente: 'X', stato: 'spedito', totale: 1, scadenza: '2026-12-31', creato: '2026-12-14T23:15:00Z' });
   assert.equal(ordine.scadenza, '2026-12-31');
   assert.equal(ordine.creato, '2026-12-14T23:15:00Z');
 });
 
 test('una data non valida dal server fa fallire la lettura', () => {
   assert.throws(() =>
-    leggiOrdine({ id: 'O-2', cliente: 'Y', scadenza: '31/12/2026', creato: '2026-12-14T09:30:00Z' }),
+    leggiOrdine({ id: 'O-2', cliente: 'Y', stato: 'spedito', totale: 1, scadenza: '31/12/2026', creato: '2026-12-14T09:30:00Z' }),
   );
   assert.throws(() =>
-    leggiOrdine({ id: 'O-3', cliente: 'Z', scadenza: '2026-12-31', creato: '14 dic 2026' }),
+    leggiOrdine({ id: 'O-3', cliente: 'Z', stato: 'spedito', totale: 1, scadenza: '2026-12-31', creato: '14 dic 2026' }),
   );
 });

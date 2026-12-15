@@ -1,0 +1,229 @@
+import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import {
+  Button,
+  Caricamento,
+  Checkbox,
+  ComboBox,
+  Data,
+  Input,
+  Notifica,
+  Paginazione,
+  Table,
+  useFormati,
+  useTraduttore,
+  type Chiave,
+  type Column,
+} from '@federicovecce/design-system';
+import { useTraduttoreApp } from '../i18n/traduttore';
+import { richiediOrdiniTipizzati } from '../dati/ordini';
+import { segnaSpediti } from '../dati/server';
+import { useRichiesta } from '../dati/useRichiesta';
+import { applicaFiltri, leggiFiltri, paginaDi, scriviFiltri, type Filtri } from '../dati/filtri';
+import { STATI_ORDINE, type StatoOrdine } from '../dati/stati.ts';
+import type { Ordine } from '../dati/confine.ts';
+import { Titolo } from './Titolo';
+
+const CHIAVE_STATO: Record<StatoOrdine, Chiave> = {
+  da_confermare: 'stato.daConfermare',
+  in_preparazione: 'stato.inPreparazione',
+  spedito: 'stato.spedito',
+};
+
+// I filtri e la pagina stanno nell'indirizzo: la lista si può copiare in un'altra scheda.
+// Cambiare un filtro torna alla prima pagina. Un filtro che cambia a ogni lettera
+// sostituisce la voce di cronologia, così il tasto indietro non fa un passo per lettera.
+export function ElencoOrdini() {
+  const { t } = useTraduttoreApp();
+  const { plurale } = useTraduttore();
+  const { importo } = useFormati();
+  const [params, setParams] = useSearchParams();
+  const filtri = leggiFiltri(params);
+  const { stato, riprova } = useRichiesta(richiediOrdiniTipizzati);
+  const [selezionati, setSelezionati] = useState<string[]>([]);
+  const [esito, setEsito] = useState<string | null>(null);
+  const [inAggiornamento, setInAggiornamento] = useState(false);
+
+  function cambia(nuovi: Partial<Filtri>, sostituisci = false) {
+    setParams(scriviFiltri({ ...filtri, ...nuovi }), { replace: sostituisci });
+    setEsito(null);
+  }
+
+  async function segnaComeSpediti() {
+    setInAggiornamento(true);
+    await segnaSpediti(selezionati);
+    setEsito(plurale('elenco.spediti', selezionati.length));
+    setSelezionati([]);
+    setInAggiornamento(false);
+    riprova();
+  }
+
+  function alternaSelezione(id: string) {
+    setSelezionati((attuali) =>
+      attuali.includes(id) ? attuali.filter((x) => x !== id) : [...attuali, id],
+    );
+  }
+
+  const filtriAttivi = filtri.q !== '' || filtri.stati.length > 0;
+  const opzioniStato = STATI_ORDINE.map((s) => ({ value: s, label: t(CHIAVE_STATO[s]) }));
+
+  return (
+    <main>
+      <Titolo chiave="elenco.titolo" />
+      <section aria-labelledby="filtri-titolo">
+        <h2 id="filtri-titolo">{t('elenco.filtri')}</h2>
+        <Input
+          type="search"
+          label={t('elenco.cerca')}
+          hint={t('elenco.cercaAiuto')}
+          value={filtri.q}
+          onChange={(e) => cambia({ q: e.target.value, pagina: 1 }, true)}
+        />
+        <ComboBox
+          name="stato"
+          label={t('elenco.stato')}
+          hint={t('elenco.statoAiuto')}
+          options={opzioniStato}
+          multiple
+          value={filtri.stati}
+          onChange={(stati) => cambia({ stati: stati as StatoOrdine[], pagina: 1 })}
+        />
+        {filtriAttivi && (
+          <Button variant="secondary" onClick={() => cambia({ q: '', stati: [], pagina: 1 })}>
+            {t('elenco.rimuoviFiltri')}
+          </Button>
+        )}
+      </section>
+
+      {esito && <Notifica tono="informativo">{esito}</Notifica>}
+
+      {stato.stato === 'in_corso' && <Caricamento />}
+
+      {stato.stato === 'fallita' && (
+        <>
+          <Notifica tono="errore">{t('errore.caricamento')}</Notifica>
+          <Button variant="primary" onClick={riprova}>{t('azione.riprova')}</Button>
+        </>
+      )}
+
+      {stato.stato === 'riuscita' && (
+        <ListaRiuscita
+          ordini={stato.dati}
+          filtri={filtri}
+          selezionati={selezionati}
+          inAggiornamento={inAggiornamento}
+          alternaSelezione={alternaSelezione}
+          setSelezionati={setSelezionati}
+          segnaComeSpediti={segnaComeSpediti}
+          cambiaPagina={(pagina) => cambia({ pagina })}
+          rimuoviFiltri={() => cambia({ q: '', stati: [], pagina: 1 })}
+          importo={importo}
+          plurale={plurale}
+          t={t}
+        />
+      )}
+    </main>
+  );
+}
+
+type ListaProps = {
+  ordini: Ordine[];
+  filtri: Filtri;
+  selezionati: string[];
+  inAggiornamento: boolean;
+  alternaSelezione: (id: string) => void;
+  setSelezionati: (ids: string[]) => void;
+  segnaComeSpediti: () => void;
+  cambiaPagina: (pagina: number) => void;
+  rimuoviFiltri: () => void;
+  importo: (n: number, valuta?: string) => string;
+  plurale: ReturnType<typeof useTraduttore>['plurale'];
+  t: ReturnType<typeof useTraduttoreApp>['t'];
+};
+
+// La lista vera e propria, con i dati già arrivati. I filtri si applicano qui,
+// sui dati caricati: il server finto non filtra.
+function ListaRiuscita({
+  ordini, filtri, selezionati, inAggiornamento, alternaSelezione, setSelezionati,
+  segnaComeSpediti, cambiaPagina, rimuoviFiltri, importo, plurale, t,
+}: ListaProps) {
+  const visibili = applicaFiltri(ordini, filtri);
+  const pagina = paginaDi(visibili, filtri.pagina);
+
+  if (ordini.length === 0 || visibili.length === 0) {
+    const conFiltri = filtri.q !== '' || filtri.stati.length > 0;
+    return (
+      <div>
+        <p>{t('elenco.vuotoTitolo')}</p>
+        <p>{t('elenco.vuotoTesto')}</p>
+        {conFiltri && <Button variant="secondary" onClick={rimuoviFiltri}>{t('elenco.rimuoviFiltri')}</Button>}
+      </div>
+    );
+  }
+
+  const tuttiVisibili = pagina.voci.every((o) => selezionati.includes(o.id));
+  const qualcheVisibile = pagina.voci.some((o) => selezionati.includes(o.id));
+
+  function alternaTutti() {
+    const ids = pagina.voci.map((o) => o.id);
+    if (tuttiVisibili) setSelezionati(selezionati.filter((id) => !ids.includes(id)));
+    else setSelezionati([...new Set([...selezionati, ...ids])]);
+  }
+
+  // Ordinare con Table ordina solo le righe della pagina visibile: l'ordine
+  // sull'intero elenco richiederebbe di passarlo al server.
+  const colonne: Column<Ordine>[] = [
+    {
+      key: 'id',
+      sortable: false,
+      header: (
+        <Checkbox
+          label={t('selezione.tutti')}
+          checked={tuttiVisibili}
+          indeterminate={!tuttiVisibili && qualcheVisibile}
+          onChange={alternaTutti}
+        />
+      ),
+      render: (o) => (
+        <Checkbox
+          label={o.id}
+          checked={selezionati.includes(o.id)}
+          onChange={() => alternaSelezione(o.id)}
+        />
+      ),
+    },
+    {
+      key: 'cliente',
+      header: t('elenco.colonnaCliente'),
+      render: (o) => (
+        <Link to={`/ordini/${o.id}`} aria-label={t('elenco.apriDettaglio', { cliente: o.cliente, id: o.id })}>
+          {o.cliente}
+        </Link>
+      ),
+    },
+    {
+      key: 'scadenza',
+      header: t('elenco.colonnaScadenza'),
+      render: (o) => <Data tipo="giorno" valore={o.scadenza} />,
+    },
+    { key: 'stato', header: t('elenco.stato'), render: (o) => t(CHIAVE_STATO[o.stato]) },
+    { key: 'totale', header: t('elenco.colonnaTotale'), align: 'end', render: (o) => importo(o.totale) },
+  ];
+
+  return (
+    <>
+      <p>{plurale('elenco.risultati', visibili.length)}</p>
+      <div>
+        <Button
+          variant="secondary"
+          disabled={selezionati.length === 0 || inAggiornamento}
+          onClick={segnaComeSpediti}
+        >
+          {t('elenco.segnaSpediti', { n: selezionati.length })}
+        </Button>
+      </div>
+      <Table caption={t('elenco.didascalia', { n: visibili.length })} columns={colonne} rows={pagina.voci} getRowKey={(o) => o.id} />
+      <Paginazione pagina={pagina.pagina} pagineTotali={pagina.pagineTotali} onCambia={cambiaPagina} />
+    </>
+  );
+}

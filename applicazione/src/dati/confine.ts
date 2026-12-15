@@ -1,16 +1,34 @@
-// Il confine con il server (passo C7). Qui, e solo qui, le date di scambio diventano
-// tipi dell'applicazione: DataIso per il giorno, IstanteIso per l'istante.
-// Un valore che non è una data valida fa fallire la lettura, non passa in silenzio.
+// Il confine con il server (passo C7). Qui, e solo qui, i dati di scambio diventano
+// tipi dell'applicazione: DataIso per il giorno, IstanteIso per l'istante, StatoOrdine per lo stato.
+// Un valore che non è valido fa fallire la lettura, non passa in silenzio.
 import { parseDataIso, parseIstanteIso, type DataIso, type IstanteIso } from '@federicovecce/design-system';
 
-export type OrdineDalServer = { id: string; cliente: string; scadenza: string; creato: string };
-export type Ordine = { id: string; cliente: string; scadenza: DataIso; creato: IstanteIso };
+import { STATI_ORDINE, type StatoOrdine } from './stati.ts';
+export { STATI_ORDINE, type StatoOrdine };
+
+export type OrdineDalServer = {
+  id: string;
+  cliente: string;
+  stato: string;
+  totale: number;
+  scadenza: string;
+  creato: string;
+};
+export type Ordine = {
+  id: string;
+  cliente: string;
+  stato: StatoOrdine;
+  totale: number;
+  scadenza: DataIso;
+  creato: IstanteIso;
+};
 
 export function leggiOrdine(grezzo: OrdineDalServer): Ordine {
   const scadenza = parseDataIso(grezzo.scadenza);
   const creato = parseIstanteIso(grezzo.creato);
-  if (!scadenza || !creato) {
-    throw new Error(`Ordine ${grezzo.id}: data non valida dal server`);
+  const stato = (STATI_ORDINE as readonly string[]).includes(grezzo.stato) ? (grezzo.stato as StatoOrdine) : null;
+  if (!scadenza || !creato || !stato || !Number.isFinite(grezzo.totale)) {
+    throw new Error(`Ordine ${grezzo.id}: dato non valido dal server`);
   }
-  return { id: grezzo.id, cliente: grezzo.cliente, scadenza, creato };
+  return { id: grezzo.id, cliente: grezzo.cliente, stato, totale: grezzo.totale, scadenza, creato };
 }

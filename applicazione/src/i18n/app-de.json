@@ -3,5 +3,8 @@
   "pagina.nonTrovataTesto": "Die Adresse, die du geöffnet hast, gibt es in der Anwendung nicht.",
   "menu.apri": "Menü",
   "errore.caricamento": "Die Bestellungen konnten nicht geladen werden.",
-  "azione.riprova": "Erneut versuchen"
+  "azione.riprova": "Erneut versuchen",
+  "elenco.colonnaScadenza": "Fälligkeit",
+  "dettaglio.creatoIl": "Erstellt am",
+  "dettaglio.nonTrovato": "Diese Bestellung existiert nicht."
 }
