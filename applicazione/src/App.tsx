@@ -1,14 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router';
-import { useTraduttore } from '@federicovecce/design-system';
+import { Button } from '@federicovecce/design-system';
+import { useTraduttoreApp, type Chiave } from './i18n/traduttore';
 
-// Il titolo della pagina prende il testo dal dizionario del pacchetto.
 // Il focus va al titolo a ogni cambio di pagina, così chi usa la tastiera o uno
 // screen reader sa che la pagina è cambiata.
-type Chiave = Parameters<ReturnType<typeof useTraduttore>["t"]>[0];
-
 function Titolo({ chiave }: { chiave: Chiave }) {
-  const { t } = useTraduttore();
+  const { t } = useTraduttoreApp();
   const ref = useRef<HTMLHeadingElement>(null);
   const { pathname } = useLocation();
   useEffect(() => {
@@ -21,12 +19,25 @@ function Titolo({ chiave }: { chiave: Chiave }) {
   );
 }
 
+// Il menu si apre e si chiude dal pulsante. Il pulsante dichiara lo stato con
+// aria-expanded e controlla il blocco di navigazione con aria-controls.
 function Intestazione() {
-  const { t } = useTraduttore();
+  const { t } = useTraduttoreApp();
+  const [aperto, setAperto] = useState(false);
   return (
     <header>
-      <nav>
-        <Link to="/ordini">{t('elenco.titolo')}</Link>
+      <Button
+        variant="secondary"
+        aria-expanded={aperto}
+        aria-controls="menu-principale"
+        onClick={() => setAperto((v) => !v)}
+      >
+        {t('menu.apri')}
+      </Button>
+      <nav id="menu-principale" hidden={!aperto}>
+        <Link to="/ordini" onClick={() => setAperto(false)}>
+          {t('elenco.titolo')}
+        </Link>
       </nav>
     </header>
   );
@@ -59,6 +70,20 @@ function DettaglioOrdine() {
   );
 }
 
+function NonTrovata() {
+  return (
+    <main>
+      <Titolo chiave="pagina.nonTrovata" />
+      <PaginaNonTrovataTesto />
+    </main>
+  );
+}
+
+function PaginaNonTrovataTesto() {
+  const { t } = useTraduttoreApp();
+  return <p>{t('pagina.nonTrovataTesto')}</p>;
+}
+
 export function App() {
   return (
     <Routes>
@@ -66,6 +91,7 @@ export function App() {
         <Route index element={<Navigate to="/ordini" replace />} />
         <Route path="ordini" element={<ElencoOrdini />} />
         <Route path="ordini/:id" element={<DettaglioOrdine />} />
+        <Route path="*" element={<NonTrovata />} />
       </Route>
     </Routes>
   );
