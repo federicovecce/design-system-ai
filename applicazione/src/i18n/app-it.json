@@ -29,5 +29,6 @@
   "form.uscita.titolo": "Uscire senza salvare?",
   "form.uscita.testo": "Le modifiche non salvate andranno perse.",
   "form.uscita.esci": "Esci",
-  "form.uscita.resta": "Resta"
+  "form.uscita.resta": "Resta",
+  "elenco.errore.eliminazione": "Non sono riuscito a eliminare gli ordini. Nessun ordine è stato cancellato."
 }

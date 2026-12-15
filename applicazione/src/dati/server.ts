@@ -91,3 +91,17 @@ export function salvaOrdine(id: string | null, dati: DatiOrdine): Promise<Ordine
     }, 500);
   });
 }
+
+// Elimina gli ordini indicati. Con lo scenario errore l'eliminazione fallisce e nulla viene cancellato.
+export function eliminaOrdini(ids: string[]): Promise<void> {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (scenario === 'errore') {
+        reject(new Error('Server finto: eliminazione fallita'));
+        return;
+      }
+      for (let i = ORDINI.length - 1; i >= 0; i--) if (ids.includes(ORDINI[i].id)) ORDINI.splice(i, 1);
+      resolve();
+    }, 300);
+  });
+}

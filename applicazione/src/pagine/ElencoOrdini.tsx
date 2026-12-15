@@ -6,6 +6,7 @@ import {
   Checkbox,
   ComboBox,
   Data,
+  Dialogo,
   Input,
   Notifica,
   Paginazione,
@@ -17,7 +18,7 @@ import {
 } from '@federicovecce/design-system';
 import { useTraduttoreApp } from '../i18n/traduttore';
 import { richiediOrdiniTipizzati } from '../dati/ordini';
-import { segnaSpediti } from '../dati/server';
+import { eliminaOrdini, segnaSpediti } from '../dati/server';
 import { useRichiesta } from '../dati/useRichiesta';
 import { applicaFiltri, leggiFiltri, paginaDi, scriviFiltri, type Filtri } from '../dati/filtri';
 import { STATI_ORDINE, type StatoOrdine } from '../dati/stati.ts';
@@ -42,7 +43,8 @@ export function ElencoOrdini() {
   const filtri = leggiFiltri(params);
   const { stato, riprova } = useRichiesta(richiediOrdiniTipizzati);
   const [selezionati, setSelezionati] = useState<string[]>([]);
-  const [esito, setEsito] = useState<string | null>(null);
+  const [esito, setEsito] = useState<{ tono: 'informativo' | 'errore'; testo: string } | null>(null);
+  const [confermaAperta, setConfermaAperta] = useState(false);
   const [inAggiornamento, setInAggiornamento] = useState(false);
 
   function cambia(nuovi: Partial<Filtri>, sostituisci = false) {
@@ -53,10 +55,27 @@ export function ElencoOrdini() {
   async function segnaComeSpediti() {
     setInAggiornamento(true);
     await segnaSpediti(selezionati);
-    setEsito(plurale('elenco.spediti', selezionati.length));
+    setEsito({ tono: 'informativo', testo: plurale('elenco.spediti', selezionati.length) });
     setSelezionati([]);
     setInAggiornamento(false);
     riprova();
+  }
+
+  // Il dialogo chiede conferma. Se l'eliminazione fallisce, la selezione resta com'è.
+  async function eliminaSelezionati() {
+    setConfermaAperta(false);
+    setInAggiornamento(true);
+    const n = selezionati.length;
+    try {
+      await eliminaOrdini(selezionati);
+      setEsito({ tono: 'informativo', testo: plurale('elenco.eliminati', n) });
+      setSelezionati([]);
+    } catch {
+      setEsito({ tono: 'errore', testo: t('elenco.errore.eliminazione') });
+    } finally {
+      setInAggiornamento(false);
+      riprova();
+    }
   }
 
   function alternaSelezione(id: string) {
@@ -97,7 +116,7 @@ export function ElencoOrdini() {
         )}
       </section>
 
-      {esito && <Notifica tono="informativo">{esito}</Notifica>}
+      {esito && <Notifica tono={esito.tono}>{esito.testo}</Notifica>}
 
       {stato.stato === 'in_corso' && <Caricamento />}
 
@@ -117,6 +136,7 @@ export function ElencoOrdini() {
           alternaSelezione={alternaSelezione}
           setSelezionati={setSelezionati}
           segnaComeSpediti={segnaComeSpediti}
+          apriConferma={() => setConfermaAperta(true)}
           cambiaPagina={(pagina) => cambia({ pagina })}
           rimuoviFiltri={() => cambia({ q: '', stati: [], pagina: 1 })}
           importo={importo}
@@ -124,6 +144,17 @@ export function ElencoOrdini() {
           t={t}
         />
       )}
+      <Dialogo
+        aperto={confermaAperta}
+        titolo={t('elenco.confermaTitolo')}
+        etichettaAnnulla={t('azione.annulla')}
+        etichettaConferma={plurale('elenco.confermaElimina', selezionati.length)}
+        pericolo
+        onAnnulla={() => setConfermaAperta(false)}
+        onConferma={eliminaSelezionati}
+      >
+        {plurale('elenco.confermaTesto', selezionati.length)}
+      </Dialogo>
     </main>
   );
 }
@@ -136,6 +167,7 @@ type ListaProps = {
   alternaSelezione: (id: string) => void;
   setSelezionati: (ids: string[]) => void;
   segnaComeSpediti: () => void;
+  apriConferma: () => void;
   cambiaPagina: (pagina: number) => void;
   rimuoviFiltri: () => void;
   importo: (n: number, valuta?: string) => string;
@@ -147,7 +179,7 @@ type ListaProps = {
 // sui dati caricati: il server finto non filtra.
 function ListaRiuscita({
   ordini, filtri, selezionati, inAggiornamento, alternaSelezione, setSelezionati,
-  segnaComeSpediti, cambiaPagina, rimuoviFiltri, importo, plurale, t,
+  segnaComeSpediti, apriConferma, cambiaPagina, rimuoviFiltri, importo, plurale, t,
 }: ListaProps) {
   const visibili = applicaFiltri(ordini, filtri);
   const pagina = paginaDi(visibili, filtri.pagina);
@@ -222,6 +254,13 @@ function ListaRiuscita({
           onClick={segnaComeSpediti}
         >
           {t('elenco.segnaSpediti', { n: selezionati.length })}
+        </Button>
+        <Button
+          variant="danger"
+          disabled={selezionati.length === 0 || inAggiornamento}
+          onClick={apriConferma}
+        >
+          {t('elenco.eliminaSelezionati', { n: selezionati.length })}
         </Button>
       </div>
       <Table caption={t('elenco.didascalia', { n: visibili.length })} columns={colonne} rows={pagina.voci} getRowKey={(o) => o.id} />

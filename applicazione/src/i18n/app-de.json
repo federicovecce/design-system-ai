@@ -29,5 +29,6 @@
   "form.uscita.titolo": "Ohne Speichern verlassen?",
   "form.uscita.testo": "Nicht gespeicherte Änderungen gehen verloren.",
   "form.uscita.esci": "Verlassen",
-  "form.uscita.resta": "Bleiben"
+  "form.uscita.resta": "Bleiben",
+  "elenco.errore.eliminazione": "Die Bestellungen konnten nicht gelöscht werden. Es wurde keine Bestellung gelöscht."
 }

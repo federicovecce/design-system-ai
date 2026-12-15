@@ -29,5 +29,6 @@
   "form.uscita.titolo": "Leave without saving?",
   "form.uscita.testo": "Unsaved changes will be lost.",
   "form.uscita.esci": "Leave",
-  "form.uscita.resta": "Stay"
+  "form.uscita.resta": "Stay",
+  "elenco.errore.eliminazione": "I could not delete the orders. No order was deleted."
 }
