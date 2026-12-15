@@ -148,7 +148,7 @@ export function ElencoOrdini() {
       {stato.stato === 'fallita' && (
         <>
           <Notifica tono="errore">{t('errore.caricamento')}</Notifica>
-          <Button variant="primary" onClick={riprova}>{t('azione.riprova')}</Button>
+          <Button variant="secondary" onClick={riprova}>{t('azione.riprova')}</Button>
         </>
       )}
 
