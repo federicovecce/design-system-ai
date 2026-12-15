@@ -1,0 +1,109 @@
+/*
+ * Componente: Checkbox (casella di spunta) con etichetta visibile.
+ * Colori: solo token semantici da tokens.css. Spaziature, raggi e tipografia: token di scala.
+ * Il campo nativo è nascosto visivamente ma resta raggiungibile con Tab e letto dallo screen reader:
+ * il riquadro (.checkbox__box) mostra lo stato e porta il focus visibile.
+ * Stati: default, selezionata, indeterminata, focus-visible, disabilitata (anche selezionata).
+ * Vedi README.md.
+ */
+
+/* Contenitore: riquadro e testo sulla stessa riga; l'area cliccabile è alta almeno --target-min */
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-height: var(--target-min);
+  padding-block: var(--space-xs);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-body);
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+
+/* Campo nativo: nascosto dalla grafica, ma nel tab order e nell'albero di accessibilità */
+.checkbox__input {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+/* Riquadro: lo stato visibile */
+.checkbox__box {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--space-lg);
+  height: var(--space-lg);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-default);
+}
+
+/* Selezionata: segno di spunta disegnato con un bordo ruotato */
+.checkbox__input:checked + .checkbox__box {
+  background-color: var(--color-action-primary);
+  border-color: var(--color-action-primary);
+}
+
+.checkbox__input:checked + .checkbox__box::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--space-sm);
+  inset-block-start: var(--space-xs);
+  width: var(--space-xs);
+  height: var(--space-md);
+  border: solid var(--color-text-on-action);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Indeterminata: una barra orizzontale al posto della spunta */
+.checkbox__input:indeterminate + .checkbox__box {
+  background-color: var(--color-action-primary);
+  border-color: var(--color-action-primary);
+}
+
+.checkbox__input:indeterminate + .checkbox__box::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--space-xs);
+  inset-inline-end: var(--space-xs);
+  inset-block-start: 50%;
+  height: 2px;
+  background-color: var(--color-text-on-action);
+  transform: translateY(-50%);
+}
+
+/* Focus da tastiera: sempre visibile, sul riquadro */
+.checkbox__input:focus-visible + .checkbox__box {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Disabilitata: contrasto ridotto, non si preme né si raggiunge con Tab */
+.checkbox__input:disabled + .checkbox__box {
+  background-color: var(--color-surface-subtle);
+  border-color: var(--color-border-default);
+}
+
+.checkbox__input:checked:disabled + .checkbox__box,
+.checkbox__input:indeterminate:disabled + .checkbox__box {
+  background-color: var(--color-border-default);
+}
+
+.checkbox:has(.checkbox__input:disabled) {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Testo: va a capo nella colonna disponibile, anche con parole lunghe */
+.checkbox__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
