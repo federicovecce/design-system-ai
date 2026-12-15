@@ -2,6 +2,17 @@
 
 Una voce per versione, scritta per chi usa il pacchetto. La sezione "Da fare nelle applicazioni" dice che cosa deve fare chi aggiorna, anche quando la risposta è "niente".
 
+## 1.2.0
+
+### Aggiunto
+- Tono `pericolo` per `Card`: la scheda di conferma di un'azione distruttiva. Il bordo usa il ruolo `border.danger`; il pulsante che esegue l'azione è `danger`.
+
+### Modificato
+- Nessuna modifica ai componenti esistenti. Chi non passa `tono` vede la stessa scheda di prima.
+
+### Da fare nelle applicazioni
+- Niente, a meno che la conferma di un'azione distruttiva sia costruita con un altro componente. In quel caso, valuta il tono `pericolo` di `Card`: è il modello di conferma del pacchetto (`docs/schermate-enterprise.md`).
+
 ## 1.1.0
 
 ### Aggiunto

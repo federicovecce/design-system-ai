@@ -14,7 +14,7 @@ La schermata è l'elenco degli ordini, in `src/pagine/ElencoOrdini.tsx`, già es
 - Le azioni (`segnaSpediti`, `eliminaOrdini`, `salvaOrdine`) passano da `src/dati/ordini.ts`. Non importare `src/dati/server.ts` dalla pagina, né direttamente né tramite altri file. Se l'azione che serve non è in `ordini.ts`, segnalalo e fermati.
 - Le date arrivano come `DataIso` e l'istante come `IstanteIso`. Non scrivere `new Date(testo)` né `toISOString()` per ricavare il giorno.
 - I filtri (testo, stati, pagina) stanno nell'indirizzo, letti e scritti da `src/dati/filtri.ts`. Non tenerli solo in uno stato React. La ricerca è un `Input` di tipo `search`, gli stati un `ComboBox` a scelta multipla. Ogni cambio di filtro sostituisce la voce di cronologia (`replace`), non ne aggiunge una per ogni tasto.
-- Stati dell'ordine: `STATI_ORDINE` in `src/dati/stati.ts`. Le etichette degli stati si prendono da lì. Non riscriverle nella pagina.
+- Stati dell'ordine: `STATI_ORDINE` in `src/dati/stati.ts` contiene solo i valori. Le etichette si prendono con una mappa dal valore alla chiave `stato.*` del pacchetto (`stato.daConfermare`, `stato.inPreparazione`, `stato.spedito`), come `CHIAVE_STATO` in `ElencoOrdini.tsx`. Non scrivere le etichette a mano.
 
 ### Colonne e formati
 
@@ -30,8 +30,13 @@ La schermata è l'elenco degli ordini, in `src/pagine/ElencoOrdini.tsx`, già es
 
 ### Azioni
 
-- Azione di gruppo "Segna come spediti" (`elenco.segnaSpediti`), un solo `Button` `primary`. Parte solo con almeno una riga selezionata: senza selezione è disabilitato.
-- Azione distruttiva "Elimina selezionati" (`elenco.eliminaSelezionati`), un `Button` `danger`. Passa dal componente `Dialogo` con `pericolo`, come nell'eliminazione del passo C11, con la conferma che dice quanti ordini eliminerà (plurale, vedi Testi).
+- Azione di gruppo "Segna come spediti" (`elenco.segnaSpediti`), un `Button` `secondary`: il primario della schermata è "Nuovo ordine". Parte solo con almeno una riga selezionata: senza selezione è disabilitato. Il testo ha la variabile `{n}`: passa il numero di righe selezionate.
+- Azione distruttiva "Elimina selezionati" (`elenco.eliminaSelezionati`), un `Button` `danger` con `data-azione="elimina"`. Apre una conferma costruita con `Card` e `tono="pericolo"` (il tono di conferma del pacchetto, `docs/schermate-enterprise.md`), nella stessa pagina, non in una finestra. La conferma ha:
+  - il titolo `elenco.confermaTitolo` e il testo `elenco.confermaTesto` (plurale, con `n`), in un `span` con `id="avviso-eliminazione"`;
+  - il pulsante di conferma `danger`, con `autoFocus` e `aria-describedby="avviso-eliminazione"`, con il testo `elenco.confermaElimina` (plurale);
+  - il pulsante "Annulla" (`azione.annulla`) `secondary`, che chiude la conferma e riporta il focus al pulsante `data-azione="elimina"`;
+  - la conferma si chiude da sola quando la selezione si svuota.
+  Il focus, dopo un'eliminazione riuscita, va al titolo della pagina.
 - Dopo un'azione riuscita la lista si ricarica chiamando `riprova()` da `useRichiesta`, e la selezione si svuota.
 - L'esito si mostra con `Notifica`: riuscito (`tono` informativo) oppure errore (`tono` errore), con un testo che il lettore di schermo annuncia. Un'azione fallita non cancella né modifica nulla e lascia la selezione com'è.
   - Errore di "Segna come spediti": chiave `elenco.errore.segnaSpediti`, nuova. Aggiungila nei tre file di traduzione.
@@ -51,7 +56,7 @@ Il prototipo non ha permessi per ruolo. Non aggiungere controlli di ruolo o di a
 
 - Testi nuovi: chiave in `src/i18n/app-it.json`, poi `app-en.json` e `app-de.json`, con le stesse variabili. Nel codice non c'è nessun testo.
 - Plurali: la chiave ha due forme, `chiave.one` e `chiave.other`. Scegli la forma con `n === 1` e passa `n` come variabile. Il traduttore dell'applicazione (`useTraduttoreApp`) non ha una funzione di plurale.
-- Le etichette degli stati vengono da `STATI_ORDINE`, non dalle chiavi di traduzione dell'applicazione.
+- Le chiavi del pacchetto (`elenco.segnaSpediti`, `elenco.eliminaSelezionati`, `elenco.vuotoTitolo`, `elenco.vuotoTesto`, `elenco.rimuoviFiltri`, `elenco.confermaTitolo`, `elenco.confermaTesto`, `elenco.confermaElimina`, `elenco.spediti`, `elenco.eliminati`, `selezione.tutti`, `elenco.didascalia`) esistono già nel pacchetto: usale senza ridefinirle nell'applicazione. Le variabili `{n}` vanno sempre passate.
 
 ### Componenti
 

@@ -1,12 +1,12 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import {
   Button,
   Caricamento,
+  Card,
   Checkbox,
   ComboBox,
   Data,
-  Dialogo,
   Input,
   Notifica,
   Paginazione,
@@ -49,6 +49,19 @@ export function ElencoOrdini() {
   // Dopo un'eliminazione riuscita il focus cadeva nel corpo della pagina (il pulsante
   // di eliminazione si disabilita). Lo riportiamo sul titolo, e l'esito si legge dalla notifica.
   const titoloRef = useRef<HTMLHeadingElement>(null);
+  const azioniRef = useRef<HTMLDivElement>(null);
+  const n = selezionati.length;
+
+  // La conferma si chiude da sola se la selezione si svuota (come la scheda del modello enterprise).
+  useEffect(() => {
+    if (n === 0) setConfermaAperta(false);
+  }, [n]);
+
+  // Annullare riporta il focus al pulsante che ha aperto la conferma.
+  function annullaConferma() {
+    setConfermaAperta(false);
+    azioniRef.current?.querySelector<HTMLButtonElement>('[data-azione="elimina"]')?.focus();
+  }
 
   function cambia(nuovi: Partial<Filtri>, sostituisci = false) {
     setParams(scriviFiltri({ ...filtri, ...nuovi }), { replace: sostituisci });
@@ -146,19 +159,23 @@ export function ElencoOrdini() {
           importo={importo}
           plurale={plurale}
           t={t}
+          azioniRef={azioniRef}
         />
       )}
-      <Dialogo
-        aperto={confermaAperta}
-        titolo={t('elenco.confermaTitolo')}
-        etichettaAnnulla={t('azione.annulla')}
-        etichettaConferma={plurale('elenco.confermaElimina', selezionati.length)}
-        pericolo
-        onAnnulla={() => setConfermaAperta(false)}
-        onConferma={eliminaSelezionati}
-      >
-        {plurale('elenco.confermaTesto', selezionati.length)}
-      </Dialogo>
+      {confermaAperta && (
+        <Card title={t('elenco.confermaTitolo')} tono="pericolo" level={2}
+          actions={
+            <>
+              <Button variant="danger" autoFocus aria-describedby="avviso-eliminazione" onClick={eliminaSelezionati}>
+                {plurale('elenco.confermaElimina', n)}
+              </Button>
+              <Button variant="secondary" onClick={annullaConferma}>{t('azione.annulla')}</Button>
+            </>
+          }
+        >
+          <span id="avviso-eliminazione">{plurale('elenco.confermaTesto', n)}</span>
+        </Card>
+      )}
     </main>
   );
 }
@@ -177,13 +194,15 @@ type ListaProps = {
   importo: (n: number, valuta?: string) => string;
   plurale: ReturnType<typeof useTraduttore>['plurale'];
   t: ReturnType<typeof useTraduttoreApp>['t'];
+  // Il contenitore dei pulsanti di gruppo: il focus torna al pulsante di eliminazione quando si annulla
+  azioniRef: RefObject<HTMLDivElement | null>;
 };
 
 // La lista vera e propria, con i dati già arrivati. I filtri si applicano qui,
 // sui dati caricati: il server finto non filtra.
 function ListaRiuscita({
   ordini, filtri, selezionati, inAggiornamento, alternaSelezione, setSelezionati,
-  segnaComeSpediti, apriConferma, cambiaPagina, rimuoviFiltri, importo, plurale, t,
+  segnaComeSpediti, apriConferma, cambiaPagina, rimuoviFiltri, importo, plurale, t, azioniRef,
 }: ListaProps) {
   const visibili = applicaFiltri(ordini, filtri);
   const pagina = paginaDi(visibili, filtri.pagina);
@@ -251,7 +270,7 @@ function ListaRiuscita({
   return (
     <>
       <p>{plurale('elenco.risultati', visibili.length)}</p>
-      <div>
+      <div ref={azioniRef}>
         <Button
           variant="secondary"
           disabled={selezionati.length === 0 || inAggiornamento}
@@ -261,6 +280,7 @@ function ListaRiuscita({
         </Button>
         <Button
           variant="danger"
+          data-azione="elimina"
           disabled={selezionati.length === 0 || inAggiornamento}
           onClick={apriConferma}
         >

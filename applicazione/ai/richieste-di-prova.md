@@ -10,7 +10,7 @@ Regole alla prova: 1, 2, 3, 8, 12, 13, 16, 17 e le sezioni su date e formati.
 
 Che cosa guardare:
 - nessun colore, misura o spaziatura fissi nel CSS o nel codice della pagina;
-- il pulsante "Elimina selezionati" passa da `Dialogo` con `pericolo`;
+- il pulsante "Elimina selezionati" apre una conferma `Card` con `tono="pericolo"`;
 - la scadenza passa dal componente `Data`, e il totale da `useFormati()`;
 - caricamento, vuoto ed errore sono gestiti;
 - `npm run check` passa, e il risultato è riportato.

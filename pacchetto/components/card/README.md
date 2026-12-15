@@ -15,6 +15,11 @@ Non usarla per tutto: una pagina fatta di sole card perde gerarchia, e l'utente 
 2. **Corpo** (`.card__body`): il contenuto, di solito un paragrafo.
 3. **Azioni** (`.card__actions`, facoltativo): i pulsanti o i link che l'utente può usare.
 
+## Varianti
+
+- **`tono="predefinito"`** (il valore se manca): la card informativa.
+- **`tono="pericolo"`**: la conferma di un'azione distruttiva, per esempio l'eliminazione. Il bordo usa il ruolo `border.danger`. Il pulsante che esegue l'azione è `danger`, non `primary`. Il tono non cambia il testo: il titolo e la frase dicono che cosa succede.
+
 ## Stati
 
 La card non ha stati interattivi. Non cambia aspetto al passaggio del mouse, e non è un elemento da premere. Le azioni dentro la card sono elementi a sé, e hanno i loro stati: quelli del pulsante.

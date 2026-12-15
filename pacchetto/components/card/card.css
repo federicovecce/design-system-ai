@@ -17,6 +17,11 @@
   line-height: var(--line-height-body);
 }
 
+/* Tono pericolo: la conferma di un'azione distruttiva. Il bordo è il ruolo border.danger. */
+.card--pericolo {
+  border-color: var(--color-border-danger);
+}
+
 .card__title {
   margin: 0;
   font-size: var(--font-size-lg);
