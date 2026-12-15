@@ -1,0 +1,3 @@
+/* Tailwind con il tema del design system: le utility nascono dai token. */
+@import "tailwindcss";
+@import "@federicovecce/design-system/theme.css";
