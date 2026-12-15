@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router';
-import { Button } from '@federicovecce/design-system';
-import { richiediOrdini } from './dati/server';
+import { Button, Data } from '@federicovecce/design-system';
+
+import { richiediOrdiniTipizzati } from './dati/ordini';
 import { useRichiesta } from './dati/useRichiesta';
 import { useTraduttoreApp, type Chiave } from './i18n/traduttore';
 
@@ -56,7 +57,7 @@ function Struttura() {
 
 function ElencoOrdini() {
   const { t } = useTraduttoreApp();
-  const { stato, riprova } = useRichiesta(richiediOrdini);
+  const { stato, riprova } = useRichiesta(richiediOrdiniTipizzati);
   if (stato.stato === 'in_corso') {
     return (
       <main>
@@ -82,7 +83,11 @@ function ElencoOrdini() {
       ) : (
         <ul>
           {stato.dati.map((o) => (
-            <li key={o.id}>{o.id} {o.cliente}</li>
+            <li key={o.id}>
+              {o.id} {o.cliente}{" "}
+              <Data tipo="giorno" valore={o.scadenza} />{" "}
+              <Data tipo="istante" valore={o.creato} />
+            </li>
           ))}
         </ul>
       )}
