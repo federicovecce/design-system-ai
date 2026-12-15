@@ -33,6 +33,6 @@
     <text x="560" y="242" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">/ordini</text>
 
     <rect x="20" y="262" width="760" height="28" rx="6" fill="#e0f2f1"/>
-    <text x="400" y="281" text-anchor="middle" font-size="11" fill="#0f172a">Caricamento, Notifica e Paginazione sono nel pacchetto dalla versione 1.1.0 (passo C8)</text>
+    <text x="400" y="281" text-anchor="middle" font-size="11" fill="#0f172a">Caricamento, Notifica e Paginazione sono nel pacchetto dalla versione 1.1.0 (passo C4)</text>
   </g>
 </svg>

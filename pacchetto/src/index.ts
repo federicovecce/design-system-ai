@@ -52,12 +52,10 @@ export {
   type FormaNomeFuso,
   type PrimoGiorno,
 } from './i18n/formati';
-// Componenti aggiunti nella versione 1.1.0: paginazione, segnaposto di caricamento, notifica e dialogo di conferma.
+// Componenti aggiunti nella versione 1.1.0: paginazione, segnaposto di caricamento, notifica,
+// navigazione principale e testata. Nella stessa versione Card ha il tono pericolo per le conferme.
 export { Paginazione, type PaginazioneProps } from './ui/Paginazione';
 export { Caricamento } from './ui/Caricamento';
 export { Notifica, type NotificaProps } from './ui/Notifica';
-export { Dialogo, type DialogoProps } from './ui/Dialogo';
-// Componente aggiunto nella versione 1.3.0: la navigazione principale in una barra laterale.
 export { BarraLaterale, type BarraLateraleProps, type VoceNavigazione } from './ui/BarraLaterale';
-// Componente aggiunto nella versione 1.4.0: la testata con il marchio e la sessione.
 export { BarraSuperiore, type BarraSuperioreProps, type UtenteCollegato } from './ui/BarraSuperiore';

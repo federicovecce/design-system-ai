@@ -17,7 +17,7 @@ Le regole 1–17 del design system sono nel `CLAUDE.md` della radice del reposit
 
 ### Dove stanno le cose
 
-Dove le regole del design system citano la cartella `design-system/capitolo-15/`, in questa applicazione il riferimento è il pacchetto installato, `node_modules/@federicovecce/design-system/`, versione 1.4.0 (come dichiarato in `package.json`). Dentro il pacchetto:
+Dove le regole del design system citano la cartella `design-system/capitolo-15/`, in questa applicazione il riferimento è il pacchetto installato, `node_modules/@federicovecce/design-system/`, versione 1.1.0 (come dichiarato in `package.json`). Dentro il pacchetto:
 
 | Che cosa | Dove |
 |---|---|
@@ -69,7 +69,7 @@ Alcune regole del design system parlano di file e comandi che nel pacchetto non 
 
 ### Componenti che mancano
 
-Dalla versione 1.1.0 il pacchetto esporta `Paginazione`, `Caricamento`, `Notifica` e `Dialogo` (passo C8); dalla 1.2.0 `Card` ha il tono `pericolo`; dalla 1.3.0 c'è `BarraLaterale`, la navigazione principale; dalla 1.4.0 `BarraSuperiore`, la testata con marchio e sessione. Le conferme di azioni distruttive (eliminazione, uscita dal form con modifiche) usano `Card` con `tono="pericolo"`, nella pagina, come nel modello di schermata del pacchetto: il `Dialogo` non è usato. Se una schermata ha bisogno di un componente che non c'è, si segnala e non si crea qui.
+Dalla versione 1.1.0 il pacchetto esporta i componenti che le schermate richiedono (passo C4): `Paginazione`, `Caricamento`, `Notifica`, `BarraLaterale`, `BarraSuperiore`, e il tono `pericolo` di `Card`. Le conferme di azioni distruttive (eliminazione, uscita dal form con modifiche) usano `Card` con `tono="pericolo"`, nella pagina, come nel modello di schermata del pacchetto. Se una schermata ha bisogno di un componente che non c'è, si segnala e non si crea qui.
 
 ### Dipendenze
 
@@ -101,7 +101,8 @@ const { t } = useTraduttoreApp();
 
 ## 5. Che cosa non fare
 
-- Non modificare `node_modules/`. Un cambio al pacchetto si fa nel design system e si pubblica con una versione nuova (passo C8).
+- Non modificare `node_modules/`. Un cambio al pacchetto si fa nel design system e si pubblica con una versione nuova (passo C4).
+- Per aggiornare il pacchetto: leggi `../pacchetto/CHANGELOG.md` e, per ogni versione più nuova di quella installata, applica la sezione "Da fare nelle applicazioni". Poi disinstalla il pacchetto, pulisci la cache di npm (`npm cache clean --force`), reinstallalo dal file `.tgz` ed esegui `npm run check`. Se una schermata si rompe, correggila seguendo il registro, con un commit per gruppo di schermate (passo C16).
 - Non aggiungere dipendenze, varianti o proprietà ai componenti senza chiedere.
 - Non scrivere regole di business dentro i componenti del pacchetto.
 - Non usare `Intl`, codici di lingua scritti a mano (`'it-IT'`), `parseFloat` o `new Date(testo)`: si usano le funzioni del pacchetto.

@@ -3,7 +3,7 @@
 @import "@federicovecce/design-system/theme.css";
 
 /* Lo sfondo e il testo della pagina sono ruoli del tema: nel tema scuro senza questa riga
-   il testo chiaro cadrebbe su uno sfondo bianco (controllo con axe-core, passo C17). */
+   il testo chiaro cadrebbe sullo sfondo bianco del browser (regola 15, contrasto per tema). */
 body {
   background: var(--color-surface-default);
   color: var(--color-text-default);
