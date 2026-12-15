@@ -22,6 +22,16 @@ Codice: una cartella dell'applicazione nel repository, accanto a quella del desi
   - un router, per le pagine con indirizzo (C4), oppure una navigazione scritta a mano.
   La regola 7 di `CLAUDE.md` chiede la conferma dell'utente prima di ciascuna. Ogni passo che ne ha bisogno lo dice all'inizio.
 
+## L'applicazione che costruiamo
+
+Una piccola gestione ordini: un elenco di ordini, il dettaglio di ciascuno, la creazione e la modifica, con clienti e stati. È stata scelta perché i passi C9 e C10 e la schermata del capitolo 15 la descrivono già, quindi nessun passo va riscritto.
+
+- **Dati.** Ordini con numero, cliente, stato (da spedire, spedito, annullato), data (`DataIso`) e totale (importo). Clienti con nome ed email. I dati arrivano dal server finto del passo C6.
+- **Che cosa è del design system.** Pulsanti, campi, finestra di conferma, notifica, tabella, tema, token, i testi di interfaccia del pacchetto, i formati di numeri e date.
+- **Che cosa è dell'applicazione.** Le pagine, le regole di business (per esempio quali cambi di stato sono ammessi), i dati e il server, i testi propri del dominio (nomi degli stati, intestazioni), il dizionario dell'applicazione del passo C5.
+- **Che cosa si ottiene.** Elenco, dettaglio, creazione e modifica di un ordine, con preferenze di lingua, formato e tema.
+- **Che cosa resta fuori.** Autenticazione vera, un server vero, pagamenti, stampa delle fatture.
+
 ## Come dividere il lavoro
 
 I passi si fanno in quest'ordine. Dove due passi non dipendono uno dall'altro, è indicato.
