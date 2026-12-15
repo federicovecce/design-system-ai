@@ -14,7 +14,7 @@ import {
 } from '@federicovecce/design-system';
 import { useTraduttoreApp } from '../i18n/traduttore';
 import { richiediOrdiniTipizzati } from '../dati/ordini';
-import { salvaOrdine } from '../dati/server';
+import { salvaOrdine } from '../dati/ordini';
 import { useRichiesta } from '../dati/useRichiesta';
 import { schemaOrdine } from '../dati/ordineSchema';
 import { STATI_ORDINE, type StatoOrdine } from '../dati/stati.ts';
