@@ -103,4 +103,4 @@ const { t } = useTraduttore();
 
 ## 6. Passi ancora da fare
 
-Questo file descrive il punto in cui si trova l'applicazione dopo il passo C8. Sono fatti i controlli (C3), le pagine con indirizzo (C4), il dizionario dell'applicazione (C5), il server finto (C6), le date al confine (C7) e i componenti mancanti (C8). Restano elenco, dettaglio e form dell'ordine (C9–C10), e poi i passi C11–C17. Quando un passo arriva, questo file si aggiorna con il suo percorso.
+Questo file descrive il punto in cui si trova l'applicazione dopo il passo C11. Sono fatti i controlli (C3), le pagine con indirizzo (C4), il dizionario dell'applicazione (C5), il server finto (C6), le date al confine (C7), i componenti mancanti (C8), elenco, dettaglio e form dell'ordine (C9–C10), e l'eliminazione con conferma ed esito (C11). Restano i passi C12–C17. Quando un passo arriva, questo file si aggiorna con il suo percorso.
