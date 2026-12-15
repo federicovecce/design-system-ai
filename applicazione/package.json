@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build --base /design-system-ai/",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint:css": "vite build --outDir dist/controllo-css && node scripts/controlla-classi.mjs",

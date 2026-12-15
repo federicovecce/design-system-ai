@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Applicazione</title>
+    <!-- GitHub Pages, passo C15: un indirizzo diretto (per esempio /design-system-ai/ordini/nuovo)
+         non esiste come file e arriva qui. Lo riporta alla radice dell'applicazione come
+         /design-system-ai/?/ordini/nuovo, e index.html lo rimette nell'indirizzo.
+         Il numero di segmenti del percorso del sito di progetto (1) è fisso per questo repository. -->
+    <script>
+      (function (l) {
+        var segmentiBase = 1;
+        var parti = l.pathname.split('/');
+        var base = parti.slice(0, 1 + segmentiBase).join('/') + '/';
+        var resto = parti.slice(1 + segmentiBase).join('/');
+        var query = l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '';
+        l.replace(l.protocol + '//' + l.host + base + '?/' + resto.replace(/&/g, '~and~') + query + l.hash);
+      })(window.location);
+    </script>
+  </head>
+  <body></body>
+</html>

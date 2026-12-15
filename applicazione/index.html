@@ -4,6 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Applicazione</title>
+    <!-- GitHub Pages, passo C15: 404.html riporta qui un indirizzo diretto come ?/percorso.
+         Lo rimette nella barra degli indirizzi prima che il router lo legga. -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var percorso = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + percorso + l.hash);
+        }
+      })(window.location);
+    </script>
   </head>
   <body>
     <div id="root"></div>
