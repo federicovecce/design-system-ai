@@ -1238,7 +1238,7 @@ Pagine, dati, form, testi propri dell'applicazione, preferenze, temi di prodotto
 
 ### Aggiornare le applicazioni
 
-Ogni applicazione dichiara la versione che usa. L'intervallo predefinito di npm (`^1.4.2`) ammette correzioni e aggiunte, e mai una versione che rompe. Ammettere non è ricevere: la versione installata è quella scritta in `package-lock.json`, e resta quella finché qualcuno non esegue `npm update @mia-azienda/design-system`. Un'applicazione che nessuno aggiorna resta ferma anche con l'intervallo giusto.
+Ogni applicazione dichiara la versione che usa. L'intervallo predefinito di npm (`^1.4.2`) ammette correzioni e aggiunte, e mai una versione che rompe. Ammettere non è ricevere: la versione installata è quella scritta in `package-lock.json`, e resta quella finché qualcuno non esegue `npm update @federicovecce/design-system`. Un'applicazione che nessuno aggiorna resta ferma anche con l'intervallo giusto.
 
 Per una versione che rompe, la sequenza è questa:
 
