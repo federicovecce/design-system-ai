@@ -540,6 +540,16 @@ body {
 }
 ```
 
+Il secondo difetto lo ha trovato l'utente, usando l'applicazione dopo la chiusura. Tutte e cinque le scelte erano `ComboBox`, cioè campi di testo che filtrano l'elenco mentre si scrive. Con il valore già nel campo, aprire l'elenco mostrava solo la voce scritta: per vedere le altre bisognava cancellare il testo. Per la lingua e il tema, con due o tre opzioni, un campo di testo non ha senso. Il pacchetto lo diceva già, nelle regole d'uso: "Poche opzioni: usa un `<select class="input">`". La richiesta non lo ricordava, e l'assistente non ha letto quella riga. Ora lingua, formato, orologio e tema usano il `select` nativo con la classe `input`, con la stessa struttura di etichetta e aiuto di `Input`; il `ComboBox` resta per il fuso, che ha centinaia di voci. La lezione per il prompt: nominare il componente giusto anche quando sembra ovvio.
+
+```tsx
+<select id={id} className="input" value={value}
+  aria-describedby={hint ? hintId : undefined}
+  onChange={(e) => onChange(e.target.value)}>
+  {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+</select>
+```
+
 ---
 
 ## Fase 4: lavorare con l'AI e verificare
