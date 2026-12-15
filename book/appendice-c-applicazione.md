@@ -152,10 +152,13 @@ Il design system non ha paginazione, segnaposto di caricamento né messaggio di 
 - **Che cosa fare.** Passare a una versione nuova del pacchetto: leggere il registro delle modifiche, applicare i passi richiesti dalla sezione "Da fare nelle applicazioni", e gestire una modifica che rompe una schermata.
 - **Come verificarlo.** Un aggiornamento minore non richiede modifiche e passa `npm run check`. Una modifica che rompe una schermata si corregge seguendo la guida, con un commit per gruppo di schermate. Il registro dice quali schermate sono state toccate.
 - **Rimando.** Capitolo 18 (evoluzione), appendice B (versioni, registro, migrazione).
+- **Esito (passo C16).** Il registro delle modifiche previsto dall'appendice B mancava: è stato scritto in `pacchetto/CHANGELOG.md`, con le voci 1.0.0 e 1.1.0 ricavate dai commit. Il controllo dell'aggiornamento minore non si è potuto fare: non esiste una versione più nuova della 1.1.0, e non se ne pubblica una senza una modifica decisa. Resta anche da provare una modifica che rompe una schermata, perché il pacchetto non ne ha ancora avute.
 
 ## C17. Chiusura
 
 Un'applicazione è finita quando tutti questi criteri sono veri. Sono misurabili, non una lista di intenzioni.
+
+**Stato (passo C17, verificato il 15 dicembre 2026).** Non è chiuso. Vero: `npm run check` è verde sul ramo `main` (stesso commit di `appendice-c`), le schermate con dati gestiscono caricamento, errore e vuoto, le tre lingue hanno le stesse chiavi, e preferenze di lingua e formato sono separate. Non verificato: il pannello Accessibility sulle schermate dell'applicazione (il pannello è nel design system, non nell'applicazione), e la prova con l'assistente AI su una richiesta nuova (C13 la prepara ma non è stata eseguita da una sessione nuova). Il rimando nel `README.md` resta senza spunta finché questi criteri non sono veri.
 
 - `npm run check` è verde nel ramo principale.
 - Ogni schermata con dati gestisce caricamento, vuoto ed errore.
