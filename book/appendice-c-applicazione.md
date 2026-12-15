@@ -10,13 +10,13 @@ Codice: una cartella dell'applicazione nel repository, accanto a quella del desi
 
 ## Prerequisiti (da risolvere prima di C0)
 
-- **P1. Il pacchetto dell'appendice B nel repository.** Stato: da decidere.
-  - *Oggi.* Il codice è provato su una copia ma non è pubblicato. Il `package.json` del pacchetto nell'appendice B riporta `"version": "1.0.0"` e il nome segnaposto `@mia-azienda/design-system`. La cartella `design-system/capitolo-15/` riporta `0.15.0`, che è un numero di cartella e non di pacchetto.
-  - *Proposta.* Prima versione pubblicata: `1.0.0`, come nell'appendice B. Il nome del pacchetto va sostituito con quello vero prima della pubblicazione.
-  - *Da decidere.* (a) il numero `1.0.0`; (b) il nome del pacchetto; (c) se allineare `design-system/capitolo-15/package.json` a `1.0.0` al momento della pubblicazione: è una modifica alla versione attiva e va chiesta.
-- **P2. Il passo 7 dell'appendice B** ("Usarlo in una nuova applicazione") oggi dimostra un'applicazione intera con la schermata degli elenchi. Va ridotto a installazione e prima prova (una pagina con un `Button` che usa il tema), con il rimando a questa appendice per il resto. Stato: modifica da fare in questo ramo, dopo la decisione su P1.
+- **P1. Il pacchetto dell'appendice B nel repository.** Stato: deciso.
+  - *Versione della prima pubblicazione:* `1.0.0`, come nell'appendice B.
+  - *Nome del pacchetto:* `@federicovecce/design-system`, al posto del segnaposto `@mia-azienda/design-system`. Il nome risulta libero nel registro npm (risposta 404 al controllo del 15 dicembre 2026): la pubblicazione lo ricontrolla.
+  - *Cartella attiva:* `design-system/capitolo-15/package.json` resta a `0.15.0`. È un numero di cartella, non del pacchetto. Il pacchetto pubblicato ha il suo `package.json` separato, con `1.0.0`.
+- **P2. Il passo 7 dell'appendice B** ("Usarlo in una nuova applicazione") oggi dimostra un'applicazione intera con la schermata degli elenchi. Va ridotto a installazione e prima prova (una pagina con un `Button` che usa il tema), con il rimando a questa appendice per il resto. Stato: deciso, da fare in questo ramo.
 - **P3. Il limite dei testi.** Stato: risolto in C5, registrato qui. L'appendice B dice che il dizionario è uno solo, dentro il design system: il traduttore del pacchetto accetta solo le chiavi del design system. Un'applicazione ha testi propri. La soluzione in C5 è un dizionario dell'applicazione che estende quello del pacchetto, con un solo traduttore che accetta le chiavi di entrambi. Nessun passo prima di C5 dipende da questa scelta.
-- **P4. Dipendenze nuove.** Stato: da confermare, nessuna installata. Sono tre candidate, con il passo che le userebbe:
+- **P4. Dipendenze nuove.** Stato: confermate tutte e tre, nessuna ancora installata. Ogni passo le installa quando ne ha bisogno, dopo aver detto quale dipendenza e perché. Sono tre candidate, con il passo che le userebbe:
   - uno schema di validazione, per il form dell'ordine (C10);
   - un server finto, per i dati di prova (C6), o in alternativa un server di prova scritto a mano;
   - un router, per le pagine con indirizzo (C4), oppure una navigazione scritta a mano.
