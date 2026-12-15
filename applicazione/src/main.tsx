@@ -4,21 +4,16 @@ import '@federicovecce/design-system/components.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, LinguaProvider, useTraduttore } from '@federicovecce/design-system';
-
-function Prova() {
-  const { t } = useTraduttore();
-  return (
-    <main className="p-lg">
-      <Button variant="primary">{t('azione.salva')}</Button>
-    </main>
-  );
-}
+import { BrowserRouter } from 'react-router';
+import { LinguaProvider } from '@federicovecce/design-system';
+import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LinguaProvider lingua="it">
-      <Prova />
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
     </LinguaProvider>
   </StrictMode>,
 );
