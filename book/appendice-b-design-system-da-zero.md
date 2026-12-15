@@ -49,7 +49,7 @@ La cartella di riferimento copre i primi quattro passi, tranne due componenti. I
 | Token in formato DTCG, build e controlli | sì, in `tokens/` | passo 2 |
 | Controllo automatico dei contrasti | sì: `tokens/contrast.mjs`, dentro `check:tokens` (capitolo 17) | script da copiare o adattare, passo 2 |
 | Button, Input, Checkbox, Card, Grid, ComboBox, Table | sì, con storie, in `src/ui/` | passo 3 |
-| Dialogo e notifica | no: il capitolo 15 li elenca tra i componenti mancanti | codice da aggiungere, passo 3 |
+| Notifica | no: il capitolo 15 la elenca tra i componenti mancanti | codice da aggiungere, passo 3 |
 | Paginazione, segnaposto di caricamento, errore con azione per riprovare | no: mancanti anche nel capitolo 15 | non coperti: vanno proposti (passo 3) |
 | Modello di schermata | sì: `docs/schermate-enterprise.md` ed `example-app/enterprise.tsx` (capitolo 15) | passi 3 e 7 |
 | Lingue | sì: italiano, inglese e tedesco, in `src/i18n/` (capitolo 10) | passi 3 e 4 |
@@ -345,9 +345,9 @@ Riferimenti: [capitolo 2](02-token-di-design.md) per primitivi, ruoli, nomi e co
 
 ### L'ordine
 
-Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultimi. I primi sette sono nella cartella di riferimento: per ciascuno copia il file in `src/ui/`, le sue storie e la sua cartella in `components/`, poi adattalo ai tuoi token. Gli ultimi due li scrivi con il codice di questa appendice.
+Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultimi. I primi sette sono nella cartella di riferimento: per ciascuno copia il file in `src/ui/`, le sue storie e la sua cartella in `components/`, poi adattalo ai tuoi token. L'ultimo lo scrivi con il codice di questa appendice.
 
-![I nove componenti in ordine. Verdi: presenti nella cartella di riferimento, con il capitolo che li spiega. Tratteggiati: dialogo e notifica, con il codice in questa appendice](images/b04-ordine-componenti.svg)
+![Gli otto componenti in ordine. Verdi: presenti nella cartella di riferimento, con il capitolo che li spiega. Tratteggiata: la notifica, con il codice in questa appendice](images/b04-ordine-componenti.svg)
 
 | Componente | Nome React | Dove si spiega |
 | --- | --- | --- |
@@ -358,12 +358,11 @@ Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultim
 | Griglia | `Grid` | capitoli 4 e 8 |
 | Combo box | `ComboBox` | capitoli 4 e 8 |
 | Tabella | `Table` | capitoli 4, 8 e 15 |
-| Dialogo | `Dialog` | questa appendice |
 | Notifica | `Notice` | questa appendice |
 
 ### Le quattro parti di un componente
 
-1. **CSS e README** in `components/<nome>/`, più una pagina HTML di esempio dove un esempio statico basta. Il `README.md` dice quando usare il componente, quali varianti e stati ha, e le regole. Il CSS usa solo variabili di `tokens.css`. L'HTML mostra le varianti senza React: nel riferimento lo hanno i componenti dei capitoli 3 e 4, non `Checkbox`, che ha uno stato impostabile solo dal codice. Anche dialogo e notifica ne fanno a meno: il primo si apre con `showModal()`, la seconda ha senso solo quando il testo cambia. I loro esempi sono le storie.
+1. **CSS e README** in `components/<nome>/`, più una pagina HTML di esempio dove un esempio statico basta. Il `README.md` dice quando usare il componente, quali varianti e stati ha, e le regole. Il CSS usa solo variabili di `tokens.css`. L'HTML mostra le varianti senza React: nel riferimento lo hanno i componenti dei capitoli 3 e 4, non `Checkbox`, che ha uno stato impostabile solo dal codice. Anche la notifica ne fa a meno: ha senso solo quando il testo cambia. Il suo esempio sono le storie.
 2. **Il componente React** in `src/ui/<Nome>.tsx`. Le varianti sono tipi: una stringa non prevista non compila. Dove l'accessibilità chiede un attributo, il tipo lo rende obbligatorio: in `Button`, `iconOnly` senza `aria-label` non compila.
 3. **Le storie** in `src/ui/<Nome>.stories.tsx`: una per variante e per stato, più i casi difficili (testo lungo, nessun dato, errore) e almeno una nel tema scuro. Una variante senza storia non è finita. I testi delle storie sono chiavi di `src/i18n/messaggi.ts`, non frasi scritte nel file: così ogni storia si vede in ogni lingua.
 4. **L'esportazione** in `src/index.ts`, il solo punto da cui le applicazioni importano.
@@ -380,287 +379,9 @@ Per ogni componente, il lavoro si chiude con questa lista:
 
 ### Il token che non c'è
 
-Prima o poi un componente ha bisogno di un valore che i token non hanno. Il dialogo ne chiede due: una larghezza massima, e un colore per il velo che copre la pagina. La procedura è sempre la stessa: non scrivere il valore nel CSS, proponi il token, e dopo la conferma aggiungilo a `tokens.json` con la sua descrizione.
+Prima o poi un componente ha bisogno di un valore che i token non hanno: per esempio una notifica di successo, che chiede un colore verde che i ruoli non hanno. La procedura è sempre la stessa: non scrivere il valore nel CSS, proponi il token, e dopo la conferma aggiungilo a `tokens.json` con la sua descrizione. Poi rigenera con `npm run build:tokens`, e controlla il contrasto in ogni tema.
 
-Il primo va nel gruppo `layout`:
-
-```json
-"dialog": {
-  "max": {
-    "$value": { "value": 30, "unit": "rem" },
-    "$type": "dimension",
-    "$description": "Larghezza massima di una finestra di dialogo. Oltre questa larghezza le righe di testo diventano troppo lunghe da leggere."
-  }
-}
-```
-
-Il secondo è un ruolo nuovo, in `semantic.color.surface`:
-
-```json
-"overlay": {
-  "$value": "{color.neutral.900}",
-  "$type": "color",
-  "$description": "Velo sopra la pagina quando è aperta una finestra di dialogo. Si usa con opacità. Resta scuro in ogni tema: nessun tema lo sostituisce."
-}
-```
-
-Perché un ruolo nuovo, e non uno esistente? Il candidato più vicino è `text.default`, scuro nel tema chiaro. Ma nel tema scuro diventa quasi bianco, e il velo schiarirebbe la pagina invece di scurirla. È l'errore tipico del capitolo 14 visto dal lato dei ruoli: un ruolo si sceglie per quello che significa, non per il colore che ha oggi.
-
-Dopo `npm run build:tokens` esistono le variabili `--layout-dialog-max` e `--color-surface-overlay`.
-
-### Il dialogo (da aggiungere)
-
-Il dialogo chiede una decisione e blocca il resto della pagina. Si usa per le conferme delle azioni distruttive, non per i messaggi.
-
-Nel capitolo 15 la conferma è una card dentro la pagina, perché il sistema non ha un dialogo. La card ha un prezzo, che il capitolo dichiara: il resto della pagina resta attivo, e la pagina deve chiudere la card da sola quando la selezione si svuota. Il dialogo toglie quel lavoro. `docs/schermate-enterprise.md` lo elenca tra i componenti mancanti, da proporre: in questa appendice la proposta è accettata, e il componente segue le regole della card.
-
-![A sinistra il dialogo: titolo, testo con il conteggio, azioni, con il focus sulla conferma. A destra la notifica nelle due varianti, che resta nella pagina](images/b05-dialogo-e-notifica.svg)
-
-Si costruisce sull'elemento nativo `<dialog>`. Aperto con `showModal()`, il browser fa tre cose che altrimenti andrebbero scritte a mano: tiene il focus dentro la finestra, la chiude con Esc, e alla chiusura riporta il focus sul pulsante che l'aveva aperta.
-
-`components/dialog/dialog.css`:
-
-```css
-/*
- * Componente: Dialog (finestra di dialogo modale, sull'elemento nativo <dialog>).
- * Colori: solo token semantici da tokens.css. Spaziature, raggi e tipografia: token di scala.
- * Stati: chiusa, aperta. Il focus e il tasto Esc sono gestiti dal browser.
- */
-/* margin: auto la tiene al centro: il reset di Tailwind azzera il margine del browser */
-.dialog {
-  margin: auto;
-  /* Mai più larga dello schermo: resta un margine ai lati */
-  width: calc(100% - 2 * var(--space-lg));
-  max-width: var(--layout-dialog-max);
-  padding: var(--space-lg);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface-default);
-  color: var(--color-text-secondary);
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-md);
-  line-height: var(--line-height-body);
-}
-
-/* Il velo sopra la pagina: un ruolo che resta scuro in ogni tema, reso trasparente */
-.dialog::backdrop {
-  background-color: var(--color-surface-overlay);
-  opacity: 0.5;
-}
-
-.dialog__title {
-  margin: 0;
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-default);
-}
-
-.dialog__body {
-  margin-top: var(--space-sm);
-}
-
-/* Le azioni stanno in fondo, allineate alla fine della riga */
-.dialog__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--space-sm);
-  margin-top: var(--space-lg);
-}
-```
-
-`src/ui/Dialog.tsx`:
-
-```tsx
-import { useEffect, useId, useRef, type ReactNode } from 'react';
-import '../../components/dialog/dialog.css';
-
-type DialogProps = {
-  open: boolean;
-  title: string;
-  // Il testo sotto il titolo: lo screen reader lo legge all'apertura, insieme al titolo
-  children: ReactNode;
-  // I pulsanti della finestra. Il primo riceve il focus all'apertura.
-  actions: ReactNode;
-  // Chiamata quando la finestra si chiude, anche con il tasto Esc
-  onClose: () => void;
-};
-
-// showModal() blocca la pagina sotto, tiene il focus dentro la finestra e la chiude con Esc.
-// Alla chiusura il browser riporta il focus sul pulsante che l'aveva aperta, se esiste ancora.
-export function Dialog({ open, title, children, actions, onClose }: DialogProps) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const titleId = useId();
-  const bodyId = useId();
-
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
-
-  return (
-    <dialog ref={ref} className="dialog" aria-labelledby={titleId} aria-describedby={bodyId} onClose={onClose}>
-      <h2 className="dialog__title" id={titleId}>
-        {title}
-      </h2>
-      <div className="dialog__body" id={bodyId}>
-        {children}
-      </div>
-      <div className="dialog__actions">{actions}</div>
-    </dialog>
-  );
-}
-```
-
-Le scelte da scrivere nel README del componente vengono dal modello del capitolo 15:
-
-- **Il titolo è una domanda, il testo dice quanti elementi e che cosa succede.** "Verranno eliminati 3 ordini selezionati. L'azione non si può annullare."
-- **Il pulsante di conferma dice che cosa fa**: "Elimina 3 ordini", non "Sì". È `danger`, mai `primary`.
-- **Il primo pulsante riceve il focus.** Lo decide il browser. Nel modello del capitolo 15 il focus va sulla conferma, e qui la conferma è il primo pulsante. Se preferisci che un Invio premuto due volte non elimini nulla, metti prima "Annulla": è una scelta da scrivere nel README e da tenere uguale in tutte le schermate.
-- **Il testo viene letto all'apertura.** `aria-describedby` collega la finestra al testo, come nella card del capitolo 15: senza, lo screen reader leggerebbe il titolo e il pulsante, e l'avviso resterebbe un paragrafo mai letto.
-- **Dopo la conferma il focus è compito della pagina.** Alla chiusura il browser lo riporta sul pulsante che ha aperto la finestra. Se quel pulsante è sparito o si è disabilitato, la pagina porta il focus sul titolo dell'elenco: mai sul `body`.
-- **Nessun testo suo.** Titolo, testo e pulsanti arrivano come proprietà, già tradotti: il componente non ha frasi predefinite da tradurre.
-- **Nessuna variante.** Il dialogo ha un solo aspetto. Se serve un pannello laterale o una finestra a tutto schermo, è un componente diverso, da proporre.
-
-Il file `components/dialog/README.md`, per intero:
-
-```markdown
-# Dialog
-
-Finestra di dialogo modale: chiede una decisione e blocca il resto della pagina finché non arriva.
-
-## Quando usarla
-
-- Per confermare un'azione distruttiva: eliminare, annullare un ordine.
-
-Non usarla per dire che cosa è successo: per quello c'è `Notice`. Non usarla per un form lungo o per un pannello di dettaglio: sono componenti diversi, da proporre.
-
-## Anatomia
-
-1. **Finestra** (`dialog.dialog`): l'elemento nativo, aperto con `showModal()`.
-2. **Titolo** (`.dialog__title`): una domanda. Dà il nome alla finestra (`aria-labelledby`).
-3. **Testo** (`.dialog__body`): quanti elementi e che cosa succede. Viene letto all'apertura (`aria-describedby`).
-4. **Azioni** (`.dialog__actions`): prima la conferma, poi "Annulla".
-
-## Stati
-
-| Stato | Come si riconosce | Note |
-|---|---|---|
-| Chiusa | non si vede | la proprietà `open` è `false` |
-| Aperta | finestra al centro, velo sulla pagina | il focus va sul primo pulsante; Esc la chiude |
-
-Nessuna variante.
-
-## Regole
-
-- **Il pulsante di conferma dice che cosa fa**: "Elimina 3 ordini", non "Sì". È `danger`, mai `primary`.
-- **La conferma è il primo pulsante**, e riceve il focus. Vale per tutte le schermate.
-- **Titolo, testo e pulsanti arrivano già tradotti.** Il componente non ha testi suoi.
-- **`onClose` è obbligatoria**: la finestra si chiude anche con Esc, e la pagina deve saperlo.
-- **Dopo la conferma il focus è compito della pagina**, se il pulsante che ha aperto la finestra è sparito o disabilitato.
-- **Limite noto.** Nel tema scuro la finestra ha lo stesso colore della pagina, e si distingue per il bordo e per il velo.
-
-## Storie
-
-`src/ui/Dialog.stories.tsx`: aperta, chiusa, un solo ordine, schermo stretto, tema scuro. I testi sono chiavi di `src/i18n/messaggi.ts`.
-```
-
-I testi delle storie sono chiavi. Quelle della conferma esistono già in `src/i18n/messaggi.ts`: sono le chiavi `elenco.*` della schermata del capitolo 15, con i plurali per i conteggi. Ne serve una sola nuova, per il messaggio di errore della notifica. In italiano, con il commento che dà il contesto:
-
-```ts
-  // Messaggio di errore nella regione di stato: dice che cosa non è successo e che cosa fare.
-  'elenco.eliminaErrore': "L'eliminazione non è riuscita. Controlla la connessione e riprova.",
-```
-
-In inglese e in tedesco, con la forma di cortesia che chiede il glossario:
-
-```ts
-  'elenco.eliminaErrore': 'The deletion failed. Check your connection and try again.',
-```
-
-```ts
-  'elenco.eliminaErrore': 'Das Löschen ist fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
-```
-
-Le due traduzioni passano `npm run check:i18n`, ma non le ha riviste una persona madrelingua: è il passo che il capitolo 10 lascia a chi parla la lingua.
-
-Le storie usano un wrapper, come quelle di `Button` e di `Checkbox`: traduce le chiavi e tiene lo stato aperto o chiuso, come farebbe l'applicazione. Il componente `Dialog` non cambia. `src/ui/Dialog.stories.tsx`:
-
-```tsx
-import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from './Button';
-import { Dialog } from './Dialog';
-import { useTraduttore } from '../i18n';
-
-type Argomenti = {
-  // Quanti ordini sono selezionati: decide la forma del plurale
-  n: number;
-  iniziale: boolean;
-};
-
-// Wrapper di storia. La finestra vive con il suo stato, come nell'applicazione: un pulsante la apre,
-// la conferma, Annulla e il tasto Esc la chiudono. I testi sono le chiavi della conferma del capitolo 15.
-function DialogoTradotto({ n, iniziale }: Argomenti) {
-  const { t, plurale } = useTraduttore();
-  const [aperta, setAperta] = useState(iniziale);
-  const chiudi = () => setAperta(false);
-  return (
-    <>
-      <Button variant="danger" onClick={() => setAperta(true)}>
-        {t('elenco.eliminaSelezionati', { n })}
-      </Button>
-      <Dialog
-        open={aperta}
-        title={t('elenco.confermaTitolo')}
-        onClose={chiudi}
-        actions={
-          <>
-            <Button variant="danger" onClick={chiudi}>
-              {plurale('elenco.confermaElimina', n)}
-            </Button>
-            <Button variant="secondary" onClick={chiudi}>
-              {t('azione.annulla')}
-            </Button>
-          </>
-        }
-      >
-        {plurale('elenco.confermaTesto', n)}
-      </Dialog>
-    </>
-  );
-}
-
-const meta = {
-  title: 'Componenti/Dialog',
-  component: DialogoTradotto,
-  args: { n: 3, iniziale: true },
-  argTypes: {
-    n: { control: 'number' },
-    iniziale: { control: 'boolean' },
-  },
-} satisfies Meta<typeof DialogoTradotto>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Aperta: Story = {};
-
-export const Chiusa: Story = { args: { iniziale: false } };
-
-// Un solo ordine: testo e pulsante usano la forma singolare.
-export const UnSoloOrdine: Story = { args: { n: 1 } };
-
-// Schermo stretto: la finestra lascia un margine ai lati e i pulsanti vanno a capo. Da guardare in tedesco.
-export const SchermoStretto: Story = { globals: { viewport: { value: 'stretta' } } };
-
-// Tema scuro: la finestra legge gli stessi ruoli, con i valori del tema.
-export const TemaScuro: Story = { parameters: { tema: 'scuro' } };
-```
-
-La storia `TemaScuro` non contiene nulla che riguardi i colori: fissa il tema con `parameters`, e il decoratore di `.storybook/preview.tsx` mette l'attributo `data-theme` sul contenitore. `SchermoStretto` usa la larghezza di 360 px del selettore Viewport: lì i due pulsanti vanno a capo.
+Se il valore è un colore, è quasi sempre un ruolo nuovo in `semantic`, che punta a un primitivo. Non si prende in prestito un ruolo esistente perché oggi ha il colore giusto: un ruolo si sceglie per quello che significa, non per il colore che ha oggi, e nel tema scuro i due potrebbero separarsi. È l'esercizio "aggiungi un colore di successo" del [capitolo 2](02-token-di-design.md), visto dal lato del componente.
 
 ### La notifica (da aggiungere)
 
@@ -669,6 +390,10 @@ La notifica dice che cosa è successo e non chiede nulla. Resta nella pagina: no
 È la regione di stato del capitolo 15, `<p role="status">`, diventata componente: stesso comportamento, con un aspetto e una variante per gli errori. Lo screen reader la annuncia quando il testo cambia. Per questo esiste sempre nella pagina, anche vuota: una regione creata insieme al testo spesso non viene annunciata.
 
 Ne eredita anche il limite. Due esiti uguali di seguito producono lo stesso testo, e il secondo non viene letto. Non è la notifica temporanea (toast) che il capitolo 15 elenca tra i componenti mancanti, e non la sostituisce.
+
+La notifica non chiede decisioni. La conferma di un'azione distruttiva resta quella del capitolo 15: una `Card` dentro la pagina, con il pulsante `danger` e "Annulla". La notifica arriva dopo, per dire com'è andata.
+
+![La notifica nelle due varianti, neutra e di errore, e vuota: resta nella pagina e viene annunciata dallo screen reader](images/b05-notifica.svg)
 
 `components/notice/notice.css`:
 
@@ -728,7 +453,26 @@ export function Notice({ tone = 'neutral', children }: NoticeProps) {
 }
 ```
 
-`src/ui/Notice.stories.tsx`:
+I testi delle storie sono chiavi. L'esito riuscito esiste già in `src/i18n/messaggi.ts`: è la chiave `elenco.eliminati` della schermata del capitolo 15, con il plurale per il conteggio. Ne serve una sola nuova, per il messaggio di errore. In italiano, con il commento che dà il contesto:
+
+```ts
+  // Messaggio di errore nella regione di stato: dice che cosa non è successo e che cosa fare.
+  'elenco.eliminaErrore': "L'eliminazione non è riuscita. Controlla la connessione e riprova.",
+```
+
+In inglese e in tedesco, con la forma di cortesia che chiede il glossario:
+
+```ts
+  'elenco.eliminaErrore': 'The deletion failed. Check your connection and try again.',
+```
+
+```ts
+  'elenco.eliminaErrore': 'Das Löschen ist fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
+```
+
+Le due traduzioni passano `npm run check:i18n`, ma non le ha riviste una persona madrelingua: è il passo che il capitolo 10 lascia a chi parla la lingua.
+
+Le storie usano un wrapper, come quelle di `Button` e di `Checkbox`: sceglie la chiave dal tono e passa il testo tradotto. Il componente `Notice` non cambia. `src/ui/Notice.stories.tsx`:
 
 ```tsx
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -793,7 +537,7 @@ Messaggio che resta nella pagina e dice che cosa è successo. Lo screen reader l
 - Per l'esito di un'azione: "3 ordini eliminati."
 - Per un errore che riguarda la pagina, non un campo: "L'eliminazione non è riuscita."
 
-Non usarla per chiedere una decisione: per quello c'è `Dialog`. Non usarla per l'errore di un campo: lo mostra `Input`. Non è una notifica temporanea (toast): non sparisce da sola.
+Non usarla per chiedere una decisione: la conferma è una `Card` nella pagina, come nel capitolo 15. Non usarla per l'errore di un campo: lo mostra `Input`. Non è una notifica temporanea (toast): non sparisce da sola.
 
 ## Varianti
 
@@ -819,16 +563,15 @@ Nessuno stato interattivo. Senza testo la regione resta nella pagina e non occup
 
 Le varianti sono due perché i token di riferimento hanno due ruoli adatti: il testo normale e `text.danger`. Una variante di successo chiede un colore che non c'è: è la prova "aggiungi un colore di successo" del capitolo 2, e segue la procedura del token che non c'è.
 
-Poi le due righe in `src/index.ts`, accanto agli altri componenti:
+Poi la riga in `src/index.ts`, accanto agli altri componenti:
 
 ```ts
-export { Dialog } from './ui/Dialog';
 export { Notice, type NoticeTone } from './ui/Notice';
 ```
 
-Infine la documentazione, che è parte del componente. `docs/schermate-enterprise.md` dice ancora che la conferma è una `Card` e che i messaggi sono un `<p role="status">`. Con i due componenti nuovi vanno aggiornate tre cose: la riga "Conferma" e la riga "Messaggi" della tabella dei componenti, e l'elenco dei componenti mancanti, da cui esce la finestra di dialogo. La notifica temporanea resta nell'elenco.
+Infine la documentazione, che è parte del componente. `docs/schermate-enterprise.md` dice ancora che i messaggi sono un `<p role="status">`. Con il componente nuovo vanno aggiornate due cose: la riga "Messaggi" della tabella dei componenti, che diventa `Notice`, e l'elenco dei componenti mancanti, da cui esce il messaggio di notifica. La riga "Conferma" resta una `Card`, e la notifica temporanea e la finestra di dialogo restano nell'elenco dei mancanti.
 
-Va aggiornata anche la regola 16 di `CLAUDE.md`. Oggi nomina "il messaggio di notifica" tra i componenti che mancano, e chiede di segnalarlo e di non crearlo: un assistente che la legge rifiuterebbe di usare `Notice`. Dopo la modifica nomina solo la paginazione, il segnaposto di caricamento e la notifica temporanea, e dice che le conferme usano `Dialog` e gli esiti `Notice`. Una regola rimasta indietro rispetto al codice è peggio di una regola che manca.
+Va aggiornata anche la regola 16 di `CLAUDE.md`. Oggi nomina "il messaggio di notifica" tra i componenti che mancano, e chiede di segnalarlo e di non crearlo: un assistente che la legge rifiuterebbe di usare `Notice`. Dopo la modifica nomina solo la paginazione, il segnaposto di caricamento e la notifica temporanea, e dice che gli esiti usano `Notice` e che le conferme restano una `Card` nella pagina. Una regola rimasta indietro rispetto al codice è peggio di una regola che manca.
 
 ### Quando fermarsi
 
@@ -836,7 +579,7 @@ L'insieme minimo dipende dalla prima applicazione:
 
 - **un sito con un form**: pulsante, campo, card;
 - **un'applicazione con dati**: aggiungi griglia, combo box, tabella e casella di spunta, che seleziona le righe;
-- **un'applicazione che modifica o elimina dati**: aggiungi dialogo e notifica.
+- **un'applicazione che modifica o elimina dati**: aggiungi la notifica; la conferma è una card.
 
 Paginazione, segnaposto di caricamento e messaggio di errore con un'azione per riprovare non sono in questa appendice né nella cartella di riferimento. Servono appena i dati arrivano da un server. Si aggiungono con la stessa procedura: proposta, token, le quattro parti, storie. Fino ad allora la regola 16 di `CLAUDE.md` chiede che ogni schermata dichiari quali stati non gestisce.
 
@@ -862,13 +605,11 @@ npm run storybook
 
 Il primo comando esegue tutti i controlli. Il secondo apre il catalogo su `http://localhost:6006`: per ogni storia, prova la tastiera a mano e guarda il pannello Accessibility.
 
-Sulla copia di prova, con dialogo e notifica aggiunti:
+Sulla copia di prova, con la notifica aggiunta:
 
-- `npm run check` passa, con 54 token e 55 chiavi in tre lingue;
-- le nove storie nuove non hanno violazioni nel pannello Accessibility, comprese le due nel tema scuro e quella a 360 px in tedesco;
-- il dialogo porta il focus sulla conferma, "Elimina 3 ordini"; il tasto Esc lo chiude e riporta il focus su "Elimina i selezionati (3)"; titolo e testo sono collegati alla finestra con `aria-labelledby` e `aria-describedby`;
-- a 360 px in tedesco i due pulsanti vanno a capo dentro la finestra;
-- nel tema scuro il velo resta scuro e attenua la pagina. C'è un limite: `surface.overlay` e il fondo scuro sono lo stesso primitivo, `neutral.900`, quindi la finestra ha il colore della pagina che copre e si distingue per il bordo. Per staccarla di più servirebbe un ruolo di superficie rialzata, che i token non hanno: è una proposta, non una correzione da fare nel CSS.
+- `npm run check` passa, con 52 token e 55 chiavi in tre lingue;
+- le quattro storie nuove non hanno violazioni nel pannello Accessibility, compresa quella nel tema scuro;
+- la regione vuota è nella pagina e non occupa spazio; quando riceve il testo, lo screen reader lo annuncia: subito per la variante `danger`, senza interrompere per quella neutra.
 
 Riferimenti: [capitolo 3](03-componenti-base.md) per pulsante, campo e card; [capitolo 4](04-componenti-avanzati.md) per griglia, combo box e tabella; [capitolo 8](08-componenti-react.md) per i tipi e l'applicazione di esempio; [capitolo 9](09-storybook.md) per le storie; [capitolo 10](10-traduzioni.md) per le chiavi e il wrapper delle storie; [capitolo 14](14-temi-multi-brand.md) per le storie nel tema scuro; [capitolo 15](15-schermate-enterprise.md) per la casella di spunta, il modello di conferma, la regione di stato e i componenti mancanti.
 
@@ -886,7 +627,7 @@ Lingue e temi toccano tutti i componenti. Per questo il meccanismo c'è dal prim
 4. **Dai un contesto a ogni chiave.** Il commento sopra la chiave, nel dizionario di partenza, dice dove compare il testo, chi lo legge e quanto può essere lungo. Il nome della chiave dice il ruolo (`azione.salva`), non il contenuto.
 5. **Traduci con l'AI, rivedi a mano.** Scrivi solo la lingua di partenza; `npm run check:i18n` elenca le chiavi che mancano nelle altre; l'assistente le traduce con il glossario e i commenti; una persona rivede i testi legali, gli errori critici e il tono. Il prompt è nel capitolo 10.
 6. **Non concatenare.** Una frase con un numero è una chiave con una variabile, e il plurale passa da `plurale()`. Date, numeri e valute si formattano con `Intl`. Uno stato nei dati è un codice (`'spedito'`), e il testo viene da una chiave (`stato.spedito`): così filtri e azioni non dipendono dalla lingua.
-7. **Cerca i testi rimasti nel codice.** I componenti che ricevono il testo come proprietà sono a posto: `Button`, `Input`, e il dialogo e la notifica di questa appendice. Nel riferimento restano in italiano i testi interni di `ComboBox` ("Nessun risultato." e le etichette dei chip), la lingua di ordinamento di `Table`, le storie di `Card`, `Grid`, `Table` e `ComboBox`, ed `example-app/main.tsx`. La schermata `example-app/enterprise.tsx` è già convertita: è il modello da seguire. La regola 12 di `CLAUDE.md` li elenca come non ancora convertiti. In un sistema che nasce ora conviene chiuderli prima della seconda lingua. Per `ComboBox` servono proprietà nuove: è la segnalazione dell'esercizio del capitolo 10.
+7. **Cerca i testi rimasti nel codice.** I componenti che ricevono il testo come proprietà sono a posto: `Button`, `Input`, e la notifica di questa appendice. Nel riferimento restano in italiano i testi interni di `ComboBox` ("Nessun risultato." e le etichette dei chip), la lingua di ordinamento di `Table`, le storie di `Card`, `Grid`, `Table` e `ComboBox`, ed `example-app/main.tsx`. La schermata `example-app/enterprise.tsx` è già convertita: è il modello da seguire. La regola 12 di `CLAUDE.md` li elenca come non ancora convertiti. In un sistema che nasce ora conviene chiuderli prima della seconda lingua. Per `ComboBox` servono proprietà nuove: è la segnalazione dell'esercizio del capitolo 10.
 
 Con una sola lingua tieni comunque le chiavi, e lascia un solo dizionario. La seconda lingua sarà un file in più, non una ricerca in ogni schermata.
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="tb05 db05">
+  <title id="tb05">La notifica: dice che cosa è successo, e resta nella pagina</title>
+  <desc id="db05">La notifica nelle due varianti e vuota. Neutra, con role status: "3 ordini eliminati." Di errore, con bordo e testo di pericolo e role alert: "L'eliminazione non è riuscita. Riprova." Senza testo resta nella pagina senza occupare spazio. A destra le regole: non sparisce a tempo, esiste sempre così il testo viene annunciato, non chiede decisioni.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+
+  <text x="30" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Notifica: dice che cosa è successo</text>
+
+  <text x="30" y="66" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">tone="neutral", role="status"</text>
+  <rect x="30" y="76" width="400" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="46" y="101" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">3 ordini eliminati.</text>
+
+  <text x="30" y="152" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">tone="danger", role="alert"</text>
+  <rect x="30" y="162" width="400" height="40" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1"/>
+  <text x="46" y="187" font-family="system-ui, sans-serif" font-size="12" fill="#b91c1c">L'eliminazione non è riuscita. Riprova.</text>
+
+  <text x="30" y="238" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">senza testo</text>
+  <line x1="30" y1="254" x2="430" y2="254" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <rect x="470" y="60" width="300" height="194" rx="8" fill="#f1f5f9"/>
+  <text x="490" y="88" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Le regole</text>
+  <text x="490" y="116" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Resta nella pagina:</text>
+  <text x="490" y="132" font-family="system-ui, sans-serif" font-size="11" fill="#334155">non sparisce a tempo.</text>
+  <text x="490" y="160" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Esiste sempre, anche vuota:</text>
+  <text x="490" y="176" font-family="system-ui, sans-serif" font-size="11" fill="#334155">così il testo viene annunciato.</text>
+  <text x="490" y="204" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Non chiede decisioni: la conferma</text>
+  <text x="490" y="220" font-family="system-ui, sans-serif" font-size="11" fill="#334155">resta una Card nella pagina (cap. 15).</text>
+</svg>
