@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import {
   Button,
@@ -46,6 +46,9 @@ export function ElencoOrdini() {
   const [esito, setEsito] = useState<{ tono: 'informativo' | 'errore'; testo: string } | null>(null);
   const [confermaAperta, setConfermaAperta] = useState(false);
   const [inAggiornamento, setInAggiornamento] = useState(false);
+  // Dopo un'eliminazione riuscita il focus cadeva nel corpo della pagina (il pulsante
+  // di eliminazione si disabilita). Lo riportiamo sul titolo, e l'esito si legge dalla notifica.
+  const titoloRef = useRef<HTMLHeadingElement>(null);
 
   function cambia(nuovi: Partial<Filtri>, sostituisci = false) {
     setParams(scriviFiltri({ ...filtri, ...nuovi }), { replace: sostituisci });
@@ -70,6 +73,7 @@ export function ElencoOrdini() {
       await eliminaOrdini(selezionati);
       setEsito({ tono: 'informativo', testo: plurale('elenco.eliminati', n) });
       setSelezionati([]);
+      titoloRef.current?.focus();
     } catch {
       setEsito({ tono: 'errore', testo: t('elenco.errore.eliminazione') });
     } finally {
@@ -89,7 +93,7 @@ export function ElencoOrdini() {
 
   return (
     <main>
-      <Titolo chiave="elenco.titolo" />
+      <Titolo chiave="elenco.titolo" ref={titoloRef} />
       <Button variant="primary" onClick={() => navigate('/ordini/nuovo')}>{t('elenco.nuovo')}</Button>
       <section aria-labelledby="filtri-titolo">
         <h2 id="filtri-titolo">{t('elenco.filtri')}</h2>
