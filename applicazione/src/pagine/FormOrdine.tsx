@@ -91,6 +91,8 @@ function FormOrdine({ id, iniziale }: { id: string | null; iniziale: Bozza }) {
   const [errori, setErrori] = useState<Record<string, string>>({});
   const [salvataggio, setSalvataggio] = useState<'fermo' | 'in_corso' | 'fallito'>('fermo');
   const riepilogoRef = useRef<HTMLDivElement>(null);
+  // Il ComboBox non ha un id: il link del riepilogo raggiunge il suo campo con questo ref.
+  const statoRef = useRef<HTMLInputElement>(null);
 
   // Il blocco di uscita guarda le modifiche non salvate. Dopo un salvataggio riuscito non serve.
   const sporco = JSON.stringify(bozza) !== JSON.stringify(iniziale);
@@ -144,6 +146,12 @@ function FormOrdine({ id, iniziale }: { id: string | null; iniziale: Bozza }) {
   }
 
   const erroreDi = (campo: string) => (errori[campo] ? t(errori[campo] as Chiave) : undefined);
+
+  // Il link del riepilogo porta il focus al campo sbagliato, non solo alla sua ancora.
+  function vaiAlCampo(campo: string) {
+    const elemento = campo === 'stato' ? statoRef.current : document.getElementById(campo);
+    elemento?.focus();
+  }
   const opzioniStato = STATI_ORDINE.map((s) => ({ value: s, label: t(CHIAVE_STATO[s]) }));
 
   return (
@@ -156,7 +164,15 @@ function FormOrdine({ id, iniziale }: { id: string | null; iniziale: Bozza }) {
           <ul>
             {Object.entries(errori).map(([campo, chiave]) => (
               <li key={campo}>
-                <a href={`#${campo}`}>{t(chiave as Chiave)}</a>
+                <a
+                  href={`#${campo}`}
+                  onClick={(evento) => {
+                    evento.preventDefault();
+                    vaiAlCampo(campo);
+                  }}
+                >
+                  {t(chiave as Chiave)}
+                </a>
               </li>
             ))}
           </ul>
@@ -172,6 +188,7 @@ function FormOrdine({ id, iniziale }: { id: string | null; iniziale: Bozza }) {
           error={erroreDi('cliente')}
         />
         <ComboBox
+          ref={statoRef}
           name="stato"
           label={t('form.campoStato')}
           options={opzioniStato}
