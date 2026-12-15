@@ -5,6 +5,7 @@ import { useTraduttoreApp } from './i18n/traduttore';
 import { ElencoOrdini } from './pagine/ElencoOrdini';
 import { ModificaOrdine, NuovoOrdine } from './pagine/FormOrdine';
 import { DettaglioOrdine } from './pagine/DettaglioOrdine';
+import { Preferenze } from './pagine/Preferenze';
 import { Titolo } from './pagine/Titolo';
 
 // Il menu si apre e si chiude dal pulsante. Il pulsante dichiara lo stato con
@@ -25,6 +26,9 @@ function Intestazione() {
       <nav id="menu-principale" hidden={!aperto}>
         <Link to="/ordini" onClick={() => setAperto(false)}>
           {t('elenco.titolo')}
+        </Link>
+        <Link to="/preferenze" onClick={() => setAperto(false)}>
+          {t('menu.preferenze')}
         </Link>
       </nav>
     </header>
@@ -59,6 +63,7 @@ export function App() {
         <Route path="ordini/nuovo" element={<NuovoOrdine />} />
         <Route path="ordini/:id" element={<DettaglioOrdine />} />
         <Route path="ordini/:id/modifica" element={<ModificaOrdine />} />
+        <Route path="preferenze" element={<Preferenze />} />
         <Route path="*" element={<NonTrovata />} />
       </Route>
     </Routes>

@@ -2,6 +2,7 @@
   "pagina.nonTrovata": "Seite nicht gefunden",
   "pagina.nonTrovataTesto": "Die Adresse, die du geöffnet hast, gibt es in der Anwendung nicht.",
   "menu.apri": "Menü",
+  "menu.preferenze": "Einstellungen",
   "errore.caricamento": "Die Bestellungen konnten nicht geladen werden.",
   "azione.riprova": "Erneut versuchen",
   "elenco.colonnaScadenza": "Fälligkeit",
@@ -30,5 +31,19 @@
   "form.uscita.testo": "Nicht gespeicherte Änderungen gehen verloren.",
   "form.uscita.esci": "Verlassen",
   "form.uscita.resta": "Bleiben",
-  "elenco.errore.eliminazione": "Die Bestellungen konnten nicht gelöscht werden. Es wurde keine Bestellung gelöscht."
+  "elenco.errore.eliminazione": "Die Bestellungen konnten nicht gelöscht werden. Es wurde keine Bestellung gelöscht.",
+  "preferenze.titolo": "Einstellungen",
+  "preferenze.introduzione": "Die Einstellungen werden in diesem Browser gespeichert.",
+  "preferenze.campoLingua": "Sprache der Texte",
+  "preferenze.aiutoLingua": "Ändert die Texte. Ändert nicht das Format von Zahlen und Datum.",
+  "preferenze.campoRegione": "Format für Zahlen und Datum",
+  "preferenze.aiutoRegione": "Ändert, wie Beträge, Zahlen und Datum geschrieben werden. Ändert nicht die Sprache.",
+  "preferenze.campoOra": "Uhrzeit",
+  "preferenze.ora12": "12 Stunden",
+  "preferenze.ora24": "24 Stunden",
+  "preferenze.campoFuso": "Zeitzone",
+  "preferenze.aiutoFuso": "Gilt für Uhrzeiten und Zeitpunkte, die in der Anwendung angezeigt werden.",
+  "preferenze.campoTema": "Design",
+  "preferenze.temaChiaro": "Hell",
+  "preferenze.temaScuro": "Dunkel"
 }

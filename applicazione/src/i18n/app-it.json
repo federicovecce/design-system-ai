@@ -2,6 +2,7 @@
   "pagina.nonTrovata": "Pagina non trovata",
   "pagina.nonTrovataTesto": "L'indirizzo che hai aperto non esiste nell'applicazione.",
   "menu.apri": "Menu",
+  "menu.preferenze": "Preferenze",
   "errore.caricamento": "Non sono riuscito a caricare gli ordini.",
   "azione.riprova": "Riprova",
   "elenco.colonnaScadenza": "Scadenza",
@@ -30,5 +31,19 @@
   "form.uscita.testo": "Le modifiche non salvate andranno perse.",
   "form.uscita.esci": "Esci",
   "form.uscita.resta": "Resta",
-  "elenco.errore.eliminazione": "Non sono riuscito a eliminare gli ordini. Nessun ordine è stato cancellato."
+  "elenco.errore.eliminazione": "Non sono riuscito a eliminare gli ordini. Nessun ordine è stato cancellato.",
+  "preferenze.titolo": "Preferenze",
+  "preferenze.introduzione": "Le preferenze si salvano in questo browser.",
+  "preferenze.campoLingua": "Lingua dei testi",
+  "preferenze.aiutoLingua": "Cambia i testi. Non cambia il formato di numeri e date.",
+  "preferenze.campoRegione": "Formato di numeri e date",
+  "preferenze.aiutoRegione": "Cambia come si scrivono importi, numeri e date. Non cambia la lingua.",
+  "preferenze.campoOra": "Orologio",
+  "preferenze.ora12": "12 ore",
+  "preferenze.ora24": "24 ore",
+  "preferenze.campoFuso": "Fuso orario",
+  "preferenze.aiutoFuso": "Vale per le ore e per gli istanti mostrati nell'applicazione.",
+  "preferenze.campoTema": "Tema",
+  "preferenze.temaChiaro": "Chiaro",
+  "preferenze.temaScuro": "Scuro"
 }

@@ -2,6 +2,7 @@
   "pagina.nonTrovata": "Page not found",
   "pagina.nonTrovataTesto": "The address you opened does not exist in the application.",
   "menu.apri": "Menu",
+  "menu.preferenze": "Preferences",
   "errore.caricamento": "Could not load the orders.",
   "azione.riprova": "Try again",
   "elenco.colonnaScadenza": "Due date",
@@ -30,5 +31,19 @@
   "form.uscita.testo": "Unsaved changes will be lost.",
   "form.uscita.esci": "Leave",
   "form.uscita.resta": "Stay",
-  "elenco.errore.eliminazione": "I could not delete the orders. No order was deleted."
+  "elenco.errore.eliminazione": "I could not delete the orders. No order was deleted.",
+  "preferenze.titolo": "Preferences",
+  "preferenze.introduzione": "Preferences are saved in this browser.",
+  "preferenze.campoLingua": "Interface language",
+  "preferenze.aiutoLingua": "Changes the text. Does not change the number and date format.",
+  "preferenze.campoRegione": "Number and date format",
+  "preferenze.aiutoRegione": "Changes how amounts, numbers and dates are written. Does not change the language.",
+  "preferenze.campoOra": "Clock",
+  "preferenze.ora12": "12-hour",
+  "preferenze.ora24": "24-hour",
+  "preferenze.campoFuso": "Time zone",
+  "preferenze.aiutoFuso": "Applies to the times and instants shown in the application.",
+  "preferenze.campoTema": "Theme",
+  "preferenze.temaChiaro": "Light",
+  "preferenze.temaScuro": "Dark"
 }
