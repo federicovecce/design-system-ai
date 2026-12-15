@@ -275,7 +275,7 @@ Cambiano questi file:
 - `book/images/59-tre-tempi-rinomina.svg` e `book/images/60-cinque-posti-di-una-modifica.svg`, nuovi;
 - `design-system/README.md`: una riga nella tabella per il capitolo 18, senza una cartella.
 
-Non cambiano il codice, i token, i componenti, `CLAUDE.md` né l'appendice C. Due file già dicono quello che serve: l'appendice B indica la soglia di tre schermate per un componente nuovo, e `ai/prompt-di-esempio.md` punta alla versione attiva, `capitolo-15/`, per i controlli finali. Non richiedono modifiche in questo capitolo. Le richieste di prova in `ai/richieste-di-prova.md` restano come sono. Il `README.md` della radice resta com'è: la voce del capitolo 18 è ancora da spuntare, e si spunta quando il capitolo è pubblicato.
+Non cambiano il codice, i token, i componenti, `CLAUDE.md` né l'appendice C. Le richieste di prova in `ai/richieste-di-prova.md` restano come sono. Il `README.md` della radice resta com'è: la voce del capitolo 18 è ancora da spuntare, e si spunta quando il capitolo è pubblicato.
 
 ## Prova
 
