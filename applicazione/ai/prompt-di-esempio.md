@@ -11,9 +11,9 @@ La schermata è l'elenco degli ordini, in `src/pagine/ElencoOrdini.tsx`, già es
 ### Dati
 
 - I dati arrivano da `richiediOrdiniTipizzati` in `src/dati/ordini.ts`, attraverso l'hook `useRichiesta` in `src/dati/useRichiesta.ts`. Passa a `useRichiesta` una funzione stabile: quella importata da `ordini.ts`, o una definita con `useCallback`. Una funzione definita nel corpo del componente fa ripartire la richiesta a ogni render.
-- Le azioni (`segnaSpediti`, `eliminaOrdini`, `salvaOrdine`) passano da `src/dati/ordini.ts`. Non importare `src/dati/server.ts` dalla pagina, né direttamente né tramite altri file. Se l'azione che serve non è in `ordini.ts`, segnalalo e fermati.
+- Le azioni (`segnaSpediti`, `eliminaOrdini`, `salvaOrdine`) passano da `src/dati/ordini.ts`. La pagina non importa `src/dati/server.ts`: importa le azioni da `src/dati/ordini.ts`, che le ri-esporta. Se l'azione che serve non è in `ordini.ts`, segnalalo e fermati.
 - Le date arrivano come `DataIso` e l'istante come `IstanteIso`. Non scrivere `new Date(testo)` né `toISOString()` per ricavare il giorno.
-- I filtri (testo, stati, pagina) stanno nell'indirizzo, letti e scritti da `src/dati/filtri.ts`. Non tenerli solo in uno stato React. La ricerca è un `Input` di tipo `search`, gli stati un `ComboBox` a scelta multipla. Ogni cambio di filtro sostituisce la voce di cronologia (`replace`), non ne aggiunge una per ogni tasto.
+- I filtri (testo, stati, pagina) stanno nell'indirizzo, letti e scritti da `src/dati/filtri.ts`. Non tenerli solo in uno stato React. La ricerca è un `Input` di tipo `search`, gli stati un `ComboBox` a scelta multipla. Ogni cambio di filtro sostituisce la voce di cronologia (`replace`), non ne aggiunge una per ogni tasto. Il cambio di pagina, invece, aggiunge una voce (`push`), così il tasto indietro torna alla pagina precedente.
 - Stati dell'ordine: `STATI_ORDINE` in `src/dati/stati.ts` contiene solo i valori. Le etichette si prendono con una mappa dal valore alla chiave `stato.*` del pacchetto (`stato.daConfermare`, `stato.inPreparazione`, `stato.spedito`), come `CHIAVE_STATO` in `ElencoOrdini.tsx`. Non scrivere le etichette a mano.
 
 ### Colonne e formati

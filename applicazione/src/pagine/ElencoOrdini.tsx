@@ -63,18 +63,26 @@ export function ElencoOrdini() {
     azioniRef.current?.querySelector<HTMLButtonElement>('[data-azione="elimina"]')?.focus();
   }
 
-  function cambia(nuovi: Partial<Filtri>, sostituisci = false) {
+  // Ogni cambio di filtro o di pagina svuota la selezione: non resta selezionato un ordine nascosto.
+  function cambia(nuovi: Partial<Filtri>, sostituisci = true) {
     setParams(scriviFiltri({ ...filtri, ...nuovi }), { replace: sostituisci });
+    setSelezionati([]);
     setEsito(null);
   }
 
   async function segnaComeSpediti() {
     setInAggiornamento(true);
-    await segnaSpediti(selezionati);
-    setEsito({ tono: 'informativo', testo: plurale('elenco.spediti', selezionati.length) });
-    setSelezionati([]);
-    setInAggiornamento(false);
-    riprova();
+    const n = selezionati.length;
+    try {
+      await segnaSpediti(selezionati);
+      setEsito({ tono: 'informativo', testo: plurale('elenco.spediti', n) });
+      setSelezionati([]);
+    } catch {
+      setEsito({ tono: 'errore', testo: t('elenco.errore.segnaSpediti') });
+    } finally {
+      setInAggiornamento(false);
+      riprova();
+    }
   }
 
   // Il dialogo chiede conferma. Se l'eliminazione fallisce, la selezione resta com'è.
@@ -154,7 +162,7 @@ export function ElencoOrdini() {
           setSelezionati={setSelezionati}
           segnaComeSpediti={segnaComeSpediti}
           apriConferma={() => setConfermaAperta(true)}
-          cambiaPagina={(pagina) => cambia({ pagina })}
+          cambiaPagina={(pagina) => cambia({ pagina }, false)}
           rimuoviFiltri={() => cambia({ q: '', stati: [], pagina: 1 })}
           importo={importo}
           plurale={plurale}
@@ -209,6 +217,9 @@ function ListaRiuscita({
 
   if (ordini.length === 0 || visibili.length === 0) {
     const conFiltri = filtri.q !== '' || filtri.stati.length > 0;
+    if (ordini.length === 0) {
+      return <p>{t('elenco.vuotoAssoluto')}</p>;
+    }
     return (
       <div>
         <p>{t('elenco.vuotoTitolo')}</p>

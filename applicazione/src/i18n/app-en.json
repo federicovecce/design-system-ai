@@ -32,6 +32,8 @@
   "form.uscita.esci": "Leave",
   "form.uscita.resta": "Stay",
   "elenco.errore.eliminazione": "I could not delete the orders. No order was deleted.",
+  "elenco.errore.segnaSpediti": "I could not mark the orders as shipped. Their status has not changed.",
+  "elenco.vuotoAssoluto": "There are no orders yet. A new order will appear here.",
   "preferenze.titolo": "Preferences",
   "preferenze.introduzione": "Preferences are saved in this browser.",
   "preferenze.campoLingua": "Interface language",

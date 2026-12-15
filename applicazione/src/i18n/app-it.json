@@ -32,6 +32,8 @@
   "form.uscita.esci": "Esci",
   "form.uscita.resta": "Resta",
   "elenco.errore.eliminazione": "Non sono riuscito a eliminare gli ordini. Nessun ordine è stato cancellato.",
+  "elenco.errore.segnaSpediti": "Non sono riuscito a segnare gli ordini come spediti. Il loro stato non è cambiato.",
+  "elenco.vuotoAssoluto": "Non ci sono ancora ordini. Quando ne crei uno, comparirà qui.",
   "preferenze.titolo": "Preferenze",
   "preferenze.introduzione": "Le preferenze si salvano in questo browser.",
   "preferenze.campoLingua": "Lingua dei testi",

@@ -32,6 +32,8 @@
   "form.uscita.esci": "Verlassen",
   "form.uscita.resta": "Bleiben",
   "elenco.errore.eliminazione": "Die Bestellungen konnten nicht gelöscht werden. Es wurde keine Bestellung gelöscht.",
+  "elenco.errore.segnaSpediti": "Die Bestellungen konnten nicht als versandt markiert werden. Der Status hat sich nicht geändert.",
+  "elenco.vuotoAssoluto": "Es gibt noch keine Bestellungen. Eine neue Bestellung erscheint hier.",
   "preferenze.titolo": "Einstellungen",
   "preferenze.introduzione": "Die Einstellungen werden in diesem Browser gespeichert.",
   "preferenze.campoLingua": "Sprache der Texte",
