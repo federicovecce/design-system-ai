@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="tc05 dc05">
+  <title id="tc05">Gli stati della schermata di elenco e i componenti che li mostrano</title>
+  <desc id="dc05">Cinque righe, una per stato. Caricamento: il componente Caricamento, senza testo, con lo scenario lento del server finto. Errore: Notifica con tono errore e il pulsante secondario Riprova, con lo scenario errore. Vuoto con filtri: il testo "nessun ordine corrisponde" e il pulsante Rimuovi i filtri. Vuoto senza ordini: un testo che non parla di filtri, senza pulsante. Pieno: Table con selezione, Paginazione ed esito delle azioni in una Notifica.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="20" y="28" font-size="12" font-weight="600" fill="#475569">Stato</text>
+    <text x="210" y="28" font-size="12" font-weight="600" fill="#475569">Che cosa mostra</text>
+    <text x="560" y="28" font-size="12" font-weight="600" fill="#475569">Come si prova</text>
+    <line x1="20" y1="38" x2="780" y2="38" stroke="#cbd5e1"/>
+
+    <text x="20" y="66" font-size="13" font-weight="600" fill="#0f172a">Caricamento</text>
+    <text x="210" y="66" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">&lt;Caricamento /&gt;</text>
+    <text x="560" y="66" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">?scenario=lento</text>
+    <line x1="20" y1="82" x2="780" y2="82" stroke="#e2e8f0"/>
+
+    <text x="20" y="110" font-size="13" font-weight="600" fill="#0f172a">Errore</text>
+    <text x="210" y="110" font-size="12" fill="#0f172a">Notifica tono errore + Riprova (secondario)</text>
+    <text x="560" y="110" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">?scenario=errore</text>
+    <line x1="20" y1="126" x2="780" y2="126" stroke="#e2e8f0"/>
+
+    <text x="20" y="154" font-size="13" font-weight="600" fill="#0f172a">Vuoto con filtri</text>
+    <text x="210" y="154" font-size="12" fill="#0f172a">testo + Rimuovi i filtri</text>
+    <text x="560" y="154" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">?q=nessuno</text>
+    <line x1="20" y1="170" x2="780" y2="170" stroke="#e2e8f0"/>
+
+    <text x="20" y="198" font-size="13" font-weight="600" fill="#0f172a">Vuoto senza ordini</text>
+    <text x="210" y="198" font-size="12" fill="#0f172a">testo, senza pulsante</text>
+    <text x="560" y="198" font-size="12" fill="#475569">eliminare tutti gli ordini</text>
+    <line x1="20" y1="214" x2="780" y2="214" stroke="#e2e8f0"/>
+
+    <text x="20" y="242" font-size="13" font-weight="600" fill="#0f172a">Pieno</text>
+    <text x="210" y="242" font-size="12" fill="#0f172a">Table con selezione, Paginazione, esito in Notifica</text>
+    <text x="560" y="242" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">/ordini</text>
+
+    <rect x="20" y="262" width="760" height="28" rx="6" fill="#e0f2f1"/>
+    <text x="400" y="281" text-anchor="middle" font-size="11" fill="#0f172a">Caricamento, Notifica e Paginazione sono nel pacchetto dalla versione 1.1.0 (passo C8)</text>
+  </g>
+</svg>

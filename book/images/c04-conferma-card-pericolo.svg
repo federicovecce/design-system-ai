@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 330" role="img" aria-labelledby="tc04 dc04">
+  <title id="tc04">La conferma di eliminazione con la Card di tono pericolo</title>
+  <desc id="dc04">A sinistra la pagina dell'elenco, senza velo: i pulsanti Segna come spediti e Elimina selezionati, e sotto una Card con il bordo rosso del tono pericolo. Il titolo chiede "Confermi l'eliminazione?", il testo dice quanti ordini, e i pulsanti sono "Elimina 2 ordini", con il contorno del focus, e "Annulla". A destra quattro regole: il focus va sulla conferma, che dichiara il testo con aria-describedby; Annulla riporta il focus a Elimina selezionati; la conferma si chiude da sola se la selezione si svuota; dopo l'eliminazione il focus va al titolo e l'esito compare in una Notifica.</desc>
+  <rect width="800" height="330" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif">
+    <rect x="20" y="20" width="420" height="290" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="40" y="50" font-size="16" font-weight="600" fill="#0f172a">Ordini</text>
+
+    <rect x="40" y="66" width="150" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="115" y="87" text-anchor="middle" font-size="12" fill="#334155">Segna come spediti</text>
+    <rect x="198" y="66" width="150" height="32" rx="8" fill="#dc2626"/>
+    <text x="273" y="87" text-anchor="middle" font-size="12" fill="#ffffff">Elimina selezionati</text>
+
+    <line x1="40" y1="116" x2="420" y2="116" stroke="#e2e8f0"/>
+    <line x1="40" y1="136" x2="420" y2="136" stroke="#e2e8f0"/>
+    <line x1="40" y1="156" x2="420" y2="156" stroke="#e2e8f0"/>
+
+    <!-- card pericolo -->
+    <rect x="40" y="176" width="380" height="118" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="58" y="204" font-size="14" font-weight="600" fill="#0f172a">Confermi l'eliminazione?</text>
+    <text x="58" y="222" font-size="12" fill="#334155">Verranno eliminati 2 ordini selezionati.</text>
+    <text x="58" y="236" font-size="12" fill="#334155">L'azione non si può annullare.</text>
+    <rect x="54" y="244" width="128" height="40" rx="10" fill="none" stroke="#185a62" stroke-width="2"/>
+    <rect x="58" y="248" width="120" height="32" rx="8" fill="#dc2626"/>
+    <text x="118" y="269" text-anchor="middle" font-size="12" fill="#ffffff">Elimina 2 ordini</text>
+    <rect x="190" y="248" width="80" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="230" y="269" text-anchor="middle" font-size="12" fill="#334155">Annulla</text>
+
+    <text x="470" y="50" font-size="13" font-weight="600" fill="#0f172a">Il comportamento</text>
+    <text x="470" y="82" font-size="12" fill="#0f172a">1. Il focus va sulla conferma, che</text>
+    <text x="486" y="100" font-size="12" fill="#0f172a">dichiara il testo (aria-describedby).</text>
+    <text x="470" y="132" font-size="12" fill="#0f172a">2. Annulla riporta il focus a</text>
+    <text x="486" y="150" font-size="12" fill="#0f172a">"Elimina selezionati".</text>
+    <text x="470" y="182" font-size="12" fill="#0f172a">3. Se la selezione si svuota,</text>
+    <text x="486" y="200" font-size="12" fill="#0f172a">la conferma si chiude da sola.</text>
+    <text x="470" y="232" font-size="12" fill="#0f172a">4. Dopo l'eliminazione, focus al</text>
+    <text x="486" y="250" font-size="12" fill="#0f172a">titolo ed esito in una Notifica.</text>
+    <text x="470" y="290" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">&lt;Card tono="pericolo" level={2}&gt;</text>
+  </g>
+</svg>

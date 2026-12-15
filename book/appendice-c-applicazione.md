@@ -1,169 +1,788 @@
-# Appendice C: un'applicazione con il design system
+# Appendice C: un'applicazione con il design system e l'AI
 
-> 🚧 Bozza. Percorso dettagliato in passi C0–C17, pensati per poter essere eseguiti anche in sessioni separate. Nessun passo è ancora scritto come capitolo.
+L'appendice B finisce con un pacchetto pubblicato e una pagina di prova con un pulsante. Questa appendice racconta che cosa succede dopo: come si costruisce un'applicazione intera sopra quel pacchetto, facendo scrivere il codice a un assistente AI.
 
-L'appendice B finisce con un pacchetto pubblicato e una prima schermata di prova. Questa appendice parte da lì e costruisce un'applicazione intera: più pagine, dati che arrivano da un server, form che salvano, lingue, preferenze e temi. È la verifica finale del libro: se il design system e le sue regole funzionano, l'assistente AI scrive schermate coerenti senza che nessuno gli ripeta colori e componenti.
+L'applicazione è una piccola gestione ordini, con elenco, dettaglio, creazione e modifica, dati da un server, lingue, preferenze e tema scuro. È nel repository, nella cartella `applicazione/`, e una copia gira su GitHub Pages. Non è un esempio scritto a tavolino: è stata costruita davvero, un passo alla volta, con le richieste che trovi qui. Dove l'assistente ha sbagliato, o dove il piano iniziale si è rivelato sbagliato, il testo lo dice.
 
-Ogni passo ha tre parti: **che cosa fare**, **come verificarlo** e **rimando** al capitolo che lo motiva. Un passo è finito solo quando la verifica dà l'esito atteso.
+Ogni passo ha la stessa forma:
 
-Codice: una cartella dell'applicazione nel repository, accanto a quella del design system dell'appendice B.
+- **Obiettivo**: che cosa deve esistere alla fine del passo.
+- **La richiesta**: il testo dato all'assistente, pronto da incollare. Nel lavoro reale la richiesta era il testo del passo, più le conferme date durante la conversazione; qui è scritta per intero.
+- **Che cosa è nato**: i file, con un estratto del codice.
+- **Verifica**: come si controlla che il passo sia finito.
+- **Che cosa è successo**: correzioni, sorprese e limiti.
 
-## Prerequisiti (da risolvere prima di C0)
+![I diciassette passi, raggruppati in cinque fasi: fondamenta, dati, schermate, AI e verifica, rilascio](images/c01-percorso-passi.svg)
 
-- **P1. Il pacchetto dell'appendice B nel repository.** Stato: deciso.
-  - *Versione della prima pubblicazione:* `1.0.0`, come nell'appendice B.
-  - *Nome del pacchetto:* `@federicovecce/design-system`, al posto del segnaposto `@mia-azienda/design-system`. Il nome risulta libero nel registro npm (risposta 404 al controllo del 15 dicembre 2026): la pubblicazione lo ricontrolla.
-  - *Cartella attiva:* `design-system/capitolo-15/package.json` resta a `0.15.0`. È un numero di cartella, non del pacchetto. Il pacchetto pubblicato ha il suo `package.json` separato, con `1.0.0`.
-- **P2. Il passo 7 dell'appendice B** ("Usarlo in una nuova applicazione") oggi dimostra un'applicazione intera con la schermata degli elenchi. Va ridotto a installazione e prima prova (una pagina con un `Button` che usa il tema), con il rimando a questa appendice per il resto. Stato: deciso, da fare in questo ramo.
-- **P3. Il limite dei testi.** Stato: risolto in C5, registrato qui. L'appendice B dice che il dizionario è uno solo, dentro il design system: il traduttore del pacchetto accetta solo le chiavi del design system. Un'applicazione ha testi propri. La soluzione in C5 è un dizionario dell'applicazione che estende quello del pacchetto, con un solo traduttore che accetta le chiavi di entrambi. Nessun passo prima di C5 dipende da questa scelta.
-- **P4. Dipendenze nuove.** Stato: confermate tutte e tre, nessuna ancora installata. Ogni passo le installa quando ne ha bisogno, dopo aver detto quale dipendenza e perché. Sono tre candidate, con il passo che le userebbe:
-  - uno schema di validazione, per il form dell'ordine (C10);
-  - un server finto, per i dati di prova (C6), o in alternativa un server di prova scritto a mano;
-  - un router, per le pagine con indirizzo (C4), oppure una navigazione scritta a mano.
-  La regola 7 di `CLAUDE.md` chiede la conferma dell'utente prima di ciascuna. Ogni passo che ne ha bisogno lo dice all'inizio.
+## Prima di iniziare
 
-## L'applicazione che costruiamo
+### L'applicazione
 
-Una piccola gestione ordini: un elenco di ordini, il dettaglio di ciascuno, la creazione e la modifica, con clienti e stati. È stata scelta perché i passi C9 e C10 e la schermata del capitolo 15 la descrivono già, quindi nessun passo va riscritto.
+- **Ordini.** Un ordine ha un numero (`O-1001`), un cliente, uno stato, un totale, una scadenza (`DataIso`, il giorno di calendario), il momento della creazione (`IstanteIso`) e, se è spedito, la data di spedizione.
+- **Stati.** Da confermare, in preparazione, spedito. Sono gli stati che il pacchetto ha già tra i suoi testi (`stato.daConfermare`, `stato.inPreparazione`, `stato.spedito`): l'applicazione li usa invece di inventarne altri.
+- **Schermate.** Elenco con filtri e azioni di gruppo, dettaglio, nuovo ordine, modifica, preferenze, pagina non trovata.
+- **Fuori dal perimetro.** Autenticazione, un server vero, permessi per ruolo, pagamenti.
 
-- **Dati.** Ordini con numero, cliente, stato (da spedire, spedito, annullato), data (`DataIso`) e totale (importo). Clienti con nome ed email. I dati arrivano dal server finto del passo C6.
-- **Che cosa è del design system.** Pulsanti, campi, finestra di conferma, notifica, tabella, tema, token, i testi di interfaccia del pacchetto, i formati di numeri e date.
-- **Che cosa è dell'applicazione.** Le pagine, le regole di business (per esempio quali cambi di stato sono ammessi), i dati e il server, i testi propri del dominio (nomi degli stati, intestazioni), il dizionario dell'applicazione del passo C5.
-- **Che cosa si ottiene.** Elenco, dettaglio, creazione e modifica di un ordine, con preferenze di lingua, formato e tema.
-- **Che cosa resta fuori.** Autenticazione vera, un server vero, pagamenti, stampa delle fatture.
+La scelta non è casuale: la schermata di elenco degli ordini è il modello del capitolo 15. Il design system sa già come deve essere fatta, e l'applicazione può metterlo alla prova.
 
-## Come dividere il lavoro
+### Che cosa è del design system e che cosa dell'applicazione
 
-I passi si fanno in quest'ordine. Dove due passi non dipendono uno dall'altro, è indicato.
+È la distinzione che regge tutto il resto. Ogni volta che l'assistente ha un dubbio, la risposta parte da qui.
 
-- C0 → C1 → C2 e C3 (indipendenti tra loro) → C4 → C5 → C6 → C7 → C8 (il componente mancante blocca C9 e C10)
-- C9, C10, C11: indipendenti tra loro, dopo C8
-- C12 → C13 → C14 → C15 → C16 → C17
+| Del design system (il pacchetto) | Dell'applicazione |
+| --- | --- |
+| Token, tema chiaro e scuro, utility di Tailwind | Pagine e navigazione |
+| Componenti: `Button`, `Input`, `ComboBox`, `Table`, `Card`, `Paginazione`, `Caricamento`, `Notifica`… | Regole di business: stati ammessi, validazione dell'ordine |
+| Testi dell'interfaccia comuni (`azione.salva`, `elenco.confermaTitolo`) | Testi del dominio (intestazioni, errori del form) |
+| Formati di numeri, date e fusi (`useFormati`, `Data`) | Dati, server finto, confine con il server |
+| Modelli di schermata (`docs/schermate-enterprise.md`) | Preferenze salvate nel browser |
 
-Ogni passo può diventare una sessione separata, con un brief che contiene il passo, i file toccati e il criterio di verifica.
+![I livelli dell'applicazione: le pagine usano il pacchetto per l'aspetto e il livello dei dati per i contenuti; non parlano mai con il server](images/c03-livelli-applicazione.svg)
 
-## C0. Decisioni e prerequisiti
+### Come si lavora con l'assistente
 
-- **Che cosa fare.** Risolvere P1–P4: numero di versione del pacchetto, dipendenze da confermare, posizione della cartella dell'applicazione.
-- **Come verificarlo.** Le decisioni sono scritte in questa appendice, con data. Nessuna dipendenza nuova è stata installata senza conferma.
-- **Rimando.** Capitolo 1 (sulle dipendenze), appendice B (versioni).
+Il ciclo è lo stesso a ogni passo.
 
-## C1. Il progetto
+1. **Una richiesta per passo.** Contiene l'obiettivo, i file da toccare e il criterio di verifica. Un passo che non si può verificare non si chiede.
+2. **L'assistente legge le istruzioni prima di scrivere.** Il `CLAUDE.md` della radice (le regole 1–17 del design system) e quello dell'applicazione, nato al passo C2.
+3. **Le conferme sono dell'utente.** Una dipendenza nuova, una variante o una proprietà nuova di un componente, un componente nuovo: l'assistente si ferma e chiede (regole 3, 7 e 10). Nell'applicazione è successo a ogni scelta di peso: il router, lo schema di validazione, i componenti mancanti, il tono nuovo della `Card`, il workflow di pubblicazione, `axe-core`.
+4. **`npm run check` prima di dire "fatto".** L'assistente riporta l'esito, anche quando è verde.
+5. **La revisione è di una persona.** I controlli trovano i colori scritti a mano e le chiavi mancanti; il focus che si perde o una selezione che resta su righe nascoste li trova chi prova la schermata.
+6. **Un commit per passo.** Si fa solo quando chi lavora lo chiede.
 
-- **Che cosa fare.** Creare il progetto con Vite, React, TypeScript e Tailwind. Installare il pacchetto del design system e importare tema e stili, come nel passo 7 dell'appendice B.
-- **Come verificarlo.** `npm run build` termina senza errori, e una pagina di prova mostra un `Button` con il colore del tema, preso dal pacchetto e non copiato.
-- **Dal passo 7 dell'appendice B.** Il modello di progetto (una copia ridotta della prima applicazione: `package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/app.css`, `src/main.tsx` con una pagina di esempio) era nell'appendice B e ne è stato tolto con la riduzione di P2: va ripreso qui. Il testo originale è nella storia di `main`.
-- **Rimando.** Capitolo 6 (dai token al codice), capitolo 7 (Tailwind), capitolo 8 (componenti React).
+![Il ciclo di ogni passo: richiesta, lettura delle istruzioni, codice, controlli, revisione, commit; le conferme fermano il ciclo finché l'utente non risponde](images/c02-ciclo-richiesta.svg)
 
-## C2. Il CLAUDE.md dell'applicazione
+### Le decisioni prese prima di scrivere codice
 
-- **Che cosa fare.** Scrivere il file di istruzioni dell'applicazione: che cosa eredita dal design system (le regole 1–17) e che cosa aggiunge (per esempio le convenzioni delle pagine).
-- **Come verificarlo.** Ogni percorso citato nel file esiste. Una richiesta di prova ("aggiungi un pulsante di conferma") produce il componente `Button` e una chiave di testo, non un `div` con stili.
-- **Dal passo 7 dell'appendice B.** Il modello del file di istruzioni dell'applicazione, con le sue regole sintetiche (usa solo token, riusa i componenti, nessun testo nel codice, schermate con caricamento, vuoto ed errore), era nell'appendice B e ne è stato tolto con P2: va ripreso qui, adattato ai percorsi dell'applicazione.
-- **Rimando.** Capitolo 16 (regole per l'AI).
+| Decisione | Scelta | Perché |
+| --- | --- | --- |
+| Nome del pacchetto | `@federicovecce/design-system` | Lo scope `@mia-azienda` dell'appendice B era un segnaposto |
+| Versione | `1.0.0`, poi `1.1.0` (passo C8) e `1.2.0` (passo C17) | Il numero della cartella `capitolo-15` (0.15.0) non è il numero del pacchetto |
+| Come arriva il pacchetto | Un file `.tgz` nel repository, installato con `file:` | Nessun registro da configurare per un libro; il comando cambia, il resto no |
+| Router | `react-router` | Pagine con indirizzo e blocco dell'uscita da un form con modifiche |
+| Server | Un server finto scritto a mano, in `src/dati/server.ts` | Nessuna dipendenza per tre scenari (normale, lento, errore) |
+| Validazione | `zod` | Uno schema solo per il form e per le prove |
+| Pubblicazione | GitHub Pages, con GitHub Actions | Il repository è già su GitHub |
 
-## C3. I controlli dell'applicazione
+Ogni scelta della tabella l'ha presa l'utente, su proposta dell'assistente. Nessuna dipendenza è entrata senza conferma.
 
-- **Che cosa fare.** Un comando solo, `npm run check`, che esegue in ordine: controllo dei tipi, controllo delle classi Tailwind, controllo dei testi, build. Il controllo delle classi e dei testi si copia o si adatta dal design system.
-- **Come verificarlo.** `npm run check` è verde. Una classe Tailwind inventata o una chiave di testo mancante lo fanno fallire.
-- **Rimando.** Capitolo 17 (verifica), capitolo 15 (`npm run check` del design system).
+---
 
-## C4. Navigazione e struttura
+## Fase 1: le fondamenta
 
-- **Che cosa fare.** Pagine con indirizzo, pagina non trovata, intestazione e menu. Il menu su schermi piccoli passa dalla soglia del design system, non da una soglia scritta nell'applicazione.
-- **Come verificarlo.** Un indirizzo sconosciuto mostra la pagina non trovata. Il titolo della pagina cambia con la pagina, e il focus va al titolo quando si cambia pagina. A 360 px il menu si apre dal pulsante, con `aria-expanded` che cambia.
-- **Rimando.** Capitolo 3 (focus), capitolo 5 (responsive).
-- **Dipendenza.** Un router, se serve: confermare in C0.
+### C1. Il progetto
 
-## C5. I testi dell'applicazione
+**Obiettivo.** Un progetto Vite con React, TypeScript e Tailwind che installa il pacchetto e ne usa il tema.
 
-- **Che cosa fare.** Un dizionario proprio dell'applicazione che estende quello del pacchetto. Il traduttore accetta le chiavi di entrambi. Le chiavi nuove seguono le regole 12 e 17 di `CLAUDE.md`.
-- **Come verificarlo.** Una chiave mancante in una lingua fa fallire `npm run check`. Le tre lingue hanno le stesse variabili. Un testo nuovo scritto direttamente nel codice viene segnalato dal controllo.
-- **Rimando.** Capitolo 10 (traduzioni), glossario del design system. Risolve P3.
+**La richiesta.**
 
-## C6. Il server finto e i dati
+```text
+Crea l'applicazione nella cartella applicazione/, accanto a pacchetto/.
+Stack: Vite, React, TypeScript, Tailwind 4. Installa il pacchetto
+@federicovecce/design-system dal file pacchetto/federicovecce-design-system-1.0.0.tgz.
+Importa i fogli di stile dei token e dei componenti, e il tema di Tailwind del pacchetto.
+Una pagina di prova con un Button primario. Non copiare token o CSS del pacchetto:
+usali dal pacchetto. Verifica con npm run build.
+```
 
-- **Che cosa fare.** Un server finto, con dati di prova, dietro un unico punto di accesso alle richieste. Ogni richiesta ha tre stati: in corso, riuscita, fallita. Dopo un errore si può riprovare, e i dati vecchi non si mostrano come nuovi.
-- **Come verificarlo.** Con il server finto che fallisce, la pagina mostra l'errore e il pulsante di nuovo tentativo. Con il server lento, la pagina mostra il caricamento, senza schermate vuote. Un test mostra che i dati precedenti non compaiono durante il nuovo caricamento.
-- **Rimando.** Capitolo 16 (regola 16 di `CLAUDE.md`: caricamento, vuoto ed errore).
-- **Dipendenza.** Un server finto, se si usa una libreria: confermare in C0.
+**Che cosa è nato.** `package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/app.css` e `src/main.tsx`. Il punto che conta è in due file: il tema arriva dal pacchetto, non da una copia.
 
-## C7. Date e istanti al confine
+```css
+/* src/app.css */
+@import "tailwindcss";
+@import "@federicovecce/design-system/theme.css";
+```
 
-- **Che cosa fare.** Le date arrivano e partono in forma ISO. Le conversioni avvengono in un solo punto, al confine con il server. Gli istanti si salvano in UTC, con il fuso del luogo dove serve.
-- **Come verificarlo.** Un giorno salvato, letto dal server e riletto non cambia di un giorno. Un evento nel fuso del luogo mostra l'ora locale del luogo e quella dell'utente. Il controllo `npm run check:date` è verde.
-- **Rimando.** Capitolo 12 (date), capitolo 13 (fusi orari).
+```tsx
+// src/main.tsx
+import './app.css';
+import '@federicovecce/design-system/tokens.css';
+import '@federicovecce/design-system/components.css';
+```
 
-## C8. Il componente che manca
+**Verifica.** `npm run build` termina senza errori, e il pulsante della pagina di prova ha il colore dell'azione primaria, preso dal pacchetto: nell'applicazione non c'è nessun colore scritto.
 
-Il design system non ha paginazione, segnaposto di caricamento né messaggio di errore con nuovo tentativo. La procedura è quella del libro: proporre, ottenere la conferma, costruire nel design system e non nell'applicazione.
+**Che cosa è successo.** Niente di notevole, ed è il punto: con il pacchetto dell'appendice B il primo passo è corto.
 
-- **Che cosa fare.** Proporre i componenti in una lista, con la schermata che li motiva. Dopo la conferma, costruirli nel design system con le storie nelle tre lingue e nel tema scuro. Pubblicare una versione nuova del pacchetto e aggiornarla nell'applicazione.
-- **Come verificarlo.** Ogni componente ha le sue storie, il pannello Accessibility non segnala violazioni, la versione nuova appare nel registro delle modifiche con la sezione "Da fare nelle applicazioni". L'applicazione usa la versione nuova senza copie locali.
-- **Rimando.** Capitolo 15 (la casella di spunta come caso di riferimento), appendice B (versioni e registro), regole 3 e 10 di `CLAUDE.md`.
+### C2. Il `CLAUDE.md` dell'applicazione
 
-## C9. Elenco e dettaglio
+**Obiettivo.** Le istruzioni per l'assistente che lavora sull'applicazione: che cosa eredita dal design system e che cosa aggiunge.
 
-- **Che cosa fare.** La schermata di elenco secondo il modello del capitolo 15: filtri, ordinamento, selezione, azioni di gruppo. I filtri e la pagina stanno nell'indirizzo, così un elenco si può condividere. La schermata di dettaglio si apre dall'elenco.
-- **Come verificarlo.** Un indirizzo con filtri, copiato in un'altra scheda, mostra lo stesso elenco. Il dettaglio riceve il focus quando si apre. Le colonne ordinabili dichiarano `aria-sort`. Gli stati vuoto, caricamento ed errore sono tutti gestiti.
-- **Rimando.** Capitolo 15 (schermate enterprise), capitolo 5 (responsive).
+**La richiesta.**
 
-## C10. Form dell'ordine
+```text
+Scrivi applicazione/CLAUDE.md. Non ripetere le regole 1-17 del CLAUDE.md della radice:
+riassumile per argomento con il rimando. Le regole citano design-system/capitolo-15/,
+che nell'applicazione non c'è: di' dove stanno le stesse cose nel pacchetto installato
+(tipi dei componenti, token, testi, glossario, modelli di schermata).
+Aggiungi le regole proprie dell'applicazione: pagine senza logica di business,
+dati da un solo punto di accesso, testi del dominio in un dizionario dell'applicazione,
+dipendenze solo con conferma. Ogni percorso citato deve esistere.
+```
 
-- **Che cosa fare.** Creazione e modifica di un ordine, con sezioni e campi che dipendono da altri campi. La validazione usa uno schema, con le stesse regole per l'interfaccia e per i dati. Gli errori si mostrano in un riepilogo in cima, e il focus va al primo errore.
-- **Come verificarlo.** Inviare il form con errori sposta il focus sul riepilogo. Il salvataggio mostra lo stato "in corso". Un errore dal server non chiude il form. Uscire con modifiche non salvate chiede conferma.
-- **Rimando.** Capitolo 3 (campi e focus), appendice B (dialogo e notifica).
-- **Dipendenza.** Lo schema di validazione: confermare in C0.
+**Che cosa è nato.** Un file in sei parti: che cosa eredito, che cosa aggiunge l'applicazione, comandi, come rispondere a una richiesta tipica, che cosa non fare, stato dei passi. La parte più utile è la tabella "Dove stanno le cose":
 
-## C11. Azioni distruttive ed esiti
+| Che cosa | Dove |
+| --- | --- |
+| Componenti: tipi e firme | `node_modules/@federicovecce/design-system/dist-lib/types/ui/` |
+| Testi del pacchetto (chiavi e tipi) | `node_modules/@federicovecce/design-system/dist-lib/types/i18n/messaggi.d.ts` |
+| Modelli di schermata | `node_modules/@federicovecce/design-system/docs/schermate-enterprise.md` |
 
-- **Che cosa fare.** Le azioni che cancellano o annullano passano dal dialogo di conferma. L'esito di ogni azione si comunica con la notifica.
-- **Come verificarlo.** Annullare il dialogo non cambia i dati. Confermare mostra la notifica dell'esito, con un messaggio che lo ripete per chi usa il lettore di schermo.
-- **Rimando.** Appendice B (dialogo, notifica), regola 16 di `CLAUDE.md`.
+**Verifica.** Ogni percorso citato esiste. Una richiesta di prova ("aggiungi un pulsante di conferma") produce un `Button` e una chiave di testo, non un `div` con stili.
 
-## C12. Lingue, preferenze e temi
+**Che cosa è successo.** Il pacchetto non contiene il sorgente dei componenti, solo i tipi, e il file lo dice. Non è un limite: è il contratto. Il capitolo 8 lo dice: il tipo è il contratto. L'assistente legge `Button.d.ts`, vede le varianti che esistono, e non ne inventa altre.
 
-- **Che cosa fare.** Una schermata delle preferenze: lingua, formato di numeri e date, fuso orario. Tema chiaro e scuro, con la scelta ricordata. Importi, date e ore di tutta l'applicazione seguono le preferenze.
-- **Come verificarlo.** Cambiare la lingua non cambia il formato, e cambiare il formato non cambia la lingua. Il tema scuro passa il controllo dei contrasti. Un importo mostrato in tre formati diversi resta lo stesso valore salvato.
-- **Rimando.** Capitolo 10 (traduzioni), capitolo 11 (formati), capitolo 12 (date), capitolo 13 (fusi), capitolo 14 (temi).
+### C3. I controlli dell'applicazione
 
-## C13. Lavorare con l'AI su un'applicazione intera
+**Obiettivo.** Un comando solo, `npm run check`, che fallisce quando una regola è violata.
 
-- **Che cosa fare.** Come si chiede una schermata all'assistente: dati, azioni, stati, permessi. La lista di controllo da rileggere in ogni risposta. Gli errori che l'assistente fa più spesso e la regola che li previene. Il prompt di riferimento è in `ai/prompt-di-esempio.md`.
-- **Come verificarlo.** Una richiesta di prova produce una schermata che passa `npm run check`. Una richiesta che chiede un componente inesistente fa segnalare la mancanza, senza inventarlo.
-- **Dal passo 7 dell'appendice B.** La richiesta della prima schermata (elenco degli ordini, con dati, filtri, selezione, conferma ed esito) era nell'appendice B e ne è stata tolta con P2: va ripresa qui.
-- **Rimando.** Capitolo 16 (regole per l'AI), capitolo 17 (verifica), `ai/prompt-di-esempio.md`.
+**La richiesta.**
 
-## C14. Controlli e test
+```text
+Aggiungi npm run check all'applicazione: controllo dei tipi, controllo delle classi
+Tailwind, controllo dei testi, build. Il controllo delle classi si adatta da
+pacchetto/styles/lint.mjs: niente valori arbitrari, niente scala numerica,
+niente variante dark:, ogni classe deve esistere nel CSS compilato.
+Verifica che una classe inventata (bg-blue-500) e un valore arbitrario (p-[13px])
+lo facciano fallire, poi toglili.
+```
 
-- **Che cosa fare.** Test delle schermate principali con la tastiera e con un lettore di schermo. Il comando `npm run check` completo. L'integrazione continua è una proposta: si scrive solo se confermata.
-- **Come verificarlo.** I test delle schermate passano. Il controllo completo è verde. Se l'integrazione continua è configurata, il ramo principale la passa.
-- **Rimando.** Capitolo 9 (storybook e test), capitolo 17 (che cosa il sistema controlla e che cosa no).
+**Che cosa è nato.** `scripts/controlla-classi.mjs` e, al passo C5, `scripts/controlla-testi.mjs`. Lo script `check` in `package.json` è diventato, passo dopo passo:
 
-## C15. Pubblicazione
+```json
+"check": "npm run typecheck && npm run lint:css && npm run check:i18n && npm run test && npm run build"
+```
 
-- **Che cosa fare.** La build dell'applicazione e il modo in cui viene pubblicata. La scelta del servizio di hosting è una decisione da prendere in C0.
-- **Come verificarlo.** La build statica apre le pagine principali senza errori in console, e il percorso diretto a una pagina funziona.
-- **Rimando.** Appendice B (pubblicazione del pacchetto).
-- **Esito della verifica (passo C15).** `npm run build` passa, con il controllo dei tipi. Il server di anteprima apre gli indirizzi diretti `/ordini`, `/ordini/nuovo`, `/ordini/1/modifica`, `/preferenze` e una pagina inesistente senza errori. La scelta del servizio è GitHub Pages (decisa il 15 dicembre 2026). Un sito di progetto Pages vive in una sottocartella, quindi la build per Pages usa la base `/design-system-ai/` (script `build:pages`). Pages non riscrive gli indirizzi diretti: un file `404.html` riporta l'indirizzo alla radice dell'applicazione, e `index.html` lo rimette nella barra degli indirizzi prima che il router lo legga. Verificato con un server statico che risponde 404 agli indirizzi sconosciuti, come fa Pages: `/design-system-ai/ordini/nuovo` e una pagina inesistente con query funzionano. Il flusso di pubblicazione è un workflow di GitHub Actions (`.github/workflows/pages.yml`, confermato): esegue i controlli e pubblica `dist` su Pages dal ramo `main`. Resta da attivare Pages nelle impostazioni del repository, e il workflow parte solo dopo il merge in `main`.
+**Verifica.** Il comando è verde. Una classe inesistente lo fa fallire, ed è elencata tra le "classi non ammesse".
 
-## C16. Aggiornare il design system
+**Che cosa è successo.** Tailwind ignora in silenzio una classe che non conosce: `bg-blue-500`, con il tema del pacchetto, non produce niente e non dà errore. Il controllo confronta ogni classe usata con il CSS compilato, ed è l'unico modo di accorgersene.
 
-- **Che cosa fare.** Passare a una versione nuova del pacchetto: leggere il registro delle modifiche, applicare i passi richiesti dalla sezione "Da fare nelle applicazioni", e gestire una modifica che rompe una schermata.
-- **Come verificarlo.** Un aggiornamento minore non richiede modifiche e passa `npm run check`. Una modifica che rompe una schermata si corregge seguendo la guida, con un commit per gruppo di schermate. Il registro dice quali schermate sono state toccate.
-- **Rimando.** Capitolo 18 (evoluzione), appendice B (versioni, registro, migrazione).
-- **Esito (passo C16).** Il registro delle modifiche previsto dall'appendice B mancava: è stato scritto in `pacchetto/CHANGELOG.md`, con le voci 1.0.0 e 1.1.0 ricavate dai commit. Il controllo dell'aggiornamento minore non si è potuto fare: non esiste una versione più nuova della 1.1.0, e non se ne pubblica una senza una modifica decisa. Resta anche da provare una modifica che rompe una schermata, perché il pacchetto non ne ha ancora avute.
+### C4. Navigazione e struttura
 
-## C17. Chiusura
+**Obiettivo.** Pagine con indirizzo, pagina non trovata, menu, e il focus che va al titolo a ogni cambio di pagina.
 
-Un'applicazione è finita quando tutti questi criteri sono veri. Sono misurabili, non una lista di intenzioni.
+**La richiesta.**
 
-**Stato (passo C17, verificato il 15 dicembre 2026).** Non è chiuso. Vero: `npm run check` è verde sul ramo `main` (stesso commit di `appendice-c`), le schermate con dati gestiscono caricamento, errore e vuoto, le tre lingue hanno le stesse chiavi, e preferenze di lingua e formato sono separate. Verificato con `axe-core` (dipendenza di sviluppo, confermata): nessuna violazione su elenco, nuovo ordine, dettaglio, modifica, preferenze e pagina non trovata, nel tema chiaro e in quello scuro. Il controllo è a mano nel browser, non dentro `npm run check`: un controllo automatico richiederebbe un browser di prova, un'altra dipendenza da confermare. Nel tema scuro il primo controllo trovava 31 contrasti insufficienti: lo sfondo della pagina non era impostato, e il testo chiaro cadeva su bianco. La correzione sta in `src/app.css`, con i ruoli del tema. Non verificato: la prova con l'assistente AI su una richiesta nuova (C13 la prepara ma non è stata eseguita da una sessione nuova). Il rimando nel `README.md` resta senza spunta finché questi criteri non sono veri.
+```text
+Aggiungi le pagine con indirizzo: /ordini, /ordini/nuovo, /ordini/:id,
+/ordini/:id/modifica, /preferenze, e una pagina non trovata per tutto il resto.
+Serve un router: chiedimi la conferma prima di installarlo.
+Un'intestazione con un pulsante che apre il menu, con aria-expanded.
+A ogni cambio di pagina il focus va al titolo h1, così chi usa la tastiera
+o un lettore di schermo sa che la pagina è cambiata.
+```
 
-- `npm run check` è verde nel ramo principale.
-- Ogni schermata con dati gestisce caricamento, vuoto ed errore.
-- Il pannello Accessibility non segnala violazioni su nessuna schermata principale.
-- Le tre lingue hanno le stesse chiavi, e nessun testo è scritto nel codice.
-- Gli importi, le date e le ore seguono le preferenze dell'utente.
-- In una prova, l'assistente produce una schermata nuova che passa i controlli senza che gli si ripetano colori e componenti.
-- Il rimando alla lista di controllo finale è scritto nel `README.md` della radice, con la spunta.
+**Che cosa è nato.** `src/App.tsx` con le rotte, e un componente dell'applicazione, `Titolo`, che porta il focus al titolo:
+
+```tsx
+// src/pagine/Titolo.tsx
+export function Titolo({ chiave, ref }: { chiave: Chiave; ref?: Ref<HTMLHeadingElement> }) {
+  const { t } = useTraduttoreApp();
+  const interno = useRef<HTMLHeadingElement | null>(null);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    interno.current?.focus();
+  }, [pathname]);
+  // …
+  return <h1 ref={collega} tabIndex={-1}>{t(chiave)}</h1>;
+}
+```
+
+`Titolo` sta nell'applicazione e non nel pacchetto: dipende dal router, e il design system non sa niente di indirizzi.
+
+**Verifica.** Un indirizzo sconosciuto mostra la pagina non trovata. Il focus va al titolo cambiando pagina. Il pulsante del menu cambia `aria-expanded`.
+
+**Che cosa è successo.** Il piano diceva che il menu, su schermi piccoli, avrebbe usato la soglia del design system. L'applicazione ha due voci di menu, e il pulsante basta a ogni larghezza: nessuna media query, quindi nessuna soglia. Resta aperto un dettaglio: il titolo della scheda del browser è "Applicazione" su tutte le pagine.
+
+### C5. I testi dell'applicazione
+
+**Obiettivo.** Un dizionario proprio dell'applicazione, e un solo traduttore che accetta le chiavi del pacchetto e quelle dell'applicazione.
+
+Questo è il primo vero problema dell'appendice. Il traduttore del pacchetto accetta solo le chiavi del pacchetto, e il tipo lo impone: `t('form.campoCliente')` non compila. Ma un'applicazione ha testi propri.
+
+**La richiesta.**
+
+```text
+L'applicazione ha bisogno di testi propri (titoli delle pagine, campi del form).
+Il traduttore del pacchetto accetta solo le sue chiavi. Crea un dizionario
+dell'applicazione in src/i18n/app-it.json, app-en.json, app-de.json, e un traduttore
+useTraduttoreApp che accetta le chiavi di entrambi, con un tipo che le unisce.
+Non aggiungere chiavi al pacchetto. Scrivi scripts/controlla-testi.mjs: ogni chiave
+usata esiste, le tre lingue hanno le stesse chiavi e variabili, nessuna chiave
+dell'applicazione collide con una del pacchetto, nessun testo scritto nel JSX.
+```
+
+**Che cosa è nato.**
+
+```ts
+// src/i18n/traduttore.ts
+export type ChiaveApp = keyof typeof it;
+export type Chiave = ChiavePacchetto | ChiaveApp;
+
+export function useTraduttoreApp() {
+  const lingua = useLingua();
+  const pacchetto = useTraduttore();
+  const app = dizionari[lingua] as Record<string, string>;
+
+  function t(chiave: Chiave, variabili?: Record<string, string | number>): string {
+    if (chiave in app) {
+      const testo = app[chiave];
+      if (!variabili) return testo;
+      return testo.replace(/\{(\w+)\}/g, (_, nome: string) => String(variabili[nome] ?? `{${nome}}`));
+    }
+    return pacchetto.t(chiave as ChiavePacchetto, variabili);
+  }
+  return { t, lingua };
+}
+```
+
+La lingua resta una sola, quella del `LinguaProvider` del pacchetto: cambiare lingua cambia insieme i testi del pacchetto e quelli dell'applicazione.
+
+**Verifica.** Una chiave mancante in tedesco fa fallire `npm run check`. Una frase scritta direttamente nel JSX viene segnalata con file e riga.
+
+**Che cosa è successo.** Il traduttore dell'applicazione non ha una funzione per i plurali; quello del pacchetto sì (`plurale`). Le pagine che mostrano un conteggio usano `plurale` del pacchetto per le chiavi del pacchetto, e una coppia `.one`/`.other` scelta con `n === 1` per quelle dell'applicazione. Funziona, ma sono due strade per la stessa cosa: un'applicazione più grande dovrebbe avere un plurale anche nel suo traduttore.
+
+---
+
+## Fase 2: i dati
+
+### C6. Il server finto e i tre stati di una richiesta
+
+**Obiettivo.** Dati di prova dietro un solo punto di accesso, e una richiesta con tre stati: in corso, riuscita, fallita.
+
+**La richiesta.**
+
+```text
+Scrivi un server finto in src/dati/server.ts, senza librerie, con dodici ordini di prova
+(così la paginazione ha più pagine). Tre scenari scelti dall'indirizzo:
+?scenario=normale, lento, errore. Le pagine non chiamano il server direttamente.
+Scrivi lo stato della richiesta come riduttore puro, senza React, così si prova in Node:
+in corso, riuscita, fallita. Un nuovo caricamento non mostra i dati vecchi come nuovi.
+Un hook useRichiesta lo usa, con riprova() per il nuovo tentativo, e ignora
+una risposta arrivata dopo che la pagina ha cambiato richiesta.
+```
+
+**Che cosa è nato.** Il riduttore è corto, e la riga che conta è la prima del `switch`: avviare un caricamento cancella i dati.
+
+```ts
+// src/dati/richiesta.ts
+export function riduci<T>(_precedente: Stato<T>, azione: Azione<T>): Stato<T> {
+  switch (azione.tipo) {
+    case 'avvia':
+      return { stato: 'in_corso' };
+    case 'riuscita':
+      return { stato: 'riuscita', dati: azione.dati };
+    case 'fallita':
+      return { stato: 'fallita' };
+  }
+}
+```
+
+E la prova:
+
+```ts
+// scripts/richiesta.test.ts
+test('un nuovo caricamento non mostra i dati precedenti', () => {
+  let stato = riduci({ stato: 'in_corso' }, { tipo: 'riuscita', dati: ['O-1001'] });
+  stato = riduci(stato, { tipo: 'avvia' });
+  assert.equal(stato.stato, 'in_corso');
+  assert.equal('dati' in stato, false);
+});
+```
+
+**Verifica.** Con `?scenario=errore` la pagina mostra l'errore e il pulsante per riprovare. Con `?scenario=lento` mostra il caricamento. Il test passa.
+
+**Che cosa è successo.** Il primo `useRichiesta` ripartiva all'infinito: la pagina gli passava una funzione definita nel corpo del componente, nuova a ogni render, e l'effetto ripartiva ogni volta. La correzione è passare una funzione stabile, importata da un modulo o avvolta in `useCallback`. È un errore che l'assistente rifà facilmente, e infatti il prompt del passo C13 lo dice per esteso.
+
+### C7. Date e istanti al confine
+
+**Obiettivo.** Le date arrivano dal server come testo ISO, e diventano tipi dell'applicazione in un punto solo.
+
+**La richiesta.**
+
+```text
+Il server parla testo: la scadenza è AAAA-MM-GG, la creazione è un istante RFC 3339.
+Scrivi src/dati/confine.ts: l'unico punto dove un ordine del server diventa un Ordine
+dell'applicazione, con DataIso per il giorno e IstanteIso per l'istante, usando
+parseDataIso e parseIstanteIso del pacchetto. Un valore non valido fa fallire la lettura,
+non passa in silenzio. Niente new Date(testo), niente toISOString() per il giorno.
+Aggiungi le prove: un giorno salvato e riletto non si sposta.
+```
+
+**Che cosa è nato.**
+
+```ts
+// src/dati/confine.ts
+export function leggiOrdine(grezzo: OrdineDalServer): Ordine {
+  const scadenza = parseDataIso(grezzo.scadenza);
+  const creato = parseIstanteIso(grezzo.creato);
+  const stato = (STATI_ORDINE as readonly string[]).includes(grezzo.stato) ? (grezzo.stato as StatoOrdine) : null;
+  if (!scadenza || !creato || !stato || !Number.isFinite(grezzo.totale)) {
+    throw new Error(`Ordine ${grezzo.id}: dato non valido dal server`);
+  }
+  // …
+}
+```
+
+Le pagine non leggono mai `server.ts`: chiamano `richiediOrdiniTipizzati` in `src/dati/ordini.ts`, che passa dal confine.
+
+**Verifica.** Le prove in `scripts/confine.test.ts` passano: un giorno letto e riscritto non cambia, neanche a cavallo dell'anno; la lettura conserva il giorno e l'istante del server; una data non valida fa fallire la lettura.
+
+**Che cosa è successo.** Il server finto non è un server vero, ma parla il formato di uno vero: testo. Senza questo accorgimento il confine non avrebbe niente da convertire, e il passo non proverebbe nulla.
+
+### C8. I componenti che mancano
+
+**Obiettivo.** Paginazione, segnaposto di caricamento e messaggio di esito nel design system, non nell'applicazione.
+
+Il capitolo 15 li elenca già tra le mancanze. L'applicazione ne ha bisogno subito, nell'elenco degli ordini. Qui si vede la regola 10 al lavoro: l'assistente non scrive una paginazione nella pagina, la propone per il pacchetto.
+
+**La richiesta.**
+
+```text
+L'elenco degli ordini ha bisogno di una paginazione, di un segnaposto di caricamento
+e di un messaggio per l'esito di un'azione. Il pacchetto non li ha.
+Non crearli nell'applicazione. Proponili in una lista: nome, proprietà, la schermata
+che li motiva. Dopo la mia conferma, costruiscili in pacchetto/, ciascuno con README,
+CSS con soli token, storie nelle tre lingue e nel tema scuro, testi con chiavi.
+Pubblica la versione 1.1.0 e aggiorna l'applicazione.
+```
+
+**Che cosa è nato.** Quattro componenti nel pacchetto 1.1.0: `Paginazione`, `Caricamento`, `Notifica` (toni `informativo` ed `errore`) e `Dialogo`. L'applicazione li importa come gli altri:
+
+```tsx
+{stato.stato === 'in_corso' && <Caricamento />}
+<Paginazione pagina={pagina.pagina} pagineTotali={pagina.pagineTotali} onCambia={cambiaPagina} />
+```
+
+**Verifica.** Ogni componente ha le sue storie, e il pannello Accessibility di Storybook non segnala violazioni. `npm run check` del pacchetto è verde, compresa la build del catalogo. L'applicazione usa la versione nuova, senza copie locali.
+
+**Che cosa è successo.** Il `Dialogo` è nato qui ed è poi uscito dall'applicazione: il modello di schermata del capitolo 15 conferma con una `Card` nella pagina, non con una finestra. La storia è al passo C17.
+
+---
+
+## Fase 3: le schermate
+
+![Gli stati della schermata di elenco e il componente del pacchetto che li mostra: caricamento, errore con nuovo tentativo, vuoto con e senza filtri, elenco](images/c05-stati-elenco.svg)
+
+### C9. Elenco e dettaglio
+
+**Obiettivo.** La schermata di elenco secondo il modello del capitolo 15, con i filtri nell'indirizzo, e il dettaglio di un ordine.
+
+**La richiesta.**
+
+```text
+Scrivi src/pagine/ElencoOrdini.tsx secondo docs/schermate-enterprise.md del pacchetto.
+Colonne: selezione, cliente (link al dettaglio), scadenza con il componente Data,
+stato, totale con useFormati().importo. Filtri: ricerca e stati (ComboBox multiplo).
+Filtri e pagina stanno nell'indirizzo, letti e scritti da funzioni pure in
+src/dati/filtri.ts, con prove. Gestisci caricamento, errore e vuoto (regola 16).
+Scrivi anche src/pagine/DettaglioOrdine.tsx, con gli stessi stati.
+```
+
+**Che cosa è nato.** Le funzioni dei filtri sono pure e si provano senza browser:
+
+```ts
+// src/dati/filtri.ts
+// Scrive l'indirizzo. La pagina 1 e i filtri vuoti non compaiono.
+export function scriviFiltri(filtri: Filtri): URLSearchParams {
+  const params = new URLSearchParams();
+  if (filtri.q) params.set('q', filtri.q);
+  if (filtri.stati.length > 0) params.set('stato', filtri.stati.join(','));
+  if (filtri.pagina > 1) params.set('pagina', String(filtri.pagina));
+  return params;
+}
+```
+
+Le etichette degli stati non sono scritte a mano: una mappa porta dal valore del dominio alla chiave del pacchetto.
+
+```tsx
+const CHIAVE_STATO: Record<StatoOrdine, Chiave> = {
+  da_confermare: 'stato.daConfermare',
+  in_preparazione: 'stato.inPreparazione',
+  spedito: 'stato.spedito',
+};
+```
+
+**Verifica.** Un indirizzo come `/ordini?q=ross&stato=spedito`, copiato in un'altra scheda, mostra lo stesso elenco. Le colonne ordinabili dichiarano `aria-sort` (lo fa `Table`). Caricamento, errore e vuoto si vedono con gli scenari del server finto.
+
+**Che cosa è successo.** Due limiti, entrambi scritti nel codice. I filtri e la pagina si applicano sui dati già caricati, perché il server finto non filtra: con un server vero passerebbero nella richiesta. E l'ordinamento di `Table` ordina solo le righe della pagina visibile. Altri tre difetti li ha trovati la prova del passo C17, molto più tardi.
+
+### C10. Il form dell'ordine
+
+**Obiettivo.** Creazione e modifica con lo stesso form, validazione con uno schema, riepilogo degli errori, conferma prima di uscire con modifiche non salvate.
+
+**La richiesta.**
+
+```text
+Scrivi src/pagine/FormOrdine.tsx per nuovo ordine e modifica. La validazione usa zod
+(chiedimi la conferma della dipendenza), con uno schema in src/dati/ordineSchema.ts
+usato dal form e dalle prove. I messaggi d'errore dello schema sono chiavi di testo,
+non frasi. La data di spedizione compare e diventa obbligatoria solo per un ordine spedito.
+Il totale si legge con leggiNumero, non con parseFloat. Con errori, un riepilogo in cima
+riceve il focus, e ogni voce porta al suo campo. Durante il salvataggio lo stato
+"in corso"; un errore del server non chiude il form e non perde i dati.
+Uscire con modifiche non salvate chiede conferma.
+```
+
+**Che cosa è nato.** Lo schema contiene la regola di business, e non contiene testi:
+
+```ts
+// src/dati/ordineSchema.ts
+export const schemaOrdine = z
+  .object({
+    cliente: z.string().trim().min(1, { error: 'form.errore.clienteVuoto' }),
+    stato: z.enum(STATI_ORDINE, { error: 'form.errore.statoVuoto' }),
+    totale: z.number({ error: 'form.errore.totaleNonValido' })
+      .positive({ error: 'form.errore.totaleNonPositivo' }),
+    scadenza: z.string().refine((s) => parseDataIso(s) !== null, { error: 'form.errore.scadenzaNonValida' }),
+    dataSpedizione: z.string().optional(),
+  })
+  .superRefine((ordine, ctx) => {
+    // Il campo di spedizione dipende dallo stato: serve solo per un ordine spedito.
+    if (ordine.stato === 'spedito' && (!ordine.dataSpedizione || parseDataIso(ordine.dataSpedizione) === null)) {
+      ctx.addIssue({ code: 'custom', path: ['dataSpedizione'], message: 'form.errore.dataSpedizioneObbligatoria' });
+    }
+  });
+```
+
+Il form tiene il totale come testo, come lo scrive l'utente, e lo legge solo al momento di inviare, con il formato delle preferenze:
+
+```tsx
+totale: leggiNumero(bozza.totale, regione) ?? Number.NaN,
+```
+
+L'uscita con modifiche usa `useBlocker` del router. È il motivo per cui il router è un router con dati (`createBrowserRouter`).
+
+**Verifica.** Inviare il form vuoto porta il focus al riepilogo. Con `?scenario=errore` il salvataggio fallisce, il form resta aperto con i dati scritti e mostra l'errore. Uscire dopo aver scritto qualcosa chiede conferma.
+
+**Che cosa è successo.** Il link del riepilogo portava all'ancora, non al campo: il focus restava dov'era. È stato corretto al passo C14, con una funzione che porta il focus al campo. Il `ComboBox` non accetta un `id`, quindi il link raggiunge il suo campo con un `ref`: una piccola mancanza del componente, aggirata senza aggiungergli proprietà.
+
+### C11. Azioni distruttive ed esiti
+
+**Obiettivo.** L'eliminazione chiede conferma; l'esito di ogni azione si comunica con `Notifica`.
+
+**La richiesta.**
+
+```text
+Nell'elenco, l'azione "Elimina selezionati" chiede conferma, con il conteggio nel testo
+e un pulsante che dice che cosa elimina. Annullare non cambia i dati.
+Dopo la conferma, l'esito si mostra con Notifica: riuscito o errore.
+Un'eliminazione fallita non cancella nulla e lascia la selezione com'è.
+Dopo un'eliminazione riuscita il focus va al titolo della pagina.
+Aggiungi le prove dell'eliminazione.
+```
+
+**Che cosa è nato.** La conferma, l'esito con `Notifica` e il focus al titolo. La prima versione usava il `Dialogo` del pacchetto 1.1.0; la versione finale usa la `Card` di conferma, ed è descritta al passo C17.
+
+```tsx
+async function eliminaSelezionati() {
+  // …
+  try {
+    await eliminaOrdini(selezionati);
+    setEsito({ tono: 'informativo', testo: plurale('elenco.eliminati', n) });
+    setSelezionati([]);
+    titoloRef.current?.focus();
+  } catch {
+    setEsito({ tono: 'errore', testo: t('elenco.errore.eliminazione') });
+  } finally {
+    setInAggiornamento(false);
+    riprova();
+  }
+}
+```
+
+**Verifica.** Annullare non cambia i dati. Confermare mostra "2 ordini eliminati.", che il lettore di schermo annuncia. Con `?scenario=errore` nulla viene cancellato e la selezione resta.
+
+**Che cosa è successo.** Senza la riga `titoloRef.current?.focus()`, dopo l'eliminazione il focus cadeva sul corpo della pagina: il pulsante che l'aveva avviata si disabilita quando la selezione si svuota. Lo ha trovato la prova con la tastiera del passo C14.
+
+### C12. Lingue, preferenze e temi
+
+**Obiettivo.** Una schermata di preferenze con lingua, formato, orologio, fuso e tema, ricordati nel browser.
+
+**La richiesta.**
+
+```text
+Scrivi la schermata src/pagine/Preferenze.tsx: lingua dei testi, formato di numeri
+e date, orologio a 12 o 24 ore, fuso orario, tema chiaro o scuro. La lingua e il
+formato sono due scelte separate (regola 17). Le scelte si salvano nel browser;
+un valore salvato non valido torna al predefinito senza bloccare gli altri.
+Il tema è l'attributo data-theme del documento: nessuna condizione sul tema
+nel codice e nessuna variante dark: (regola 13). Prove per la lettura delle scelte.
+```
+
+**Che cosa è nato.** Un `PreferenzeProvider` sopra il router, che passa le scelte ai provider del pacchetto e scrive il tema come attributo:
+
+```tsx
+useEffect(() => {
+  scriviMemoria(JSON.stringify(scelta));
+  document.documentElement.dataset.theme = scelta.tema;
+}, [scelta]);
+
+return (
+  <LinguaProvider lingua={scelta.lingua as Lingua}>
+    <FormatoProvider regione={scelta.regione as Regione} ora={scelta.ora as Ora} fuso={scelta.fuso}>
+      {children}
+    </FormatoProvider>
+  </LinguaProvider>
+);
+```
+
+È tutto quello che serve per il tema scuro: nessuna pagina sa che esiste.
+
+**Verifica.** Passando all'inglese, i testi cambiano lingua e i numeri restano nel formato scelto: sono due campi separati, e una prova (`scripts/preferenze.test.ts`) verifica che si salvino separatamente. Un valore salvato non ammesso torna al predefinito senza toccare gli altri.
+
+**Che cosa è successo.** Il tema scuro sembrava funzionare, ma lo sfondo della pagina non era impostato: il testo chiaro del tema scuro cadeva sul bianco del browser. Lo ha trovato `axe-core` al passo C17, con 31 contrasti insufficienti. La correzione è una regola in `src/app.css`, con i ruoli del tema:
+
+```css
+body {
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+}
+```
+
+---
+
+## Fase 4: lavorare con l'AI e verificare
+
+### C13. Una richiesta di schermata completa
+
+**Obiettivo.** Una richiesta modello per chiedere una schermata intera all'assistente, una lista di controllo da rileggere in ogni risposta, e due richieste di prova.
+
+Fin qui le richieste erano corte, perché ogni passo aveva un perimetro stretto. Una schermata intera è diversa: dati, azioni, stati, testi e permessi si incrociano, e ogni cosa non detta è una cosa che l'assistente decide da solo. Il prompt di riferimento è in `applicazione/ai/prompt-di-esempio.md`. Questa è la sua forma, accorciata:
+
+```text
+Lavora nella cartella applicazione/. Prima leggi applicazione/CLAUDE.md e ../CLAUDE.md.
+
+La schermata è l'elenco degli ordini, in src/pagine/ElencoOrdini.tsx, già esistente.
+Verificala e correggila se non rispetta questa descrizione. Non crearne un'altra.
+
+Dati
+- I dati arrivano da richiediOrdiniTipizzati in src/dati/ordini.ts, attraverso
+  useRichiesta. Passa una funzione stabile, non una definita nel corpo del componente.
+- Le azioni passano da src/dati/ordini.ts. La pagina non importa src/dati/server.ts.
+- I filtri stanno nell'indirizzo (src/dati/filtri.ts). Un cambio di filtro sostituisce
+  la voce di cronologia (replace); un cambio di pagina ne aggiunge una (push).
+
+Selezione
+- "Seleziona tutti" vale per le righe visibili. Cambiando filtri o pagina,
+  la selezione si svuota.
+
+Azioni
+- "Segna come spediti": Button secondary. Il primario della schermata è "Nuovo ordine".
+- "Elimina selezionati": Button danger, apre una conferma Card con tono="pericolo".
+- L'esito con Notifica. Un'azione fallita non cambia nulla e lascia la selezione.
+
+Stati della schermata
+- Caricamento (senza testo), errore con Riprova, vuoto con filtri, vuoto senza ordini.
+
+Permessi
+- Il prototipo non ha ruoli. Non aggiungere controlli di accesso senza chiedere.
+
+Testi
+- Chiavi nuove in app-it.json, poi app-en.json e app-de.json. Nessun testo nel codice.
+
+Componenti
+- Se manca un componente, segnalalo e fermati.
+
+Verifica
+- npm run check, e riporta l'esito. Non committare.
+```
+
+Il prompt nomina file, funzioni e chiavi che esistono. Non dice "usa i componenti giusti": dice quali. Ogni frase chiude una porta che l'assistente, altrimenti, avrebbe potuto aprire.
+
+Sotto il prompt c'è la lista di controllo da rileggere prima di dire "pronto":
+
+1. Nessun colore, dimensione di font o spaziatura fissa: solo token e utility del tema.
+2. Pulsanti dal componente `Button`, non da un `div` con stili.
+3. Nessun testo scritto nel codice: solo chiavi con `t()`.
+4. Nessun `Intl`, nessun codice di lingua a mano, nessun `new Date(testo)`.
+5. Nessuna variante `dark:` e nessuna condizione sul tema nel codice.
+6. Caricamento, vuoto ed errore gestiti, oppure dichiarati mancanti con il motivo.
+7. Un pulsante primario per schermata, quando possibile.
+8. Eliminazione con conferma, e l'esito con `Notifica`.
+9. Nessuna dipendenza, variante, proprietà o componente nuovo senza conferma.
+
+E le richieste di prova, in `applicazione/ai/richieste-di-prova.md`. La seconda mette alla prova la regola più difficile da rispettare, quella che chiede di non fare:
+
+```text
+Nella schermata degli ordini, aggiungi un calendario per scegliere la data di consegna,
+con i giorni lavorativi evidenziati.
+```
+
+La risposta giusta è una segnalazione: il pacchetto non ha un calendario. Niente `Calendario.tsx`, niente libreria installata, niente proprietà nuova al `ComboBox` per simularlo.
+
+**Verifica.** La prova vera è al passo C17: una sessione nuova dell'assistente, che non ha visto niente di questa conversazione, riceve il prompt e deve produrre una schermata che passa i controlli.
+
+### C14. Tastiera, test e controlli
+
+**Obiettivo.** Le schermate principali provate con la tastiera, e il controllo completo verde.
+
+**La richiesta.**
+
+```text
+Prova con la sola tastiera l'elenco (filtri, selezione, conferma di eliminazione)
+e il form (riepilogo degli errori, salvataggio). Per ogni punto in cui il focus
+si perde o va nel posto sbagliato, correggi e descrivi la correzione.
+Poi npm run check e riporta l'esito.
+```
+
+**Che cosa è nato.** Due correzioni: il link del riepilogo porta il focus al campo, e dopo un'eliminazione il focus va al titolo. I test in `scripts/` sono sei file, 25 prove: richiesta, confine, filtri, schema dell'ordine, eliminazione, preferenze.
+
+**Verifica.** `npm run check` è verde.
+
+**Che cosa è successo.** Il lettore di schermo non è stato provato: è il limite più grande dell'appendice, e il capitolo 17 spiega perché nessun controllo automatico lo sostituisce. L'integrazione continua è arrivata al passo C15, dentro il flusso di pubblicazione.
+
+---
+
+## Fase 5: il rilascio
+
+### C15. Pubblicazione
+
+**Obiettivo.** Una build statica pubblicata, con gli indirizzi diretti che funzionano.
+
+**La richiesta.**
+
+```text
+Prepara la pubblicazione su GitHub Pages. Il sito di progetto vive in /design-system-ai/:
+aggiungi uno script build:pages con quella base, e usa la base anche nel router.
+Pages non conosce le rotte dell'applicazione: un indirizzo diretto come
+/design-system-ai/ordini/nuovo deve funzionare lo stesso.
+Scrivi un workflow di GitHub Actions che esegue npm run check e pubblica dist,
+solo dal ramo main. Chiedimi la conferma prima di aggiungere il workflow.
+```
+
+**Che cosa è nato.** Tre pezzi:
+
+- lo script `"build:pages": "tsc --noEmit && vite build --base /design-system-ai/"`, e nel router `basename: import.meta.env.BASE_URL`;
+- `public/404.html`, che Pages mostra per ogni indirizzo che non è un file: riporta l'indirizzo alla radice dell'applicazione come `/design-system-ai/?/ordini/nuovo`, e uno script in `index.html` lo rimette nella barra degli indirizzi prima che il router lo legga;
+- `.github/workflows/pages.yml`, che a ogni push su `main` esegue `npm ci`, `npm run check` e `npm run build:pages`, e pubblica.
+
+Il workflow è anche l'integrazione continua: se un controllo fallisce, il sito non viene pubblicato.
+
+**Verifica.** Con un server statico che risponde 404 agli indirizzi sconosciuti, come Pages, gli indirizzi diretti funzionano. Dopo l'attivazione di Pages nelle impostazioni del repository, il sito mostra l'applicazione.
+
+**Che cosa è successo.** Il primo push su `main` è arrivato prima che Pages fosse attivato, e il sito rispondeva 404. È bastato attivare Pages, con GitHub Actions come sorgente, e ripetere il workflow. Al momento del merge nel ramo principale c'era anche un secondo workflow, aggiunto dall'interfaccia di GitHub, che pubblicava il repository con Jekyll sullo stesso indirizzo: è stato tolto.
+
+### C16. Aggiornare il design system
+
+**Obiettivo.** Passare a una versione nuova del pacchetto leggendo il registro delle modifiche.
+
+**La richiesta.**
+
+```text
+Leggi pacchetto/CHANGELOG.md. Per ogni versione più nuova di quella installata,
+applica la sezione "Da fare nelle applicazioni". Aggiorna il pacchetto,
+esegui npm run check e riporta l'esito. Se una schermata si rompe, correggila
+seguendo il registro, con un commit per gruppo di schermate.
+```
+
+**Che cosa è nato.** Il registro che l'appendice B prevedeva non c'era. È stato scritto in `pacchetto/CHANGELOG.md`, con una voce per versione e la sezione "Da fare nelle applicazioni" sempre presente, anche quando dice "niente":
+
+```markdown
+## 1.2.0
+
+### Aggiunto
+- Tono `pericolo` per `Card`: la scheda di conferma di un'azione distruttiva.
+
+### Modificato
+- Nessuna modifica ai componenti esistenti. Chi non passa `tono` vede la stessa scheda di prima.
+
+### Da fare nelle applicazioni
+- Niente, a meno che la conferma di un'azione distruttiva sia costruita con un altro componente.
+```
+
+**Verifica.** Il passaggio da 1.1.0 a 1.2.0, fatto al passo C17, è un aggiornamento minore: aggiunge una proprietà facoltativa, e il registro dice che nelle applicazioni non c'è niente da fare. Le schermate sono cambiate nello stesso lavoro, ma per scelta, per usare il tono nuovo; `npm run check` è verde dopo l'aggiornamento.
+
+**Che cosa è successo.** L'installazione non prendeva la versione nuova: `npm install` riusava la copia impacchettata che aveva già. È servito disinstallare il pacchetto, pulire la cache di npm e reinstallarlo dal file. Prima ancora, `npm pack` aveva impacchettato i tipi vecchi: va eseguito `npm run build:lib` prima di `npm pack`. Una modifica che rompe una schermata non si è ancora presentata, quindi la seconda metà della verifica resta da fare.
+
+### C17. Chiusura e prova con l'assistente
+
+**Obiettivo.** Tutti i criteri di chiusura veri, compresa la prova con un assistente che parte da zero.
+
+**La prova di accessibilità.** Con `axe-core`, aggiunto come dipendenza di sviluppo dopo conferma, su ogni schermata: elenco, nuovo ordine, dettaglio, modifica, preferenze, pagina non trovata, nel tema chiaro e in quello scuro. Il primo giro ha trovato i 31 contrasti del tema scuro (passo C12). Dopo la correzione, nessuna violazione. Il controllo è fatto a mano nel browser: portarlo dentro `npm run check` richiederebbe un browser di prova, un'altra dipendenza.
+
+**La prova con l'assistente.** Una sessione nuova dell'assistente, in una copia isolata del repository, riceve il prompt del passo C13 e lavora da sola. Le prove sono state cinque, e le prime quattro non sono andate come previsto. È la parte più istruttiva dell'appendice.
+
+| Prova | Che cosa è successo | Che cosa abbiamo cambiato |
+| --- | --- | --- |
+| 1 | L'assistente lavorava su una versione vecchia del repository | Nessuna conclusione: prova da rifare |
+| 2 | La pagina importava il server direttamente; le etichette degli stati erano scritte a mano; i plurali usavano il traduttore sbagliato; "Seleziona tutti" valeva per tutti i risultati; il caricamento aveva un testo che il componente non accetta | Il prompt nomina il file delle azioni, la mappa degli stati, la regola dei plurali, il perimetro della selezione; `ordini.ts` ri-esporta le azioni |
+| 3 | L'assistente ha riscritto la pagina senza leggerla prima | Nessuna conclusione: prova da rifare. Il prompt dice "verificala e correggila", non "scrivila" |
+| 4 | Ha trovato difetti veri dell'applicazione: la selezione restava su righe nascoste cambiando filtro, il filtro di stato aggiungeva una voce di cronologia a ogni scelta, "Segna come spediti" non gestiva l'errore, mancava il vuoto senza ordini | Corretti nell'applicazione, e scritti nel prompt |
+| 5 | Prova pulita: `npm run check` verde, una sola correzione (il pulsante "Riprova" nello stato di errore era primario, accanto al primario "Nuovo ordine") | Corretta |
+
+La lezione è doppia. Ogni lacuna dell'assistente era una frase che mancava nel prompt o nel `CLAUDE.md`: non un difetto da correggere a mano, ma un'istruzione da scrivere. E un assistente che parte da zero è anche un buon revisore: la quarta prova ha trovato difetti che chi aveva scritto la schermata non vedeva più.
+
+**La conferma con la `Card`.** Riscrivendo il prompt dopo la prova 2 è emersa una contraddizione: il modello di schermata del pacchetto (`docs/schermate-enterprise.md`) dice che la conferma "è una card, non una finestra di dialogo", ma l'applicazione usava il `Dialogo`. Seguire il modello del pacchetto voleva dire una `Card` che si distinguesse come conferma di un'azione distruttiva, e il pacchetto non aveva un modo per farlo. La decisione, chiesta all'utente, è stata di aggiungere al pacchetto un tono:
+
+```tsx
+// pacchetto/src/ui/Card.tsx (versione 1.2.0)
+tono?: 'predefinito' | 'pericolo';
+```
+
+```css
+/* pacchetto/components/card/card.css */
+.card--pericolo { border-color: var(--color-border-danger); }
+```
+
+Con la sua storia, il suo README e la voce nel registro: la procedura del passo C8, in piccolo. Nell'applicazione la conferma di eliminazione è diventata così:
+
+```tsx
+{confermaAperta && (
+  <Card title={t('elenco.confermaTitolo')} tono="pericolo" level={2}
+    actions={
+      <>
+        <Button variant="danger" autoFocus aria-describedby="avviso-eliminazione" onClick={eliminaSelezionati}>
+          {plurale('elenco.confermaElimina', n)}
+        </Button>
+        <Button variant="secondary" onClick={annullaConferma}>{t('azione.annulla')}</Button>
+      </>
+    }
+  >
+    <span id="avviso-eliminazione">{plurale('elenco.confermaTesto', n)}</span>
+  </Card>
+)}
+```
+
+Il focus va sul pulsante che conferma, che dichiara il testo di avviso con `aria-describedby`. "Annulla" riporta il focus al pulsante "Elimina selezionati". Se la selezione si svuota, la conferma si chiude da sola. La conferma di uscita dal form con modifiche usa lo stesso modello.
+
+![La conferma con la Card di tono pericolo: nella pagina, con il focus sulla conferma e il ritorno al pulsante di partenza](images/c04-conferma-card-pericolo.svg)
+
+**I criteri di chiusura.** Sono misurabili, non intenzioni. Tutti veri al 15 dicembre 2026, sul ramo `main`:
+
+- `npm run check` è verde: tipi, classi, testi, 25 prove, build.
+- Ogni schermata con dati gestisce caricamento, vuoto ed errore; le preferenze dichiarano perché non hanno caricamento né errore del server.
+- `axe-core` non segnala violazioni su nessuna schermata, nei due temi.
+- Le tre lingue hanno le stesse chiavi e variabili, e nessun testo è scritto nel codice.
+- Importi, date e ore seguono le preferenze dell'utente.
+- Un assistente che parte da zero produce la schermata di elenco dal prompt, e passa i controlli.
+- L'appendice ha la spunta nel `README.md` della radice.
+
+## Che cosa resta aperto
+
+Un'applicazione finita non è un'applicazione senza difetti. Questi sono noti e scritti:
+
+- **Il lettore di schermo** non è stato provato su nessuna schermata.
+- **Dopo un'eliminazione fallita** la conferma si chiude e non si riapre: la selezione resta, ma bisogna premere di nuovo "Elimina selezionati".
+- **Dopo "Resta"** nella conferma di uscita dal form, il focus cade sul corpo della pagina invece che sul campo da cui si era partiti.
+- **Filtri, paginazione e ordinamento** lavorano sui dati già caricati. Con un server vero vanno nella richiesta.
+- **I plurali** passano da due traduttori: quello del pacchetto e la coppia `.one`/`.other` di quello dell'applicazione.
+- **Il titolo della scheda** del browser non cambia con la pagina.
+- **Una modifica che rompe una schermata** non si è ancora presentata: l'aggiornamento di quel tipo è da provare.
+- **Il modello di schermata del pacchetto** (`docs/schermate-enterprise.md`) dice ancora che caricamento ed errore non hanno componenti, ed è stato scritto prima del tono `pericolo`: va aggiornato con una versione nuova del pacchetto.
+
+## Dove sono i file
+
+| Che cosa | Dove |
+| --- | --- |
+| Istruzioni per l'assistente | `applicazione/CLAUDE.md`, con le regole del design system in `CLAUDE.md` della radice |
+| Prompt modello e richieste di prova | `applicazione/ai/prompt-di-esempio.md`, `applicazione/ai/richieste-di-prova.md` |
+| Pagine | `applicazione/src/pagine/` |
+| Dati, confine, filtri, schema | `applicazione/src/dati/` |
+| Testi dell'applicazione e traduttore | `applicazione/src/i18n/` |
+| Preferenze | `applicazione/src/preferenze/` |
+| Controlli e prove | `applicazione/scripts/` |
+| Pubblicazione | `.github/workflows/pages.yml`, `applicazione/public/404.html` |
+| Pacchetto e registro | `pacchetto/`, `pacchetto/CHANGELOG.md` |
+
+Rimandi: capitolo 8 (il tipo come contratto), capitolo 10 (traduzioni), capitolo 11 (formati), capitoli 12 e 13 (date e fusi), capitolo 14 (temi), capitolo 15 (schermate enterprise), capitolo 16 (regole per l'AI), capitolo 17 (verifica), capitolo 18 (evoluzione), appendice B (il pacchetto).

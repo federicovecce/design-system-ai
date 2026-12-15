@@ -17,8 +17,7 @@ import {
   type Column,
 } from '@federicovecce/design-system';
 import { useTraduttoreApp } from '../i18n/traduttore';
-import { richiediOrdiniTipizzati } from '../dati/ordini';
-import { eliminaOrdini, segnaSpediti } from '../dati/ordini';
+import { eliminaOrdini, richiediOrdiniTipizzati, segnaSpediti } from '../dati/ordini';
 import { useRichiesta } from '../dati/useRichiesta';
 import { applicaFiltri, leggiFiltri, paginaDi, scriviFiltri, type Filtri } from '../dati/filtri';
 import { STATI_ORDINE, type StatoOrdine } from '../dati/stati.ts';
@@ -85,7 +84,7 @@ export function ElencoOrdini() {
     }
   }
 
-  // Il dialogo chiede conferma. Se l'eliminazione fallisce, la selezione resta com'è.
+  // La Card di conferma ha già chiesto conferma. Se l'eliminazione fallisce, la selezione resta com'è.
   async function eliminaSelezionati() {
     setConfermaAperta(false);
     setInAggiornamento(true);

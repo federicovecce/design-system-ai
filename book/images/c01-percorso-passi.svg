@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="tc01 dc01">
+  <title id="tc01">I passi dell'appendice C in cinque fasi</title>
+  <desc id="dc01">Cinque colonne, da sinistra a destra. Fondamenta: C1 progetto, C2 CLAUDE.md dell'applicazione, C3 controlli, C4 navigazione, C5 testi. Dati: C6 server finto e stati della richiesta, C7 date al confine, C8 componenti mancanti nel pacchetto. Schermate: C9 elenco e dettaglio, C10 form, C11 azioni distruttive, C12 preferenze e temi. AI e verifica: C13 richiesta completa, C14 tastiera e test. Rilascio: C15 pubblicazione, C16 aggiornamento del pacchetto, C17 chiusura e prova con l'assistente. Sotto, una fascia: prima delle fasi, le decisioni; C8 e C17 tornano al pacchetto.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <rect x="20" y="20" width="760" height="34" rx="8" fill="#f1f5f9"/>
+  <text x="400" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Prima di iniziare: le decisioni (nome e versione del pacchetto, router, validazione, server, pubblicazione)</text>
+
+  <g font-family="system-ui, sans-serif">
+    <!-- colonna 1 -->
+    <text x="92" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">1. Fondamenta</text>
+    <rect x="20" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="34" y="124" font-size="12" fill="#0f172a">C1 Progetto</text>
+    <text x="34" y="152" font-size="12" fill="#0f172a">C2 CLAUDE.md</text>
+    <text x="34" y="180" font-size="12" fill="#0f172a">C3 Controlli</text>
+    <text x="34" y="208" font-size="12" fill="#0f172a">C4 Navigazione</text>
+    <text x="34" y="236" font-size="12" fill="#0f172a">C5 Testi</text>
+
+    <!-- colonna 2 -->
+    <text x="246" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">2. Dati</text>
+    <rect x="174" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="188" y="124" font-size="12" fill="#0f172a">C6 Server finto</text>
+    <text x="188" y="152" font-size="12" fill="#0f172a">C7 Date al confine</text>
+    <rect x="182" y="164" width="128" height="26" rx="6" fill="#e0f2f1" stroke="#185a62"/>
+    <text x="188" y="182" font-size="12" fill="#0f172a">C8 Componenti</text>
+
+    <!-- colonna 3 -->
+    <text x="400" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">3. Schermate</text>
+    <rect x="328" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="342" y="124" font-size="11" fill="#0f172a">C9 Elenco, dettaglio</text>
+    <text x="342" y="152" font-size="12" fill="#0f172a">C10 Form</text>
+    <text x="342" y="180" font-size="12" fill="#0f172a">C11 Eliminazione</text>
+    <text x="342" y="208" font-size="12" fill="#0f172a">C12 Preferenze</text>
+
+    <!-- colonna 4 -->
+    <text x="554" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">4. AI e verifica</text>
+    <rect x="482" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="496" y="124" font-size="12" fill="#0f172a">C13 Prompt completo</text>
+    <text x="496" y="152" font-size="12" fill="#0f172a">C14 Tastiera e test</text>
+
+    <!-- colonna 5 -->
+    <text x="708" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">5. Rilascio</text>
+    <rect x="636" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="650" y="124" font-size="12" fill="#0f172a">C15 Pubblicazione</text>
+    <text x="650" y="152" font-size="12" fill="#0f172a">C16 Aggiornamento</text>
+    <rect x="644" y="164" width="128" height="26" rx="6" fill="#e0f2f1" stroke="#185a62"/>
+    <text x="650" y="182" font-size="12" fill="#0f172a">C17 Chiusura</text>
+
+    <!-- frecce tra colonne -->
+    <path d="M164 270 h10 M318 270 h10 M472 270 h10 M626 270 h10" stroke="#64748b" stroke-width="1.5"/>
+
+    <rect x="20" y="312" width="760" height="34" rx="8" fill="#e0f2f1"/>
+    <text x="400" y="334" text-anchor="middle" font-size="12" fill="#0f172a">In verde i passi che tornano al pacchetto: C8 (versione 1.1.0) e C17 (versione 1.2.0)</text>
+  </g>
+</svg>

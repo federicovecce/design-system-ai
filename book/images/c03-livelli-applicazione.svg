@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="tc03 dc03">
+  <title id="tc03">I livelli dell'applicazione e il pacchetto</title>
+  <desc id="dc03">A sinistra, dall'alto in basso, i livelli dell'applicazione: le pagine in src/pagine; le azioni e le richieste in src/dati/ordini.ts; il confine in src/dati/confine.ts, che trasforma il testo del server in DataIso, IstanteIso e StatoOrdine; il server finto in src/dati/server.ts, che parla testo ISO. Le frecce scendono dalle pagine al server, e i dati risalgono già tipizzati. A destra il pacchetto del design system: componenti, token e tema, testi comuni, formati e date. Le pagine usano il pacchetto per l'aspetto; il confine usa le sue funzioni di lettura delle date. Le pagine non toccano mai il server.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <defs>
+    <marker id="fc03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, sans-serif">
+    <text x="20" y="28" font-size="13" font-weight="600" fill="#0f172a">Applicazione</text>
+
+    <rect x="20" y="40" width="420" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="36" y="62" font-size="12" font-weight="600" fill="#0f172a">Pagine</text>
+    <text x="36" y="80" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">src/pagine/ — nessun testo, nessun colore, nessuna regola</text>
+
+    <rect x="20" y="112" width="420" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="36" y="134" font-size="12" font-weight="600" fill="#0f172a">Azioni e richieste</text>
+    <text x="36" y="152" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">src/dati/ordini.ts, useRichiesta, filtri, schema</text>
+
+    <rect x="20" y="184" width="420" height="52" rx="8" fill="#e0f2f1" stroke="#185a62"/>
+    <text x="36" y="206" font-size="12" font-weight="600" fill="#0f172a">Confine</text>
+    <text x="36" y="224" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">src/dati/confine.ts — testo ISO → DataIso, IstanteIso</text>
+
+    <rect x="20" y="256" width="420" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+    <text x="36" y="278" font-size="12" font-weight="600" fill="#0f172a">Server finto</text>
+    <text x="36" y="296" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">src/dati/server.ts — ?scenario=normale | lento | errore</text>
+
+    <path d="M200 92 V110 M200 164 V182 M200 236 V254" stroke="#64748b" stroke-width="1.5" marker-end="url(#fc03)"/>
+    <path d="M260 254 V238 M260 182 V166 M260 110 V94" stroke="#185a62" stroke-width="1.5" marker-end="url(#fc03)"/>
+    <text x="272" y="246" font-size="10" fill="#185a62">dati tipizzati</text>
+
+    <text x="540" y="28" font-size="13" font-weight="600" fill="#0f172a">Pacchetto del design system</text>
+    <rect x="540" y="40" width="240" height="196" rx="8" fill="#ffffff" stroke="#185a62" stroke-width="1.5"/>
+    <text x="556" y="66" font-size="12" fill="#0f172a">Componenti (Button, Table, Card…)</text>
+    <text x="556" y="94" font-size="12" fill="#0f172a">Token, tema chiaro e scuro</text>
+    <text x="556" y="122" font-size="12" fill="#0f172a">Testi comuni nelle tre lingue</text>
+    <text x="556" y="150" font-size="12" fill="#0f172a">Formati: useFormati, Data</text>
+    <text x="556" y="178" font-size="12" fill="#0f172a">Date: parseDataIso, leggiData</text>
+    <text x="556" y="206" font-size="12" fill="#0f172a">Modelli di schermata</text>
+
+    <path d="M440 66 H538" stroke="#185a62" stroke-width="1.5" marker-end="url(#fc03)"/>
+    <text x="448" y="60" font-size="10" fill="#185a62">aspetto</text>
+    <path d="M440 210 H538" stroke="#185a62" stroke-width="1.5" marker-end="url(#fc03)"/>
+    <text x="448" y="204" font-size="10" fill="#185a62">lettura date</text>
+
+    <text x="540" y="276" font-size="11" fill="#475569">Le pagine non importano server.ts:</text>
+    <text x="540" y="294" font-size="11" fill="#475569">tutto passa da ordini.ts e dal confine.</text>
+  </g>
+</svg>
