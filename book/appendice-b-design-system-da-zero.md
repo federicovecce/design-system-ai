@@ -142,6 +142,8 @@ Il `package.json` di riferimento non configura un linter né un formattatore per
 
 ### Scrivi il primo `CLAUDE.md`
 
+Con Codex il file si chiama `AGENTS.md`, nella stessa posizione e con lo stesso contenuto. Le corrispondenze sono nel capitolo 16, nella sezione "Se usi Codex".
+
 All'inizio è corto. Dice dove stanno le cose e fissa le tre regole che valgono dal primo giorno:
 
 ```markdown

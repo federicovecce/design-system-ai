@@ -261,7 +261,33 @@ Le istruzioni per l'assistente non stanno tutte nella radice del repository.
 - **Il file distribuito con il pacchetto (appendice B).** Il pacchetto che il lettore costruisce ha il suo `CLAUDE.md`, con i percorsi del pacchetto e non del repository. Le regole vanno tenute allineate tra i due file, e l'appendice dice quali righe cambiano. Allineate non vuol dire uguali. Il pacchetto aggiunge `Notice`, che il repository non ha: nel suo file la regola 16 non nomina più il messaggio di notifica tra i componenti che mancano, mentre nel repository la regola resta vera così com'è. Copiare la regola del repository nel pacchetto farebbe rifiutare `Notice` all'assistente; copiare quella del pacchetto nel repository gli farebbe cercare un componente che non c'è. Ogni file descrive il codice che ha accanto.
 - **Il `CLAUDE.md` dell'applicazione (appendice C).** L'applicazione eredita le regole del pacchetto e ne aggiunge alcune, specifiche per il prodotto. Il suo file, `applicazione/CLAUDE.md`, dice esplicitamente che cosa eredita, con il rimando, per non ripetere le regole del pacchetto.
 - **Istruzioni per cartella.** Quando design system e applicazione convivono nello stesso repository, un `CLAUDE.md` in una sottocartella può aggiungere regole locali. Vanno scritte come aggiunte, non come riscritture: il file della radice resta la fonte.
-- **Altri assistenti.** Alcuni strumenti leggono `AGENTS.md` invece di `CLAUDE.md`. Il repository ha oggi un solo file. Le scelte sono due: una sola fonte, e l'altro file è un rimando; oppure due copie, che vanno tenute allineate. La seconda è più fragile, e per questo la proposta è la prima.
+- **Altri assistenti.** Alcuni strumenti, come Codex, leggono `AGENTS.md` invece di `CLAUDE.md`. Il repository ha oggi un solo file. Le scelte sono due: una sola fonte, e l'altro file è un rimando; oppure due copie, che vanno tenute allineate. La seconda è più fragile, e per questo la proposta è la prima. La sezione qui sotto spiega come si fa con Codex.
+
+## Se usi Codex
+
+Gli esempi del libro usano Claude Code, l'assistente per il codice di Anthropic. Codex è l'assistente per il codice di OpenAI: si usa dalla riga di comando, dall'editor o dall'app di ChatGPT. Funziona allo stesso modo. Legge un file di istruzioni prima di lavorare, lo cerca nella radice del repository e nelle cartelle, e ne segue le regole come contesto. Cambiano solo i nomi dei file.
+
+| Che cosa | Claude Code | Codex |
+| --- | --- | --- |
+| Istruzioni del repository | `CLAUDE.md` nella radice | `AGENTS.md` nella radice |
+| Istruzioni di una cartella | `applicazione/CLAUDE.md` | `applicazione/AGENTS.md` |
+| Istruzioni personali, per tutti i progetti | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` |
+| Procedure riutilizzabili (skill) | `.claude/skills/<nome>/SKILL.md` | `.agents/skills/<nome>/SKILL.md` |
+| Impostazioni e server MCP | `.claude/settings.json` e `.mcp.json` | `~/.codex/config.toml`, o `.codex/config.toml` nel progetto |
+
+Il contenuto del file non cambia: le regole numerate, l'indice, le fonti di verità, gli esempi. Una regola scritta bene per un assistente è scritta bene anche per l'altro, perché tutti e due leggono il file come testo e decidono da soli quanto peso dare a ogni frase.
+
+**Le differenze che contano.** Sono due, e riguardano come il file viene letto.
+
+- **Le cartelle.** Codex unisce i file `AGENTS.md` che trova dalla radice del repository fino alla cartella da cui è partito: quello più vicino arriva per ultimo e vince sugli altri. Per avere le regole di `applicazione/AGENTS.md`, quindi, Codex va avviato dentro `applicazione/`. Le regole del file della cartella vanno scritte come aggiunte, come per `CLAUDE.md`.
+- **La lunghezza.** Codex legge le istruzioni fino a un limite, 32 KiB in tutto per impostazione predefinita (`project_doc_max_bytes` in `config.toml`). Il nostro `CLAUDE.md` sta sotto, ma è un motivo in più per seguire la sezione "Lunghezza e ordine del file": i dettagli stanno in `docs/regole-d-uso.md`, non nel file di istruzioni.
+
+**Un solo file per due assistenti.** Se nel gruppo qualcuno usa Claude Code e qualcuno Codex, le regole non si copiano. Ci sono due modi per tenere una sola fonte:
+
+- `AGENTS.md` è la fonte, e `CLAUDE.md` contiene una riga sola, `@AGENTS.md`, che Claude Code sostituisce con il contenuto del file;
+- `CLAUDE.md` resta la fonte, e Codex lo legge con `project_doc_fallback_filenames = ["CLAUDE.md"]` in `~/.codex/config.toml`. Codex usa i nomi di questa lista solo nelle cartelle dove `AGENTS.md` manca.
+
+Il repository del libro segue la seconda strada senza dichiararla: ha solo `CLAUDE.md`. Chi parte da zero con Codex può scrivere direttamente `AGENTS.md` e seguire il libro sostituendo il nome. Il controllo dei rimandi legge `CLAUDE.md` se non riceve argomenti; se la fonte è `AGENTS.md`, si passa il nome: `node ai/controlla-regole.mjs AGENTS.md`.
 
 ## Oltre il file di istruzioni
 
@@ -384,3 +410,4 @@ Poi prendi due richieste da `ai/richieste-di-prova.md`, o scrivine due nella ste
 - I numeri delle regole sono citati nel libro e non cambiano: l'indice per argomento le raggruppa, e le regole nuove entrano come sezioni con un nome. Se un giorno le sezioni avranno un numero, partiranno dal 18.
 - I permessi sono regole diverse: dicono l'azione da non fare da sola e che cosa fare al suo posto.
 - Le regole si provano: con `node ai/controlla-regole.mjs` per i rimandi, con le richieste di prova per il comportamento.
+- Con Codex vale tutto il capitolo: il file si chiama `AGENTS.md` invece di `CLAUDE.md`, e le regole restano in una sola fonte.

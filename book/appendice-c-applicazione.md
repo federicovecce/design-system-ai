@@ -157,6 +157,8 @@ Le regole stanno nel livello `base` di Tailwind, così i titoli dei componenti, 
 
 **Obiettivo.** Le istruzioni per l'assistente che lavora sull'applicazione: che cosa eredita dal design system e che cosa aggiunge.
 
+I passi usano Claude Code. Con Codex il file è `applicazione/AGENTS.md`, con lo stesso contenuto, e le richieste sono le stesse. Codex va avviato dentro `applicazione/`, perché legge i file di istruzioni dalla radice fino alla cartella da cui parte (capitolo 16, sezione "Se usi Codex").
+
 **La richiesta.**
 
 ```text

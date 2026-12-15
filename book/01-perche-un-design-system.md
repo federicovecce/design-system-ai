@@ -76,7 +76,9 @@ Confronta due richieste.
 
 Nella seconda richiesta l'AI ha tre riferimenti precisi: un componente da riusare, una variante da usare, un insieme di valori da rispettare. Il risultato è più vicino al tuo prodotto, e le differenze rispetto alle altre schermate diventano più rare e più facili da notare.
 
-Riscrivere queste indicazioni a ogni richiesta, però, è scomodo e prima o poi ne dimentichi una. Per questo le mettiamo una volta sola in un file che l'assistente legge prima di lavorare: in questo libro è `CLAUDE.md`, nella radice del repository. Altri strumenti usano file equivalenti con nomi diversi, come `AGENTS.md` o le regole di progetto dell'editor; il contenuto e il ragionamento sono gli stessi.
+Riscrivere queste indicazioni a ogni richiesta, però, è scomodo e prima o poi ne dimentichi una. Per questo le mettiamo una volta sola in un file che l'assistente legge prima di lavorare: in questo libro è `CLAUDE.md`, nella radice del repository.
+
+**Claude Code o Codex.** Gli esempi del libro usano Claude Code, l'assistente di Anthropic, che legge `CLAUDE.md`. Se lavori con Codex, l'assistente per il codice di OpenAI che si usa anche da ChatGPT, il metodo è lo stesso: cambiano solo i nomi dei file. Codex legge `AGENTS.md` dove Claude Code legge `CLAUDE.md`, con lo stesso contenuto, nella stessa posizione. Ogni volta che il libro dice `CLAUDE.md`, con Codex leggi `AGENTS.md`. La tabella completa delle corrispondenze è nel capitolo 16, nella sezione "Se usi Codex". Altri strumenti hanno file equivalenti, come le regole di progetto dell'editor: il contenuto e il ragionamento non cambiano.
 
 ![Flusso in quattro passi: la richiesta, la lettura di CLAUDE.md, l'uso di token e componenti, il codice coerente con il prodotto](images/03-flusso-richiesta-ai.svg)
 
@@ -246,4 +248,5 @@ Alcuni termini ricorreranno in tutto il libro:
 - **Fonte di verità**: il file in cui un valore è definito in modo autorevole. Tutto il resto lo copia o lo usa.
 - **Focus visibile**: l'indicazione grafica che mostra quale elemento è selezionato con la tastiera. Non va mai rimossa.
 - **Regola d'uso**: un'indicazione su come usare il design system, con un motivo e un esempio.
-- **CLAUDE.md**: il file di istruzioni che l'assistente legge prima di lavorare su un repository. Altri strumenti usano file equivalenti con nomi diversi.
+- **CLAUDE.md**: il file di istruzioni che Claude Code legge prima di lavorare su un repository. Altri strumenti usano file equivalenti con nomi diversi.
+- **AGENTS.md**: il file di istruzioni di Codex, l'equivalente di `CLAUDE.md`. Stesso contenuto, stessa posizione.
