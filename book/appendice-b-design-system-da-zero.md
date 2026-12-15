@@ -1365,7 +1365,7 @@ Prima di cambiare un token esistente, cerca dove è usato: nel design system con
 Una richiesta passa per tre domande, in quest'ordine:
 
 1. **Esiste già qualcosa che lo fa?** Spesso sì, con un altro nome. La risposta è un rimando alla documentazione, e forse una descrizione da migliorare.
-2. **Serve a più di una schermata?** Se serve una volta sola, resta nell'applicazione, costruito con i token. Diventa parte del sistema quando torna una seconda volta.
+2. **Serve a più di una schermata?** Se serve una volta sola, resta nell'applicazione, costruito con i token. Un componente entra quando compare in tre schermate con lo stesso comportamento, come dice `CLAUDE.md`; un token o una variante costano meno, e possono entrare prima.
 3. **È un token, una variante o un componente?** Il token è la modifica più piccola; il componente nuovo la più grande.
 
 Una proposta ha quattro righe: il problema, con la schermata in cui nasce; che cosa si aggiunge; perché quello che c'è non basta; che cosa cambia per chi già usa il sistema. La cartella di riferimento ha la procedura in `docs/regole-d-uso.md`, nella sezione "Come cambiare il design system".

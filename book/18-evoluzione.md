@@ -1,0 +1,343 @@
+# Capitolo 18: evoluzione
+
+Un design system non è mai finito. Cambia un colore del marchio, nasce un componente che nessuno aveva previsto, un nome scelto all'inizio non va più bene, esce una versione nuova di uno strumento da cui dipendiamo. Ogni modifica tocca applicazioni che non si vedono dal repository del sistema, e alcune di queste applicazioni non le aggiorna nessuno per mesi.
+
+Questo è un capitolo di metodo. Non aggiunge componenti né token, e non cambia la versione attiva del design system, che resta `design-system/capitolo-15/`. Quello che spiega è come cambiare senza rompere: come aggiungere, come rinominare, come ritirare, come avvisare chi usa il sistema, e chi decide che cosa entra.
+
+Il capitolo non ha codice nuovo, quindi non crea una cartella `design-system/capitolo-18/`: lo dichiarano anche il `design-system/README.md` e il testo qui sotto. Le regole concrete di modifica sono già scritte altrove, nel repository e nell'appendice B. Qui le richiamiamo per nome e spieghiamo il perché, senza copiarle.
+
+## Promesse da mantenere
+
+Altri capitoli hanno rimandato a questo:
+
+- Capitolo 2: come rinominare un token senza rompere le schermate che lo usano. Il capitolo 2 dice che la rinomina è il cambio che rompe più schermate, e che va fatta in tre tempi. La sezione "Tre tempi" qui sotto è il seguito.
+- Appendice A: l'uso di `$deprecated`, il campo dello standard che segna un token da non usare più.
+- Appendice B: versioni, registro delle modifiche e manutenzione. L'appendice dà i passi; questo capitolo dice perché sono quelli.
+
+## Che cosa significa rompere
+
+Un design system ha un contratto: l'insieme di nomi e comportamenti su cui le applicazioni contano. Nel nostro repository il contratto è fatto di questi pezzi:
+
+- i nomi dei token, che diventano variabili CSS: `semantic.color.action.primary` è `--color-action-primary`, e si usa in ogni componente e in ogni pagina;
+- i nomi delle classi dei componenti e delle loro varianti, come `button--danger`;
+- le proprietà e le varianti dei componenti React: il tipo di `Button` è un contratto, come dice la regola 10 di `CLAUDE.md`;
+- le chiavi dei testi, come `azione.salva`, che le lingue condividono;
+- le utility di Tailwind che il tema espone, come `bg-action-primary`.
+
+Una modifica si può collocare in tre famiglie. L'appendice B le elenca con l'esempio di come cambia il numero di versione; qui conta la distinzione:
+
+- **aggiunge**: un token, una variante o un componente nuovi. Chi usa il sistema non deve cambiare nulla;
+- **corregge**: un errore che non tocca il contratto, come un refuso o un focus che non si vedeva;
+- **rompe**: un nome tolto o rinominato, una proprietà che non c'è più, un valore predefinito cambiato.
+
+La terza famiglia è quella da trattare con cura, ma il confine non è sempre netto. Un colore che cambia valore non tocca il codice di nessuno, e nel registro lo scriviamo come aggiunta, come fa l'appendice B. Chi ha test visivi, però, vede la differenza in ogni schermata. Il libro sceglie di trattarla come aggiunta e di dichiararla in evidenza; un'altra organizzazione può decidere diversamente. Non è una regola tecnica: è una scelta da scrivere una volta, in un documento che non cambia a ogni versione, e da applicare sempre (vedi "Versioni e registro delle modifiche").
+
+### Chi si accorge della rottura
+
+Una rottura si scopre in posti diversi, e più è lontano il posto, più costa.
+
+Nel repository di riferimento i controlli di `npm run check` catturano molte rotture prima del commit. Il primo a fermarsi, quando si toglie un ruolo, è `tokens/validate.mjs`: se un tema o un marchio sostituisce ancora quel ruolo, la validazione si ferma prima della build. Dentro `check:tokens` girano anche `tokens/fixed-colors.mjs`, che trova i colori scritti a mano, e `tokens/contrast.mjs`, che ricalcola il contrasto quando un ruolo cambia valore. Il compilatore di TypeScript (`npm run typecheck`) segnala una proprietà tolta a un componente. `tokens/usage.mjs` segnala una variabile CSS che nei componenti non esiste più: il browser, da solo, ignorerebbe la regola senza dire nulla, come spiega il commento dello script. `styles/lint.mjs` (`npm run lint:css`) segnala una classe Tailwind che il tema non ha. `src/i18n/controlla.mjs` (`npm run check:i18n`) segnala una chiave di testo che manca in una lingua. Questi controlli girano solo dentro il repository del sistema.
+
+Nelle applicazioni la rottura arriva dopo: a una build, a un test visivo se c'è, o a un utente. Per questo il primo punto della procedura non è tecnico ma di avviso, e lo trattiamo nella sezione sui cambi che rompono. Il capitolo 17 elenca che cosa il sistema non controlla ancora.
+
+Nel libro le versioni sono cartelle `capitolo-NN`. In un progetto vero sono numeri di versione, e il numero dice a chi usa il pacchetto quanto aspettarsi, come spiega l'appendice B.
+
+## Aggiungere
+
+Aggiungere è la modifica più frequente e la meno pericolosa, a patto di farla nel posto giusto.
+
+- **Un token nuovo.** Si segue la procedura "Il token che non c'è" del capitolo 2: prima il primitivo, poi il ruolo semantico che lo usa, poi la documentazione. Nel repository si aggiunge solo a `tokens/tokens.json`, con la `$description`, e si rigenera con `npm run build:tokens`. I file generati non si toccano a mano, come dice la sezione "Fonti di verità" di `CLAUDE.md`.
+- **Una variante o una proprietà nuova.** Diventa un tipo: una stringa che il tipo non prevede non compila. Va aggiunta anche la storia, perché una variante senza storia non è finita (regola 11).
+- **Un componente nuovo.** La regola per entrare nel sistema è in "Che cosa entra nel design system" di `CLAUDE.md`: una struttura diventa componente quando compare in tre schermate con lo stesso comportamento. Prima resta nella pagina che la usa, costruita con i componenti esistenti. Il caso di riferimento è la casella di spunta del capitolo 15: la pagina dell'elenco ne aveva bisogno, il componente mancava, e lo abbiamo aggiunto dopo la conferma, come chiede la regola 10. È un'eccezione dichiarata alla regola delle tre schermate: un elemento di base come la casella non si costruisce nella pagina con i componenti esistenti, e rifarla in ogni schermata sarebbe peggio che aggiungerla.
+- **Dire di no.** Una richiesta può essere un'eccezione, non un ruolo nuovo. Un'eccezione che nasce da una schermata, con un'esigenza che non si ripete, non merita un token. Si risolve nella pagina, con un commento che dice perché e fino a quando (vedi "Le eccezioni" più avanti).
+
+## Rinominare e ritirare
+
+Rinominare e ritirare sono i cambi che rompono. Hanno una sola procedura, e il motivo è che un nome in uso non si può cambiare in un solo passaggio senza che qualcuno, da qualche parte, si accorga troppo tardi.
+
+### Tre tempi
+
+La procedura ha tre tempi, come spiega il capitolo 2 e come riprende l'appendice B:
+
+![Tre riquadri in fila: aggiungere il nuovo nome accanto al vecchio, migrare le schermate, togliere il vecchio solo quando nessuno lo usa più](images/59-tre-tempi-rinomina.svg)
+
+1. **Aggiungere il nuovo.** Il token o la proprietà nuovi entrano accanto ai vecchi, con lo stesso valore in ogni tema e con ogni marchio. Nulla si rompe: le schermate continuano a usare il nome vecchio. Per un token, "lo stesso valore" ha una trappola, spiegata nella sezione "Il vecchio nome nei temi e nei marchi".
+2. **Migrare.** Le schermate passano al nome nuovo, una per una o con una modifica ripetitiva, come si dice più avanti. Durante questo tempo il vecchio e il nuovo esistono insieme.
+3. **Togliere il vecchio.** Solo quando la ricerca non trova più usi e le applicazioni sono passate, il vecchio nome esce, e la versione che lo toglie è una versione che rompe.
+
+Il terzo tempo non si fa nello stesso commit del primo. Mettere insieme i tre tempi è l'errore più comune in questa procedura, perché cancella ogni possibilità di accorgersi di un uso dimenticato.
+
+### Il vecchio nome nei temi e nei marchi
+
+Il primo tempo sembra il più semplice: si copia il token con il nome nuovo. Nel nostro sistema non basta, perché un ruolo ha un valore per ogni tema e per ogni marchio.
+
+Prendiamo un ruolo che si chiama `action.main` e che vogliamo rinominare in `action.primary`. Il marchio 2 sostituisce il ruolo: dopo la rinomina, la voce di `brands` sostituisce `action.primary`, e la build scrive il colore viola solo per `--color-action-primary`. Il vecchio nome resta al verde di base. Ogni schermata che non è ancora migrata perde il colore del marchio, proprio nel tempo in cui "nulla si rompe".
+
+Far puntare il vecchio nome al nuovo, con `"$value": "{semantic.color.action.primary}"`, aiuta solo in parte. La validazione lo accetta, e la build scrive `--color-action-main: var(--color-action-primary)`. Ma il browser risolve una variabile una volta sola, nell'elemento in cui è dichiarata, e i figli ereditano il valore già calcolato. L'abbiamo provato in una pagina di prova, con la stessa regola CSS: con `data-brand` sull'elemento `html` il vecchio nome segue il marchio; con `data-brand` su un contenitore, come fa la storia di Storybook (il wrapper in `.storybook/preview.tsx`) e come fanno le pagine con un marchio annidato, resta verde.
+
+La regola che funziona è questa: durante la migrazione, ogni tema e ogni marchio che sostituisce il nome nuovo sostituisce anche il vecchio, con lo stesso primitivo. La voce `marchio-2` ha due righe in più finché il vecchio nome esiste, e le perde nel terzo tempo. Nessun controllo lo verifica oggi: è il primo che conviene aggiungere a `tokens/validate.mjs`, insieme alla lettura di `$deprecated`. È una proposta, non codice esistente.
+
+### `$deprecated`
+
+Lo standard DTCG prevede `$deprecated` per segnare un token da non usare più. L'appendice A lo descrive: vale `true`, oppure una stringa che dice che cosa usare al posto del token. Il valore resta, così i riferimenti non si rompono. Un esempio, con un nome inventato:
+
+```json
+"action": {
+  "main": {
+    "$value": "{semantic.color.action.primary}",
+    "$type": "color",
+    "$description": "Pulsante primario. Sostituito da action.primary: vedi il registro. Ogni tema e ogni marchio che sostituisce action.primary sostituisce anche questo ruolo, finché esiste.",
+    "$deprecated": "Usa semantic.color.action.primary"
+  }
+}
+```
+
+Questa è la forma dello standard, non una regola già applicata nel repository. Va detto con precisione: oggi `tokens/validate.mjs`, `tokens/build.mjs` e `tokens/usage.mjs` non leggono `$deprecated`. Lo abbiamo verificato cercando il campo in tutti gli script della cartella `tokens/`. Un token segnato così produce gli stessi file di un token normale, e nessun controllo avvisa chi lo usa. Il segnale, per ora, è solo nella `$description` e nel registro. Il passo successivo è far leggere il campo dal controllo: un avviso in `usage.mjs` quando un componente usa un nome ritirato, e un errore quando il nome va tolto. È una proposta, non codice esistente.
+
+### Ritirare una proprietà o un componente
+
+Per una proprietà o un componente React il meccanismo è lo stesso, con gli strumenti che ha il codice. Il passo di avviso (appendice B, passo 1 della sequenza per le versioni che rompono) dice che cosa sparirà: nel README del componente, nel registro delle modifiche, e nel codice se possibile. TypeScript ha un'annotazione `@deprecated` che gli editor mostrano barrata: non è usata nel repository, ma è disponibile senza dipendenze nuove.
+
+Il componente o la proprietà vecchi restano esportati nella versione in cui si annuncia il ritiro. Escono nella versione successiva, quella che rompe.
+
+### Per quanto tempo tenere il vecchio
+
+L'appendice B dice di tenere il vecchio e il nuovo insieme per almeno una versione, quando è possibile. Non fissa un numero di mesi, e questo capitolo non lo fissa. La durata si misura in versioni, non in calendario: una versione che non esce mai non libera nulla. Quanto tenere il vecchio è una decisione di chi possiede il sistema, da scrivere nel registro, con la data o la versione in cui il vecchio esce.
+
+## Versioni e registro delle modifiche
+
+Il numero di versione ha tre parti, e il criterio per salire di una o dell'altra è in "Versioni e registro delle modifiche" dell'appendice B: tre domande in fila, nell'ordine. Non lo ripetiamo qui.
+
+Quello che questo capitolo aggiunge è il lavoro attorno al numero:
+
+- **Il registro delle modifiche** scritto per chi usa il sistema. Una voce per versione, con tre sezioni: che cosa è stato aggiunto, che cosa è cambiato, e la sezione "Da fare nelle applicazioni". L'ultima è la più usata, e conviene scriverla anche quando la risposta è "niente".
+- **Il criterio per il valore di un colore.** Come detto sopra, il libro lo tratta come aggiunta e lo scrive in evidenza nel registro. Chi ha test visivi o un marchio che controlla ogni pixel può decidere che è una rottura. La scelta non va nel registro, che ha una voce per versione: va scritta una volta in un documento che resta, per esempio le decisioni iniziali dell'appendice B o `docs/regole-d-uso.md`, e applicata sempre allo stesso modo. Nel registro va la conseguenza: in quale sezione finisce ogni cambio di colore.
+- **La versione di prova.** Prima di una versione che rompe conviene pubblicarne una di prova, per verificare la guida di migrazione su un'applicazione vera. npm lo permette senza strumenti nuovi: un numero con un suffisso, come `2.0.0-beta.0`, pubblicato con `npm publish --tag next`. Il suffisso tiene la versione fuori dagli intervalli come `^1.4.2`, e l'etichetta `next` evita che `npm install` la scelga al posto dell'ultima definitiva: la installa solo chi la chiede per nome. L'appendice B non la descrive e il repository non la prevede: se un'organizzazione la usa, va scritta come procedura.
+
+Nel repository di riferimento non esistono ancora né `CHANGELOG.md` né un numero di versione del pacchetto. Il `package.json` di `design-system/capitolo-15/` riporta un numero (`0.15.0`) che non corrisponde al criterio di questo capitolo: è un numero di cartella, non una promessa a chi usa un pacchetto. Il pacchetto e il registro esistono solo nel percorso dell'appendice B.
+
+## Migrare le applicazioni
+
+Un design system che cambia ha applicazioni che cambiano a velocità diverse. Il problema pratico è questo.
+
+### Più applicazioni su versioni diverse
+
+L'appendice B ricorda che l'intervallo predefinito di npm (`^1.4.2`) ammette correzioni e aggiunte e mai una versione che rompe. Ammettere non è ricevere: la versione installata è quella in `package-lock.json`, e resta quella finché qualcuno non aggiorna. Un'applicazione ferma a una versione vecchia è normale, e va trattata come un dato, non come un errore.
+
+Quante versioni sostenere insieme non è scritto da nessuna parte. È una decisione di chi possiede il sistema e di quanto costa la manutenzione. Un criterio semplice è sostenere la versione corrente e una precedente, e dire con chiarezza quando la precedente smette di ricevere correzioni. È una proposta: il repository di riferimento non ne sostiene più di una.
+
+### La guida di migrazione
+
+La guida sta nel registro, nella sezione dei passi di migrazione, e l'appendice B dice come scriverla: che cosa cercare nel codice, con che cosa sostituirlo. Una buona guida è una lista di ricerche e sostituzioni, non un racconto. Esempio di forma:
+
+- cerca `--color-action-main` in tutto il codice e sostituisci con `--color-action-primary`;
+- cerca `variant="primary-old"` e usa `variant="primary"`;
+- dopo le modifiche, `npm run check` dell'applicazione e la lettura delle schermate con i pulsanti primari.
+
+Scritta così, la guida si può dare a un assistente AI senza riscriverla.
+
+### Far fare la migrazione all'assistente
+
+Una migrazione è un lavoro che l'assistente fa bene se ha regole chiare, e male se gli si chiede "aggiorna tutto". Il metodo che consigliamo segue le regole già in `CLAUDE.md`, senza aggiungerne:
+
+1. **Prima l'elenco.** Chiedi all'assistente di cercare i punti da cambiare e di restituire un elenco, senza modificare nulla. È lo stesso schema del prompt di verifica in `ai/prompt-di-esempio.md`, che legge e non tocca.
+2. **Poi le modifiche, a piccoli gruppi.** Una schermata o una cartella alla volta, con il controllo dopo ogni gruppo.
+3. **I controlli.** Il controllo del lavoro è `npm run check` dell'applicazione: la compilazione di TypeScript, la build, e `lint:css` se l'applicazione lo ha copiato. Il pacchetto dell'appendice B non porta con sé gli script di controllo del sistema, quindi una variabile CSS che non esiste più, in un'applicazione, non la segnala nessuno: per questo la ricerca del passo successivo resta necessaria. Un controllo che fallisce si corregge alla fonte, non si aggira (regola della sezione "Come lavorare").
+4. **La rilettura.** Una persona legge il risultato, con la checklist del capitolo 17. Per i testi e per il tono, la rilettura umana resta obbligatoria, come chiede il capitolo 10.
+
+Le regole non sono un vincolo tecnico del sistema: sono il modo in cui il lavoro si rende ripetibile.
+
+### Modifiche automatiche per i cambi ripetitivi
+
+Una rinomina che tocca cento file si fa con una ricerca e sostituzione controllata, o con uno script che cerca e riscrive. Il rischio è sempre lo stesso: la sostituzione trova anche ciò che non doveva trovare. Il rimedio è cercare prima e contare, poi sostituire, poi cercare di nuovo: il vecchio nome deve restare a zero. Un nome che sta anche in una stringa, in un commento o in un file generato va trattato a parte. Nel repository, `tokens/usage.mjs` trova le variabili CSS rimaste senza un token corrispondente; per le applicazioni serve un controllo equivalente, che il sistema non fornisce ancora.
+
+## Tenere tutto allineato
+
+Una modifica al sistema tocca quasi sempre cinque posti nel repository: il token o il componente, le storie, la documentazione, i testi, le regole. Se cambia il contratto, ce n'è un sesto fuori dal repository: le applicazioni, che lo sanno dal registro delle modifiche.
+
+![Cinque posti nel repository, ognuno con il suo controllo o con la sola lettura, e un sesto fuori: le applicazioni, raggiunte dal registro delle modifiche](images/60-cinque-posti-di-una-modifica.svg)
+
+Nel repository ognuno ha il suo file:
+
+| Posto | Dove sta | Che cosa controlla il sistema |
+|---|---|---|
+| Token o componente | `tokens/tokens.json`, `components/`, `src/ui/` | build, `usage.mjs`, `typecheck` |
+| Storie | `src/ui/*.stories.tsx` | `build:storybook`, pannello Accessibility |
+| Documentazione | `README.md` del componente, `docs/regole-d-uso.md` | niente: si legge |
+| Testi | `src/i18n/messaggi.ts` | `check:i18n` |
+| Regole | `CLAUDE.md` | `ai/controlla-regole.mjs`, per i percorsi |
+
+La colonna dell'ultima riga dice la cosa più importante. La documentazione e le regole non hanno un controllo che sappia se dicono il vero. Per questo la lista di controllo di una modifica al contratto deve avere le voci che i controlli non fanno:
+
+- è scritto nel registro, con la sezione "Da fare nelle applicazioni"?
+- le storie coprono la variante o il nome nuovo, nel tema scuro e nel marchio 2?
+- il `README.md` del componente dice quali nomi sono ritirati e da che cosa sono sostituiti?
+- i testi nuovi sono in tutte e tre le lingue, con il commento sopra la chiave?
+- le regole di `CLAUDE.md` che citano il nome vecchio sono aggiornate?
+
+Questa lista è una proposta: non è scritta in `CLAUDE.md` né in un file del repository.
+
+### I debiti dichiarati
+
+Un sistema vivo ha debiti, e il modo di gestirli è dichiararli. Il repository ne dichiara già alcuni:
+
+- le storie di `Card`, `Grid`, `Table` e `ComboBox`, i testi interni del `ComboBox` e `example-app/main.tsx` non sono ancora nelle chiavi di testo (regola 12 di `CLAUDE.md`);
+- la forma dei pulsanti primario e di pericolo sul fondo scuro è vicina o sotto i 3 a 1, e si regge sul testo (regola 15, elencata come limite noto in `tokens/contrast.mjs`);
+- le dimensioni fisse in pixel nel CSS dei componenti non hanno ancora un controllo (regola 1).
+
+Un debito dichiarato si può chiudere; uno non dichiarato resta. La regola del repository è che i limiti noti non si cambiano senza chiedere: chi chiude un debito lo toglie dalla lista nello stesso commit in cui lo risolve, e chi lo accetta lo lascia scritto.
+
+## Aggiornare gli strumenti
+
+Il design system dipende da strumenti che cambiano: Tailwind, React, Storybook, TypeScript, Vite. Le loro versioni sono in `devDependencies` del `package.json`, con l'intervallo `^`, quindi un aggiornamento minore arriva da solo se si esegue `npm update`.
+
+Il repository non dice quando aggiornare. Questo capitolo propone due regole, che non sono ancora in `CLAUDE.md`:
+
+- **Una dipendenza alla volta.** Un aggiornamento di Tailwind e uno di React insieme rendono impossibile capire quale ha rotto che cosa. Il rimedio è un commit per dipendenza.
+- **Con i controlli come rete.** Ogni aggiornamento passa da `npm run check`. Il capitolo 17 spiega quali controlli esistono e quali no: un aggiornamento che passa `check` ma cambia l'aspetto di una schermata va letto a mano.
+
+Aggiungere una dipendenza nuova è un'altra cosa: la regola 7 di `CLAUDE.md` vuole la conferma dell'utente prima di farlo.
+
+### Lo standard dei token che evolve
+
+Lo standard DTCG non è fermo. Il modulo Resolver, descritto nell'appendice A e anticipato nel capitolo 14, è il formato dello standard per temi e modalità. Il repository non lo usa: temi e marchi stanno in `themes` e `brands` dentro `tokens.json`, una convenzione del progetto che il capitolo 14 spiega. Passare al Resolver è una modifica al formato, e va fatta quando il numero di temi e marchi rende scomodo il file unico, non prima. Il capitolo 14 indica il punto: quando i marchi chiedono colori diversi nel tema scuro, una voce per ogni coppia non basta più.
+
+## Chi decide
+
+Un design system senza chi decide diventa una raccolta di eccezioni. Il libro dice che cosa va deciso, e non può dire chi lo fa: questo dipende dall'organizzazione.
+
+### Chi possiede il sistema
+
+Ogni sistema ha un responsabile, e il suo nome va scritto nelle decisioni iniziali, come prevede la lista di controllo dell'appendice B. Il libro non può indicarlo. Un nome che manca produce richieste senza risposta, e la prima conseguenza è che le squadre fanno da sé.
+
+### Come arriva una richiesta e come viene valutata
+
+L'appendice B elenca tre domande, in quest'ordine:
+
+1. **Esiste già qualcosa che lo fa?** Spesso sì, con un altro nome. La risposta è un rimando alla documentazione, e forse una descrizione da migliorare.
+2. **Serve a più di una schermata?** Se serve una volta sola, resta nell'applicazione, costruito con i token. Un componente entra quando compare in tre schermate, come dice `CLAUDE.md`; un token o una variante possono entrare prima, perché costano meno.
+3. **È un token, una variante o un componente?** Il token è la modifica più piccola; il componente la più grande.
+
+Una richiesta arriva scritta in quattro righe: il problema, con la schermata in cui nasce; che cosa si aggiunge; perché quello che c'è non basta; che cosa cambia per chi già usa il sistema. La quarta riga è quella che molte richieste non scrivono, e senza di lei la valutazione non si può fare.
+
+### Contributi dalle squadre
+
+Una squadra che costruisce una schermata può proporre un componente o un token. Perché la proposta sia accettata servono: la richiesta nelle quattro righe; la schermata che la motiva; le storie della nuova parte, nel tema chiaro e in quello scuro; la documentazione, con i casi da evitare; e, per i testi, le chiavi nelle tre lingue. Un contributo senza questi pezzi è una bozza, e va trattato come tale.
+
+### Le eccezioni
+
+Un'eccezione è una schermata che per una buona ragione non segue il sistema. L'appendice B dice come gestirla: non si nasconde, si scrive nel codice con un commento che dice perché e fino a quando. Un'eccezione senza scadenza è una variante non documentata.
+
+Chi concede l'eccezione è il responsabile del sistema, o una persona a cui lo delega. La concessione va scritta in una riga nel registro o nel tracciamento dei debiti, con la data o la versione in cui scade. Quando scade, l'eccezione torna alla regola o diventa una richiesta.
+
+### Il ruolo dell'assistente
+
+L'assistente propone, non decide. `CLAUDE.md` lo dice in più punti: chiedi quando un token non copre il caso, non aggiungere varianti senza chiedere, non creare componenti che il sistema non ha, non pubblicare, committare o fare push senza una richiesta esplicita. Le decisioni di questo capitolo restano nelle mani di chi possiede il sistema, e l'assistente le rende visibili: elenca che cosa cambia, dove, e che cosa si rompe.
+
+## Capire se il sistema è usato
+
+Un design system ha valore se è usato. Il repository non misura l'uso: nessuno script conta quanti componenti del sistema compaiono nelle applicazioni. Questo è il primo limite da riconoscere.
+
+I segnali che indicano un uso debole sono quelli dell'appendice B: colori e misure fissi nelle applicazioni, pulsanti e campi ricreati nelle pagine, un assistente che ignora i componenti, applicazioni ferme a una versione vecchia, richieste che smettono di arrivare. L'ultimo è il più serio, e nessuno script lo trova.
+
+Per misurare senza farne una classifica, conviene contare per applicazione, nel tempo, tre cose: i valori fuori dai token, i componenti ricreati, la versione del sistema installata. Un numero che sale o scende dice se il sistema si sta allontanando dalle applicazioni. Un confronto tra squadre, scritto in pubblico, le spinge a nascondere i problemi invece che a risolverli.
+
+Ascoltare chi usa il sistema è il controllo che manca in ogni elenco. Quattro domande bastano per cominciare: che cosa ti manca; che cosa ti è scomodo; che cosa rifai da capo ogni volta; che cosa hai costruito senza il sistema, e perché.
+
+## Quando ricominciare
+
+Ci sono momenti in cui una revisione profonda costa meno di tante modifiche piccole. I segni sono riconoscibili:
+
+- le eccezioni sono più delle schermate che seguono il sistema, o scadono senza che nessuno le rinnovi;
+- i debiti dichiarati si allungano più in fretta di quanto si chiudano;
+- le migrazioni costano più delle modifiche che le hanno causate, e le applicazioni restano ferme a versioni vecchie per scelta, non per dimenticanza;
+- il nome di un ruolo non descrive più il suo uso, e il passo di tre tempi ha ormai più versioni di ritardo che di anticipo.
+
+Quando una revisione profonda è necessaria, due versioni maggiori convivono per un periodo. Il libro lo fa con le cartelle `capitolo-NN`: la cartella precedente resta com'è, e la nuova parte da una copia. In un progetto vero si può fare con due pacchetti di nome diverso, o con due cartelle; la regola è la stessa: la versione vecchia non si modifica più, e la nuova si costruisce in parallelo. Chi migra, migra quando è pronto, con la sua guida.
+
+## Regole per l'AI
+
+`CLAUDE.md` non contiene ancora le regole di questo capitolo. Le proponiamo qui, senza averle aggiunte al file:
+
+- non rinominare e non togliere un token, un componente o una proprietà senza la procedura in tre tempi;
+- ogni modifica al contratto aggiorna storie e documentazione, e il registro quando esisterà;
+- un nome ritirato non si usa nel codice nuovo.
+
+Aggiungerle è una modifica di `CLAUDE.md`, che questo capitolo non fa: va decisa e fatta come ogni altra regola, e la sua presenza va verificata con i controlli dei rimandi, `node ai/controlla-regole.mjs`, se il nuovo testo cita percorsi.
+
+Un prompt di esempio per la rinomina di un ruolo semantico in tutto il repository sarebbe il caso di `ai/prompt-di-esempio.md`. Non lo aggiungiamo in questo capitolo: la richiesta giusta è la stessa del passo "Prima l'elenco" di sopra, con l'elenco delle occorrenze come primo risultato e la modifica solo dopo la conferma.
+
+## Il repository dopo questo capitolo
+
+Cambiano questi file:
+
+- `book/18-evoluzione.md`, questo capitolo;
+- `book/images/59-tre-tempi-rinomina.svg` e `book/images/60-cinque-posti-di-una-modifica.svg`, nuovi;
+- `design-system/README.md`: una riga nella tabella per il capitolo 18, senza una cartella.
+
+Non cambiano il codice, i token, i componenti, `CLAUDE.md` né l'appendice C. Le richieste di prova in `ai/richieste-di-prova.md` restano come sono. Il `README.md` della radice resta com'è: la voce del capitolo 18 è ancora da spuntare, e si spunta quando il capitolo è pubblicato.
+
+## Prova
+
+Questa prova non ha bisogno di modificare il sistema. Serve a vedere quanti punti tocca un nome.
+
+1. Scegli un ruolo semantico di `design-system/capitolo-15/tokens/tokens.json`, per esempio `action.primary`.
+2. Immagina di rinominarlo. Prima di cercare, scrivi a mano l'elenco dei file che cambierebbero.
+3. Cerca la sua variabile CSS nella cartella `design-system/capitolo-15/`, con una ricerca testuale: `--color-action-primary`. Non cercare in tutto il repository: troveresti anche le versioni storiche, che non si toccano, e il testo del libro. Conta le occorrenze per cartella: componenti, pagine, storie, documentazione. Cerca anche la utility Tailwind, `action-primary`, e il ruolo in `tokens.json`. I file generati (`tokens.css`, `tokens.ts`, `theme.css`) e gli script di `tokens/` si trattano a parte: i primi si rigenerano, i secondi si leggono.
+4. Confronta il tuo elenco con la ricerca. Nel riferimento il ruolo compare in più posti di quanti se ne ricordino: il CSS del pulsante e della casella di spunta, il README della casella e un commento nelle sue storie, `docs/regole-d-uso.md`, la utility `bg-action-primary` in `examples/bottone-tailwind.html`, il nome del token in `tokens/esempio.ts`, la voce `marchio-2` e la sua descrizione in `tokens.json`, e la lista delle coppie di `tokens/contrast.mjs`. L'ultima è uno script di controllo: `CLAUDE.md` chiede di non cambiarne gli elenchi senza chiedere, quindi una rinomina passa anche da una richiesta esplicita.
+5. Ora guarda che cosa direbbero i controlli. Copia la cartella del capitolo 15 in una cartella tua, esegui `npm install`, e nella copia togli il ruolo `action.primary` da `tokens.json`. `npm run check:tokens` si ferma subito, alla validazione: il marchio 2 sostituisce un ruolo che non esiste più. Poi esegui `node tokens/usage.mjs`: elenca le cinque righe di `button.css` e `checkbox.css` che usano ancora la variabile. Il repository del libro non cambia.
+
+Il confronto tra il tuo elenco e la ricerca è la lezione: chi rinomina a memoria dimentica sempre qualcosa. La seconda lezione è l'ordine dei controlli: il primo a fermarsi è il marchio, non il componente.
+
+## Errori tipici
+
+- **Togliere il vecchio nello stesso commit in cui si aggiunge il nuovo.** Non si lascia tempo per la migrazione, e un uso dimenticato si rompe in produzione.
+- **Copiare il token con il nome nuovo e dimenticare temi e marchi.** Il vecchio nome resta al valore di base, e le schermate non migrate perdono il colore del marchio. Durante la migrazione, ogni tema e ogni marchio sostituisce tutti e due i nomi.
+- **Cambiare il valore di un ruolo senza cercare dove è usato.** `CLAUDE.md` lo chiede in "Come lavorare": si cerca prima, poi si cambia.
+- **Segnare un token come ritirato solo nel README.** Il segnale deve essere dove chi scrive il codice lo legge: la `$description`, il `$deprecated` e il registro.
+- **Un'eccezione senza scadenza.** Diventa una variante non documentata, e prima o poi qualcuno la copia.
+- **Scrivere `$deprecated` nel JSON e credere che qualcuno lo legga.** Oggi nessuno script del repository lo fa. Finché non c'è un controllo, il segnale è umano.
+- **Chiedere all'assistente di "aggiornare tutto".** Senza un elenco e senza controlli, la modifica è un'ipotesi, non un lavoro.
+- **Non scrivere la quarta riga della richiesta.** Senza il cambiamento per chi usa il sistema non si può valutare nulla.
+
+## Domande frequenti
+
+**Posso rinominare un token direttamente?**
+Solo dentro il repository di riferimento, e solo se nessuna applicazione lo usa. I controlli coprono una parte degli usi: `validate.mjs` ferma un tema o un marchio che sostituisce il nome tolto, `usage.mjs` segnala le variabili rimaste nel CSS di `components/`, `lint:css` le utility Tailwind che non esistono più. Nessuno controlla la documentazione: `docs/regole-d-uso.md` e i README citano le variabili per nome, e vanno cercati a mano. Per le applicazioni il passo di avviso e la migrazione restano necessari, perché i controlli non le vedono.
+
+**Un colore che cambia valore è una rottura?**
+Il libro lo tratta come aggiunta, e lo scrive in evidenza nel registro. Se la tua organizzazione ha test visivi che lo vedono come rottura, scrivilo come rottura. La scelta conta meno della coerenza: scrivila una volta in un documento che resta, non in una voce del registro.
+
+**Quanto tempo tengo il vecchio nome?**
+Almeno una versione, quando è possibile. Il numero preciso non è nel libro: lo decide chi possiede il sistema, e lo scrive nel registro.
+
+**Devo usare `$deprecated` o basta la documentazione?**
+Usa tutti e due. Il campo dello standard dice la cosa alla macchina e a chi legge il token; la documentazione dice perché e come migrare.
+
+**Chi scrive il registro delle modifiche?**
+Chi possiede il sistema, con un contributo da chi ha fatto la modifica. Il registro è scritto per chi usa il sistema, non per chi lo costruisce.
+
+## Verifica
+
+- Un nome rinominato passa per le tre fasi, in tre commit o tre versioni distinte?
+- Durante la migrazione, ogni tema e ogni marchio che sostituisce il nome nuovo sostituisce anche il vecchio?
+- Il vecchio nome compare ancora nel codice, nelle storie o nella documentazione? La ricerca dice zero?
+- Il registro ha la sezione "Da fare nelle applicazioni", anche quando la risposta è "niente"?
+- Ogni eccezione ha una scadenza scritta?
+- Chi possiede il sistema è scritto da qualche parte?
+
+## Esercizio
+
+Prendi un nome del repository di riferimento che vorresti cambiare, per esempio un ruolo di `tokens.json`. Scrivi, senza modificare nulla:
+
+1. il nuovo nome e il motivo;
+2. l'elenco dei posti che cambiano, con la ricerca che li trova;
+3. la `$description` e il `$deprecated` del vecchio nome;
+4. la sezione "Da fare nelle applicazioni" della prossima versione;
+5. la data o la versione in cui il vecchio esce.
+
+Se il punto 3 non ha una risposta, il nome non è ancora pronto per essere cambiato.
+
+## Riepilogo
+
+Un design system evolve senza rompere ciò che esiste se ogni modifica è classificata (aggiunge, corregge, rompe), se chi rompe segue la procedura in tre tempi, e se chi usa il sistema sa che cosa cambia prima che cambi. Il repository ha già i controlli che catturano molte rotture nel sistema stesso; le applicazioni le vedono dopo. Le regole concrete di modifica sono in `design-system/capitolo-15/docs/regole-d-uso.md`, nella sezione "Come cambiare il design system"; la numerazione delle versioni, il registro e i passi di migrazione sono nell'appendice B. Questo capitolo dice perché, e lascia le decisioni a chi possiede il sistema.

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 880 300" role="img" aria-labelledby="t59 d59">
+  <title id="t59">Rinominare in tre tempi: aggiungere, migrare, togliere</title>
+  <desc id="d59">Tre riquadri in fila da sinistra a destra. Primo tempo: il nome nuovo compare accanto al vecchio, con lo stesso valore, anche nei temi e nei marchi. Secondo tempo: le schermate passano dal nome vecchio al nuovo, con il vecchio ancora presente. Terzo tempo: il nome vecchio esce, ma solo quando la ricerca non trova più usi. Sotto il terzo riquadro una nota avverte che il terzo tempo non va nello stesso commit del primo.</desc>
+  <rect width="880" height="300" fill="#ffffff"/>
+  <text x="30" y="34" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Rinominare un token in tre tempi</text>
+
+  <rect x="24" y="56" width="264" height="180" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="156" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">1. Aggiungere il nuovo</text>
+  <rect x="48" y="104" width="216" height="34" rx="6" fill="#ffffff" stroke="#475569"/>
+  <text x="156" y="126" text-anchor="middle" font-family="monospace" font-size="11" fill="#0f172a">--color-action-main</text>
+  <rect x="48" y="150" width="216" height="34" rx="6" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="156" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#0f172a">--color-action-primary</text>
+  <text x="156" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">stesso valore in ogni tema e marchio</text>
+
+  <rect x="308" y="56" width="264" height="180" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="440" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">2. Migrare le schermate</text>
+  <rect x="332" y="104" width="216" height="34" rx="6" fill="#ffffff" stroke="#475569" stroke-dasharray="4 3"/>
+  <text x="440" y="126" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">--color-action-main</text>
+  <rect x="332" y="150" width="216" height="34" rx="6" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="440" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#0f172a">--color-action-primary</text>
+  <text x="440" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">vecchio e nuovo convivono</text>
+
+  <rect x="592" y="56" width="264" height="180" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="724" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">3. Togliere il vecchio</text>
+  <rect x="616" y="104" width="216" height="34" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-dasharray="4 3"/>
+  <text x="724" y="126" text-anchor="middle" font-family="monospace" font-size="11" fill="#b91c1c">--color-action-main</text>
+  <text x="724" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">solo se la ricerca non trova usi</text>
+  <text x="724" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">versione che rompe</text>
+
+  <text x="24" y="268" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Ogni tempo va in un commit o una versione a sé: aggiungere e togliere nello stesso passo cancella l'unico segnale di un uso dimenticato.</text>
+</svg>
