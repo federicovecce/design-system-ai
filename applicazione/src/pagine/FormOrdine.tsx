@@ -2,9 +2,9 @@ import { useEffect, useRef, useState, useCallback, type FormEvent } from 'react'
 import { useBlocker, useNavigate, useParams } from 'react-router';
 import {
   Button,
+  Card,
   Caricamento,
   ComboBox,
-  Dialogo,
   Input,
   Notifica,
   leggiNumero,
@@ -238,17 +238,20 @@ function FormOrdine({ id, iniziale }: { id: string | null; iniziale: Bozza }) {
         {salvataggio === 'fallito' && <Notifica tono="errore">{t('form.errore.salvataggio')}</Notifica>}
       </form>
 
-      <Dialogo
-        aperto={blocco.state === 'blocked'}
-        titolo={t('form.uscita.titolo')}
-        etichettaAnnulla={t('form.uscita.resta')}
-        etichettaConferma={t('form.uscita.esci')}
-        pericolo
-        onAnnulla={() => { if (blocco.state === 'blocked') blocco.reset(); }}
-        onConferma={() => { if (blocco.state === 'blocked') blocco.proceed(); }}
-      >
-        {t('form.uscita.testo')}
-      </Dialogo>
+      {blocco.state === 'blocked' && (
+        <Card title={t('form.uscita.titolo')} tono="pericolo" level={2}
+          actions={
+            <>
+              <Button variant="danger" autoFocus aria-describedby="avviso-uscita" onClick={() => blocco.proceed()}>
+                {t('form.uscita.esci')}
+              </Button>
+              <Button variant="secondary" onClick={() => blocco.reset()}>{t('form.uscita.resta')}</Button>
+            </>
+          }
+        >
+          <span id="avviso-uscita">{t('form.uscita.testo')}</span>
+        </Card>
+      )}
     </main>
   );
 }
