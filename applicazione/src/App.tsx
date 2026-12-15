@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router';
 import { Button } from '@federicovecce/design-system';
+import { richiediOrdini } from './dati/server';
+import { useRichiesta } from './dati/useRichiesta';
 import { useTraduttoreApp, type Chiave } from './i18n/traduttore';
 
 // Il focus va al titolo a ogni cambio di pagina, così chi usa la tastiera o uno
@@ -53,9 +55,37 @@ function Struttura() {
 }
 
 function ElencoOrdini() {
+  const { t } = useTraduttoreApp();
+  const { stato, riprova } = useRichiesta(richiediOrdini);
+  if (stato.stato === 'in_corso') {
+    return (
+      <main>
+        <Titolo chiave="elenco.titolo" />
+        <p role="status">{t('caricamento.testo')}</p>
+      </main>
+    );
+  }
+  if (stato.stato === 'fallita') {
+    return (
+      <main>
+        <Titolo chiave="elenco.titolo" />
+        <p role="alert">{t('errore.caricamento')}</p>
+        <Button variant="primary" onClick={riprova}>{t('azione.riprova')}</Button>
+      </main>
+    );
+  }
   return (
     <main>
       <Titolo chiave="elenco.titolo" />
+      {stato.dati.length === 0 ? (
+        <p>{t('elenco.vuotoTitolo')}</p>
+      ) : (
+        <ul>
+          {stato.dati.map((o) => (
+            <li key={o.id}>{o.id} {o.cliente}</li>
+          ))}
+        </ul>
+      )}
     </main>
   );
 }

@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "lint:css": "vite build --outDir dist/controllo-css && node scripts/controlla-classi.mjs",
     "check:i18n": "node scripts/controlla-testi.mjs",
-    "check": "npm run typecheck && npm run lint:css && npm run check:i18n && npm run build"
+    "check": "npm run typecheck && npm run lint:css && npm run check:i18n && npm run test && npm run build",
+    "test": "node --test scripts/richiesta.test.ts"
   },
   "engines": {
     "node": ">=22.18"
