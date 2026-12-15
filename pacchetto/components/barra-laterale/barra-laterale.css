@@ -1,0 +1,55 @@
+/*
+ * Componente: BarraLaterale (navigazione principale).
+ * Colori: solo token semantici da tokens.css. Spaziature, raggi e tipografia: token di scala.
+ * Stati della voce: default, hover, focus-visible, corrente (aria-current="page").
+ * La larghezza e la posizione nella pagina le decide il layout dell'applicazione:
+ * la barra riempie il contenitore che riceve (vedi README.md).
+ */
+.barra-laterale {
+  box-sizing: border-box;
+  min-block-size: 100%;
+  padding: var(--space-md) var(--space-sm);
+  border-inline-end: 1px solid var(--color-border-default);
+  background-color: var(--color-surface-subtle);
+  font-family: var(--font-family-sans);
+  line-height: var(--line-height-body);
+}
+
+.barra-laterale__elenco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barra-laterale__voce {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  padding-inline: var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text-default);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.barra-laterale__voce:hover {
+  background-color: var(--color-surface-default);
+  text-decoration: underline;
+}
+
+.barra-laterale__voce:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* La voce della pagina attuale: fondo pieno, testo più marcato e un segno a sinistra
+   largo quanto la spaziatura più piccola. Il segno non è l'unico indizio: c'è anche il peso. */
+.barra-laterale__voce[aria-current='page'] {
+  background-color: var(--color-surface-default);
+  box-shadow: inset var(--space-xs) 0 0 var(--color-action-primary);
+  font-weight: var(--font-weight-semibold);
+}

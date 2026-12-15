@@ -118,6 +118,8 @@ export const it = {
   'paginazione.stato': 'Pagina {n} di {totale}',
   // Segnaposto mentre una schermata carica i dati. Letto dallo screen reader. Una frase breve.
   'caricamento.testo': 'Caricamento in corso…',
+  // Nome della navigazione principale dell'applicazione (barra laterale). Letto dallo screen reader.
+  'navigazione.principale': 'Navigazione principale',
 };
 
 // Le chiavi le decide l'italiano.
@@ -203,6 +205,7 @@ export const en: Dizionario = {
   'paginazione.successiva': 'Next',
   'paginazione.stato': 'Page {n} of {totale}',
   'caricamento.testo': 'Loading…',
+  'navigazione.principale': 'Main navigation',
 };
 
 export const de: Dizionario = {
@@ -277,4 +280,5 @@ export const de: Dizionario = {
   'paginazione.successiva': 'Weiter',
   'paginazione.stato': 'Seite {n} von {totale}',
   'caricamento.testo': 'Wird geladen …',
+  'navigazione.principale': 'Hauptnavigation',
 };

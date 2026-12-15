@@ -53,6 +53,7 @@ Il controllo è `npm run lint:css`.
 | `grid` | Elementi uguali da disporre in colonne, come card | Form o dati da confrontare riga per riga | Riordinare gli elementi con CSS invece che nel codice |
 | `combo-box` | Molte opzioni note, con filtro mentre si scrive | Poche opzioni: usa un `<select class="input">` | Spostare il focus sull'opzione invece di usare `aria-activedescendant` |
 | `table` | Dati da confrontare riga per riga | Card o layout di pagina: usa la griglia | Intestazioni scritte come `td`, o un ordinamento senza `aria-sort` |
+| `barra-laterale` | La navigazione principale dell'applicazione, sempre visibile | Azioni sulla pagina (usa `Button`) o sotto-sezioni di una pagina | Mettere la pagina attuale solo nel colore: serve `aria-current="page"` |
 
 ## Date e fusi orari (capitoli 12 e 13)
 

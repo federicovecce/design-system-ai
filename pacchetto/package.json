@@ -1,6 +1,6 @@
 {
   "name": "@federicovecce/design-system",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Design system del capitolo 15: schermate enterprise, casella di spunta e selezione in tabella",
   "type": "module",
   "files": [

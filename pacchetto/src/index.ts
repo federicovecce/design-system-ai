@@ -57,3 +57,5 @@ export { Paginazione, type PaginazioneProps } from './ui/Paginazione';
 export { Caricamento } from './ui/Caricamento';
 export { Notifica, type NotificaProps } from './ui/Notifica';
 export { Dialogo, type DialogoProps } from './ui/Dialogo';
+// Componente aggiunto nella versione 1.3.0: la navigazione principale in una barra laterale.
+export { BarraLaterale, type BarraLateraleProps, type VoceNavigazione } from './ui/BarraLaterale';

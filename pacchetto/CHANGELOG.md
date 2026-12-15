@@ -2,6 +2,17 @@
 
 Una voce per versione, scritta per chi usa il pacchetto. La sezione "Da fare nelle applicazioni" dice che cosa deve fare chi aggiorna, anche quando la risposta è "niente".
 
+## 1.3.0
+
+### Aggiunto
+- Componente `BarraLaterale`, la navigazione principale dell'applicazione: un `nav` con link veri, la voce della pagina attuale con `aria-current="page"`, e `onNaviga` per cambiare pagina con il router dell'applicazione. Chiave di testo nuova: `navigazione.principale`.
+
+### Modificato
+- Nessuna modifica ai componenti esistenti.
+
+### Da fare nelle applicazioni
+- Niente. Chi ha una navigazione propria può sostituirla con `BarraLaterale` (`components/barra-laterale/README.md` nel repository del design system).
+
 ## 1.2.0
 
 ### Aggiunto

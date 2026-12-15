@@ -45,7 +45,7 @@ Il ciclo è lo stesso a ogni passo.
 
 1. **Una richiesta per passo.** Contiene l'obiettivo, i file da toccare e il criterio di verifica. Un passo che non si può verificare non si chiede.
 2. **L'assistente legge le istruzioni prima di scrivere.** Il `CLAUDE.md` della radice (le regole 1–17 del design system) e quello dell'applicazione, nato al passo C2.
-3. **Le conferme sono dell'utente.** Una dipendenza nuova, una variante o una proprietà nuova di un componente, un componente nuovo: l'assistente si ferma e chiede (regole 3, 7 e 10). Nell'applicazione è successo a ogni scelta di peso: il router, lo schema di validazione, i componenti mancanti, il tono nuovo della `Card`, il workflow di pubblicazione, `axe-core`.
+3. **Le conferme sono dell'utente.** Una dipendenza nuova, una variante o una proprietà nuova di un componente, un componente nuovo: l'assistente si ferma e chiede (regole 3, 7 e 10). Nell'applicazione è successo a ogni scelta di peso: il router, lo schema di validazione, i componenti mancanti, il tono nuovo della `Card`, la barra laterale, il workflow di pubblicazione, `axe-core`.
 4. **`npm run check` prima di dire "fatto".** L'assistente riporta l'esito, anche quando è verde.
 5. **La revisione è di una persona.** I controlli trovano i colori scritti a mano e le chiavi mancanti; il focus che si perde o una selezione che resta su righe nascoste li trova chi prova la schermata.
 6. **Un commit per passo.** Si fa solo quando chi lavora lo chiede.
@@ -57,7 +57,7 @@ Il ciclo è lo stesso a ogni passo.
 | Decisione | Scelta | Perché |
 | --- | --- | --- |
 | Nome del pacchetto | `@federicovecce/design-system` | Lo scope `@mia-azienda` dell'appendice B era un segnaposto |
-| Versione | `1.0.0`, poi `1.1.0` (passo C8) e `1.2.0` (passo C17) | Il numero della cartella `capitolo-15` (0.15.0) non è il numero del pacchetto |
+| Versione | `1.0.0`, poi `1.1.0` (passo C8), `1.2.0` (passo C17) e `1.3.0` (barra laterale, passo C4) | Il numero della cartella `capitolo-15` (0.15.0) non è il numero del pacchetto |
 | Come arriva il pacchetto | Un file `.tgz` nel repository, installato con `file:` | Nessun registro da configurare per un libro; il comando cambia, il resto no |
 | Router | `react-router` | Pagine con indirizzo e blocco dell'uscita da un form con modifiche |
 | Server | Un server finto scritto a mano, in `src/dati/server.ts` | Nessuna dipendenza per tre scenari (normale, lento, errore) |
@@ -159,7 +159,7 @@ lo facciano fallire, poi toglili.
 
 ### C4. Navigazione e struttura
 
-**Obiettivo.** Pagine con indirizzo, pagina non trovata, menu, e il focus che va al titolo a ogni cambio di pagina.
+**Obiettivo.** Pagine con indirizzo, pagina non trovata, navigazione, e il focus che va al titolo a ogni cambio di pagina.
 
 **La richiesta.**
 
@@ -190,9 +190,38 @@ export function Titolo({ chiave, ref }: { chiave: Chiave; ref?: Ref<HTMLHeadingE
 
 `Titolo` sta nell'applicazione e non nel pacchetto: dipende dal router, e il design system non sa niente di indirizzi.
 
-**Verifica.** Un indirizzo sconosciuto mostra la pagina non trovata. Il focus va al titolo cambiando pagina. Il pulsante del menu cambia `aria-expanded`.
+**Verifica.** Un indirizzo sconosciuto mostra la pagina non trovata. Il focus va al titolo cambiando pagina. Il pulsante del menu cambia `aria-expanded` (nella prima versione; oggi il menu è la barra laterale, qui sotto).
 
-**Che cosa è successo.** Il piano diceva che il menu, su schermi piccoli, avrebbe usato la soglia del design system. L'applicazione ha due voci di menu, e il pulsante basta a ogni larghezza: nessuna media query, quindi nessuna soglia. Resta aperto un dettaglio: il titolo della scheda del browser è "Applicazione" su tutte le pagine.
+**Che cosa è successo.** Il piano diceva che il menu, su schermi piccoli, avrebbe usato la soglia del design system. La prima versione ha messo il menu dietro un pulsante a ogni larghezza, senza soglia: passava i controlli, ma l'utente, usando l'applicazione, l'ha trovato brutto e scomodo. Due link nascosti dietro un pulsante "Menu" costringono a un clic in più per ogni cambio di sezione, e il pulsante non aveva l'aspetto di una navigazione. La richiesta nuova è stata: una barra laterale a sinistra, sempre visibile. E la domanda giusta: non dovrebbe essere un componente del design system?
+
+La risposta è sì. La navigazione principale compare in ogni schermata con lo stesso comportamento, ben oltre le tre schermate che il `CLAUDE.md` chiede per fare di una struttura un componente. Con la conferma dell'utente è nato `BarraLaterale`, nel pacchetto 1.3.0, con la stessa procedura del passo C8: componente, CSS con soli token, README, storie, chiave di testo `navigazione.principale` nelle tre lingue, voce nel registro.
+
+```tsx
+// pacchetto/src/ui/BarraLaterale.tsx
+export type BarraLateraleProps = {
+  voci: VoceNavigazione[];      // { href, etichetta }
+  corrente?: string;            // l'href della pagina attuale: aria-current="page"
+  onNaviga?: (href: string) => void;
+};
+```
+
+Il componente non conosce il router, come `Titolo` non sta nel pacchetto perché lo conosce. Riceve indirizzi veri, così un link si apre in una scheda nuova con Ctrl o con il tasto centrale; con `onNaviga`, un clic semplice lascia il cambio di pagina all'applicazione. Nell'applicazione gli indirizzi passano da `useHref`, che aggiunge la base di GitHub Pages, e il layout usa le soglie e i token del sistema:
+
+```tsx
+// src/App.tsx
+<div className="md:flex md:min-h-dvh">
+  <div className="md:w-(--container-column-min) md:shrink-0">
+    <Navigazione />
+  </div>
+  <div className="flex-1 p-lg">
+    <Outlet />
+  </div>
+</div>
+```
+
+Sopra la soglia `md` la barra è una colonna a sinistra, larga quanto il token `layout.column.min`; sotto, sta sopra il contenuto, sempre visibile. Il controllo delle classi ha fermato un `min-w-0`, scala numerica che il tema non ha: è stato tolto. Verificato nel browser: il cambio di sezione non ricarica la pagina e porta il focus al titolo, il focus sulla voce è visibile, la voce corrente si riconosce anche dal peso del testo e non solo dal colore, e `axe-core` non segnala violazioni nei due temi.
+
+Resta aperto un dettaglio: il titolo della scheda del browser è "Applicazione" su tutte le pagine.
 
 ### C5. I testi dell'applicazione
 
