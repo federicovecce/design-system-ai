@@ -120,6 +120,12 @@ export const it = {
   'caricamento.testo': 'Caricamento in corso…',
   // Nome della navigazione principale dell'applicazione (barra laterale). Letto dallo screen reader.
   'navigazione.principale': 'Navigazione principale',
+  // Nome dell'area della sessione nella barra superiore (avatar, nome, Accedi o Esci). Letto dallo screen reader.
+  'sessione.area': 'Account',
+  // Pulsante della barra superiore per entrare nell'applicazione. Un verbo.
+  'sessione.accedi': 'Accedi',
+  // Pulsante della barra superiore per uscire dall'applicazione. Un verbo.
+  'sessione.esci': 'Esci',
 };
 
 // Le chiavi le decide l'italiano.
@@ -206,6 +212,9 @@ export const en: Dizionario = {
   'paginazione.stato': 'Page {n} of {totale}',
   'caricamento.testo': 'Loading…',
   'navigazione.principale': 'Main navigation',
+  'sessione.area': 'Account',
+  'sessione.accedi': 'Sign in',
+  'sessione.esci': 'Sign out',
 };
 
 export const de: Dizionario = {
@@ -281,4 +290,7 @@ export const de: Dizionario = {
   'paginazione.stato': 'Seite {n} von {totale}',
   'caricamento.testo': 'Wird geladen …',
   'navigazione.principale': 'Hauptnavigation',
+  'sessione.area': 'Konto',
+  'sessione.accedi': 'Anmelden',
+  'sessione.esci': 'Abmelden',
 };

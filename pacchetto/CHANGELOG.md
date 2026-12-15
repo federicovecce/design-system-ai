@@ -2,6 +2,17 @@
 
 Una voce per versione, scritta per chi usa il pacchetto. La sezione "Da fare nelle applicazioni" dice che cosa deve fare chi aggiorna, anche quando la risposta è "niente".
 
+## 1.4.0
+
+### Aggiunto
+- Componente `BarraSuperiore`, la testata dell'applicazione: il marchio (logo e nome, forniti dall'applicazione) come link alla pagina iniziale, e l'area della sessione con avatar, nome dell'utente ed Esci, oppure Accedi. Chiavi di testo nuove: `sessione.area`, `sessione.accedi`, `sessione.esci`.
+
+### Modificato
+- Nessuna modifica ai componenti esistenti.
+
+### Da fare nelle applicazioni
+- Niente. Il componente non gestisce l'accesso: l'applicazione gli passa l'utente collegato e decide che cosa fanno Accedi ed Esci.
+
 ## 1.3.0
 
 ### Aggiunto

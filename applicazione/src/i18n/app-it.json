@@ -7,6 +7,7 @@
   "elenco.colonnaScadenza": "Scadenza",
   "dettaglio.creatoIl": "Creato il",
   "dettaglio.nonTrovato": "Questo ordine non esiste.",
+  "dettaglio.tornaElenco": "Torna agli ordini",
   "elenco.nuovo": "Nuovo ordine",
   "dettaglio.modifica": "Modifica ordine",
   "form.titoloNuovo": "Nuovo ordine",
@@ -46,5 +47,9 @@
   "preferenze.aiutoFuso": "Vale per le ore e per gli istanti mostrati nell'applicazione.",
   "preferenze.campoTema": "Tema",
   "preferenze.temaChiaro": "Chiaro",
-  "preferenze.temaScuro": "Scuro"
+  "preferenze.temaScuro": "Scuro",
+  "marchio.nome": "Acme s.r.l.",
+  "accesso.prototipo": "Prototipo: non c'è un server di autenticazione né una password. Scrivi il tuo nome per entrare.",
+  "accesso.campoNome": "Nome e cognome",
+  "accesso.errore.nomeVuoto": "Scrivi il tuo nome."
 }

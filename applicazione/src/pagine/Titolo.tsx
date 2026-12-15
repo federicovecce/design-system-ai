@@ -5,7 +5,15 @@ import { useTraduttoreApp, type Chiave } from '../i18n/traduttore';
 // Il focus va al titolo a ogni cambio di pagina, così chi usa la tastiera o uno
 // screen reader sa che la pagina è cambiata. Il ref esterno permette a una pagina
 // di riportare il focus sul titolo dopo un'azione (per esempio dopo un'eliminazione).
-export function Titolo({ chiave, ref }: { chiave: Chiave; ref?: Ref<HTMLHeadingElement> }) {
+export function Titolo({
+  chiave,
+  variabili,
+  ref,
+}: {
+  chiave: Chiave;
+  variabili?: Record<string, string | number>;
+  ref?: Ref<HTMLHeadingElement>;
+}) {
   const { t } = useTraduttoreApp();
   const interno = useRef<HTMLHeadingElement | null>(null);
   const { pathname } = useLocation();
@@ -21,7 +29,7 @@ export function Titolo({ chiave, ref }: { chiave: Chiave; ref?: Ref<HTMLHeadingE
 
   return (
     <h1 ref={collega} tabIndex={-1}>
-      {t(chiave)}
+      {t(chiave, variabili)}
     </h1>
   );
 }

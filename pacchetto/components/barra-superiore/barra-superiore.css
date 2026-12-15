@@ -1,0 +1,67 @@
+/*
+ * Componente: BarraSuperiore (testata dell'applicazione).
+ * Colori: solo token semantici da tokens.css. Spaziature, raggi e tipografia: token di scala.
+ * Parti: marchio (link alla pagina iniziale), area della sessione (avatar, nome, Esci o Accedi).
+ * Stati del marchio: default, hover, focus-visible. I pulsanti hanno i loro stati.
+ */
+.barra-superiore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  border-block-end: 1px solid var(--color-border-default);
+  background-color: var(--color-surface-default);
+  color: var(--color-text-default);
+  font-family: var(--font-family-sans);
+  line-height: var(--line-height-body);
+}
+
+.barra-superiore__marchio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-block-size: var(--target-min);
+  border-radius: var(--radius-md);
+  color: var(--color-text-default);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.barra-superiore__marchio:hover {
+  text-decoration: underline;
+}
+
+.barra-superiore__marchio:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.barra-superiore__sessione {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* L'avatar è decorativo: il nome è scritto accanto. Le iniziali stanno sul colore dell'azione,
+   la stessa coppia del pulsante primario. */
+.barra-superiore__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--space-xl);
+  block-size: var(--space-xl);
+  border-radius: 50%;
+  background-color: var(--color-action-primary);
+  color: var(--color-text-on-action);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.barra-superiore__utente {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}

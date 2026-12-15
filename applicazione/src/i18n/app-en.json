@@ -7,6 +7,7 @@
   "elenco.colonnaScadenza": "Due date",
   "dettaglio.creatoIl": "Created on",
   "dettaglio.nonTrovato": "This order does not exist.",
+  "dettaglio.tornaElenco": "Back to orders",
   "elenco.nuovo": "New order",
   "dettaglio.modifica": "Edit order",
   "form.titoloNuovo": "New order",
@@ -46,5 +47,9 @@
   "preferenze.aiutoFuso": "Applies to the times and instants shown in the application.",
   "preferenze.campoTema": "Theme",
   "preferenze.temaChiaro": "Light",
-  "preferenze.temaScuro": "Dark"
+  "preferenze.temaScuro": "Dark",
+  "marchio.nome": "Acme s.r.l.",
+  "accesso.prototipo": "Prototype: there is no authentication server and no password. Type your name to sign in.",
+  "accesso.campoNome": "Full name",
+  "accesso.errore.nomeVuoto": "Type your name."
 }

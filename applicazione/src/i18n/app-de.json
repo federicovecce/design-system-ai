@@ -7,6 +7,7 @@
   "elenco.colonnaScadenza": "Fälligkeit",
   "dettaglio.creatoIl": "Erstellt am",
   "dettaglio.nonTrovato": "Diese Bestellung existiert nicht.",
+  "dettaglio.tornaElenco": "Zurück zu den Bestellungen",
   "elenco.nuovo": "Neue Bestellung",
   "dettaglio.modifica": "Bestellung bearbeiten",
   "form.titoloNuovo": "Neue Bestellung",
@@ -46,5 +47,9 @@
   "preferenze.aiutoFuso": "Gilt für Uhrzeiten und Zeitpunkte, die in der Anwendung angezeigt werden.",
   "preferenze.campoTema": "Design",
   "preferenze.temaChiaro": "Hell",
-  "preferenze.temaScuro": "Dunkel"
+  "preferenze.temaScuro": "Dunkel",
+  "marchio.nome": "Acme s.r.l.",
+  "accesso.prototipo": "Prototyp: Es gibt keinen Anmeldeserver und kein Passwort. Gib deinen Namen ein, um dich anzumelden.",
+  "accesso.campoNome": "Vor- und Nachname",
+  "accesso.errore.nomeVuoto": "Gib deinen Namen ein."
 }

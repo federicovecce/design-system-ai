@@ -54,6 +54,7 @@ Il controllo è `npm run lint:css`.
 | `combo-box` | Molte opzioni note, con filtro mentre si scrive | Poche opzioni: usa un `<select class="input">` | Spostare il focus sull'opzione invece di usare `aria-activedescendant` |
 | `table` | Dati da confrontare riga per riga | Card o layout di pagina: usa la griglia | Intestazioni scritte come `td`, o un ordinamento senza `aria-sort` |
 | `barra-laterale` | La navigazione principale dell'applicazione, sempre visibile | Azioni sulla pagina (usa `Button`) o sotto-sezioni di una pagina | Mettere la pagina attuale solo nel colore: serve `aria-current="page"` |
+| `barra-superiore` | La testata dell'applicazione: marchio e sessione (Accedi, Esci) | Titolo della pagina o azioni della schermata: stanno nella pagina | Un pulsante Esci senza testo, solo con un'icona e senza `aria-label` |
 
 ## Date e fusi orari (capitoli 12 e 13)
 

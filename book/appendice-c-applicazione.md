@@ -21,7 +21,7 @@ Ogni passo ha la stessa forma:
 - **Ordini.** Un ordine ha un numero (`O-1001`), un cliente, uno stato, un totale, una scadenza (`DataIso`, il giorno di calendario), il momento della creazione (`IstanteIso`) e, se è spedito, la data di spedizione.
 - **Stati.** Da confermare, in preparazione, spedito. Sono gli stati che il pacchetto ha già tra i suoi testi (`stato.daConfermare`, `stato.inPreparazione`, `stato.spedito`): l'applicazione li usa invece di inventarne altri.
 - **Schermate.** Elenco con filtri e azioni di gruppo, dettaglio, nuovo ordine, modifica, preferenze, pagina non trovata.
-- **Fuori dal perimetro.** Autenticazione, un server vero, permessi per ruolo, pagamenti.
+- **Fuori dal perimetro.** Un'autenticazione vera (l'accesso c'è, ma basta un nome), un server vero, permessi per ruolo, pagamenti.
 
 La scelta non è casuale: la schermata di elenco degli ordini è il modello del capitolo 15. Il design system sa già come deve essere fatta, e l'applicazione può metterlo alla prova.
 
@@ -57,7 +57,7 @@ Il ciclo è lo stesso a ogni passo.
 | Decisione | Scelta | Perché |
 | --- | --- | --- |
 | Nome del pacchetto | `@federicovecce/design-system` | Lo scope `@mia-azienda` dell'appendice B era un segnaposto |
-| Versione | `1.0.0`, poi `1.1.0` (passo C8), `1.2.0` (passo C17) e `1.3.0` (barra laterale, passo C4) | Il numero della cartella `capitolo-15` (0.15.0) non è il numero del pacchetto |
+| Versione | `1.0.0`, poi `1.1.0` (passo C8), `1.2.0` (passo C17), `1.3.0` (barra laterale) e `1.4.0` (barra superiore), entrambe al passo C4 | Il numero della cartella `capitolo-15` (0.15.0) non è il numero del pacchetto |
 | Come arriva il pacchetto | Un file `.tgz` nel repository, installato con `file:` | Nessun registro da configurare per un libro; il comando cambia, il resto no |
 | Router | `react-router` | Pagine con indirizzo e blocco dell'uscita da un form con modifiche |
 | Server | Un server finto scritto a mano, in `src/dati/server.ts` | Nessuna dipendenza per tre scenari (normale, lento, errore) |
@@ -220,6 +220,29 @@ Il componente non conosce il router, come `Titolo` non sta nel pacchetto perché
 ```
 
 Sopra la soglia `md` la barra è una colonna a sinistra, larga quanto il token `layout.column.min`; sotto, sta sopra il contenuto, sempre visibile. Il controllo delle classi ha fermato un `min-w-0`, scala numerica che il tema non ha: è stato tolto. Verificato nel browser: il cambio di sezione non ricarica la pagina e porta il focus al titolo, il focus sulla voce è visibile, la voce corrente si riconosce anche dal peso del testo e non solo dal colore, e `axe-core` non segnala violazioni nei due temi.
+
+Poco dopo è arrivata la seconda richiesta, nello stesso spirito:
+
+```text
+Aggiungi all'applicazione una barra in testata, come nuovo componente del design system.
+Mettici il nome di un'azienda (Acme s.r.l.), inventa un logo, e le cose tipiche
+delle applicazioni enterprise, come l'accesso e l'uscita.
+```
+
+Ne sono nati due pezzi, con un confine netto. Nel pacchetto 1.4.0, `BarraSuperiore`: il marchio come link alla pagina iniziale, e l'area della sessione, con avatar, nome dell'utente ed "Esci", oppure "Accedi". Il componente non sa che cosa sia una password: mostra l'utente che riceve e chiama `onAccedi` o `onEsci`. Il marchio non è del design system, quindi arriva come contenuto:
+
+```tsx
+<BarraSuperiore
+  marchio={<><Logo /><span>{t('marchio.nome')}</span></>}
+  hrefMarchio={hrefIniziale}
+  onNaviga={() => navigate('/ordini')}
+  utente={utente}
+  onAccedi={() => navigate('/accesso')}
+  onEsci={() => { esci(); navigate('/accesso', { replace: true }); }}
+/>
+```
+
+Nell'applicazione, il logo di Acme è un SVG con i colori dei ruoli del tema (`fill-action-primary`, `fill-text-on-action`), così segue il tema scuro senza condizioni nel codice. La sessione è un `SessioneProvider` che ricorda il nome nel browser, e la pagina `/accesso` dice apertamente che è un prototipo, senza password né server. Le pagine dell'applicazione chiedono un utente collegato: senza, si va all'accesso, che poi riporta alla pagina chiesta. Il controllo delle classi ha fermato `size-xl` sul logo: con il nostro tema prende la spaziatura, e la forma ammessa è `size-(--space-xl)`.
 
 Resta aperto un dettaglio: il titolo della scheda del browser è "Applicazione" su tutte le pagine.
 
@@ -435,6 +458,22 @@ const CHIAVE_STATO: Record<StatoOrdine, Chiave> = {
 **Verifica.** Un indirizzo come `/ordini?q=ross&stato=spedito`, copiato in un'altra scheda, mostra lo stesso elenco. Le colonne ordinabili dichiarano `aria-sort` (lo fa `Table`). Caricamento, errore e vuoto si vedono con gli scenari del server finto.
 
 **Che cosa è successo.** Due limiti, entrambi scritti nel codice. I filtri e la pagina si applicano sui dati già caricati, perché il server finto non filtra: con un server vero passerebbero nella richiesta. E l'ordinamento di `Table` ordina solo le righe della pagina visibile. Altri tre difetti li ha trovati la prova del passo C17, molto più tardi.
+
+Il dettaglio, invece, l'ha bocciato l'utente: "graficamente orribile". Aveva ragione. Il reset di Tailwind toglie dimensione e peso ai titoli, e nessuno li aveva rimessi: il titolo della pagina era alto quanto il testo. E ogni dato era una frase, "Cliente: Verdi", "Totale: 120,50 €", una sotto l'altra, senza gerarchia. La correzione ha tre parti. I titoli `h1` e `h2` hanno dimensione e peso dai token, in `src/app.css`. L'intestazione ha il numero dell'ordine come titolo, il cliente sotto e "Modifica ordine" come azione primaria. I dati stanno in una `Card`, come coppie di etichetta piccola e valore in evidenza, che vanno a capo quando una colonna scenderebbe sotto il token `layout.column.min`:
+
+```tsx
+function Voce({ etichetta, children }: { etichetta: Chiave; children: ReactNode }) {
+  const { t } = useTraduttoreApp();
+  return (
+    <div className="flex grow basis-(--container-column-min) flex-col gap-xs">
+      <dt className="text-sm text-text-muted">{t(etichetta)}</dt>
+      <dd className="text-lg font-semibold text-text-default">{children}</dd>
+    </div>
+  );
+}
+```
+
+La prima versione usava la utility `grid` di Tailwind, e la griglia restava a una colonna. Il motivo: il pacchetto ha una classe `.grid`, quella del componente `Grid`, con lo stesso nome della utility, e il suo CSS, fuori dai livelli di Tailwind, vince. Nessun controllo lo segnala, perché la classe esiste davvero. È un conflitto di nomi tra il design system e Tailwind, da risolvere nel pacchetto: per ora l'applicazione non usa la utility `grid`.
 
 ### C10. Il form dell'ordine
 

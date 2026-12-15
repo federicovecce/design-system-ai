@@ -17,7 +17,7 @@ Le regole 1–17 del design system sono nel `CLAUDE.md` della radice del reposit
 
 ### Dove stanno le cose
 
-Dove le regole del design system citano la cartella `design-system/capitolo-15/`, in questa applicazione il riferimento è il pacchetto installato, `node_modules/@federicovecce/design-system/`, versione 1.3.0 (come dichiarato in `package.json`). Dentro il pacchetto:
+Dove le regole del design system citano la cartella `design-system/capitolo-15/`, in questa applicazione il riferimento è il pacchetto installato, `node_modules/@federicovecce/design-system/`, versione 1.4.0 (come dichiarato in `package.json`). Dentro il pacchetto:
 
 | Che cosa | Dove |
 |---|---|
@@ -41,6 +41,9 @@ Alcune regole del design system parlano di file e comandi che nel pacchetto non 
 
 - Le pagine stanno in `src/pagine/`, e le rotte in `src/App.tsx`. Ogni pagina ha un titolo con il componente `Titolo`, che riceve il focus a ogni cambio di pagina.
 - La navigazione principale è `BarraLaterale` del pacchetto, in `src/App.tsx`: una sezione nuova è una voce in `SEZIONI`, con il suo `useHref`. Non si scrive un menu proprio.
+- La testata è `BarraSuperiore` del pacchetto, in `src/App.tsx`, con il logo di Acme (`src/marchio/Logo.tsx`) e la sessione (`src/sessione/SessioneProvider.tsx`). Le pagine dell'applicazione stanno dentro `Protetta`: senza utente collegato si va a `/accesso`. L'accesso è simulato (basta un nome): non aggiungere password né chiamate a un server senza chiedere.
+- Non usare la utility `grid` di Tailwind: il pacchetto ha una classe `.grid` (componente `Grid`) con lo stesso nome, che la sovrascrive. Per colonne che vanno a capo usa `flex flex-wrap` con `basis-(--container-column-min)`, oppure il componente `Grid`.
+- I titoli `h1` e `h2` hanno dimensione e peso dai token in `src/app.css`: non ridefinirli nelle pagine.
 - Per scegliere tra poche opzioni (fino a sette o otto) si usa `<select className="input">`, come dicono le regole d'uso del pacchetto; il `ComboBox` è per gli elenchi lunghi da filtrare.
 - Una pagina compone componenti del pacchetto e non ha stili propri: il layout usa solo le utility del tema.
 - Una pagina che carica dati gestisce caricamento, vuoto ed errore, con i modelli di `node_modules/@federicovecce/design-system/docs/schermate-enterprise.md`.
@@ -66,7 +69,7 @@ Alcune regole del design system parlano di file e comandi che nel pacchetto non 
 
 ### Componenti che mancano
 
-Dalla versione 1.1.0 il pacchetto esporta `Paginazione`, `Caricamento`, `Notifica` e `Dialogo` (passo C8); dalla 1.2.0 `Card` ha il tono `pericolo`; dalla 1.3.0 c'è `BarraLaterale`, la navigazione principale. Le conferme di azioni distruttive (eliminazione, uscita dal form con modifiche) usano `Card` con `tono="pericolo"`, nella pagina, come nel modello di schermata del pacchetto: il `Dialogo` non è usato. Se una schermata ha bisogno di un componente che non c'è, si segnala e non si crea qui.
+Dalla versione 1.1.0 il pacchetto esporta `Paginazione`, `Caricamento`, `Notifica` e `Dialogo` (passo C8); dalla 1.2.0 `Card` ha il tono `pericolo`; dalla 1.3.0 c'è `BarraLaterale`, la navigazione principale; dalla 1.4.0 `BarraSuperiore`, la testata con marchio e sessione. Le conferme di azioni distruttive (eliminazione, uscita dal form con modifiche) usano `Card` con `tono="pericolo"`, nella pagina, come nel modello di schermata del pacchetto: il `Dialogo` non è usato. Se una schermata ha bisogno di un componente che non c'è, si segnala e non si crea qui.
 
 ### Dipendenze
 
