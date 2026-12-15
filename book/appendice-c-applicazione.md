@@ -145,6 +145,7 @@ Il design system non ha paginazione, segnaposto di caricamento né messaggio di 
 - **Che cosa fare.** La build dell'applicazione e il modo in cui viene pubblicata. La scelta del servizio di hosting è una decisione da prendere in C0.
 - **Come verificarlo.** La build statica apre le pagine principali senza errori in console, e il percorso diretto a una pagina funziona.
 - **Rimando.** Appendice B (pubblicazione del pacchetto).
+- **Esito della verifica (passo C15).** `npm run build` passa, con il controllo dei tipi. Il server di anteprima apre gli indirizzi diretti `/ordini`, `/ordini/nuovo`, `/ordini/1/modifica`, `/preferenze` e una pagina inesistente senza errori. Restano due punti da decidere prima di pubblicare. Il primo è il servizio di hosting: la scelta non è ancora stata presa. Il secondo è il percorso degli asset: la build li scrive come `/assets/...`, quindi l'applicazione funziona solo alla radice del dominio, non in una sottocartella. Un hosting che non riscrive gli indirizzi verso `index.html` farebbe fallire i collegamenti diretti: va verificato per il servizio scelto.
 
 ## C16. Aggiornare il design system
 
