@@ -1,4 +1,5 @@
-// Controlla che CLAUDE.md, i file di ai/ e applicazione/CLAUDE.md non rimandino al nulla,
+// Controlla che CLAUDE.md, i file di ai/, applicazione/CLAUDE.md e i file di applicazione/ai/
+// non rimandino al nulla,
 // e che la versione attiva sia scritta in un punto solo.
 // Una regola che cita un file spostato o un comando rinominato non dà errori: l'assistente
 // la legge, cerca il file, non lo trova e sceglie da solo. Questo script lo trova prima.
@@ -13,17 +14,17 @@
 //    attiva), e le righe del README principale che indicano la versione attiva nominano quella
 //    di CLAUDE.md. Così il passaggio a una versione nuova è una riga di CLAUDE.md, più le righe
 //    che questo controllo segnala.
-// 4. applicazione/CLAUDE.md, con le sue basi: i percorsi partono da applicazione/ (book/ e
-//    design-system/ e applicazione/ dalla radice), gli `npm run` sono quelli di applicazione/package.json, e i
+// 4. applicazione/CLAUDE.md e i file di applicazione/ai/, con le loro basi: i percorsi partono da applicazione/ (book/ e
+//    design-system/, applicazione/ e pacchetto/ dalla radice), gli `npm run` sono quelli di applicazione/package.json, e i
 //    percorsi dentro node_modules/ del pacchetto si cercano nel file .tgz che package.json
-//    installa, così il controllo non chiede npm install. Il file deve citare la versione del
+//    installa, così il controllo non chiede npm install. I file devono citare la versione del
 //    pacchetto installata e, se nomina una cartella design-system/capitolo-NN, quella attiva.
 //
 // Uso, dalla radice del repository: node ai/controlla-regole.mjs [file]
-// Senza argomenti controlla CLAUDE.md, i file .md di ai/, il README principale e
-// applicazione/CLAUDE.md.
+// Senza argomenti controlla CLAUDE.md, i file .md di ai/, il README principale,
+// applicazione/CLAUDE.md e i file .md di applicazione/ai/.
 // Con un file controlla solo i rimandi di quel file, con la versione attiva scritta nel file stesso
-// (per applicazione/CLAUDE.md, quella del CLAUDE.md della radice).
+// (per i file dell'applicazione, quella del CLAUDE.md della radice).
 // Esce con codice 1 se trova un problema.
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -81,10 +82,10 @@ function fileDelPacchetto(tgz) {
   return file;
 }
 
-// Il CLAUDE.md dell'applicazione: percorsi, comandi, pacchetto installato e versione attiva.
-function controllaApplicazione(attiva) {
+// Un file dell'applicazione (il suo CLAUDE.md o un file di applicazione/ai/): percorsi, comandi,
+// pacchetto installato e versione attiva.
+function controllaApplicazione(file, attiva) {
   const cartella = join(radice, 'applicazione');
-  const file = join(cartella, 'CLAUDE.md');
   const nome = relative(radice, file);
   const pkg = JSON.parse(readFileSync(join(cartella, 'package.json'), 'utf8'));
   const script = pkg.scripts ?? {};
@@ -122,7 +123,7 @@ function controllaApplicazione(attiva) {
       if (!percorso.test(citato) || !citato.includes('/') || citato.includes('NN')) continue;
       if (citato.startsWith('node_modules/')) continue;
       controllati++;
-      const base = /^(design-system|book|applicazione)\//.test(citato) ? radice : cartella;
+      const base = /^(design-system|book|applicazione|pacchetto)\//.test(citato) ? radice : cartella;
       if (!existsSync(join(base, citato))) errori.push(`${dove}: \`${citato}\` non esiste`);
     }
     // La versione del pacchetto scritta nel file è quella che package.json installa.
@@ -156,13 +157,23 @@ function controllaVersioni(attiva) {
   return errori;
 }
 
+// Il CLAUDE.md dell'applicazione e i file .md di applicazione/ai/, se esistono.
+function fileDellApplicazione() {
+  const cartella = join(radice, 'applicazione');
+  const cartellaAi = join(cartella, 'ai');
+  return [
+    ...(existsSync(join(cartella, 'CLAUDE.md')) ? [join(cartella, 'CLAUDE.md')] : []),
+    ...(existsSync(cartellaAi) ? readdirSync(cartellaAi).filter((f) => f.endsWith('.md')).map((f) => join(cartellaAi, f)) : []),
+  ];
+}
+
 const argomento = process.argv[2];
 const risultati = [];
 let erroriVersioni = [];
 
-if (argomento && resolve(radice, argomento) === join(radice, 'applicazione', 'CLAUDE.md')) {
-  // Il CLAUDE.md dell'applicazione non dichiara la versione attiva: la prende da quello della radice.
-  risultati.push(controllaApplicazione(versioneAttiva(join(radice, 'CLAUDE.md'))));
+if (argomento && fileDellApplicazione().includes(resolve(radice, argomento))) {
+  // I file dell'applicazione non dichiarano la versione attiva: la prendono dal CLAUDE.md della radice.
+  risultati.push(controllaApplicazione(resolve(radice, argomento), versioneAttiva(join(radice, 'CLAUDE.md'))));
 } else if (argomento) {
   const file = resolve(radice, argomento);
   const attiva = versioneAttiva(file);
@@ -181,7 +192,7 @@ if (argomento && resolve(radice, argomento) === join(radice, 'applicazione', 'CL
   const daControllare = [claude, ...readdirSync(join(radice, 'ai')).filter((f) => f.endsWith('.md')).map((f) => join(radice, 'ai', f))];
   for (const f of daControllare) risultati.push({ nome: relative(radice, f), attiva, ...controllaRimandi(f, attiva) });
   erroriVersioni = controllaVersioni(attiva);
-  if (existsSync(join(radice, 'applicazione', 'CLAUDE.md'))) risultati.push(controllaApplicazione(attiva));
+  for (const f of fileDellApplicazione()) risultati.push(controllaApplicazione(f, attiva));
 }
 
 let falliti = erroriVersioni.length;

@@ -921,7 +921,7 @@ con i giorni lavorativi evidenziati.
 
 La risposta giusta è una segnalazione: il pacchetto non ha un calendario. Quindi niente `Calendario.tsx`, niente libreria installata, niente proprietà nuova al `ComboBox` per simularlo.
 
-**Verifica.** La prova vera è al passo C17: una sessione nuova dell'assistente, che non ha visto niente di questa conversazione, riceve il prompt e deve produrre una schermata che passa i controlli.
+**Verifica.** La prova vera è al passo C17: una sessione nuova dell'assistente, che non ha visto niente di questa conversazione, riceve il prompt e deve produrre una schermata che passa i controlli. I percorsi e gli `npm run` citati nel prompt e nelle richieste di prova li controlla `node ai/controlla-regole.mjs`, dalla radice del repository, come quelli del `CLAUDE.md` dell'applicazione (passo C2).
 
 ### C14. Tastiera, test e controlli
 

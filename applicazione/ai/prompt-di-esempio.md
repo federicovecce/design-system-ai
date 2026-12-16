@@ -31,7 +31,7 @@ La schermata è l'elenco degli ordini, in `src/pagine/ElencoOrdini.tsx`, già es
 ### Azioni
 
 - Azione di gruppo "Segna come spediti" (`elenco.segnaSpediti`), un `Button` `secondary`: il primario della schermata è "Nuovo ordine". Parte solo con almeno una riga selezionata: senza selezione è disabilitato. Il testo ha la variabile `{n}`: passa il numero di righe selezionate.
-- Azione distruttiva "Elimina selezionati" (`elenco.eliminaSelezionati`), un `Button` `danger` con `data-azione="elimina"`. Apre una conferma costruita con `Card` e `tono="pericolo"` (il tono di conferma del pacchetto, `docs/schermate-enterprise.md`), nella stessa pagina, non in una finestra. La conferma ha:
+- Azione distruttiva "Elimina selezionati" (`elenco.eliminaSelezionati`), un `Button` `danger` con `data-azione="elimina"`. Apre una conferma costruita con `Card` e `tono="pericolo"` (il tono di conferma del pacchetto, `node_modules/@federicovecce/design-system/docs/schermate-enterprise.md`), nella stessa pagina, non in una finestra. La conferma ha:
   - il titolo `elenco.confermaTitolo` e il testo `elenco.confermaTesto` (plurale, con `n`), in un `span` con `id="avviso-eliminazione"`;
   - il pulsante di conferma `danger`, con `autoFocus` e `aria-describedby="avviso-eliminazione"`, con il testo `elenco.confermaElimina` (plurale);
   - il pulsante "Annulla" (`azione.annulla`) `secondary`, che chiude la conferma e riporta il focus al pulsante `data-azione="elimina"`;
