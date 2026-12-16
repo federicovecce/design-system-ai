@@ -316,7 +316,7 @@ Una regola va provata, non letta. Il metodo è semplice, e va ripetuto ogni volt
 
 **Un esempio annotato.** Il libro non riporta prove con e senza regole, ma ha un esempio vero di regola con controllo che ha funzionato. La prima schermata Ordini del capitolo 15 formattava date e importi con `Intl` e il codice della lingua, scritto in una versione che non aveva ancora la regola 17. Quando la versione 15 è stata ricostruita sopra la 13, la schermata è entrata in una cartella con la regola e il suo controllo, e `npm run check:formati` l'ha fermata: prima le righe con `Intl`, poi la riga con `'it-IT'` scritto a mano. La correzione ha usato `useFormati()` e il componente `Data`, come chiede la regola. Tre cose rendono l'esempio utile: la regola diceva quale funzione usare, il controllo indicava il file e la riga, e l'errore era di un tipo che il controllo sa riconoscere. Per un `new Date(variabile)` il controllo delle date non avrebbe detto nulla.
 
-**Il controllo dei rimandi.** `node ai/controlla-regole.mjs`, dalla radice del repository, legge `CLAUDE.md` e verifica che ogni percorso scritto tra apici inversi esista e che ogni `npm run` citato sia uno script della versione attiva. I percorsi che iniziano con `design-system/` o `ai/` si cercano dalla radice, gli altri dalla versione attiva. Oggi controlla una quarantina di rimandi. Non è dentro `npm run check`, perché `CLAUDE.md` sta fuori dalla cartella della versione: si esegue quando cambia il file, o quando si sposta un file che il file cita.
+**Il controllo dei rimandi.** `node ai/controlla-regole.mjs`, dalla radice del repository, legge `CLAUDE.md` e i file di `ai/`, e verifica che ogni percorso scritto tra apici inversi esista e che ogni `npm run` citato sia uno script della versione attiva. I percorsi che iniziano con `design-system/`, `ai/` o `book/` si cercano dalla radice, gli altri dalla versione attiva. Controlla anche che la versione attiva sia scritta per intero in un punto solo: i prompt di `ai/` usano percorsi relativi alla versione, e il README principale la nomina solo dove la indica. Così il passaggio a una versione nuova è una riga di `CLAUDE.md`, più le righe che il controllo segnala. Oggi controlla poco meno di cento rimandi. Non è dentro `npm run check`, perché `CLAUDE.md` sta fuori dalla cartella della versione: si esegue quando cambia il file, o quando si sposta un file che il file cita.
 
 **Quando l'assistente ignora una regola.** Le cause più comuni sono tre. La regola è scritta male: è vaga, o non ha un esempio. Due regole sono in conflitto: una dice di usare un componente, un'altra un elemento semplice. Il file è troppo lungo, e la regola importante è sepolta tra le altre. Prima di riscrivere la regola si controlla quale delle tre è.
 
@@ -333,7 +333,7 @@ Il capitolo non aggiunge una cartella di versione: i componenti, i token e i con
 
 Restano proposte, da decidere:
 
-1. un controllo sui valori esadecimali nei CSS dei componenti, che oggi non esiste (regola 1);
+1. un controllo sui valori esadecimali nei CSS dei componenti, che oggi non esiste (regola 1); il capitolo 17 lo aggiunge, come `tokens/fixed-colors.mjs`;
 2. un controllo che verifichi che ogni componente in `src/ui/` abbia un file di storie con una storia per variante (regola 11): `build:storybook` compila le storie, ma non controlla che esistano tutte;
 3. il file `docs/debiti.md`, che raccolga gli elenchi di cose non convertite e i limiti noti;
 4. la divisione delle sezioni sulle date e sui fusi tra `CLAUDE.md` e `docs/regole-d-uso.md`, come nel caso di studio.

@@ -8,7 +8,7 @@ Il punto di partenza è semplice: se dai a un assistente AI una richiesta generi
 
 - **Il libro**: una guida passo passo, dai token di design ai componenti, fino al lavoro quotidiano con un assistente AI.
 - **Il repository di esempio**: un'applicazione minima con un design system completo, usata come riferimento in ogni capitolo.
-- **File di istruzioni per l'AI** (es. `CLAUDE.md` o `AGENTS.md`): le regole che l'assistente legge prima di scrivere codice.
+- **Il file di istruzioni per l'AI**, `CLAUDE.md`: le regole che l'assistente legge prima di scrivere codice. Altri strumenti usano file equivalenti con nomi diversi, come `AGENTS.md`; il capitolo 16 spiega come tenerli allineati.
 
 ## A chi è rivolto
 
@@ -23,6 +23,9 @@ Non serve un'esperienza avanzata con i design system. Serve conoscere HTML, CSS 
 ```
 design-system-ai/
 ├── CLAUDE.md        # Istruzioni per l'assistente AI, lette prima di ogni modifica
+├── LICENSE          # Licenza del codice (GPL v3)
+├── LICENSE-TESTO    # Licenza del testo e delle figure (CC BY-NC 4.0)
+├── .githooks/       # Controllo prima del commit (capitolo 17), da attivare con git config core.hooksPath .githooks
 ├── book/            # Capitoli del libro in Markdown (figure in book/images/)
 ├── example-app/     # Rimando: dal capitolo 8 l'applicazione di esempio è in design-system/capitolo-NN/example-app/
 ├── design-system/
@@ -42,7 +45,11 @@ design-system-ai/
 │   ├── capitolo-13/ # Versione completa alla fine del capitolo 13: date ISO e fusi orari
 │   ├── capitolo-14/ # Versione completa alla fine del capitolo 14
 │   └── capitolo-15/ # Versione completa alla fine del capitolo 15 (attiva)
-└── ai/              # Prompt di esempio per l'assistente AI
+├── pacchetto/       # Il design system come pacchetto npm (appendice B, passo 6; appendice C)
+├── applicazione/    # L'applicazione di gestione ordini dell'appendice C, con il suo CLAUDE.md
+├── stampa/          # Script per il PDF di stampa del libro
+├── .github/         # Pubblicazione dell'applicazione su GitHub Pages (appendice C)
+└── ai/              # Prompt di esempio, richieste di prova e controllo dei rimandi di CLAUDE.md
 ```
 
 ## Percorso di lettura
@@ -55,7 +62,7 @@ design-system-ai/
 6. **Dai token al codice**: TypeScript e generazione automatica di CSS e tipi da `tokens.json`, senza più copie a mano.
 7. **Tailwind CSS**: il tema generato dai token, quando usare le utility e quando le classi dei componenti.
 8. **Componenti in React**: pulsanti, campi, card e combo box come componenti tipizzati, nell'applicazione di esempio.
-9. **Storybook**: il catalogo dei componenti, con documentazione generata dai tipi e test su tastiera e accessibilità.
+9. **Storybook**: il catalogo dei componenti, con una storia per ogni stato, i controlli per cambiare le proprietà e i test su tastiera e accessibilità.
 10. **Traduzioni e localizzazione**: testi in più lingue, plurali, date e valute, lingue da destra a sinistra, traduzione automatica con l'AI.
 11. **Formati e preferenze dell'utente**: numeri, valute, date e ore nel formato scelto dall'utente, distinto dalla lingua, e la lettura di ciò che l'utente digita.
 12. **Date: formato ISO e formato di visualizzazione**: come si salva e si scambia una data, come si mostra, e le conversioni tra le due forme.
@@ -63,7 +70,7 @@ design-system-ai/
 14. **Temi e multi-brand**: tema scuro e più marchi dallo stesso sistema di token.
 15. **Schermate enterprise**: un elenco con filtri, tabella ordinabile, selezione e azioni di gruppo, pannello di dettaglio e stati della schermata.
 16. **Regole per l'AI**: scrivere il file di istruzioni, con esempi di cosa fare e cosa non fare.
-17. **Verifica**: come controllare che il codice generato rispetti il sistema (checklist, test visivi, lint).
+17. **Verifica**: come controllare che il codice generato rispetti il sistema: i controlli di `npm run check`, il contrasto per tema, la checklist di rilettura, e che cosa resta da decidere, come i test visivi.
 18. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
 19. **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
 20. **Appendice B: un design system da zero**: da una cartella vuota e dalla versione del capitolo 15 a un design system proprio, pubblicato come pacchetto e pronto per le applicazioni future.

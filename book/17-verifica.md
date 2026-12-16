@@ -83,7 +83,7 @@ La tabella dice quale controllo trova quale errore. Le ultime sei righe sono que
 
 ### Fuori da `check`: i rimandi di `CLAUDE.md`
 
-Il capitolo 16 ha aggiunto un controllo che non sta dentro `npm run check`: `node ai/controlla-regole.mjs`, da eseguire dalla radice del repository. Verifica che ogni percorso e ogni `npm run` citati in `CLAUDE.md` esistano. Non entra in `check` perché `CLAUDE.md` sta fuori dalla cartella della versione. Si esegue quando cambia `CLAUDE.md` o quando si sposta un file che il file cita: un file spostato non rompe la build, ma lascia una regola che rimanda al nulla. Il controllo prima del commit, più avanti, lo esegue insieme a `check`.
+Il capitolo 16 ha aggiunto un controllo che non sta dentro `npm run check`: `node ai/controlla-regole.mjs`, da eseguire dalla radice del repository. Verifica che ogni percorso e ogni `npm run` citati in `CLAUDE.md` e nei file di `ai/` esistano, e che la versione attiva sia scritta per intero in un punto solo. Non entra in `check` perché `CLAUDE.md` sta fuori dalla cartella della versione. Si esegue quando cambia `CLAUDE.md` o quando si sposta un file che il file cita: un file spostato non rompe la build, ma lascia una regola che rimanda al nulla. Il controllo prima del commit, più avanti, lo esegue insieme a `check`.
 
 ## Rompi e guarda
 
@@ -201,7 +201,7 @@ Nessuno strumento controlla alcune cose: testi chiari, ordine del focus, scelta 
 **Per un componente**
 
 - [ ] Ogni colore, spaziatura e font è una variabile semantica (`var(--color-...)`, `var(--space-...)`), non un valore fisso, e nessuna dimensione in `px` è nuova (regole 1 e 9).
-- [ ] Il componente è quello del sistema: i pulsanti sono `button` con una variante, i campi sono `Input`, le selezioni sono `ComboBox` o `Checkbox` (regole 2 e 10).
+- [ ] Il componente è quello del sistema: i pulsanti sono `Button` con una variante, i campi sono `Input`, le selezioni sono `ComboBox` o `Checkbox` (regole 2 e 10).
 - [ ] Nessuna proprietà e nessuna variante è stata aggiunta senza chiedere (regole 3 e 10).
 - [ ] Il focus è visibile da tastiera, e non è stato rimosso (regola 5).
 - [ ] Ogni pulsante con sola icona ha `aria-label`, tradotto come il testo (regole 5 e 12).

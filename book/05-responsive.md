@@ -75,7 +75,7 @@ Il file `docs/breakpoint.md` ha una tabella con le soglie del sistema. Così chi
 | `layout.breakpoint.md` | 48rem (768 px) | Navigazione, colonne laterali |
 | `layout.breakpoint.lg` | 64rem (1024 px) | Layout a più colonne della pagina |
 
-Le soglie sono comunque token: stanno in `tokens.json` come `layout.breakpoint.sm`, `md` e `lg`, ciascuna con una `$description`, e diventano variabili in `tokens.css`. Il nome e il valore hanno quindi una fonte sola. Quello che il token non può fare è entrare in una `@media`: lì il valore è copiato a mano nel CSS, come i colori in `tokens.css` fino al capitolo 6. Dal capitolo 7 le pagine scritte con Tailwind prendono le soglie dai token; per le media query scritte a mano il controllo arriva nel capitolo 17. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
+Le soglie sono comunque token: stanno in `tokens.json` come `layout.breakpoint.sm`, `md` e `lg`, ciascuna con una `$description`, e diventano variabili in `tokens.css`. Il nome e il valore hanno quindi una fonte sola. Quello che il token non può fare è entrare in una `@media`: lì il valore è copiato a mano nel CSS, come i colori in `tokens.css` fino al capitolo 6. Dal capitolo 7 le pagine scritte con Tailwind prendono le soglie dai token. Per le media query scritte a mano non c'è un controllo: il capitolo 17 constata che nel CSS dei componenti non ce ne sono, e la regola si verifica in revisione. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
 
 ## Il limite dello standard: niente valori fluidi
 
@@ -187,6 +187,67 @@ Queste regole entrano in `CLAUDE.md` nel capitolo 16. Le anticipiamo qui perché
 - Prima di una media query, controlla se basta una griglia o un `flex-wrap`.
 - Le dimensioni del testo sono token in `rem`. Nessun `font-size` in `px` nei componenti.
 - Un pulsante non ha larghezza né altezza fisse, e il testo può andare a capo.
+
+## Il repository dopo questo capitolo
+
+```
+design-system/capitolo-05/
+├── tokens/
+│   ├── tokens.json     # font in rem, aggiunti target.min e layout.breakpoint.sm, md, lg
+│   └── tokens.css      # --font-size-* in rem, --target-min, --layout-breakpoint-*
+├── components/
+│   ├── button/         # min-height: var(--target-min)
+│   ├── input/          # invariato
+│   ├── card/           # invariato
+│   ├── grid/           # invariato: già senza soglie
+│   ├── combo-box/      # invariato nel comportamento, un commento corretto
+│   └── table/          # README con il riflusso su schermi stretti, eccezione dichiarata
+└── docs/
+    ├── breakpoint.md   # nuovo: le soglie di pagina e come si cambiano
+    └── regole-d-uso.md
+```
+
+Due esempi del capitolo non sono nel repository: la card con la container query e il menu con il pulsante "Menu". Sono esempi di pagina, e una pagina il repository non l'avrà fino al capitolo 8. Il codice è nel testo, da provare in un file tuo.
+
+Le spaziature restano in `px`, come spiegato sopra. Le versioni dei capitoli precedenti restano come sono.
+
+## Prova: il testo che cresce
+
+Apri `design-system/capitolo-05/components/button/button.html` nel browser.
+
+1. Nelle impostazioni del browser, alla voce sulla dimensione del carattere, scegli "Molto grande" (oppure imposta 24 px). I testi dei pulsanti crescono, e i pulsanti con loro: l'altezza minima è un minimo, non un limite.
+2. Riporta il carattere al valore predefinito e usa lo zoom al 200% (`Ctrl +`). I pulsanti crescono insieme al testo, e nessuna etichetta viene tagliata.
+3. Ora rompi il sistema. In `tokens/tokens.css` cambia `--font-size-md: 1rem` in `--font-size-md: 16px`, ricarica e ripeti il passo 1. Il testo dei pulsanti non cresce più: chi ha scelto un carattere grande non lo vede.
+
+Alla fine riporta `1rem` com'era.
+
+Poi apri `components/grid/grid.html` e restringi la finestra a 320 px, o usa la vista per dispositivi del browser. Le card passano a una colonna e non c'è scorrimento orizzontale. Apri `components/table/table.html` alla stessa larghezza: la tabella scorre dentro il suo contenitore, che riceve il focus con Tab. È l'eccezione dichiarata nel README.
+
+## Errori tipici
+
+**Una variabile dentro `@media`.** `@media (min-width: var(--bp-md))` sembra la scelta coerente, ma il browser ignora la regola senza dare errori. La soglia si copia, con il commento che nomina il token.
+
+**Una media query in un componente.** Il componente funziona nella pagina in cui è nato e si rompe quando lo si sposta in una colonna stretta. Nei componenti si usa la container query.
+
+**La container query senza contenitore.** Una regola `@container` non si applica mai se nessun antenato dichiara `container-type: inline-size`. Il componente sembra non reagire, e l'errore non compare da nessuna parte.
+
+**Una soglia scelta a occhio.** `@media (max-width: 767px)` funziona, ma è una soglia che non sta in `docs/breakpoint.md`. Quando le soglie cambiano, nessuno la trova.
+
+**Il testo in `px`.** Un `font-size: 14px` scritto in un componente non cresce con il carattere scelto dall'utente. Nei test con lo zoom sembra tutto a posto, perché lo zoom ingrandisce anche i `px`: per vedere l'errore serve il passo 1 della prova.
+
+**L'altezza fissa del pulsante.** `height: 44px` taglia il testo quando va a capo. Il pulsante ha `min-height`, e cresce.
+
+**Lo scorrimento nascosto.** `overflow-x: hidden` sulla pagina toglie la barra di scorrimento, non il problema: il contenuto oltre il bordo diventa irraggiungibile.
+
+## Domande frequenti
+
+**Perché le soglie usano `min-width`?** Perché la versione stretta è quella di partenza, e le soglie aggiungono struttura quando lo spazio cresce. È più facile aggiungere colonne a una pagina che funziona in una colonna che toglierle a una pagina pensata larga.
+
+**Perché 44 px e non 48?** Le due misure circolano entrambe: 44 viene dal criterio WCAG 2.5.5 e dalle linee guida di molte piattaforme, 48 da altre. Il sistema ne sceglie una e la dichiara in un token, con la sua descrizione. Cambiarla è una modifica di un valore solo.
+
+**Le container query funzionano anche con Tailwind?** Sì: dal capitolo 7 le varianti `@sm:`, `@md:` e `@lg:` usano le soglie del sistema, come `sm:`, `md:` e `lg:` per le media query.
+
+**Serve una tabella che diventa schede sui telefoni?** Solo se gli utenti la usano davvero dal telefono, e allora è un componente nuovo, da proporre. Lo scorrimento dentro `.table-wrap` resta la scelta predefinita, perché la tabella resta una tabella per lo screen reader.
 
 ## Verifica
 

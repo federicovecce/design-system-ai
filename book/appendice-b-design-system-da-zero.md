@@ -4,7 +4,7 @@ I capitoli costruiscono il design system un pezzo alla volta, spiegando ogni sce
 
 Niente spiegazioni lunghe. Per ogni passo ci sono tre cose: che cosa fare, come verificare che sia fatto, e il rimando al capitolo che lo motiva.
 
-Riferimento: `design-system/capitolo-15/`, la versione attiva dopo il capitolo 15: ha già tre lingue, il tema scuro, un secondo marchio e una schermata di esempio. Questa appendice non introduce una versione nuova del design system. I file e i comandi di quella cartella sono citati con il loro nome. Tutto ciò che in quella cartella non esiste, e che scrivi tu, è segnato con la dicitura **da aggiungere**: il codice è riportato per intero ed è stato provato su una copia della cartella, ma non è nel repository del libro.
+Riferimento: `design-system/capitolo-15/`, la versione attiva dopo il capitolo 15: ha già tre lingue, i formati dell'utente, le date ISO e i fusi orari, il tema scuro, un secondo marchio e una schermata di esempio. Questa appendice non introduce una versione nuova del design system. I file e i comandi di quella cartella sono citati con il loro nome. Tutto ciò che in quella cartella non esiste, e che scrivi tu, è segnato con la dicitura **da aggiungere**: il codice è riportato per intero ed è stato provato su una copia della cartella, ma non è nel repository del libro.
 
 ![I sette passi, dalla cartella vuota al design system, con la manutenzione in fondo](images/b01-sette-passi.svg)
 
@@ -40,6 +40,8 @@ Sullo stack: il libro usa React, TypeScript e Tailwind. I passi 2 e 5, cioè tok
 - **npm**, che arriva con Node;
 - **Git** e un editor.
 
+I comandi dei blocchi sono gli stessi in ogni terminale: PowerShell su Windows, il terminale di macOS o di Linux.
+
 ### Che cosa c'è già e che cosa aggiungi
 
 La cartella di riferimento copre i primi quattro passi, tranne due componenti. Il resto si aggiunge, e questa appendice dice come.
@@ -48,15 +50,17 @@ La cartella di riferimento copre i primi quattro passi, tranne due componenti. I
 | --- | --- | --- |
 | Token in formato DTCG, build e controlli | sì, in `tokens/` | passo 2 |
 | Controllo automatico dei contrasti | sì: `tokens/contrast.mjs`, dentro `check:tokens` (capitolo 17) | script da copiare o adattare, passo 2 |
-| Button, Input, Checkbox, Card, Grid, ComboBox, Table | sì, con storie, in `src/ui/` | passo 3 |
+| Button, Input, Checkbox, Card, Grid, ComboBox, Table, Data | sì, con storie, in `src/ui/` | passo 3 |
 | Notifica | no: il capitolo 15 la elenca tra i componenti mancanti | codice da aggiungere, passo 3 |
 | Paginazione, segnaposto di caricamento, errore con azione per riprovare | no: mancanti anche nel capitolo 15 | non coperti: vanno proposti (passo 3) |
 | Modello di schermata | sì: `docs/schermate-enterprise.md` ed `example-app/enterprise.tsx` (capitolo 15) | passi 3 e 7 |
 | Lingue | sì: italiano, inglese e tedesco, in `src/i18n/` (capitolo 10) | passi 3 e 4 |
+| Formati, date e fusi orari | sì: `src/i18n/formati.ts` e `src/date/`, con i loro controlli e test (capitoli 11, 12 e 13) | passo 4 |
 | Tema scuro e secondo marchio | sì: `themes.dark` e `brands.marchio-2` in `tokens.json` (capitolo 14) | passo 4 |
 | Densità compatta | no: nel capitolo 14 resta una proposta | passo 4 |
 | Istruzioni per l'AI | sì, `CLAUDE.md` nella radice del repository | modelli nel passo 5 e in appendice C |
 | Controlli con un solo comando | sì, `npm run check` | passo 5 |
+| Controllo prima del commit | sì, `.githooks/pre-commit` nella radice del repository del libro (capitolo 17) | passo 5 |
 | Pipeline di integrazione continua | no | file da aggiungere, passo 5 |
 | Pacchetto pubblicabile | no: `"private": true`, nessun `exports` | configurazione da aggiungere, passo 6 |
 | Test di interazione eseguiti in automatico | no: l'addon di Vitest non è installato (capitolo 9) | passo 5 |
@@ -68,19 +72,19 @@ Una nota sulla licenza. Il codice del repository del libro è distribuito con la
 
 ### Crea la cartella
 
-```powershell
+```bash
 mkdir mio-design-system
 ```
 
-```powershell
+```bash
 cd mio-design-system
 ```
 
-```powershell
+```bash
 git init
 ```
 
-```powershell
+```bash
 npm init -y
 ```
 
@@ -88,7 +92,7 @@ npm init -y
 
 Sono le stesse del `package.json` di riferimento, tutte di sviluppo:
 
-```powershell
+```bash
 npm install --save-dev typescript vite react react-dom @types/react @types/react-dom @vitejs/plugin-react tailwindcss @tailwindcss/cli @tailwindcss/vite storybook @storybook/react-vite @storybook/addon-a11y
 ```
 
@@ -104,7 +108,7 @@ Apri `package.json`. Metti il nome deciso in apertura, aggiungi `"type": "module
   "scripts": {
     "validate:tokens": "node tokens/validate.mjs",
     "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
-    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check && node tokens/usage.mjs",
+    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check && node tokens/usage.mjs && node tokens/fixed-colors.mjs && node tokens/contrast.mjs",
     "build:css": "tailwindcss -i styles/app.css -o dist/app.css",
     "lint:css": "npm run build:css && node styles/lint.mjs",
     "dev": "vite",
@@ -112,27 +116,31 @@ Apri `package.json`. Metti il nome deciso in apertura, aggiungi `"type": "module
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build -o storybook-static",
     "typecheck": "tsc",
-    "check": "npm run check:tokens && npm run check:i18n && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook",
-    "check:i18n": "node src/i18n/controlla.mjs"
+    "check": "npm run check:tokens && npm run check:i18n && npm run check:formati && npm run check:date && npm run check:fusi && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook",
+    "check:i18n": "node src/i18n/controlla.mjs",
+    "check:formati": "node src/i18n/controlla-formati.mjs && node --test src/i18n/formati.test.mjs",
+    "check:date": "node src/date/controlla-date.mjs && node --test src/date/iso.test.mjs",
+    "check:fusi": "node --test src/date/fusi.test.mjs"
   }
 }
 ```
 
 ### Crea la struttura
 
-![Le cartelle del repository di riferimento: CLAUDE.md, tokens, components, src con ui e i18n, docs, example-app, styles e .storybook](images/b02-struttura-repository.svg)
+![Le cartelle del repository di riferimento: CLAUDE.md, tokens, components, src con ui, i18n e date, docs, example-app, styles e .storybook](images/b02-struttura-repository.svg)
 
 | Cartella o file | Contenuto | Da dove parte |
 | --- | --- | --- |
-| `tokens/` | `tokens.json` e gli script `lib.mjs`, `validate.mjs`, `build.mjs`, `usage.mjs` | gli script si copiano; `tokens.json` si scrive nel passo 2 |
+| `tokens/` | `tokens.json` e gli script `lib.mjs`, `validate.mjs`, `build.mjs`, `usage.mjs`, `fixed-colors.mjs`, `contrast.mjs` | gli script si copiano; `tokens.json` si scrive nel passo 2 |
 | `components/` | per ogni componente: `README.md`, CSS, HTML di esempio | vuota, si riempie nel passo 3 |
 | `src/ui/` | i componenti React e le storie | vuota, si riempie nel passo 3 |
-| `src/i18n/` | `index.tsx` (traduttore e contesto della lingua), `controlla.mjs`, `messaggi.ts`, `glossario.md` | i primi due si copiano; dizionari e glossario partono da quelli di riferimento e si completano nei passi 3 e 4 |
+| `src/i18n/` | `index.tsx` (traduttore, contesti della lingua e del formato), `controlla.mjs`, `messaggi.ts`, `glossario.md`; `formati.ts` con `controlla-formati.mjs` e `formati.test.mjs` | il codice e i controlli si copiano; dizionari e glossario partono da quelli di riferimento e si completano nei passi 3 e 4 |
+| `src/date/` | `iso.ts` (date ISO) e `fusi.ts` (istanti e fusi), con `controlla-date.mjs`, `iso.test.mjs` e `fusi.test.mjs` | si copiano |
 | `src/index.ts` | il solo punto da cui le applicazioni importano | si scrive nel passo 3 |
 | `docs/` | `regole-d-uso.md`, `breakpoint.md`, `schermate-enterprise.md` | si copiano e si adattano |
 | `example-app/` | due pagine di prova: `index.html` con `main.tsx`, ed `enterprise.html` con `enterprise.tsx` | si scrivono nel passo 3 |
 | `styles/` | `app.css` (ingresso di Tailwind) e `lint.mjs` (controllo delle classi) | si copiano |
-| `.storybook/` | `main.ts` e `preview.tsx`, con i selettori Lingua, Tema e Marchio | si copiano |
+| `.storybook/` | `main.ts` e `preview.tsx`, con i selettori Lingua, Fuso, Formato, Tema e Marchio | si copiano |
 | `tsconfig.json`, `vite.config.ts` | TypeScript e Vite; `vite.config.ts` elenca le pagine da compilare | si copiano |
 | `.gitignore`, `.gitattributes` | file esclusi e file generati | si copiano |
 
@@ -229,18 +237,18 @@ Ogni ruolo semantico deve avere la sua `$description`: il controllo la richiede,
 
 ### Valida e genera
 
-```powershell
+```bash
 npm run validate:tokens
 ```
 
-```powershell
+```bash
 npm run build:tokens
 ```
 
 - `validate:tokens` controlla il file prima della build: tipi ammessi, riferimenti che esistono, colori coerenti, una `$description` per ogni ruolo, nomi CSS non duplicati. Per temi e marchi controlla che ogni sostituzione riguardi un ruolo esistente e punti a un primitivo.
 - `build:tokens` valida, poi scrive `tokens/tokens.css`, `tokens/tokens.ts` e `tokens/theme.css`.
 
-Il terzo comando, `npm run check:tokens`, verifica anche che i file generati siano aggiornati e che i componenti usino solo variabili esistenti. Legge la cartella `components/`: funziona dal passo 3, quando c'è il primo componente.
+Il terzo comando, `npm run check:tokens`, verifica anche che i file generati siano aggiornati, che i componenti usino solo variabili esistenti, che nessun colore sia scritto a mano e che le coppie di ruoli passino il contrasto. Legge la cartella `components/`: funziona per intero dal passo 3, quando c'è il primo componente.
 
 ![La catena dei token: il file validato, costruito e controllato; sotto, i controlli che girano dentro npm run check](images/b03-pipeline-token-e-controlli.svg)
 
@@ -248,98 +256,27 @@ I file generati non si modificano a mano. Se un controllo fallisce, correggi `to
 
 ### Controlla il contrasto
 
-Nei capitoli 2 e 14 il contrasto è calcolato a mano. Il capitolo 17 ha aggiunto alla cartella di riferimento `tokens/contrast.mjs`, dentro `check:tokens`: ha più coppie di questo, ed elenca le forme dei pulsanti come limiti noti invece di lasciarle fuori. Lo script qui sotto è la versione più corta, **da aggiungere** al tuo design system. Usa le funzioni di `tokens/lib.mjs`, senza dipendenze nuove, e ripete il calcolo per ogni combinazione di marchio e tema. Salvalo come `tokens/contrast.mjs`:
+Nei capitoli 2 e 14 il contrasto è calcolato a mano. Il capitolo 17 lo ha reso un controllo: `tokens/contrast.mjs`, dentro `check:tokens`, senza dipendenze. Copialo con gli altri script di `tokens/`. Per ogni combinazione di tema e marchio calcola il rapporto WCAG 2.2 di una lista di coppie di ruoli, e lo confronta con la soglia: 4,5 a 1 per il testo, 3 a 1 per bordi dei campi, focus e forme dei pulsanti.
 
-```js
-// Controlla il contrasto delle coppie di ruoli che vanno insieme (WCAG 2.2, livello AA),
-// in ogni tema e con ogni marchio.
-// Uso: node tokens/contrast.mjs
+Due liste, in cima al file, sono da adattare ai tuoi componenti:
 
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
-import { collectTokens, collectOverrides, indexByPath, resolveValue } from './lib.mjs';
+- **`COPPIE`**: primo piano, sfondo, soglia e dove compare la coppia. Ogni volta che un componente accosta due ruoli nuovi, la coppia entra nella lista. Un tema o un marchio nuovo entra nel controllo da solo.
+- **`LIMITI_NOTI`**: le coppie che stanno sotto la soglia per una scelta dichiarata. Lo script le stampa a ogni esecuzione, con il rapporto, e non fallisce. Una coppia sotto la soglia fuori da questa lista lo fa fallire.
 
-const here = dirname(fileURLToPath(import.meta.url));
-const root = JSON.parse(readFileSync(join(here, 'tokens.json'), 'utf8'));
-const base = collectTokens(root);
+Sui token di riferimento lo script controlla 76 coppie in quattro combinazioni, e stampa cinque limiti noti: la forma dei pulsanti primario e di pericolo sul fondo scuro, che si regge sul testo bianco (capitoli 14 e 17). I rapporti sono quelli dei capitoli 2 e 14: 5,83 a 1 per il testo bianco su `action.primary`, 6,45 a 1 per `text.danger` sul fondo scuro, 3,07 a 1 per il bordo del campo in sola lettura nel tema scuro.
 
-// Primo piano, sfondo e soglia: 4.5 per il testo, 3 per bordi e focus necessari a capire l'interfaccia.
-// Le coppie esentate (per esempio il testo di un controllo disabilitato) non stanno in questa lista.
-const PAIRS = [
-  ['text.onAction', 'action.primary', 4.5],
-  ['text.onAction', 'action.primaryHover', 4.5],
-  ['text.onAction', 'action.danger', 4.5],
-  ['text.onAction', 'action.dangerHover', 4.5],
-  ['text.default', 'surface.default', 4.5],
-  ['text.secondary', 'surface.default', 4.5],
-  ['text.secondary', 'surface.subtle', 4.5],
-  ['text.muted', 'surface.default', 4.5],
-  ['text.danger', 'surface.default', 4.5],
-  ['border.input', 'surface.default', 3],
-  // Il campo in sola lettura: bordo del campo sopra la superficie attenuata
-  ['border.input', 'surface.subtle', 3],
-  ['border.danger', 'surface.default', 3],
-  ['focus', 'surface.default', 3],
-];
-
-// Ogni combinazione: nessun marchio o un marchio, tema chiaro (i valori di base) o un tema.
-// Le sostituzioni del tema si applicano dopo quelle del marchio: sullo stesso ruolo vince il tema.
-const brands = [{ name: 'predefinito', tokens: [] }, ...collectOverrides(root, 'brands')];
-const themes = [{ name: 'chiaro', tokens: [] }, ...collectOverrides(root, 'themes')];
-
-// Luminanza relativa di un colore sRGB, dai componenti tra 0 e 1.
-function luminance(byPath, path) {
-  const { components } = resolveValue(byPath, `semantic.color.${path}`);
-  const [r, g, b] = components.map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-let failed = 0;
-let checked = 0;
-for (const brand of brands) {
-  for (const theme of themes) {
-    const byPath = indexByPath([...base, ...brand.tokens, ...theme.tokens]);
-    console.log(`\nMarchio ${brand.name}, tema ${theme.name}`);
-    for (const [fg, bg, min] of PAIRS) {
-      const [hi, lo] = [luminance(byPath, fg), luminance(byPath, bg)].sort((a, b) => b - a);
-      const ratio = (hi + 0.05) / (lo + 0.05);
-      const ok = ratio >= min;
-      checked++;
-      if (!ok) failed++;
-      console.log(`${ok ? 'passa    ' : 'NON PASSA'} ${ratio.toFixed(2)}:1 (soglia ${min}:1)  ${fg} su ${bg}`);
-    }
-  }
-}
-
-if (failed) {
-  console.error(`\n${failed} coppie sotto la soglia: correggi il ruolo in tokens.json, nel tema o nel marchio, non il componente.`);
-  process.exit(1);
-}
-console.log(`\nContrasto: ${checked} coppie sopra la soglia, in ${brands.length * themes.length} combinazioni di marchio e tema.`);
-```
-
-Aggiungi lo script a `package.json` e mettilo dentro `check`, dopo `check:tokens`:
-
-```json
-"check:contrast": "node tokens/contrast.mjs"
-```
-
-Sui token di riferimento lo script stampa 52 coppie sopra la soglia: tredici per ognuna delle quattro combinazioni di marchio e tema. I rapporti sono quelli dei capitoli 2 e 14: 5,83:1 per il testo bianco su `action.primary`, 6,45:1 per `text.danger` sul fondo scuro, 3,07:1 per il bordo del campo in sola lettura nel tema scuro, 7,38:1 per il testo bianco sul colore del secondo marchio.
-
-La lista `PAIRS` è la parte da tenere aggiornata: ogni volta che un componente accosta due ruoli nuovi, la coppia entra nella lista. Un tema o un marchio nuovo entra nel controllo da solo.
-
-Tre casi restano fuori dalla lista:
+Due casi restano fuori dalla lista, per scelta:
 
 - il testo dei controlli disabilitati, che le WCAG esentano (capitolo 2);
-- il bordo `border.default`, che non è necessario a riconoscere il pulsante (capitolo 2);
-- la forma dei pulsanti e del riquadro della casella selezionata contro il fondo. Nel tema scuro di riferimento è vicina ai 3 a 1 o sotto, e si regge sul testo o sulla spunta: è un limite dichiarato nei capitoli 14 e 15. Con quelle coppie nella lista, lo script fallirebbe sui token di riferimento.
+- il bordo `border.default`, che non è necessario a riconoscere un elemento (capitolo 2).
+
+Se il tuo tema scuro ha un verde più chiaro per l'azione principale, la lista dei limiti noti si svuota: è il segno che il tema è migliorato.
 
 ### Verifica
 
 - `npm run validate:tokens` stampa il numero dei token validi;
 - `npm run build:tokens` scrive i tre file generati;
-- `node tokens/contrast.mjs` termina senza coppie sotto la soglia.
+- `npm run check:tokens` stampa `Contrasto:` senza coppie sotto la soglia fuori dai limiti noti. Prima del passo 3, quando `components/` è vuota, esegui `node tokens/contrast.mjs` da solo.
 
 Riferimenti: [capitolo 2](02-token-di-design.md) per primitivi, ruoli, nomi e contrasto; [capitolo 14](14-temi-multi-brand.md) per il contrasto nel tema scuro; [appendice A](appendice-a-dtcg.md) per il formato, tipo per tipo; [capitolo 5](05-responsive.md) per le unità e le soglie; [capitolo 6](06-dai-token-al-codice.md) per la build e i file generati; [capitolo 7](07-tailwind-css.md) per il tema di Tailwind.
 
@@ -597,11 +534,11 @@ La schermata è anche un modello: `docs/schermate-enterprise.md` dice quali comp
 
 ### Verifica
 
-```powershell
+```bash
 npm run check
 ```
 
-```powershell
+```bash
 npm run storybook
 ```
 
@@ -609,7 +546,7 @@ Il primo comando esegue tutti i controlli. Il secondo apre il catalogo su `http:
 
 Sulla copia di prova, con la notifica aggiunta:
 
-- `npm run check` passa, con 52 token e 55 chiavi in tre lingue;
+- `npm run check` passa, con 52 token e 61 chiavi in tre lingue;
 - le quattro storie nuove non hanno violazioni nel pannello Accessibility, compresa quella nel tema scuro;
 - la regione vuota è nella pagina e non occupa spazio; quando riceve il testo, lo screen reader lo annuncia: subito per la variante `danger`, senza interrompere per quella neutra.
 
@@ -628,19 +565,29 @@ Lingue e temi toccano tutti i componenti. Per questo il meccanismo c'è dal prim
 3. **Scrivi il glossario prima di tradurre.** È `src/i18n/glossario.md`: i termini del prodotto con una traduzione fissa, e il tono di ogni lingua.
 4. **Dai un contesto a ogni chiave.** Il commento sopra la chiave, nel dizionario di partenza, dice dove compare il testo, chi lo legge e quanto può essere lungo. Il nome della chiave dice il ruolo (`azione.salva`), non il contenuto.
 5. **Traduci con l'AI, rivedi a mano.** Scrivi solo la lingua di partenza; `npm run check:i18n` elenca le chiavi che mancano nelle altre; l'assistente le traduce con il glossario e i commenti; una persona rivede i testi legali, gli errori critici e il tono. Il prompt è nel capitolo 10.
-6. **Non concatenare.** Una frase con un numero è una chiave con una variabile, e il plurale passa da `plurale()`. Date, numeri e valute si formattano con `Intl`. Uno stato nei dati è un codice (`'spedito'`), e il testo viene da una chiave (`stato.spedito`): così filtri e azioni non dipendono dalla lingua.
-7. **Cerca i testi rimasti nel codice.** I componenti che ricevono il testo come proprietà sono a posto: `Button`, `Input`, e la notifica di questa appendice. Nel riferimento restano in italiano i testi interni di `ComboBox` ("Nessun risultato." e le etichette dei chip), la lingua di ordinamento di `Table`, le storie di `Card`, `Grid`, `Table` e `ComboBox`, ed `example-app/main.tsx`. La schermata `example-app/enterprise.tsx` è già convertita: è il modello da seguire. La regola 12 di `CLAUDE.md` li elenca come non ancora convertiti. In un sistema che nasce ora conviene chiuderli prima della seconda lingua. Per `ComboBox` servono proprietà nuove: è la segnalazione dell'esercizio del capitolo 10.
+6. **Non concatenare.** Una frase con un numero è una chiave con una variabile, e il plurale passa da `plurale()`. Date, numeri e valute si formattano con `useFormati()`, mai con `Intl` nella pagina (regola 17). Uno stato nei dati è un codice (`'spedito'`), e il testo viene da una chiave (`stato.spedito`): così filtri e azioni non dipendono dalla lingua.
+7. **Cerca i testi rimasti nel codice.** I componenti che ricevono il testo come proprietà sono a posto: `Button`, `Input`, e la notifica di questa appendice. Nel riferimento restano in italiano i testi interni di `ComboBox` ("Nessun risultato." e le etichette dei chip), le storie di `Card`, `Grid`, `Table` e `ComboBox`, ed `example-app/main.tsx`. La schermata `example-app/enterprise.tsx` è già convertita: è il modello da seguire. La regola 12 di `CLAUDE.md` li elenca come non ancora convertiti. In un sistema che nasce ora conviene chiuderli prima della seconda lingua. Per `ComboBox` servono proprietà nuove: è la segnalazione dell'esercizio del capitolo 10.
 
 Con una sola lingua tieni comunque le chiavi, e lascia un solo dizionario. La seconda lingua sarà un file in più, non una ricerca in ogni schermata.
 
 Le librerie di traduzione (il capitolo 10 presenta i18next e FormatJS) sono dipendenze nuove: si decidono, non si aggiungono di passaggio. Il capitolo elenca i segnali che dicono quando servono.
+
+### Formati, date e fusi orari
+
+La cartella di riferimento separa la lingua dei testi dal formato dell'utente (capitolo 11), salva le date in ISO (capitolo 12) e gli istanti in UTC (capitolo 13). Il codice si copia senza modifiche; le scelte da adattare sono tre:
+
+1. **Le regioni di formato.** L'elenco `regioni` in `src/i18n/formati.ts` dice quali formati l'utente può scegliere. Il selettore Formato di Storybook lo legge.
+2. **I fusi di prova.** L'elenco `fusiDemo` in `.storybook/preview.tsx` dice quali fusi prova il catalogo. Mettici quelli dei tuoi utenti, più uno lontano.
+3. **Le festività.** I calcoli sui giorni lavorativi ricevono le festività come lista: la lista è dell'applicazione, non del design system.
+
+I controlli sono `check:formati`, `check:date` e `check:fusi`, già dentro `check`. Le regole 17 e le sezioni "Date" e "Fusi orari" di `CLAUDE.md` si copiano come sono.
 
 ### I temi
 
 1. **Elenca i ruoli che cambiano**, non i colori. Nel riferimento il tema scuro dichiara dieci ruoli: superfici, testi, bordi e focus. Otto cambiano valore; due bordi restano uguali, ma sono dichiarati perché il loro contrasto sul fondo scuro sia scritto. Le azioni non cambiano.
 2. **Scrivi il tema in `tokens.json`**, nel gruppo `themes`. Ogni voce sostituisce un ruolo che esiste già in `semantic`, con un riferimento a un primitivo: mai un valore fisso, mai un altro ruolo. Il tema dichiara in `$extensions` se è chiaro o scuro. La validazione controlla ognuna di queste cose.
 3. **Rigenera** con `npm run build:tokens`. La build del riferimento scrive già un blocco `[data-theme="dark"]` in `tokens/tokens.css` e in `tokens/theme.css`: non va estesa.
-4. **Controlla il contrasto in ogni tema** con `npm run check:contrast`, lo script del passo 2. Un ruolo che non passa si corregge nel tema, non nel componente. Se nessun primitivo va bene, se ne propone uno nuovo: nel capitolo 14 è la storia di `color.neutral.800`.
+4. **Controlla il contrasto in ogni tema** con `npm run check:tokens`, che esegue lo script del passo 2. Un ruolo che non passa si corregge nel tema, non nel componente. Se nessun primitivo va bene, se ne propone uno nuovo: nel capitolo 14 è la storia di `color.neutral.800`.
 5. **Non toccare i componenti.** Se un componente cambia colore solo dopo una modifica al suo CSS, conteneva un valore fisso o un primitivo. Nel codice non ci sono condizioni sul tema, e con Tailwind non si usa la variante `dark:`: `npm run lint:css` la rifiuta.
 6. **Aggiungi una storia scura per componente**, sugli stati più a rischio. Si fissa con `parameters: { tema: 'scuro' }`, come nelle storie del passo 3.
 7. **Attiva il tema nell'applicazione.** Il tema è l'attributo `data-theme="dark"` su `<html>` o su un contenitore. L'attributo cambia le variabili, non dipinge niente: il contenitore deve avere `surface.default` come sfondo e `text.default` come colore del testo. Senza, nel tema scuro la pagina prende lo sfondo scuro predefinito del browser: sembra funzionare, ma le card hanno un colore diverso dalla pagina (capitolo 15). Lo script che ricorda la scelta dell'utente è descritto nel capitolo 14, e non è nel repository.
@@ -665,8 +612,9 @@ Nel capitolo 14 la densità compatta è una proposta, non codice: servirebbero t
 
 - `npm run check:i18n` stampa il numero di chiavi e di lingue, senza errori;
 - `npm run check:tokens` valida temi e marchi e controlla i file generati;
-- `npm run check:contrast` non trova coppie sotto la soglia, in nessuna combinazione;
-- nel catalogo i selettori Lingua, Tema e Marchio cambiano le storie senza cambiare i componenti.
+- `npm run check:tokens` non trova coppie sotto la soglia fuori dai limiti noti, in nessuna combinazione;
+- `npm run check:formati`, `npm run check:date` e `npm run check:fusi` passano;
+- nel catalogo i selettori Lingua, Formato, Fuso, Tema e Marchio cambiano le storie senza cambiare i componenti.
 
 Non serve aprire tutte le combinazioni. Il criterio del capitolo 14: si verifica una combinazione quando cambia un ruolo che il componente usa. Per le lingue, guarda le storie `TestoLungo` nella lingua con le parole più lunghe: nel riferimento è il tedesco.
 
@@ -678,18 +626,20 @@ Riferimenti: [capitolo 10](10-traduzioni.md) per chiavi, plurali, formati, lingu
 
 ### Il `CLAUDE.md` completo
 
-Il file del passo 1 cresce insieme al sistema: ogni capitolo del libro chiude con le regole che aggiunge. Alla fine ha quattro sezioni, come quello nella radice del repository del libro:
+Il file del passo 1 cresce insieme al sistema: ogni capitolo del libro chiude con le regole che aggiunge. Alla fine ha queste sezioni, come quello nella radice del repository del libro:
 
 | Sezione | Che cosa contiene |
 | --- | --- |
+| Indice per argomento | le regole raggruppate per argomento, e quali azioni si chiedono prima |
 | Fonti di verità | dove stanno token, componenti, regole d'uso, testi e glossario; quali file sono generati; qual è la versione attiva |
-| Regole da rispettare | le regole numerate: token, riuso, varianti, accessibilità, testi, dipendenze, Tailwind, React, storie, traduzioni, temi, marchi, contrasto per tema e schermate |
+| Regole da rispettare | le regole numerate: token, riuso, varianti, accessibilità, testi, dipendenze, Tailwind, React, storie, traduzioni, temi, marchi, contrasto per tema, schermate e formati |
+| Sezioni per argomento | date, fusi orari, responsive, che cosa entra nel design system |
 | Come lavorare | che cosa leggere prima di una modifica; come si propone un token; che cosa non fare senza richiesta |
 | Esempio | una richiesta, con il codice da fare e quello da non fare |
 
 Quattro criteri per scriverlo:
 
-- **Ogni regola ha un controllo o un esempio.** "Usa solo token" è verificata da `check:tokens`; "testi chiari" ha l'esempio "Salva", non "OK". Una regola senza l'uno né l'altro viene ignorata. Nel riferimento la regola 15, sul contrasto per tema, non ha un controllo: con lo script del passo 2 lo ottiene.
+- **Ogni regola ha un controllo o un esempio.** "Usa solo token" è verificata da `check:tokens`; "testi chiari" ha l'esempio "Salva", non "OK". Una regola senza l'uno né l'altro viene ignorata. Nel riferimento la regola 15, sul contrasto per tema, ha il suo controllo dal capitolo 17: lo script del passo 2. Le regole responsive invece non ne hanno, e lo dicono.
 - **Dice anche quello che non è finito.** La regola 12 elenca i file con i testi ancora in italiano: così l'assistente non li prende per un modello da copiare. La regola 16 nomina i componenti che mancano, e chiede di segnalarli invece di crearli.
 - **I percorsi sono veri.** Se il file dice `src/ui/`, la cartella esiste. Un percorso sbagliato fa perdere fiducia in tutto il resto.
 - **Corto.** Il dettaglio sta in `docs/regole-d-uso.md` e nei README dei componenti; `CLAUDE.md` li indica.
@@ -700,9 +650,11 @@ Il metodo completo, con gli esempi di cosa fare e cosa non fare, è il tema del 
 
 | Comando | Che cosa controlla | Nella cartella di riferimento |
 | --- | --- | --- |
-| `npm run check:tokens` | token validi, file generati aggiornati, variabili esistenti | sì |
-| `npm run check:contrast` | contrasto delle coppie di ruoli, in ogni tema e marchio | da aggiungere (passo 2) |
+| `npm run check:tokens` | token validi, file generati aggiornati, variabili esistenti, nessun colore scritto a mano, contrasto delle coppie di ruoli in ogni tema e marchio | sì |
 | `npm run check:i18n` | stesse chiavi e stesse variabili in ogni lingua | sì |
+| `npm run check:formati` | nessun `Intl` né codice di lingua fuori dal modulo dei formati; test dei formattatori | sì |
+| `npm run check:date` | nessuna forma che sposta il giorno; test delle date ISO | sì |
+| `npm run check:fusi` | test dei fusi, dei cambi d'ora e delle ricorrenze | sì |
 | `npm run lint:css` | le classi esistono nel tema, nessun valore arbitrario, nessuna variante `dark:` | sì |
 | `npm run typecheck` | tipi di componenti, storie e applicazione di prova | sì |
 | `npm run build:app` | le pagine dell'applicazione di prova compilano, schermata compresa | sì |
@@ -713,7 +665,7 @@ Il metodo completo, con gli esempi di cosa fare e cosa non fare, è il tema del 
 Due cose che `check` non fa:
 
 - **Non esegue le funzioni `play` delle storie.** Girano quando apri la storia nel catalogo. Per eseguirle tutte insieme serve l'addon di Storybook per Vitest, con Vitest e un browser di prova: sono dipendenze nuove, descritte nel capitolo 9.
-- **Non confronta l'aspetto.** Un test visivo salva un'immagine di ogni storia e la confronta con la precedente. È argomento del capitolo 17.
+- **Non confronta l'aspetto.** Un test visivo salva un'immagine di ogni storia e la confronta con la precedente. Il capitolo 17 elenca le scelte da fare prima di aggiungerlo, e lo lascia come decisione aperta.
 
 ### La pipeline di integrazione continua
 
@@ -739,6 +691,8 @@ jobs:
 ```
 
 Con un altro servizio cambia il file, non i comandi: `npm ci` in un ambiente pulito, poi `npm run check`. La regola da impostare nel servizio è una: una modifica non entra nel ramo principale se `check` fallisce.
+
+Finché la pipeline non c'è, il controllo prima del commit del capitolo 17 copre il lavoro di ogni giorno: copia `.githooks/pre-commit`, adatta la cartella in cui esegue `npm run check`, e attivalo con `git config core.hooksPath .githooks`. Si può saltare con `--no-verify`, e per questo non sostituisce la pipeline.
 
 Riferimenti: [capitolo 6](06-dai-token-al-codice.md) per i controlli sui token; [capitolo 7](07-tailwind-css.md) per `lint:css`; [capitolo 9](09-storybook.md) per i quattro livelli di test; [capitolo 10](10-traduzioni.md) per `check:i18n`; [capitolo 14](14-temi-multi-brand.md) per le regole 13, 14 e 15; [capitolo 15](15-schermate-enterprise.md) per la regola 16; capitolo 16 per le regole; capitolo 17 per test visivi e lista di verifica.
 
@@ -842,19 +796,19 @@ E due script:
 
 ### Le istruzioni per le applicazioni
 
-Il `CLAUDE.md` nella radice del repository parla a chi modifica il design system: non entra nel pacchetto, e infatti non è nel campo `files`. A chi usa il sistema serve un file diverso, con percorsi diversi. Scrivilo come `docs/istruzioni-applicazione.md`: il testo è nel passo 7. Entra nel pacchetto insieme al resto di `docs/`, e ogni applicazione lo copia nella propria radice con il nome `CLAUDE.md`.
+Il `CLAUDE.md` nella radice del repository parla a chi modifica il design system: non entra nel pacchetto, e infatti non è nel campo `files`. A chi usa il sistema serve un file diverso, con percorsi diversi: lo scrive ogni applicazione, nella propria radice, e rimanda ai file del pacchetto installato. Come si scrive è il passo C2 dell'[appendice C](appendice-c-applicazione.md).
 
 ### Controlla prima di pubblicare
 
-```powershell
+```bash
 npm run build:lib
 ```
 
-```powershell
+```bash
 npm pack --dry-run
 ```
 
-Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono 23 file per circa 21 kB: i componenti, i tipi, i tre file dei token, i quattro documenti e il glossario. Se nell'elenco compaiono le storie o `example-app/`, correggi `files`.
+Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono 25 file, 28 kB compressi: i componenti, i tipi (anche quelli dei moduli di formati, date e fusi), i tre file dei token, i tre documenti di `docs/`, il glossario e `package.json`. Se nell'elenco compaiono le storie o `example-app/`, correggi `files`.
 
 ### Il registro
 
@@ -879,7 +833,7 @@ Un caso tipico dei design system: cambiare il valore di un token, per esempio un
 
 Il comando che aggiorna il numero e crea l'etichetta Git:
 
-```powershell
+```bash
 npm version minor
 ```
 
@@ -902,7 +856,7 @@ L'ultima sezione è la più utile: dice a chi aggiorna che cosa deve fare, anche
 
 ### Il catalogo
 
-```powershell
+```bash
 npm run build:storybook
 ```
 
@@ -920,7 +874,7 @@ Il passo dimostra due cose: che il pacchetto si installa, e che il tema arriva. 
 
 Nell'applicazione, con React, Vite e Tailwind già installati:
 
-```powershell
+```bash
 npm install @federicovecce/design-system
 ```
 
@@ -1033,7 +987,7 @@ Passo 2, i token:
 
 - [ ] `tokens.json` in formato DTCG, con una `$description` per ogni ruolo.
 - [ ] `npm run validate:tokens` e `npm run build:tokens` passano.
-- [ ] `node tokens/contrast.mjs` non trova coppie sotto la soglia, in nessun tema e con nessun marchio.
+- [ ] `tokens/contrast.mjs` non trova coppie sotto la soglia fuori dai limiti noti, in nessun tema e con nessun marchio.
 
 Passo 3, i componenti:
 
@@ -1056,7 +1010,7 @@ Passo 5, regole e controlli:
 
 - [ ] `CLAUDE.md` completo, con percorsi veri.
 - [ ] `npm run check` passa.
-- [ ] La pipeline esegue `npm ci` e `npm run check` a ogni modifica.
+- [ ] La pipeline esegue `npm ci` e `npm run check` a ogni modifica; finché non c'è, il controllo prima del commit è attivo.
 
 Passo 6, pubblicare:
 

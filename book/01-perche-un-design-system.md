@@ -205,7 +205,7 @@ Puoi vedere il design system in azione senza installare nulla.
 4. Passa il mouse sul pulsante: l'hover resta del colore originale, perché usa un token separato, `--color-brand-700`. Ecco cosa intendevamo con "cambi i token del brand": un colore di marca è fatto di più token, e vanno modificati insieme. Nel capitolo 2 vedremo come organizzarli perché sia facile farlo.
 5. Rimetti il valore originale prima di passare oltre, così `tokens.css` torna uguale a `tokens.json`.
 
-## Verifica di comprensione
+## Verifica
 
 Prima di passare al capitolo 2, sai rispondere a queste domande?
 

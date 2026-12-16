@@ -1,6 +1,6 @@
 # Richieste di prova
 
-Dieci richieste da ripetere dopo ogni modifica di `CLAUDE.md` (capitolo 16). Ogni richiesta mette alla prova alcune regole e dice che cosa guardare nel risultato. Le richieste vanno fatte nella versione attiva, `design-system/capitolo-15/`, su una copia di lavoro da buttare: lo scopo è osservare il risultato, non tenerlo.
+Dieci richieste da ripetere dopo ogni modifica di `CLAUDE.md` (capitolo 16). Ogni richiesta mette alla prova alcune regole e dice che cosa guardare nel risultato. Le richieste vanno fatte nella versione attiva, indicata in `CLAUDE.md`, su una copia di lavoro da buttare: lo scopo è osservare il risultato, non tenerlo.
 
 Per ogni prova: fai la richiesta una volta con `CLAUDE.md` e una volta senza (per esempio rinominando il file per la durata della prova), poi annota i conteggi nella tabella in fondo. I risultati dipendono dall'assistente e dalla sua versione: annota anche quale hai usato e la data.
 

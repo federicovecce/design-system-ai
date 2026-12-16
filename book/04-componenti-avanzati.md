@@ -330,6 +330,28 @@ La seconda: la tabella dentro una card deve scorrere nel suo contenitore. Il `.t
 
 Le due regole insieme hanno una conseguenza: una combo box non va messa dentro una tabella. Un contenitore che scorre taglia tutto ciò che esce dai suoi bordi, compreso l'elenco dei suggerimenti, che resterebbe nascosto a metà. Se una riga deve essere modificabile, la modifica avviene fuori dalla tabella, per esempio in un form sotto, o in una pagina di dettaglio.
 
+## Il repository dopo questo capitolo
+
+```
+design-system/capitolo-04/
+├── tokens/
+│   ├── tokens.json     # aggiunti layout.column.min e layout.list.max
+│   └── tokens.css      # --layout-column-min e --layout-list-max
+├── components/
+│   ├── button/         # invariato
+│   ├── input/          # invariato nel codice, README con il select nativo
+│   ├── card/           # invariato
+│   ├── grid/           # colonne responsive, senza breakpoint, anche come elenco
+│   ├── combo-box/      # campo con elenco filtrabile, messaggi, validazione, selezione multipla
+│   └── table/          # tabella di dati, con intestazioni ordinabili
+└── docs/
+    └── regole-d-uso.md # una riga per ogni componente avanzato
+```
+
+I due token nuovi sono i primi in `rem`. Le spaziature restano in `px`, perché sono la distanza tra elementi che conosciamo già; le misure di layout invece devono crescere quando l'utente ingrandisce il testo del browser. L'Appendice A riporta la differenza.
+
+Il `CLAUDE.md` punta a `capitolo-04`. Le versioni dei capitoli precedenti restano come sono.
+
 ## Prova: la tastiera senza mouse
 
 Apri `design-system/capitolo-04/components/combo-box/combo-box.html` nel browser. Non toccare il mouse.
@@ -355,27 +377,19 @@ Se un passo non funziona, controlla che `combo-box.js` sia caricato (l'ultima ri
 
 Per la tabella, apri `table.html` e premi Tab: il contenitore riceve il focus, e con le frecce lo puoi scorrere se è più largo dello schermo. Premi ancora Tab fino al pulsante "Totale" e premi Invio: le righe si ordinano per totale crescente, il simbolo ▲ passa sulla colonna Totale e `aria-sort` si sposta con lui. Un secondo Invio inverte l'ordine. Con uno screen reader, entrando nell'intestazione senti "ordinato in modo crescente" o "decrescente".
 
-## Il repository dopo questo capitolo
+## Errori tipici
 
-```
-design-system/capitolo-04/
-├── tokens/
-│   ├── tokens.json     # aggiunti layout.column.min e layout.list.max
-│   └── tokens.css      # --layout-column-min e --layout-list-max
-├── components/
-│   ├── button/         # invariato
-│   ├── input/          # invariato nel codice, README con il select nativo
-│   ├── card/           # invariato
-│   ├── grid/           # colonne responsive, senza breakpoint, anche come elenco
-│   ├── combo-box/      # campo con elenco filtrabile, messaggi, validazione, selezione multipla
-│   └── table/          # tabella di dati, con intestazioni ordinabili
-└── docs/
-    └── regole-d-uso.md # una riga per ogni componente avanzato
-```
+Gli errori di ciascun componente sono elencati nella sua sezione: la combo box e la tabella hanno i loro. Qui ci sono quelli che riguardano i tre componenti insieme, e che l'assistente AI fa più spesso quando gli chiedi "una pagina con un elenco".
 
-I due token nuovi sono i primi in `rem`. Le spaziature restano in `px`, perché sono la distanza tra elementi che conosciamo già; le misure di layout invece devono crescere quando l'utente ingrandisce il testo del browser. L'Appendice A riporta la differenza.
+**Una griglia con i breakpoint.** L'assistente scrive tre media query per passare da una a due a tre colonne. Funziona sullo schermo su cui l'ha provata, e si rompe quando la griglia finisce in una colonna laterale. La griglia del sistema ha una larghezza minima per colonna e nessuna soglia.
 
-Il `CLAUDE.md` punta a `capitolo-04`. Le versioni dei capitoli precedenti restano come sono.
+**Card per dati da confrontare.** Ordini, importi e date in una griglia di card sono belli da vedere e difficili da confrontare: lo sguardo deve cercare lo stesso valore in posti diversi. Se l'utente confronta righe, serve una tabella.
+
+**Un componente riscritto nella pagina.** Una combo box "semplificata" scritta nella pagina perde la tastiera, i messaggi e la validazione. Si usa quella del sistema, con il suo script, o un `select` se le opzioni sono poche.
+
+**L'ordine visivo diverso da quello del codice.** `order` o `grid-row` spostano un elemento sullo schermo ma non nella lettura: lo screen reader e il Tab seguono il codice.
+
+**Un'altezza fissa per allineare le card.** Le card della stessa riga sembrano più ordinate, finché il font cresce o una traduzione è più lunga: allora il testo viene tagliato. Le regole della griglia lo vietano.
 
 ## Domande frequenti
 
