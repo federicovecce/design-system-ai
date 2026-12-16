@@ -114,7 +114,7 @@ Quello che questo capitolo aggiunge è il lavoro attorno al numero:
 - **Il criterio per il valore di un colore.** Come detto sopra, il libro lo tratta come aggiunta e lo scrive in evidenza nel registro. Chi ha test visivi o un marchio che controlla ogni pixel può decidere che è una rottura. La scelta non va nel registro, che ha una voce per versione: va scritta una volta in un documento che resta, per esempio le decisioni iniziali dell'appendice B o `docs/regole-d-uso.md`, e applicata sempre allo stesso modo. Nel registro va la conseguenza: in quale sezione finisce ogni cambio di colore.
 - **La versione di prova.** Prima di una versione che rompe conviene pubblicarne una di prova, per verificare la guida di migrazione su un'applicazione vera. npm lo permette senza strumenti nuovi: un numero con un suffisso, come `2.0.0-beta.0`, pubblicato con `npm publish --tag next`. Il suffisso tiene la versione fuori dagli intervalli come `^1.4.2`, e l'etichetta `next` evita che `npm install` la scelga al posto dell'ultima definitiva: la installa solo chi la chiede per nome. L'appendice B non la descrive e il repository non la prevede: se un'organizzazione la usa, va scritta come procedura.
 
-Nel repository di riferimento non esistono ancora né `CHANGELOG.md` né un numero di versione del pacchetto. Il `package.json` di `design-system/capitolo-15/` riporta un numero (`0.15.0`) che non corrisponde al criterio di questo capitolo: è un numero di cartella, non una promessa a chi usa un pacchetto. Il pacchetto e il registro esistono solo nel percorso dell'appendice B.
+Nel repository il registro e il numero di versione esistono solo per il pacchetto delle appendici, nella cartella `pacchetto/`. Il `package.json` è alla versione 1.1.0, e `pacchetto/CHANGELOG.md` ha due voci: la 1.0.0, il pacchetto nato al passo 6 dell'appendice B, e la 1.1.0, con i componenti aggiunti al passo C4 dell'appendice C. La voce 1.1.0 ha le tre sezioni di questo capitolo, e la sezione "Da fare nelle applicazioni" c'è anche se dice "Niente". Le cartelle `design-system/capitolo-NN/` invece non hanno registro: il `package.json` di `design-system/capitolo-15/` riporta un numero (`0.15.0`) che non corrisponde al criterio di questo capitolo, perché è un numero di cartella, non una promessa a chi usa un pacchetto.
 
 ## Migrare le applicazioni
 
@@ -273,9 +273,10 @@ Cambiano questi file:
 
 - `book/18-evoluzione.md`, questo capitolo;
 - `book/images/59-tre-tempi-rinomina.svg` e `book/images/60-cinque-posti-di-una-modifica.svg`, nuovi;
-- `design-system/README.md`: una riga nella tabella per il capitolo 18, senza una cartella.
+- `design-system/README.md`: una riga nella tabella per il capitolo 18, senza una cartella;
+- `README.md` della radice: la voce del capitolo 18, spuntata e con il link al capitolo.
 
-Non cambiano il codice, i token, i componenti, `CLAUDE.md` né l'appendice C. Le richieste di prova in `ai/richieste-di-prova.md` restano come sono. Il `README.md` della radice resta com'è: la voce del capitolo 18 è ancora da spuntare, e si spunta quando il capitolo è pubblicato.
+Non cambiano il codice, i token, i componenti, `CLAUDE.md` né l'appendice C. Le richieste di prova in `ai/richieste-di-prova.md` restano come sono.
 
 ## Prova
 
