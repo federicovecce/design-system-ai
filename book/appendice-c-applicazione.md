@@ -196,7 +196,7 @@ La parte più utile è la tabella "Dove stanno le cose":
 | Regole d'uso | `node_modules/@federicovecce/design-system/docs/regole-d-uso.md` |
 | Modelli di schermata | `node_modules/@federicovecce/design-system/docs/schermate-enterprise.md` |
 
-**Verifica.** Ogni percorso citato esiste. Una richiesta di prova ("aggiungi un pulsante di conferma") produce un `Button` e una chiave di testo, non un `div` con stili.
+**Verifica.** Ogni percorso citato esiste: lo controlla `node ai/controlla-regole.mjs`, dalla radice del repository. Per questo file cerca i percorsi da `applicazione/` e i file del pacchetto nel `.tgz` che l'applicazione installa, e verifica che la versione del pacchetto scritta nel file sia quella installata. Una richiesta di prova ("aggiungi un pulsante di conferma") produce un `Button` e una chiave di testo, non un `div` con stili.
 
 **Perché così.** Il pacchetto non contiene il sorgente dei componenti, solo i tipi, e il file lo dice. Non è un limite: come spiega il capitolo 8, il tipo è il contratto. L'assistente legge `Button.d.ts`, vede le varianti che esistono, e non ne inventa altre.
 
