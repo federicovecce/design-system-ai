@@ -49,5 +49,5 @@ La versione attiva, quella che l'assistente AI deve seguire per le nuove interfa
 
 1. Copia la cartella dell'ultimo capitolo in una nuova (`capitolo-05/`, per esempio).
 2. Modifica solo la nuova copia: le versioni precedenti non si toccano mai.
-3. Aggiorna `../CLAUDE.md` e la tabella qui sopra.
+3. Aggiorna la riga "Versione attiva" di `../CLAUDE.md` e la tabella qui sopra, poi esegui `node ai/controlla-regole.mjs` dalla radice: elenca le altre righe da aggiornare, nel README principale e in `CLAUDE.md`.
 4. Nel capitolo, spiega cosa è cambiato rispetto alla versione precedente.

@@ -261,7 +261,7 @@ Con cautela. Rinominare un token è un cambio che rompe tutte le schermate che l
 **Devo per forza usare il formato DTCG?**
 No. Il resto del capitolo funziona anche con un JSON più semplice, o con le sole variabili CSS. Il formato standard conviene quando vuoi controlli automatici, più destinazioni (web, app, strumenti di design) o un file che strumenti e AI capiscono senza spiegazioni. In questo libro ci servono tutte e tre le cose.
 
-## Verifica di comprensione
+## Verifica
 
 - Che cos'è il DTCG, e perché conviene usare il suo formato invece di uno inventato?
 - Qual è la differenza tra un primitivo e un semantico?

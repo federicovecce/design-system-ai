@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="tb02 db02">
   <title id="tb02">La struttura del repository, cartella per cartella</title>
-  <desc id="db02">Dalla radice del repository partono otto cartelle o file: CLAUDE.md, tokens, components, src, docs, example-app, styles e .storybook. Ognuna ha una riga di spiegazione: i token, i CSS dei componenti, i componenti React con le storie e i dizionari delle lingue, le regole d'uso, l'applicazione di prova, l'ingresso di Tailwind e la configurazione di Storybook.</desc>
+  <desc id="db02">Dalla radice del repository partono otto cartelle o file: CLAUDE.md, tokens, components, src, docs, example-app, styles e .storybook. Ognuna ha una riga di spiegazione: i token, i CSS dei componenti, i componenti React con le storie, i dizionari e i formati, le date e i fusi orari, le regole d'uso, l'applicazione di prova, l'ingresso di Tailwind e la configurazione di Storybook.</desc>
   <rect width="800" height="340" fill="#ffffff"/>
   <rect x="290" y="12" width="220" height="32" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
   <text x="400" y="33" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">radice del repository</text>
@@ -26,8 +26,8 @@
   <rect x="600" y="70" width="170" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
   <text x="685" y="96" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">src/</text>
   <text x="685" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">componenti React e storie</text>
-  <text x="685" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">in ui/, testi e lingue</text>
-  <text x="685" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">in i18n/, indice in index.ts</text>
+  <text x="685" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">in ui/, lingue e formati in</text>
+  <text x="685" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">i18n/, date e fusi in date/</text>
 
   <!-- riga 2 -->
   <rect x="30" y="200" width="170" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
@@ -48,5 +48,6 @@
   <rect x="600" y="200" width="170" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
   <text x="685" y="226" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">.storybook/</text>
   <text x="685" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">configurazione del catalogo:</text>
-  <text x="685" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">selettori Lingua, Tema, Marchio</text>
+  <text x="685" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">selettori di lingua, fuso,</text>
+  <text x="685" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">formato, tema e marchio</text>
 </svg>
