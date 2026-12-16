@@ -45,6 +45,10 @@ design-system-ai/
 │   ├── capitolo-13/ # Versione completa alla fine del capitolo 13: date ISO e fusi orari
 │   ├── capitolo-14/ # Versione completa alla fine del capitolo 14
 │   └── capitolo-15/ # Versione completa alla fine del capitolo 15 (attiva)
+├── pacchetto/       # Il design system come pacchetto npm (appendice B, passo 6; appendice C)
+├── applicazione/    # L'applicazione di gestione ordini dell'appendice C, con il suo CLAUDE.md
+├── stampa/          # Script per il PDF di stampa del libro
+├── .github/         # Pubblicazione dell'applicazione su GitHub Pages (appendice C)
 └── ai/              # Prompt di esempio, richieste di prova e controllo dei rimandi di CLAUDE.md
 ```
 

@@ -546,7 +546,7 @@ Il primo comando esegue tutti i controlli. Il secondo apre il catalogo su `http:
 
 Sulla copia di prova, con la notifica aggiunta:
 
-- `npm run check` passa, con 52 token e 55 chiavi in tre lingue;
+- `npm run check` passa, con 52 token e 61 chiavi in tre lingue;
 - le quattro storie nuove non hanno violazioni nel pannello Accessibility, compresa quella nel tema scuro;
 - la regione vuota è nella pagina e non occupa spazio; quando riceve il testo, lo screen reader lo annuncia: subito per la variante `danger`, senza interrompere per quella neutra.
 
@@ -796,7 +796,7 @@ E due script:
 
 ### Le istruzioni per le applicazioni
 
-Il `CLAUDE.md` nella radice del repository parla a chi modifica il design system: non entra nel pacchetto, e infatti non è nel campo `files`. A chi usa il sistema serve un file diverso, con percorsi diversi. Scrivilo come `docs/istruzioni-applicazione.md`: il testo è nel passo 7. Entra nel pacchetto insieme al resto di `docs/`, e ogni applicazione lo copia nella propria radice con il nome `CLAUDE.md`.
+Il `CLAUDE.md` nella radice del repository parla a chi modifica il design system: non entra nel pacchetto, e infatti non è nel campo `files`. A chi usa il sistema serve un file diverso, con percorsi diversi: lo scrive ogni applicazione, nella propria radice, e rimanda ai file del pacchetto installato. Come si scrive è il passo C2 dell'[appendice C](appendice-c-applicazione.md).
 
 ### Controlla prima di pubblicare
 
@@ -808,7 +808,7 @@ npm run build:lib
 npm pack --dry-run
 ```
 
-Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono 27 file, 29 kB compressi: i componenti, i tipi (anche quelli dei moduli di formati, date e fusi), i tre file dei token, i quattro documenti, il glossario e `package.json`. Se nell'elenco compaiono le storie o `example-app/`, correggi `files`.
+Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono 25 file, 28 kB compressi: i componenti, i tipi (anche quelli dei moduli di formati, date e fusi), i tre file dei token, i tre documenti di `docs/`, il glossario e `package.json`. Se nell'elenco compaiono le storie o `example-app/`, correggi `files`.
 
 ### Il registro
 
