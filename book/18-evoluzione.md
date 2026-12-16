@@ -273,7 +273,9 @@ Cambiano questi file:
 
 - `book/18-evoluzione.md`, questo capitolo;
 - `book/images/59-tre-tempi-rinomina.svg` e `book/images/60-cinque-posti-di-una-modifica.svg`, nuovi;
-- `design-system/README.md`: una riga nella tabella per il capitolo 18, senza una cartella;
+- `design-system/README.md`: una riga nella tabella e un paragrafo per il capitolo 18, senza una cartella;
+- `book/appendice-b-design-system-da-zero.md`: nella domanda "Serve a più di una schermata?" il criterio per un componente diventa quello di `CLAUDE.md`, tre schermate con lo stesso comportamento;
+- `ai/prompt-di-esempio.md`: tre prompt chiedevano `npm run check` nella cartella di una versione storica, e ora rimandano alla versione attiva;
 - `README.md` della radice: la voce del capitolo 18, spuntata e con il link al capitolo.
 
 Non cambiano il codice, i token, i componenti, `CLAUDE.md` né l'appendice C. Le richieste di prova in `ai/richieste-di-prova.md` restano come sono.
