@@ -12,13 +12,21 @@
 // 3. la versione attiva è scritta per intero solo dove serve: i file di ai/ non nominano
 //    nessuna cartella design-system/capitolo-NN (i loro percorsi sono relativi alla versione
 //    attiva), e le righe del README principale che indicano la versione attiva nominano quella
-//    di CLAUDE.md. Così il passaggio a una versione nuova è una riga di CLAUDE.md, più le righe
-//    che questo controllo segnala.
+//    di CLAUDE.md. In CLAUDE.md ogni cartella design-system/capitolo-NN scritta per intero è
+//    quella attiva, e la cartella in cui entrano l'hook .githooks/pre-commit e i workflow di
+//    .github/workflows/ è quella attiva: altrimenti, cambiando versione, le righe rimaste
+//    indietro punterebbero a una cartella storica che esiste, e nessun rimando risulterebbe rotto.
+//    Così il passaggio a una versione nuova cambia la riga della versione attiva, e questo
+//    controllo segnala tutte le altre.
 // 4. applicazione/CLAUDE.md e i file di applicazione/ai/, con le loro basi: i percorsi partono da applicazione/ (book/ e
 //    design-system/, applicazione/ e pacchetto/ dalla radice), gli `npm run` sono quelli di applicazione/package.json, e i
 //    percorsi dentro node_modules/ del pacchetto si cercano nel file .tgz che package.json
 //    installa, così il controllo non chiede npm install. I file devono citare la versione del
 //    pacchetto installata e, se nomina una cartella design-system/capitolo-NN, quella attiva.
+//
+// 5. CLAUDE.md e applicazione/CLAUDE.md restano sotto due tetti: 200 righe (l'obiettivo della
+//    documentazione di Claude Code) e 32 KiB (il limite predefinito di Codex). Il segnale vero di
+//    un file troppo lungo è una regola ignorata (capitolo 16); il tetto ferma la crescita prima.
 //
 // Uso, dalla radice del repository: node ai/controlla-regole.mjs [file]
 // Senza argomenti controlla CLAUDE.md, i file .md di ai/, il README principale,
@@ -154,6 +162,36 @@ function controllaVersioni(attiva) {
       errori.push(`README.md:${i + 1}: indica \`${versione}\` come versione attiva, ma CLAUDE.md dice \`${attiva}\``);
     }
   });
+  // In CLAUDE.md, nell'hook prima del commit e nei workflow: solo la versione attiva.
+  const daGuardare = [
+    'CLAUDE.md',
+    '.githooks/pre-commit',
+    ...(existsSync(join(radice, '.github', 'workflows'))
+      ? readdirSync(join(radice, '.github', 'workflows')).filter((f) => /\.ya?ml$/.test(f)).map((f) => `.github/workflows/${f}`)
+      : []),
+  ].filter((f) => existsSync(join(radice, f)));
+  for (const f of daGuardare) {
+    readFileSync(join(radice, f), 'utf8').split('\n').forEach((riga, i) => {
+      for (const [trovata] of riga.matchAll(/design-system\/capitolo-\d+/g)) {
+        if (trovata !== attiva) errori.push(`${f}:${i + 1}: nomina \`${trovata}\`, ma la versione attiva in CLAUDE.md è \`${attiva}\``);
+      }
+    });
+  }
+  return errori;
+}
+
+// Tetti di lunghezza per i file di istruzioni: righe e byte.
+const TETTO_RIGHE = 200;
+const TETTO_BYTE = 32 * 1024;
+function controllaLunghezza() {
+  const errori = [];
+  for (const f of ['CLAUDE.md', 'applicazione/CLAUDE.md'].filter((f) => existsSync(join(radice, f)))) {
+    const testo = readFileSync(join(radice, f), 'utf8');
+    const righe = testo.split('\n').length - (testo.endsWith('\n') ? 1 : 0);
+    const byte = Buffer.byteLength(testo);
+    if (righe > TETTO_RIGHE) errori.push(`${f}: ${righe} righe, oltre il tetto di ${TETTO_RIGHE}: sposta il dettaglio in docs/ o nel README del componente`);
+    if (byte > TETTO_BYTE) errori.push(`${f}: ${byte} byte, oltre il tetto di ${TETTO_BYTE} (il limite predefinito di Codex)`);
+  }
   return errori;
 }
 
@@ -191,7 +229,7 @@ if (argomento && fileDellApplicazione().includes(resolve(radice, argomento))) {
   }
   const daControllare = [claude, ...readdirSync(join(radice, 'ai')).filter((f) => f.endsWith('.md')).map((f) => join(radice, 'ai', f))];
   for (const f of daControllare) risultati.push({ nome: relative(radice, f), attiva, ...controllaRimandi(f, attiva) });
-  erroriVersioni = controllaVersioni(attiva);
+  erroriVersioni = [...controllaVersioni(attiva), ...controllaLunghezza()];
   for (const f of fileDellApplicazione()) risultati.push(controllaApplicazione(f, attiva));
 }
 
@@ -206,8 +244,11 @@ for (const r of risultati) {
   }
 }
 if (erroriVersioni.length) {
-  console.error(`${erroriVersioni.length} righe nominano una cartella di versione dove non devono:`);
+  console.error(`${erroriVersioni.length} problemi di versione o di lunghezza dei file di istruzioni:`);
   for (const e of erroriVersioni) console.error(`  ${e}`);
 }
 if (falliti) process.exit(1);
-if (!argomento) console.log('Versione attiva: scritta per intero solo in CLAUDE.md e nelle righe del README che la indicano.');
+if (!argomento) {
+  console.log('Versione attiva: scritta per intero solo in CLAUDE.md e nelle righe del README che la indicano; hook e workflow entrano nella stessa cartella.');
+  console.log(`Lunghezza: CLAUDE.md e applicazione/CLAUDE.md sotto ${TETTO_RIGHE} righe e ${TETTO_BYTE / 1024} KiB.`);
+}

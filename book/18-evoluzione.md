@@ -2,9 +2,9 @@
 
 Un design system non è mai finito. Cambia un colore del marchio, nasce un componente che nessuno aveva previsto, un nome scelto all'inizio non va più bene, esce una versione nuova di uno strumento da cui dipendiamo. Ogni modifica tocca applicazioni che non si vedono dal repository del sistema, e alcune di queste applicazioni non le aggiorna nessuno per mesi.
 
-Questo è un capitolo di metodo. Non aggiunge componenti né token, e non cambia la versione attiva del design system, che resta `design-system/capitolo-15/`. Quello che spiega è come cambiare senza rompere: come aggiungere, come rinominare, come ritirare, come avvisare chi usa il sistema, e chi decide che cosa entra.
+Questo è soprattutto un capitolo di metodo. Non aggiunge componenti né token, e non cambia la versione attiva del design system, che resta `design-system/capitolo-15/`. Quello che spiega è come cambiare senza rompere: come aggiungere, come rinominare, come ritirare, come avvisare chi usa il sistema, e chi decide che cosa entra.
 
-Il capitolo non ha codice nuovo, quindi non crea una cartella `design-system/capitolo-18/`: lo dichiarano anche il `design-system/README.md` e il testo qui sotto. Le regole concrete di modifica sono già scritte altrove, nel repository e nell'appendice B. Qui le richiamiamo per nome e spieghiamo il perché, senza copiarle.
+Il capitolo non ha componenti nuovi, quindi non crea una cartella `design-system/capitolo-18/`: lo dichiarano anche il `design-system/README.md` e il testo qui sotto. Aggiunge invece tre controlli alla versione attiva, perché le regole di modifica che si possono verificare non restino sulla carta: la lettura di `$deprecated` in `tokens/validate.mjs` e in `tokens/usage.mjs`, e il file dei debiti dichiarati, `docs/debiti.md`, con il suo controllo. Le regole concrete di modifica sono già scritte altrove, nel repository e nell'appendice B. Qui le richiamiamo per nome e spieghiamo il perché, senza copiarle.
 
 ## Promesse da mantenere
 
@@ -30,7 +30,7 @@ Una modifica si può collocare in tre famiglie. L'appendice B le elenca con l'es
 - **corregge**: un errore che non tocca il contratto, come un refuso o un focus che non si vedeva;
 - **rompe**: un nome tolto o rinominato, una proprietà che non c'è più, un valore predefinito cambiato.
 
-La terza famiglia è quella da trattare con cura, ma il confine non è sempre netto. Un colore che cambia valore non tocca il codice di nessuno, e nel registro lo scriviamo come aggiunta, come fa l'appendice B. Chi ha test visivi, però, vede la differenza in ogni schermata. Il libro sceglie di trattarla come aggiunta e di dichiararla in evidenza; un'altra organizzazione può decidere diversamente. Non è una regola tecnica: è una scelta da scrivere una volta, in un documento che non cambia a ogni versione, e da applicare sempre (vedi "Versioni e registro delle modifiche").
+La terza famiglia è quella da trattare con cura, ma il confine non è sempre netto. Un colore che cambia valore non tocca il codice di nessuno: è un cambio visibile, ma non tocca il contratto, e nel registro lo scriviamo come aggiunta, come fa l'appendice B. Chi ha test visivi, però, vede la differenza in ogni schermata. Una soglia misurabile, invece, esiste già: un colore nuovo che fa scendere una coppia sotto il contrasto minimo rompe davvero, perché rende illeggibile un testo o un bordo, e `tokens/contrast.mjs` lo ferma prima della build. Il libro sceglie di trattarla come aggiunta e di dichiararla in evidenza; un'altra organizzazione può decidere diversamente. Non è una regola tecnica: è una scelta da scrivere una volta, in un documento che non cambia a ogni versione, e da applicare sempre (vedi "Versioni e registro delle modifiche").
 
 ### Chi si accorge della rottura
 
@@ -75,7 +75,7 @@ Prendiamo un ruolo che si chiama `action.main` e che vogliamo rinominare in `act
 
 Far puntare il vecchio nome al nuovo, con `"$value": "{semantic.color.action.primary}"`, aiuta solo in parte. La validazione lo accetta, e la build scrive `--color-action-main: var(--color-action-primary)`. Ma il browser risolve una variabile una volta sola, nell'elemento in cui è dichiarata, e i figli ereditano il valore già calcolato. L'abbiamo provato in una pagina di prova, con la stessa regola CSS: con `data-brand` sull'elemento `html` il vecchio nome segue il marchio; con `data-brand` su un contenitore, come fa la storia di Storybook (il wrapper in `.storybook/preview.tsx`) e come fanno le pagine con un marchio annidato, resta verde.
 
-La regola che funziona è questa: durante la migrazione, ogni tema e ogni marchio che sostituisce il nome nuovo sostituisce anche il vecchio, con lo stesso primitivo. La voce `marchio-2` ha due righe in più finché il vecchio nome esiste, e le perde nel terzo tempo. Nessun controllo lo verifica oggi: è il primo che conviene aggiungere a `tokens/validate.mjs`, insieme alla lettura di `$deprecated`. È una proposta, non codice esistente.
+La regola che funziona è questa: durante la migrazione, ogni tema e ogni marchio che sostituisce il nome nuovo sostituisce anche il vecchio, con lo stesso primitivo. La voce `marchio-2` ha due righe in più finché il vecchio nome esiste, e le perde nel terzo tempo. Lo verifica `tokens/validate.mjs`, a una condizione: che il vecchio nome sia segnato con `$deprecated` (sezione seguente). Se un tema o un marchio sostituisce il nome nuovo e non il vecchio, la validazione si ferma con un messaggio che nomina tutti e due.
 
 ### `$deprecated`
 
@@ -92,7 +92,14 @@ Lo standard DTCG prevede `$deprecated` per segnare un token da non usare più. L
 }
 ```
 
-Questa è la forma dello standard, non una regola già applicata nel repository. Va detto con precisione: oggi `tokens/validate.mjs`, `tokens/build.mjs` e `tokens/usage.mjs` non leggono `$deprecated`. Lo abbiamo verificato cercando il campo in tutti gli script della cartella `tokens/`. Un token segnato così produce gli stessi file di un token normale, e nessun controllo avvisa chi lo usa. Il segnale, per ora, è solo nella `$description` e nel registro. Il passo successivo è far leggere il campo dal controllo: un avviso in `usage.mjs` quando un componente usa un nome ritirato, e un errore quando il nome va tolto. È una proposta, non codice esistente.
+Lo standard dice che cosa significa il campo, non che cosa debba farne uno strumento. Nel repository lo leggono due script della cartella `tokens/`, dentro `npm run check:tokens`:
+
+- `validate.mjs` ferma la build in tre casi: `$deprecated` non è né `true` né una stringa; la stringa nomina un token che non esiste (nell'esempio, `semantic.color.action.primary` deve esserci); un tema o un marchio sostituisce il nome nuovo e non il vecchio. Il nome nuovo lo prende dalla stringa, o dal riferimento in `$value`. Rifiuta anche un `$deprecated` scritto dentro `themes` o `brands`: il campo va sul token di base.
+- `usage.mjs` avvisa quando il CSS di un componente usa la variabile di un token deprecato, e ripete la stringa con la sostituzione. È un avviso, non un errore: il vecchio nome resta valido fino al terzo tempo.
+
+`build.mjs` non legge il campo: un token deprecato produce le stesse variabili di un token normale, perché le schermate non ancora migrate ne hanno bisogno. Oggi nessun token del repository è deprecato, quindi i due controlli non dicono niente: li abbiamo provati su copie di `tokens.json` con un token deprecato usato da un componente, con un sostituto inesistente e con un marchio che sostituiva solo il nome nuovo.
+
+Il campo dice che il nome esce, non quando. La scadenza va in `docs/debiti.md`, come ogni altro debito (sezione "I debiti dichiarati"): una riga con il token e la data in cui il vecchio nome esce. Il controllo delle scadenze fa il resto, e quando la data passa `npm run check` si ferma.
 
 ### Ritirare una proprietà o un componente
 
@@ -112,6 +119,7 @@ Quello che questo capitolo aggiunge è il lavoro attorno al numero:
 
 - **Il registro delle modifiche** scritto per chi usa il sistema. Una voce per versione, con tre sezioni: che cosa è stato aggiunto, che cosa è cambiato, e la sezione "Da fare nelle applicazioni". L'ultima è la più usata, e conviene scriverla anche quando la risposta è "niente".
 - **Il criterio per il valore di un colore.** Come detto sopra, il libro lo tratta come aggiunta e lo scrive in evidenza nel registro. Chi ha test visivi o un marchio che controlla ogni pixel può decidere che è una rottura. La scelta non va nel registro, che ha una voce per versione: va scritta una volta in un documento che resta, per esempio le decisioni iniziali dell'appendice B o `docs/regole-d-uso.md`, e applicata sempre allo stesso modo. Nel registro va la conseguenza: in quale sezione finisce ogni cambio di colore.
+- **Più pacchetti, più registri.** Con un pacchetto solo, il registro si scrive a mano. Quando i pacchetti diventano più di uno, nello stesso repository, conviene uno strumento come Changesets, che raccoglie una nota per ogni modifica e calcola le versioni, o i commit convenzionali, che ricavano il numero dal messaggio di commit. Il repository non li usa.
 - **La versione di prova.** Prima di una versione che rompe conviene pubblicarne una di prova, per verificare la guida di migrazione su un'applicazione vera. npm lo permette senza strumenti nuovi: un numero con un suffisso, come `2.0.0-beta.0`, pubblicato con `npm publish --tag next`. Il suffisso tiene la versione fuori dagli intervalli come `^1.4.2`, e l'etichetta `next` evita che `npm install` la scelga al posto dell'ultima definitiva: la installa solo chi la chiede per nome. L'appendice B non la descrive e il repository non la prevede: se un'organizzazione la usa, va scritta come procedura.
 
 Nel repository il registro e il numero di versione esistono solo per il pacchetto delle appendici, nella cartella `pacchetto/`. Il `package.json` è alla versione 1.1.0, e `pacchetto/CHANGELOG.md` ha due voci: la 1.0.0, il pacchetto nato al passo 6 dell'appendice B, e la 1.1.0, con i componenti aggiunti al passo C4 dell'appendice C. La voce 1.1.0 ha le tre sezioni di questo capitolo, e la sezione "Da fare nelle applicazioni" c'è anche se dice "Niente". Le cartelle `design-system/capitolo-NN/` invece non hanno registro: il `package.json` di `design-system/capitolo-15/` riporta un numero (`0.15.0`) che non corrisponde al criterio di questo capitolo, perché è un numero di cartella, non una promessa a chi usa un pacchetto.
@@ -161,7 +169,7 @@ Nel repository ognuno ha il suo file:
 
 | Posto | Dove sta | Che cosa controlla il sistema |
 |---|---|---|
-| Token o componente | `tokens/tokens.json`, `components/`, `src/ui/` | build, `usage.mjs`, `typecheck` |
+| Token o componente | `tokens/tokens.json`, `components/`, `src/ui/` | build, `validate.mjs`, `usage.mjs`, `typecheck` |
 | Storie | `src/ui/*.stories.tsx` | `build:storybook`, pannello Accessibility |
 | Documentazione | `README.md` del componente, `docs/regole-d-uso.md` | niente: si legge |
 | Testi | `src/i18n/messaggi.ts` | `check:i18n` |
@@ -179,13 +187,27 @@ Questa lista è una proposta: non è scritta in `CLAUDE.md` né in un file del r
 
 ### I debiti dichiarati
 
-Un sistema vivo ha debiti, e il modo di gestirli è dichiararli. Il repository ne dichiara già alcuni:
+Un sistema vivo ha debiti, e il modo di gestirli è dichiararli. Un debito dichiarato si può chiudere; uno non dichiarato resta. Fino al capitolo 17 i debiti stavano dentro le regole di `CLAUDE.md`, ognuno con il suo elenco, e il capitolo 16 ha mostrato che un elenco dentro una regola invecchia senza che nessuno se ne accorga.
 
-- le storie di `Card`, `Grid`, `Table` e `ComboBox`, i testi interni del `ComboBox` e `example-app/main.tsx` non sono ancora nelle chiavi di testo (regola 12 di `CLAUDE.md`);
-- la forma dei pulsanti primario e di pericolo sul fondo scuro è vicina o sotto i 3 a 1, e si regge sul testo (regola 15, elencata come limite noto in `tokens/contrast.mjs`);
-- le dimensioni fisse in pixel nel CSS dei componenti non hanno ancora un controllo (regola 1).
+Da questo capitolo stanno in un file solo, `design-system/capitolo-15/docs/debiti.md`: una tabella con un identificativo, che cosa è il debito, dove sta, chi lo chiude (un ruolo, non un nome), entro quando, e un tetto se il debito si può contare. Le regole 1, 12 e 15 di `CLAUDE.md` rimandano al file. Le voci di oggi sono tre:
 
-Un debito dichiarato si può chiudere; uno non dichiarato resta. La regola del repository è che i limiti noti non si cambiano senza chiedere: chi chiude un debito lo toglie dalla lista nello stesso commit in cui lo risolve, e chi lo accetta lo lascia scritto.
+| Id | Debito | Come si misura |
+|---|---|---|
+| `testi` | storie e testi interni non ancora nelle chiavi di testo (regola 12) | non si conta: è un elenco di file |
+| `contrasto` | le forme dei pulsanti primario e di pericolo sotto i 3 a 1 sul fondo scuro (regola 15) | in `tokens/contrast.mjs`, coppia per coppia |
+| `px` | le dimensioni fisse in pixel nel CSS dei componenti (regola 1) | `check:debiti` le conta: oggi 24, e il tetto è 24 |
+
+Il controllo è `npm run check:debiti` (`docs/controlla-debiti.mjs`), dentro `npm run check` subito dopo `check:tokens`. Legge la tabella e fallisce in tre casi:
+
+- una data in "Entro" è passata: il debito si chiude, o chi possiede il sistema sposta la data e lo scrive;
+- i valori in pixel nei file CSS di `components/` superano il tetto: qualcuno ne ha aggiunto uno;
+- i valori scendono sotto il tetto e il tetto resta dov'è: qualcuno ne ha tolto uno senza abbassarlo.
+
+Il terzo caso sembra pignolo, ed è il più utile. Un tetto che non scende lascia spazio: chi toglie due `px` e chi ne aggiunge due il giorno dopo passerebbe senza che nessuno se ne accorga. Così il tetto segue la misura, e un debito può solo calare. Un debito senza data non fa fallire nulla: lo script lo ricorda con un avviso, e la data la decide chi possiede il sistema. Oggi le tre voci non hanno data, e l'avviso compare a ogni esecuzione.
+
+Il contrasto è lo stesso schema in un altro file. `LIMITI_NOTI` in `tokens/contrast.mjs` elenca le cinque coppie che stanno sotto la soglia, ognuna con il rapporto di oggi come minimo. Se una coppia peggiora, lo script si ferma; se migliora fino a passare la soglia, si ferma lo stesso e chiede di togliere la voce. `debiti.md` lo cita senza copiare i numeri, così la fonte resta una. Un colore che migliora alza il minimo nel commit che lo cambia, e la riga `Controllo-modificato` del capitolo 17 lo rende visibile.
+
+Aggiungere un debito o alzare un tetto si chiede prima, come per ogni elenco di eccezioni: lo dice `CLAUDE.md`, che mette `docs/controlla-debiti.mjs` nell'elenco degli script protetti. Il file della tabella non è nell'elenco, e una sua modifica non chiede la riga `Controllo-modificato`: la vede chi rivede la modifica, e con `CODEOWNERS` (sezione "Chi possiede il sistema") può essere una persona precisa. Chi chiude un debito, o una sua parte, toglie la riga o abbassa il tetto nello stesso commit.
 
 ## Aggiornare gli strumenti
 
@@ -210,6 +232,15 @@ Un design system senza chi decide diventa una raccolta di eccezioni. Il libro di
 
 Ogni sistema ha un responsabile, e il suo nome va scritto nelle decisioni iniziali, come prevede la lista di controllo dell'appendice B. Il libro non può indicarlo. Un nome che manca produce richieste senza risposta, e la prima conseguenza è che le squadre fanno da sé.
 
+Su GitHub il responsabile si può scrivere anche in un file, `CODEOWNERS`, nella radice del repository o in `.github/`. Ogni riga associa un percorso a una persona o a una squadra:
+
+```text
+/design-system/capitolo-15/tokens/  @acme/design-system
+/ai/controlla-regole.mjs            @acme/design-system
+```
+
+Da solo, il file chiede la revisione di quelle persone. Con la regola sul ramo `main` che il capitolo 17 consiglia per la pipeline, e con l'opzione che richiede l'approvazione dei responsabili, una modifica ai token o al controllo dei rimandi non si unisce senza il loro sì. È il complemento della riga `Controllo-modificato`: la riga rende visibile la modifica, `CODEOWNERS` dice chi la deve approvare. Il repository del libro non ha il file, perché ha un autore solo; `@acme/design-system` è un nome inventato.
+
 ### Come arriva una richiesta e come viene valutata
 
 L'appendice B elenca tre domande, in quest'ordine:
@@ -228,7 +259,7 @@ Una squadra che costruisce una schermata può proporre un componente o un token.
 
 Un'eccezione è una schermata che per una buona ragione non segue il sistema. L'appendice B dice come gestirla: non si nasconde, si scrive nel codice con un commento che dice perché e fino a quando. Un'eccezione senza scadenza è una variante non documentata.
 
-Chi concede l'eccezione è il responsabile del sistema, o una persona a cui lo delega. La concessione va scritta in una riga nel registro o nel tracciamento dei debiti, con la data o la versione in cui scade. Quando scade, l'eccezione torna alla regola o diventa una richiesta.
+Chi concede l'eccezione è il responsabile del sistema, o una persona a cui lo delega. La concessione va scritta in una riga di `docs/debiti.md`, con la data in cui scade: il controllo delle scadenze la ricorda a tutti quando passa. Quando scade, l'eccezione torna alla regola o diventa una richiesta.
 
 ### Il ruolo dell'assistente
 
@@ -236,11 +267,27 @@ L'assistente propone, non decide. `CLAUDE.md` lo dice in più punti: chiedi quan
 
 ## Capire se il sistema è usato
 
-Un design system ha valore se è usato. Il repository non misura l'uso: nessuno script conta quanti componenti del sistema compaiono nelle applicazioni. Questo è il primo limite da riconoscere.
+Un design system ha valore se è usato. Il repository non misura l'uso: nessuno script del sistema conta quanti componenti compaiono nelle applicazioni. Questo è il primo limite da riconoscere.
 
 I segnali che indicano un uso debole sono quelli dell'appendice B: colori e misure fissi nelle applicazioni, pulsanti e campi ricreati nelle pagine, un assistente che ignora i componenti, applicazioni ferme a una versione vecchia, richieste che smettono di arrivare. L'ultimo è il più serio, e nessuno script lo trova.
 
 Per misurare senza farne una classifica, conviene contare per applicazione, nel tempo, tre cose: i valori fuori dai token, i componenti ricreati, la versione del sistema installata. Un numero che sale o scende dice se il sistema si sta allontanando dalle applicazioni. Un confronto tra squadre, scritto in pubblico, le spinge a nascondere i problemi invece che a risolverli.
+
+Una prima misura non chiede strumenti. Queste righe, eseguite nella cartella di un'applicazione, contano i file che importano il pacchetto, le righe con un colore fisso (le stesse ricerche di `tokens/fixed-colors.mjs`, per esadecimali e funzioni di colore) e la versione installata:
+
+```bash
+pacchetto='@federicovecce/design-system'
+totale=$(find src -name '*.tsx' | wc -l)
+usano=$(grep -rl --include='*.tsx' "from '$pacchetto'" src | wc -l)
+echo "File .tsx che importano il pacchetto: $usano su $totale"
+colori=$(grep -rEn --include='*.css' --include='*.ts' --include='*.tsx' \
+  -e '#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b' \
+  -e '\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(' src | wc -l)
+echo "Righe con un colore fisso: $colori"
+node -p "'Versione installata: ' + require('./package-lock.json').packages['node_modules/$pacchetto'].version"
+```
+
+Sull'applicazione dell'appendice C dà 8 file su 11, nessun colore fisso e la versione 1.1.0. I tre file che non importano il pacchetto sono il punto d'ingresso, il logo e il titolo della pagina, e nessuno dei tre dovrebbe: il numero non va letto da solo. Conta come cambia nel tempo, salvato a ogni versione. I componenti ricreati, la terza misura, non si contano con una ricerca: si trovano rileggendo le schermate.
 
 Ascoltare chi usa il sistema è il controllo che manca in ogni elenco. Quattro domande bastano per cominciare: che cosa ti manca; che cosa ti è scomodo; che cosa rifai da capo ogni volta; che cosa hai costruito senza il sistema, e perché.
 
@@ -273,12 +320,15 @@ Cambiano questi file:
 
 - `book/18-evoluzione.md`, questo capitolo;
 - `book/images/59-tre-tempi-rinomina.svg` e `book/images/60-cinque-posti-di-una-modifica.svg`, nuovi;
+- `design-system/capitolo-15/docs/debiti.md` e `design-system/capitolo-15/docs/controlla-debiti.mjs`, nuovi, e lo script `check:debiti` nel `package.json` della versione attiva, dentro `check`;
+- `design-system/capitolo-15/tokens/validate.mjs` e `tokens/usage.mjs`: la lettura di `$deprecated`, con la stessa modifica in `pacchetto/tokens/`;
+- `CLAUDE.md`: le regole 1, 12 e 15 rimandano a `docs/debiti.md`, e `docs/controlla-debiti.mjs` entra nell'elenco degli script protetti;
 - `design-system/README.md`: una riga nella tabella e un paragrafo per il capitolo 18, senza una cartella;
 - `book/appendice-b-design-system-da-zero.md`: nella domanda "Serve a più di una schermata?" il criterio per un componente diventa quello di `CLAUDE.md`, tre schermate con lo stesso comportamento;
 - `ai/prompt-di-esempio.md`: tre prompt chiedevano `npm run check` nella cartella di una versione storica, e ora rimandano alla versione attiva;
 - `README.md` della radice: la voce del capitolo 18, spuntata e con il link al capitolo.
 
-Non cambiano il codice, i token, i componenti, `CLAUDE.md` né l'appendice C. Le richieste di prova in `ai/richieste-di-prova.md` restano come sono.
+Non cambiano i token, i componenti né l'appendice C. Le richieste di prova in `ai/richieste-di-prova.md` restano come sono.
 
 ## Prova
 
@@ -299,7 +349,8 @@ Il confronto tra il tuo elenco e la ricerca è la lezione: chi rinomina a memori
 - **Cambiare il valore di un ruolo senza cercare dove è usato.** `CLAUDE.md` lo chiede in "Come lavorare": si cerca prima, poi si cambia.
 - **Segnare un token come ritirato solo nel README.** Il segnale deve essere dove chi scrive il codice lo legge: la `$description`, il `$deprecated` e il registro.
 - **Un'eccezione senza scadenza.** Diventa una variante non documentata, e prima o poi qualcuno la copia.
-- **Scrivere `$deprecated` nel JSON e credere che qualcuno lo legga.** Oggi nessuno script del repository lo fa. Finché non c'è un controllo, il segnale è umano.
+- **Scrivere `$deprecated` nel JSON e credere che basti.** `usage.mjs` avvisa solo per il CSS dei componenti, e solo dentro il repository del sistema: le applicazioni non ricevono l'avviso, e lo leggono nel registro. Senza una riga in `docs/debiti.md`, poi, il vecchio nome non ha una data di uscita.
+- **Alzare il tetto di un debito per far passare il controllo.** Il controllo non è stato soddisfatto: è stato spento a metà. Un tetto si alza solo dopo averlo chiesto, e chi rivede la modifica deve poterlo vedere nel messaggio di commit.
 - **Chiedere all'assistente di "aggiornare tutto".** Senza un elenco e senza controlli, la modifica è un'ipotesi, non un lavoro.
 - **Non scrivere la quarta riga della richiesta.** Senza il cambiamento per chi usa il sistema non si può valutare nulla.
 
@@ -315,7 +366,7 @@ Il libro lo tratta come aggiunta, e lo scrive in evidenza nel registro. Se la tu
 Almeno una versione, quando è possibile. Il numero preciso non è nel libro: lo decide chi possiede il sistema, e lo scrive nel registro.
 
 **Devo usare `$deprecated` o basta la documentazione?**
-Usa tutti e due. Il campo dello standard dice la cosa alla macchina e a chi legge il token; la documentazione dice perché e come migrare.
+Usa tutti e due, più una riga in `docs/debiti.md`. Il campo dello standard dice la cosa alla macchina e a chi legge il token: nel repository `validate.mjs` verifica temi e marchi e `usage.mjs` avvisa chi lo usa. La documentazione dice perché e come migrare, e la riga dei debiti dice quando il vecchio nome esce.
 
 **Chi scrive il registro delle modifiche?**
 Chi possiede il sistema, con un contributo da chi ha fatto la modifica. Il registro è scritto per chi usa il sistema, non per chi lo costruisce.
@@ -326,7 +377,9 @@ Chi possiede il sistema, con un contributo da chi ha fatto la modifica. Il regis
 - Durante la migrazione, ogni tema e ogni marchio che sostituisce il nome nuovo sostituisce anche il vecchio?
 - Il vecchio nome compare ancora nel codice, nelle storie o nella documentazione? La ricerca dice zero?
 - Il registro ha la sezione "Da fare nelle applicazioni", anche quando la risposta è "niente"?
-- Ogni eccezione ha una scadenza scritta?
+- Il vecchio nome ha `$deprecated`, e `npm run check:tokens` passa?
+- Ogni eccezione e ogni token deprecato hanno una riga in `docs/debiti.md`, con una data?
+- `npm run check:debiti` passa, e il tetto dei `px` è uguale alla misura?
 - Chi possiede il sistema è scritto da qualche parte?
 
 ## Esercizio
@@ -335,12 +388,14 @@ Prendi un nome del repository di riferimento che vorresti cambiare, per esempio 
 
 1. il nuovo nome e il motivo;
 2. l'elenco dei posti che cambiano, con la ricerca che li trova;
-3. la `$description` e il `$deprecated` del vecchio nome;
+3. la `$description` e il `$deprecated` del vecchio nome, e le righe che ogni tema e ogni marchio devono aggiungere per non fermare `validate.mjs`;
 4. la sezione "Da fare nelle applicazioni" della prossima versione;
-5. la data o la versione in cui il vecchio esce.
+5. la riga di `docs/debiti.md`, con la data in cui il vecchio esce.
+
+Per vedere i controlli al lavoro, ripeti l'esercizio in una copia della cartella del capitolo 15, come al punto 5 della prova: scrivi il nome nuovo e il vecchio con `$deprecated`, e guarda che cosa dicono `npm run check:tokens` e `node tokens/usage.mjs`. Poi togli una delle righe del marchio 2 e guarda il messaggio.
 
 Se il punto 3 non ha una risposta, il nome non è ancora pronto per essere cambiato.
 
 ## Riepilogo
 
-Un design system evolve senza rompere ciò che esiste se ogni modifica è classificata (aggiunge, corregge, rompe), se chi rompe segue la procedura in tre tempi, e se chi usa il sistema sa che cosa cambia prima che cambi. Il repository ha già i controlli che catturano molte rotture nel sistema stesso; le applicazioni le vedono dopo. Le regole concrete di modifica sono in `design-system/capitolo-15/docs/regole-d-uso.md`, nella sezione "Come cambiare il design system"; la numerazione delle versioni, il registro e i passi di migrazione sono nell'appendice B. Questo capitolo dice perché, e lascia le decisioni a chi possiede il sistema.
+Un design system evolve senza rompere ciò che esiste se ogni modifica è classificata (aggiunge, corregge, rompe), se chi rompe segue la procedura in tre tempi, e se chi usa il sistema sa che cosa cambia prima che cambi. Il repository ha i controlli che catturano molte rotture nel sistema stesso, compresi un nome ritirato dimenticato in un tema e un debito che cresce; le applicazioni le vedono dopo. Le regole concrete di modifica sono in `design-system/capitolo-15/docs/regole-d-uso.md`, nella sezione "Come cambiare il design system"; la numerazione delle versioni, il registro e i passi di migrazione sono nell'appendice B. Questo capitolo dice perché, e lascia le decisioni a chi possiede il sistema.

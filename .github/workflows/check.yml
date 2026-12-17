@@ -1,0 +1,96 @@
+name: Controlli
+
+# Il cancello prima dell'unione (capitolo 17): gli stessi controlli dell'hook pre-commit, più il
+# pacchetto e l'applicazione, su ogni pull request e su ogni push a main. L'hook si può saltare
+# con --no-verify; questo workflow no. Per bloccare davvero l'unione serve anche una regola sul
+# ramo main (ruleset o branch protection) che richieda questi job: si imposta a mano nelle
+# impostazioni del repository su GitHub.
+# Le azioni sono fissate al tag della versione principale; fissarle allo SHA di un commit è la
+# prassi più sicura.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: controlli-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regole:
+    name: Rimandi di CLAUDE.md
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node ai/controlla-regole.mjs
+
+  controlli-modificati:
+    name: Commit che toccano i controlli
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Tutta la storia: lo script guarda ogni commit tra il ramo di destinazione e la pull request.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node ai/controlla-controlli.mjs --da "origin/${{ github.base_ref }}"
+
+  design-system:
+    name: Design system (versione attiva)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: design-system/capitolo-15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: design-system/capitolo-15/package-lock.json
+      - run: npm ci
+      - run: npm run check
+
+  pacchetto:
+    name: Pacchetto
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pacchetto
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pacchetto/package-lock.json
+      - run: npm ci
+      - run: npm run check
+
+  applicazione:
+    name: Applicazione
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: applicazione
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: applicazione/package-lock.json
+      # npm ci installa il pacchetto dal .tgz del repository: è anche la prova che il pacchetto
+      # si installa e si costruisce in un'applicazione vera.
+      - run: npm ci
+      - run: npm run check

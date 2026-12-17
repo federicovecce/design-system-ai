@@ -10,18 +10,18 @@
 <body>
   <!-- Tabella di dati: intestazioni con scope, colonna numerica allineata a destra,
        ordinamento dichiarato con aria-sort sulla intestazione -->
-  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ordini-caption">
-    <table class="table">
-      <caption id="ordini-caption" class="table__caption">Ordini del mese</caption>
+  <div class="ds-table-wrap" tabindex="0" role="region" aria-labelledby="ordini-caption">
+    <table class="ds-table">
+      <caption id="ordini-caption" class="ds-table__caption">Ordini del mese</caption>
       <thead>
         <tr>
           <th scope="col" aria-sort="ascending">
-            <button class="table__sort" type="button" data-sort="text">Ordine <span class="table__sort-mark" aria-hidden="true">▲</span></button>
+            <button class="ds-table__sort" type="button" data-sort="text">Ordine <span class="ds-table__sort-mark" aria-hidden="true">▲</span></button>
           </th>
           <th scope="col">Cliente</th>
           <th scope="col">Stato</th>
-          <th scope="col" class="table__cell--num">
-            <button class="table__sort" type="button" data-sort="number">Totale <span class="table__sort-mark" aria-hidden="true"></span></button>
+          <th scope="col" class="ds-table__cell--num">
+            <button class="ds-table__sort" type="button" data-sort="number">Totale <span class="ds-table__sort-mark" aria-hidden="true"></span></button>
           </th>
         </tr>
       </thead>
@@ -30,19 +30,19 @@
           <th scope="row">1042</th>
           <td>Rossi Srl</td>
           <td>Spedito</td>
-          <td class="table__cell--num">249,00 €</td>
+          <td class="ds-table__cell--num">249,00 €</td>
         </tr>
         <tr>
           <th scope="row">1043</th>
           <td>Bianchi</td>
           <td>In preparazione</td>
-          <td class="table__cell--num">38,50 €</td>
+          <td class="ds-table__cell--num">38,50 €</td>
         </tr>
         <tr>
           <th scope="row">1044</th>
           <td>Verdi Spa</td>
           <td>Consegnato</td>
-          <td class="table__cell--num">1.120,00 €</td>
+          <td class="ds-table__cell--num">1.120,00 €</td>
         </tr>
       </tbody>
     </table>
@@ -52,7 +52,7 @@
        Il componente fornisce solo il contratto (pulsante nell'intestazione, aria-sort);
        la logica dipende dai dati, e con dati dal server l'ordinamento lo farebbe il server. -->
   <script>
-    document.querySelectorAll('.table').forEach(function (table) {
+    document.querySelectorAll('.ds-table').forEach(function (table) {
       var body = table.tBodies[0];
       var headers = Array.prototype.slice.call(table.tHead.rows[0].cells);
 
@@ -62,7 +62,7 @@
       }
 
       headers.forEach(function (th, column) {
-        var button = th.querySelector('.table__sort');
+        var button = th.querySelector('.ds-table__sort');
         if (!button) return;
         button.addEventListener('click', function () {
           var direction = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
@@ -78,7 +78,7 @@
 
           // Una sola colonna ordinata alla volta: aria-sort si toglie dalle altre
           headers.forEach(function (other) {
-            var mark = other.querySelector('.table__sort-mark');
+            var mark = other.querySelector('.ds-table__sort-mark');
             if (other === th) {
               other.setAttribute('aria-sort', direction);
               if (mark) mark.textContent = direction === 'ascending' ? '▲' : '▼';

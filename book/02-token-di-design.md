@@ -104,7 +104,7 @@ Un livello semantico anche per le spaziature (per esempio `space.inset.button`) 
 
 Nel repository, `tokens.json` ha due parti: i primitivi, in `color`, `space`, `radius` e `typography`, e i semantici dei colori, in `semantic.color`. I semantici sono tutti riferimenti, per esempio `"{color.brand.600}"`, e ognuno ha una `$description` che dice dove si usa.
 
-![Tre blocchi collegati da frecce: primitivi, semantici e componenti. I primitivi dicono quale colore è, i semantici a cosa serve, i componenti usano i semantici per i colori](images/04-tre-livelli-token.svg)
+![Tre blocchi collegati da frecce: primitivi, semantici e componenti. I primitivi dicono quale colore è, i semantici a cosa serve, i componenti usano i semantici per i colori](images/04-due-livelli-token.svg)
 
 *Figura 2.1: i due livelli di token e chi li usa. Le frecce seguono il percorso del valore: dal primitivo al semantico, dal semantico al componente.*
 
@@ -140,7 +140,7 @@ Il nome è la parte più importante e la più sottovalutata. Quattro regole:
 
 1. **Nomina per ruolo o per scala, mai per aspetto.** `action.primary` (ruolo) e `brand.600` (scala) vanno bene. `blu-scuro` no: il blu può diventare verde, e il nome resterebbe sbagliato.
 2. **Usa una struttura regolare:** categoria, ruolo, eventuale stato. Per esempio `color` → `action.primary` → `Hover`, cioè `action.primaryHover`. Lo stato (*hover*, *focus*, *disabilitato*) non è una variante: la variante è una versione del componente, come `primary` o `danger`.
-3. **Usa scale a passi regolari.** I numeri 50, 100, 300, 500, 700, 900 indicano la luminosità: più il numero è alto, più il colore è scuro.
+3. **Usa una numerazione regolare.** I numeri 50, 100, 300, 500, 700, 900 indicano la luminosità: più il numero è alto, più il colore è scuro. Non tutti i gradini devono esistere: la numerazione lascia spazio per aggiungere un gradino in mezzo, quando serve, senza rinominare gli altri.
 4. **Tieni pochi token.** Se due token hanno lo stesso ruolo e lo stesso valore, tienine uno. Centinaia di token che nessuno usa sono peggio di venti usati da tutti.
 
 | Da evitare | Meglio | Perché |
@@ -148,7 +148,7 @@ Il nome è la parte più importante e la più sottovalutata. Quattro regole:
 | `blu-scuro` | `action.primaryHover` | Il nome dice a cosa serve, non come appare |
 | `grigio2` | `text.muted` | Il nome dice quando usarlo |
 | `colore1` | `brand.600` | Una scala ha un significato in ordine |
-| `button-bg` | `action.primary` | In un sistema piccolo, un ruolo condiviso vale per tutti i componenti e non solo per il pulsante |
+| `button-bg` | `action.primary` | In un sistema piccolo, un ruolo condiviso vale per tutti i componenti e non solo per il pulsante. Quando serve un terzo livello, quello dei token di componente, lo vediamo nel capitolo 14 |
 
 ## Le scale del sistema
 
@@ -200,7 +200,7 @@ La quinta coppia è un caso istruttivo. Il colore `text.muted` su `surface.subtl
 
 L'ultima coppia mostra un'altra sfumatura. Il bordo del pulsante secondario non raggiunge 3:1, ma non serve a riconoscere il pulsante: lo fa già il testo, che ha un contrasto alto. Il requisito vale per gli elementi *necessari* a capire l'interfaccia. Se lo stesso bordo fosse l'unico segno che indica un campo di testo, non basterebbe.
 
-La lezione: scegli i ruoli pensando a dove verranno usati insieme, e scrivi nella descrizione le combinazioni da evitare. Nel capitolo 17 vedremo come controllare questi rapporti in automatico.
+La lezione: scegli i ruoli pensando a dove verranno usati insieme, e scrivi nella descrizione le combinazioni da evitare. Nel capitolo 17 vedremo come controllare questi rapporti in automatico. Il controllo parte da un elenco di coppie: chi aggiunge un ruolo aggiunge anche le coppie in cui compare, perché un ruolo senza coppie non è controllato.
 
 ## Il repository dopo questo capitolo
 

@@ -61,7 +61,7 @@ Tre scelte in questo codice meritano una spiegazione.
 
 **Stato vuoto del filtro.** Con nessuna scelta negli stati, il filtro non filtra. Lo dice il testo sotto il campo: "Nessuna scelta: mostra tutti gli stati." Un filtro che nasconde tutto senza dirlo è il primo errore di chi scrive queste schermate.
 
-**Il filtro dice che cosa ha fatto.** Chi vede la tabella si accorge che le righe sono cambiate. Chi usa lo screen reader sta scrivendo nel campo di ricerca, e non sa niente dell'elenco. Per questo il filtro è una funzione a sé, `filtra()`: la usa l'elenco, e la usa la pagina per contare le righe e scrivere l'esito nella regione di stato, "2 ordini trovati." oppure "Nessun ordine corrisponde ai filtri". La regione è descritta più avanti, nella sezione sulle notifiche.
+**Il filtro dice che cosa ha fatto.** Chi vede la tabella si accorge che le righe sono cambiate. Chi usa lo screen reader sta scrivendo nel campo di ricerca, e non sa niente dell'elenco. Per questo il filtro è una funzione a sé, `filtra()`: la usa l'elenco, e la usa la pagina per contare le righe e scrivere l'esito nella regione di stato, "2 ordini trovati." oppure "Nessun ordine corrisponde ai filtri". La regione è descritta più avanti, nella sezione sulle notifiche. Mentre si scrive nella ricerca, però, un annuncio a ogni tasto interromperebbe lo screen reader a ogni lettera: l'esito arriva dopo una pausa nella digitazione, circa mezzo secondo, con un `setTimeout` che il tasto successivo annulla. La scelta di uno stato nel `ComboBox` è un gesto solo, e si annuncia subito.
 
 Il campo di ricerca è un `Input` di tipo `search`, con etichetta e testo di aiuto. Lo stato è un `ComboBox` in modalità multipla, con il valore come lista: così una scelta vuota è una lista vuota, e non serve un pulsante "Azzera" per cancellarla.
 
@@ -76,6 +76,17 @@ Il resto dei punti dell'elenco degli argomenti non è in questo esempio, e convi
 - **Paginazione.** Non c'è un componente di paginazione. Con l'elenco completo in pagina, la tabella scorre da sola. Con migliaia di righe, la paginazione va proposta come componente nuovo.
 - **Colonne fisse e scelta delle colonne.** La tabella scorre in orizzontale dentro `.table-wrap`, come dice il suo README. Le colonne fisse e il menu per nasconderle richiedono un componente nuovo, e non sono nel sistema.
 - **Virtualizzazione.** Mostrare solo le righe visibili rende la tabella veloce con migliaia di righe, ma l'elenco si legge male con lo screen reader se le righe escono dal DOM. Va scelta con cura, e va verificata con uno screen reader vero.
+
+### Quando i dati non stanno in memoria
+
+L'esempio ha otto ordini in memoria. Con migliaia di righe, il lavoro passa al server, e cambia la forma della conversazione:
+
+- **la richiesta porta pagina, dimensione, ordinamento e filtri**; la risposta porta le righe della pagina e il totale, che serve alla paginazione e al conteggio ("1.240 ordini trovati");
+- **`aria-sort` segue l'ordinamento applicato dal server**, non quello che la tabella farebbe da sola: l'intestazione dichiara lo stato vero dei dati;
+- **"Seleziona tutti" chiede una scelta esplicita**: tutte le righe della pagina, o tutti i risultati dei filtri. Nel secondo caso l'azione manda al server i filtri, non un elenco di identificativi che la pagina non ha;
+- **filtri, ordinamento e pagina stanno nell'indirizzo**, così una lista si condivide e il tasto indietro funziona.
+
+Le alternative alla paginazione sono la densità compatta, che mostra più righe per schermata (capitolo 14), e la virtualizzazione, con i limiti detti sopra. L'appendice C applica questa forma all'applicazione di esempio, con i dati in memoria ma con filtri e pagina nell'indirizzo.
 
 ## Selezione e azioni di gruppo
 
@@ -92,8 +103,8 @@ Un'azione che elimina più dati chiede sempre conferma. Nell'esempio la conferma
 ```tsx
 {confermaAperta && (
   <Card title={t('elenco.confermaTitolo')} level={3}>
-    <p id="conferma-testo">{plurale('elenco.confermaTesto', scelti.length)}</p>
-    <Button variant="danger" ref={confermaRef} aria-describedby="conferma-testo" onClick={eliminaScelti}>
+    <p id={confermaTestoId}>{plurale('elenco.confermaTesto', scelti.length)}</p>
+    <Button variant="danger" ref={confermaRef} aria-describedby={confermaTestoId} onClick={eliminaScelti}>
       {plurale('elenco.confermaElimina', scelti.length)}
     </Button>
     <Button variant="secondary" onClick={annullaElimina}>
@@ -102,6 +113,8 @@ Un'azione che elimina più dati chiede sempre conferma. Nell'esempio la conferma
   </Card>
 )}
 ```
+
+L'id del testo lo genera React, con `const confermaTestoId = useId();` all'inizio della pagina: come per i campi del capitolo 8, un id scritto a mano si ripeterebbe se la stessa pagina, o due conferme, comparissero insieme.
 
 La card non è una finestra di dialogo: mentre è aperta, il resto della pagina resta attivo. L'utente può togliere una spunta, e il conteggio nella card si aggiorna. Può anche toglierle tutte: in quel caso la card si chiude da sola, perché "Elimina 0 ordini" non è una domanda. È il prezzo di non avere un componente dialog, e va gestito nella pagina.
 
@@ -146,7 +159,23 @@ Una schermata ha quattro stati che l'utente può vedere, e ognuno va pensato.
 - **Caricamento.** Il sistema non ha né un segnaposto (skeleton) né un indicatore di attesa. Nell'esempio i dati sono già in memoria, quindi lo stato non compare. Appena i dati arriveranno dal server, serviranno entrambi, e va proposto un componente.
 - **Errore.** Stessa cosa: non c'è un messaggio di errore con un'azione per riprovare. Oggi la pagina non può dire all'utente che cosa è successo, e va segnalato.
 
-C'è un quinto caso, l'accesso negato, che non è un problema di componente. Se un'azione non è permessa, la domanda è se nasconderla o mostrarla disabilitata. Nascondere è più pulito, ma l'utente non sa che esiste. Disabilitare dice che esiste, ma non spiega perché. La scelta è di prodotto: il sistema offre `disabled` e nasconderla è una scelta della pagina.
+C'è un quinto caso, l'accesso negato, che non è un problema di componente. Se un'azione non è permessa, le strade sono tre. Nasconderla, e dire da qualche parte che esiste e chi può farla. Mostrarla disabilitata, con il motivo visibile accanto: il `disabled` nativo toglie il pulsante dal giro di Tab, e chi usa la tastiera non lo trova, quindi il motivo non può stare solo nel pulsante. Oppure `aria-disabled="true"` con `aria-describedby` sul motivo: il pulsante resta raggiungibile e spiega perché non funziona, ma `Button` non lo supporta, e per la regola 10 va proposto, non aggiunto nella pagina. In tutti i casi il permesso si controlla anche sul server: un pulsante nascosto non protegge niente. E i permessi possono valere per riga e per azione: un ordine spedito non si elimina, anche se l'utente può eliminare gli altri.
+
+Tutti gli stati, in una tabella:
+
+| Stato | Quando | Che cosa mostra la pagina | Che cosa annuncia lo screen reader |
+| --- | --- | --- | --- |
+| Pieno | i dati ci sono | tabella, azioni, conteggio | il conteggio, in una regione di stato |
+| Vuoto iniziale | non c'è ancora nessun dato | una frase e l'azione per creare il primo | niente: la frase si legge con la pagina |
+| Vuoto da filtro | i filtri non trovano nulla | il motivo e "Rimuovi i filtri" | "Nessun ordine corrisponde ai filtri", nella regione di stato |
+| Caricamento | i dati stanno arrivando | un segnaposto: manca, nell'appendice C è `Caricamento` | "Caricamento in corso" |
+| Errore | i dati non arrivano | il messaggio e "Riprova": manca, nell'appendice C è `Notifica` | il messaggio, subito (`role="alert"`) |
+| Errore parziale | un'azione di gruppo riesce solo in parte | quali righe sono riuscite e quali no | l'esito, con i due numeri |
+| Dati vecchi in aggiornamento | si ricarica una lista già mostrata | la lista di prima, con un segno di aggiornamento | niente finché non cambia, poi il conteggio |
+| Sessione scaduta | il server risponde 401 | l'accesso, poi il ritorno alla stessa pagina | il titolo della pagina di accesso |
+| Conflitto di modifica | qualcun altro ha cambiato il dato | il valore nuovo e la scelta tra tenere e sovrascrivere | il messaggio, subito |
+| Accesso negato | l'azione non è permessa | l'azione nascosta o disabilitata, con il motivo | il motivo, legato all'azione |
+
 
 Ogni stato che il sistema supporta ha la sua storia in Storybook. Lo stato "Nessun risultato" della schermata è nell'esempio della pagina, non in una storia, perché la schermata non sta in `src/ui/`: la regola 11 di `CLAUDE.md` chiede storie per i componenti, non per le pagine.
 
@@ -214,7 +243,7 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
 
 3. Apri `http://localhost:5173/enterprise.html`. Vedi otto ordini, con una tabella e un pannello vuoto a destra.
 
-4. Scrivi `rossi` nel campo di ricerca: restano due ordini, 1042 e 1048, e sopra l'elenco compare "2 ordini trovati.". Svuota la ricerca e scegli lo stato `Spedito`: restano 1042, 1045 e 1048. Togli lo stato: tornano tutti.
+4. Scrivi `rossi` nel campo di ricerca: restano due ordini, 1042 e 1048, e sopra l'elenco compare "2 ordini trovati.", mezzo secondo dopo l'ultima lettera. Svuota la ricerca e scegli lo stato `Spedito`: restano 1042, 1045 e 1048. Togli lo stato: tornano tutti.
 
 5. Clicca l'intestazione `Totale` due volte: le righe passano da crescente a decrescente. Guarda l'attributo `aria-sort` nel pannello Elements del browser.
 
@@ -242,6 +271,7 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
 - **La selezione resta su righe che non si vedono.** Non deve succedere: la pagina deseleziona le righe nascoste quando il filtro cambia. Se la tua versione non lo fa, un'azione potrebbe toccare ordini invisibili.
 - **Il dettaglio resta aperto su un ordine eliminato.** Il pannello deve cercare l'ordine nella lista attuale, non tenere una copia. Se tieni una copia, la schermata mostra dati che non esistono più.
 - **La tabella ordina, ma lo screen reader non lo dice.** Controlla che l'intestazione abbia `aria-sort`: `Table` lo imposta da solo quando l'utente usa il pulsante dell'intestazione. Se la pagina cambia l'ordine per conto suo, lo stato va aggiornato a mano.
+- **Lo screen reader ripete il conteggio a ogni lettera.** La regione di stato si aggiorna a ogni tasto. L'annuncio della ricerca parte dopo una pausa nella digitazione, con un timer che il tasto successivo annulla.
 - **Il filtro nasconde tutto e l'utente non capisce perché.** Manca lo stato "Nessun risultato", o il testo di aiuto che spiega il filtro vuoto.
 - **Il focus si perde dopo la conferma.** Quando la card di conferma sparisce, il focus torna al `body`. Nell'esempio, dopo l'eliminazione il focus va al titolo "Elenco", e "Annulla" riporta il focus al pulsante che ha aperto la conferma. Lo stesso vale per ogni azione che fa sparire o disabilita il suo pulsante: "Rimuovi i filtri" sparisce con la card vuota, "Chiudi dettaglio" con il contenuto del pannello, e "Segna come spediti" si disabilita appena ha finito. Un pulsante che si disabilita mentre ha il focus lo perde come uno che sparisce.
 - **Su telefono clicco un cliente e non succede niente.** Il dettaglio si è aperto sotto l'elenco, fuori dallo schermo. Sposta il focus sul pannello quando si apre.

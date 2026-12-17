@@ -303,7 +303,7 @@ Il plurale non è "uno" o "più di uno". Lo standard Unicode prevede sei categor
 | Arabo | tutte e sei | |
 | Giapponese | solo `other` | nessun plurale |
 
-`other` esiste in ogni lingua: è la forma di riserva. Attenzione ai nomi: `one` non vuol dire "il numero 1". In russo anche 21 è `one`, e in italiano 0 è `other` ("0 ordini").
+`other` esiste in ogni lingua: è la forma di riserva. Attenzione ai nomi: `one` non vuol dire "il numero 1". In russo anche 21 è `one`, e in italiano 0 è `other` ("0 ordini"). Se lo zero vuole una frase diversa, come "Nessun ordine aperto", è una chiave a parte, che la pagina sceglie con `n === 0`: è l'equivalente di `=0` nel formato dei messaggi ICU.
 
 Queste regole non si scrivono a mano. Le conosce il browser, e si interrogano con `Intl.PluralRules`:
 
@@ -409,7 +409,7 @@ Le icone richiedono una scelta. Una freccia "avanti" si specchia in arabo; un or
 
 ### L'attributo lang
 
-Il browser e lo screen reader usano l'attributo `lang` per scegliere la pronuncia e per sillabare correttamente le parole. Una pagina in inglese con un testo in italiano dentro deve avere `lang="it"` su quel testo. Nel repository l'attributo è sul contenitore di ogni storia: il decoratore di `preview.tsx` lo imposta con la lingua scelta. In un'applicazione vera va messo sull'elemento `html` al cambio di lingua.
+Il browser e lo screen reader usano l'attributo `lang` per scegliere la pronuncia e per andare a capo dividendo le parole in sillabe, quando il CSS lo chiede con `hyphens: auto`. Una pagina in inglese con un testo in italiano dentro deve avere `lang="it"` su quel testo. Nel repository l'attributo è sul contenitore di ogni storia: il decoratore di `preview.tsx` lo imposta con la lingua scelta. In un'applicazione vera va messo sull'elemento `html` al cambio di lingua.
 
 ### La pseudo-localizzazione
 
@@ -434,12 +434,12 @@ Nel capitolo 9 la barra degli strumenti di Storybook aveva già il selettore Vie
 
 ![La barra degli strumenti di Storybook con il selettore Lingua aperto: Italiano, English, Deutsch](images/38-selettore-lingua-storybook.svg)
 
-Il selettore è una voce `globalTypes` in `.storybook/preview.tsx`. Il valore scelto arriva a ogni storia in `context.globals.lingua`, e un decoratore lo passa al `LinguaProvider` e imposta `lang` sul contenitore:
+Il selettore è una voce `globalTypes` in `.storybook/preview.tsx`. Il valore iniziale sta in `initialGlobals`: Storybook 11 ha tolto il vecchio `defaultValue` dentro `globalTypes`, che trovi ancora nelle cartelle dei capitoli dal 10 al 14, scritte prima del cambio. Il valore scelto arriva a ogni storia in `context.globals.lingua`, e un decoratore lo passa al `LinguaProvider` e imposta `lang` sul contenitore:
 
 ```tsx
+initialGlobals: { lingua: 'it' },
 globalTypes: {
   lingua: {
-    defaultValue: 'it',
     toolbar: { title: 'Lingua', icon: 'globe', items: lingue.map((l) => ({ value: l.codice, title: l.nome })) },
   },
 },

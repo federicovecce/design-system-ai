@@ -126,6 +126,10 @@ Resta una domanda pratica: i file generati si salvano nel repository oppure no?
 
 Questo libro li salva. Il diff di una modifica al colore mostra il valore vecchio e quello nuovo, in `tokens.json` e nei file generati: è più facile da rivedere. Il controllo che i file siano aggiornati sta nello script stesso, come vediamo sotto.
 
+### Con più persone sullo stesso file
+
+Quando due persone cambiano token in rami diversi, il conflitto compare anche nei file generati, che nessuno ha scritto a mano. Non si risolve lì: si risolve in `tokens.json`, poi si rigenera, e i file generati tornano coerenti da soli. Se qualcuno dimentica di rigenerare, `npm run check:tokens` fallisce, e nella pipeline del capitolo 17 blocca la modifica prima che entri nel ramo principale. Con molte squadre sullo stesso sistema l'alternativa è non salvare i file generati e crearli nella pipeline o al momento della pubblicazione, come fa il pacchetto dell'appendice B. Chi decide quale strada prendere, e chi approva un cambio ai token, lo vediamo nel capitolo 18.
+
 Il comando di build è:
 
 ```
@@ -150,6 +154,8 @@ Prima di generare i file, `validate.mjs` legge `tokens.json` e controlla:
 - ogni dimensione ha un valore numerico e un'unità `px` o `rem`;
 - ogni ruolo semantico ha una `$description`;
 - due token diversi non producono lo stesso nome CSS.
+
+La versione attiva (dal capitolo 15) controlla anche la forma del file: un nome con `.`, `{` o `}` è un errore, perché romperebbe i riferimenti; una chiave con `$` che lo standard non prevede è una "proprietà sconosciuta"; un token che ha anche dei figli è un errore. L'appendice A dice quali chiavi dello standard il repository rifiuta perché la build non le supporta.
 
 Lo script elenca tutti i problemi, con il percorso di ciascun token. Il messaggio è quello che serve per correggere: `color.brand.600: hex #1f6f79 non corrisponde a components`.
 
@@ -214,7 +220,7 @@ design-system/capitolo-06/
 │   ├── tokens.css     # generato, stesse 48 variabili del capitolo 5
 │   └── tokens.ts      # generato, nuovo
 ├── components/        # invariati rispetto al capitolo 5
-└── docs/              # invariato
+└── docs/              # breakpoint.md: il passo per cambiare una soglia ora rigenera i file
 ```
 
 I componenti non cambiano: continuano a usare le variabili CSS, che hanno gli stessi nomi di prima. Un componente scritto nel capitolo 3 funziona identico senza modifiche.
@@ -237,7 +243,7 @@ Ora prova tre errori, uno alla volta, rimettendo a posto ogni volta:
 - In `components/button/button.css` scrivi `--color-action-primay` al posto di `--color-action-primary`, poi esegui `npm run check:tokens`. Deve indicare file e riga del refuso.
 - In `tokens/esempio.ts` cancella la riga `// @ts-expect-error`, poi esegui `npm run typecheck`. Il compilatore segnala il refuso, e propone il nome giusto.
 
-Infine, se hai ancora la cartella del capitolo 5, confronta le variabili: ordinate, devono essere identiche. Su Linux o macOS: `diff <(grep -o -- '--[a-z0-9-]*:.*' ../capitolo-05/tokens/tokens.css | sort) <(grep -o -- '--[a-z0-9-]*:.*' tokens/tokens.css | sort)` non stampa nulla.
+Infine, se hai ancora la cartella del capitolo 5, confronta le variabili: ordinate, devono essere identiche. Su Linux o macOS, e su Windows in Git Bash, che si installa con Git: `diff <(grep -o -- '--[a-z0-9-]*:.*' ../capitolo-05/tokens/tokens.css | sort) <(grep -o -- '--[a-z0-9-]*:.*' tokens/tokens.css | sort)` non stampa nulla.
 
 ## Errori tipici
 

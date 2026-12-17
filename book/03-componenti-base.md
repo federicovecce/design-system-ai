@@ -35,6 +35,8 @@ Tutti i componenti seguono la stessa convenzione di nomi, chiamata BEM (*Block, 
 
 La convenzione non è elegante da leggere, ma ha un vantaggio decisivo: dal nome di una classe capisci a quale componente appartiene, e se puoi usarla da sola. `card__title` fuori da una `.card` è un errore che si vede a occhio. Per l'AI vale lo stesso: un pattern regolare è più facile da rispettare di nomi scelti caso per caso, e rende evidente quando inventa una classe che non esiste.
 
+Le classi non hanno un prefisso: `button`, non `ds-button`. Va bene finché il sistema serve un'applicazione sola, che non ha altre classi con gli stessi nomi. Con più applicazioni, o accanto a una libreria di utility, un prefisso evita le collisioni: Tailwind, che arriva nel capitolo 7, ha una utility `grid` e una `table`, con gli stessi nomi di due nostri blocchi. Per questo il pacchetto npm dell'appendice B chiama quei due blocchi `ds-grid` e `ds-table`.
+
 ## Il componente button, rivisto
 
 Il pulsante esiste dal capitolo 1, ma finora abbiamo parlato solo dei suoi colori. Prima di aggiungere componenti nuovi, completiamo le sue regole: sono le stesse che ritroveremo nei campi e nelle card.
@@ -95,7 +97,7 @@ C'è poi una domanda prima di questa: il pulsante deve davvero essere disabilita
 
 ### La dimensione dei controlli toccabili
 
-Un pulsante deve essere abbastanza grande da premerlo con un dito senza colpire quello accanto. Le WCAG 2.2 chiedono un'area di almeno 24 × 24 px, o abbastanza spazio intorno. Il nostro pulsante è alto 42 px: una riga di testo alta 24 px (carattere da 16 px con interlinea 1,5), 8 px di padding sopra e sotto, e 1 px di bordo per lato. Il requisito è rispettato senza pensarci, ed è un altro vantaggio di costruire la dimensione con i token invece che caso per caso.
+Un pulsante deve essere abbastanza grande da premerlo con un dito senza colpire quello accanto. Le WCAG 2.2 chiedono un'area di almeno 24 × 24 px, o abbastanza spazio intorno. Il nostro pulsante è alto 42 px: una riga di testo alta 24 px (carattere da 16 px con interlinea 1,5), 8 px di padding sopra e sotto, e 1 px di bordo per lato. Il requisito è rispettato senza pensarci, ed è un altro vantaggio di costruire la dimensione con i token invece che caso per caso. I 24 px sono il minimo del livello AA (criterio 2.5.8). Per il tocco il livello AAA (criterio 2.5.5) e le linee guida di iOS e Android chiedono 44 px: nel capitolo 5 il pulsante passa da 42 a 44 px, con il token `--target-min`.
 
 ## Il componente input
 
@@ -190,6 +192,8 @@ Un errore mostrato troppo presto è fastidioso quanto uno mostrato troppo tardi.
 2. **controlla quando invia il form** e, se vuoi, quando lascia il campo;
 3. **togli l'errore appena il valore diventa valido**, senza aspettare un nuovo invio.
 
+Il controllo all'uscita dal campo ha un costo, che il paragrafo seguente spiega: l'errore compare quando il focus è già altrove, e lo screen reader non lo annuncia. Se lo usi, metti il messaggio anche in una regione `aria-live="polite"`, che lo fa leggere senza spostare il focus (la vediamo nel capitolo 15); altrimenti, rimanda il controllo all'invio.
+
 C'è poi un problema che si vede solo con uno screen reader. Il messaggio collegato con `aria-describedby` viene letto quando l'utente *entra* nel campo. Se l'errore compare mentre l'utente è altrove, nessuno glielo dice. Per questo, quando l'invio fallisce, il codice deve spostare il focus sul primo campo in errore: lo screen reader legge l'etichetta, lo stato "non valido" e il messaggio, tutto insieme. Con molti campi, si può mostrare anche un riepilogo degli errori in cima al form, con un link a ciascun campo.
 
 ### I campi obbligatori
@@ -225,6 +229,8 @@ Il bordo dei campi usa `border.input`, che è `neutral.500` (`#64748b`) e raggiu
 Nel capitolo 2 abbiamo visto che gli elementi non testuali necessari a capire l'interfaccia richiedono almeno 3:1, e che il bordo del pulsante secondario può non rispettarlo perché il pulsante è riconoscibile dal testo. Il campo è il caso opposto: un campo vuoto non ha testo, e il bordo è l'unico segno che lì si può scrivere. Per questo `border.input` deve superare 3:1, e la sua `$description` lo dice.
 
 Anche il bordo di errore rispetta la soglia: `border.danger` è `danger.600`, a 4,83:1 sul bianco. Il testo dell'errore usa invece `text.danger`, cioè `danger.700`, più scuro, che arriva a 6,47:1: per il testo la soglia è 4,5:1, e un margine in più rende il messaggio leggibile anche su schermi poco contrastati.
+
+> **Limiti noti: i colori forzati.** Con il contrasto elevato di Windows (in CSS, `forced-colors: active`) il browser sostituisce i colori della pagina con quelli scelti dall'utente. Bordi, contorni e testo restano, con i colori di sistema; sfondi e ombre spariscono. Un segnale fatto solo di sfondo o di `box-shadow` sparisce con loro. Nel sistema succedeva a due componenti dei prossimi capitoli: la barra dello stato indeterminato della casella di spunta (capitolo 15), che è uno sfondo, e l'opzione attiva della combo box (capitolo 4), segnata da un'ombra interna. Li corregge un blocco `@media (forced-colors: active)` con i colori di sistema (`CanvasText`, `Highlight`, `HighlightText`), nella versione attiva e nel pacchetto. La prova è stata fatta con la simulazione di Chromium (in Playwright, `forcedColors: 'active'`), che è un'approssimazione: la prova vera si fa su Windows, con un tema a contrasto elevato.
 
 ## Il componente card
 
@@ -346,7 +352,7 @@ L'ultima domanda è la più rivelatrice. Una classe inventata, come `input--larg
 
 ## Quando un componente non basta
 
-Il sistema ha tre componenti base, e non tutto quello che serve esiste. Il campo che suggerisce valori da un elenco lungo arriva nel capitolo 4, con la combo box. Il menu a tendina e i pulsanti radio per scegliere tra poche opzioni non ci sono ancora, e nemmeno l'area di testo su più righe o la casella di spunta. L'ombra della card non c'è, perché non serve ancora.
+Il sistema ha tre componenti base, e non tutto quello che serve esiste. Il campo che suggerisce valori da un elenco lungo arriva nel capitolo 4, con la combo box. Il menu a tendina arriva nel capitolo 4, come `select` nativo con la classe del campo, e la casella di spunta nel capitolo 15. I pulsanti radio e l'area di testo su più righe non fanno parte del libro: se servono, si propongono, come ogni componente che manca. L'ombra della card non c'è, perché non serve ancora.
 
 Qui conta la regola che abbiamo scritto nel `CLAUDE.md`: se serve un elemento non previsto, l'AI non lo inventa. Lo segnala e propone l'aggiunta, con i token e la documentazione nello stesso passo. Un componente aggiunto di fretta, senza documentazione, è il modo più rapido per far crescere le incoerenze che il sistema doveva evitare.
 
@@ -422,7 +428,7 @@ Alla fine ripristina il file com'era.
 
 **Il messaggio di errore può stare in un tooltip?** No. Un tooltip compare solo al passaggio del mouse, e non è raggiungibile da tastiera né letto con certezza dallo screen reader. Il messaggio resta sotto il campo, sempre visibile.
 
-**Perché la card non ha ombra?** Il bordo basta a separarla dallo sfondo, e un'ombra richiederebbe un token nuovo, di tipo `shadow` (vedi l'Appendice A). Lo aggiungeremo quando una pagina lo richiede davvero.
+**Perché la card non ha ombra?** Il bordo basta a separarla dallo sfondo, e un'ombra richiederebbe un token nuovo, di tipo `shadow` (vedi l'Appendice A). Il sistema oggi non supporta quel tipo: per aggiungerlo andrebbero estesi il validatore, che ammette cinque tipi (capitolo 6), la build, e il tema di Tailwind, che blocca `shadow-sm` (capitolo 7). Lo faremo quando una pagina lo richiede davvero.
 
 **Un campo disabilitato va rispettato per il contrasto?** I componenti disabilitati sono esclusi dai requisiti di contrasto WCAG, perché non sono attivi. Il testo disabilitato usa `text.muted` su `surface.subtle`, con un rapporto di 4,34:1, sotto i 4,5:1 del testo normale. Va bene per un campo disabilitato, ma `text.muted` non va usato per testo che l'utente deve leggere o correggere. Un campo in sola lettura, che va letto, usa infatti `text.default`.
 

@@ -45,9 +45,9 @@ export function Table<T extends object>({ caption, columns, rows, getRowKey }: T
   }
 
   return (
-    <div className="table-wrap" tabIndex={0} role="region" aria-labelledby={captionId}>
-      <table className="table">
-        <caption id={captionId} className="table__caption">
+    <div className="ds-table-wrap" tabIndex={0} role="region" aria-labelledby={captionId}>
+      <table className="ds-table">
+        <caption id={captionId} className="ds-table__caption">
           {caption}
         </caption>
         <thead>
@@ -59,13 +59,13 @@ export function Table<T extends object>({ caption, columns, rows, getRowKey }: T
                 <th
                   key={col.key}
                   scope="col"
-                  className={col.align === 'end' ? 'table__cell--num' : undefined}
+                  className={col.align === 'end' ? 'ds-table__cell--num' : undefined}
                   aria-sort={sortable ? (active ?? 'none') : undefined}
                 >
                   {sortable ? (
-                    <button className="table__sort" type="button" onClick={() => toggle(col.key)}>
+                    <button className="ds-table__sort" type="button" onClick={() => toggle(col.key)}>
                       {col.header}{' '}
-                      <span className="table__sort-mark" aria-hidden="true">
+                      <span className="ds-table__sort-mark" aria-hidden="true">
                         {active === 'ascending' ? '▲' : active === 'descending' ? '▼' : ''}
                       </span>
                     </button>
@@ -81,7 +81,7 @@ export function Table<T extends object>({ caption, columns, rows, getRowKey }: T
           {sorted.map((row) => (
             <tr key={getRowKey(row)}>
               {columns.map((col) => (
-                <td key={col.key} className={col.align === 'end' ? 'table__cell--num' : undefined}>
+                <td key={col.key} className={col.align === 'end' ? 'ds-table__cell--num' : undefined}>
                   {col.render ? col.render(row) : String(row[col.key])}
                 </td>
               ))}

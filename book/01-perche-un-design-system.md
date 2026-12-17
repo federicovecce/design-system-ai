@@ -12,10 +12,12 @@ Per seguire il libro ti servono:
 
 - un editor di testo, ad esempio Visual Studio Code;
 - un browser moderno, per aprire le pagine di esempio;
-- Node.js nella versione LTS, che useremo dal capitolo 6 con la build dei token e poi con l'applicazione di esempio;
+- Node.js 22.18 o successiva (una versione LTS va bene), che useremo dal capitolo 6 con la build dei token e poi con l'applicazione di esempio;
 - una conoscenza di base di HTML e CSS. JavaScript e TypeScript servono dal capitolo 6, React dal capitolo 8, e il libro spiega quanto basta.
 
 Per questo capitolo non devi installare nulla. Basta il browser.
+
+Browser, standard e strumenti cambiano più in fretta di un libro. Dove un'affermazione dipende da una versione (il supporto di una funzione nei browser, il comportamento di uno strumento) la trovi con la forma "(verificato a dicembre 2026 su …)" e la fonte o la versione provata. Vuol dire che a quella data la cosa era vera così: se leggi molto dopo, ricontrolla la fonte prima di contarci.
 
 ## Il problema: codice generico, interfacce incoerenti
 
@@ -144,7 +146,7 @@ Saltare i primi tre passi per arrivare subito alle funzionalità significa costr
 > - **Quando un pattern diventa componente.** Una regola semplice: quando la stessa struttura compare in tre schermate con lo stesso comportamento.
 > - **Cosa resta fuori.** Il design system copre aspetto e comportamento dell'interfaccia. La logica di business resta nel codice dell'applicazione.
 >
-> Riprenderemo queste decisioni nel capitolo 16, quando riordineremo le regole.
+> Riprenderemo queste decisioni nei capitoli 16 (le regole) e 18 (chi decide, come arriva una richiesta).
 
 ## Errori tipici di chi inizia con l'AI
 

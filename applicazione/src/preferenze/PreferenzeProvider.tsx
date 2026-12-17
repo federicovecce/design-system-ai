@@ -15,6 +15,8 @@ import {
 } from '@federicovecce/design-system';
 import { leggiScelta, type Ammesse, type Scelta } from './salvataggio';
 
+// La stessa chiave, e lo stesso JSON, li legge lo script in index.html, che scrive data-theme
+// prima che parta React (passo C12): se cambi la chiave o i valori del tema, cambiali anche lì.
 const CHIAVE_MEMORIA = 'ordini.preferenze';
 
 const AMMESSE: Ammesse = {
@@ -25,12 +27,17 @@ const AMMESSE: Ammesse = {
   tema: ['light', 'dark'],
 };
 
+// Senza una scelta salvata il tema segue la preferenza del sistema, come lo script di index.html.
+function temaDelSistema(): 'light' | 'dark' {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 const PREDEFINITA: Scelta = {
   lingua: 'it',
   regione: 'it-IT',
   ora: '24',
   fuso: fusoDelBrowser(),
-  tema: 'light',
+  tema: temaDelSistema(),
 };
 
 // Il browser può bloccare la memoria locale (modalità privata, spazio pieno): in quel caso
@@ -64,6 +71,9 @@ export function PreferenzeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     scriviMemoria(JSON.stringify(scelta));
     document.documentElement.dataset.theme = scelta.tema;
+    // La lingua della pagina segue quella dei testi: lo screen reader sceglie la pronuncia da qui
+    // (WCAG 3.1.1). index.html parte con lang="it", la lingua predefinita.
+    document.documentElement.lang = scelta.lingua;
   }, [scelta]);
 
   const imposta = useCallback((parziale: Partial<Scelta>) => {

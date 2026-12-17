@@ -11,7 +11,7 @@ Non usarla per un form o per dati da confrontare riga per riga. Un form resta in
 
 ## Anatomia
 
-1. **Contenitore** (`.grid`): definisce le colonne e lo spazio tra gli elementi. Se gli elementi sono una serie dello stesso tipo, come una lista di ordini, usa un `<ul>`: lo screen reader annuncia quanti sono. Gli stili dell'elenco sono già azzerati.
+1. **Contenitore** (`.grid`): definisce le colonne e lo spazio tra gli elementi. Se gli elementi sono una serie dello stesso tipo, come una lista di ordini, usa un `<ul>` con `role="list"`: lo screen reader annuncia quanti sono. Gli stili dell'elenco sono già azzerati, e per questo serve il ruolo esplicito: Safari con VoiceOver toglie il ruolo di elenco a un `<ul>` con `list-style: none`. Il componente React lo mette da solo.
 2. **Elementi** (`.grid__item`): i figli diretti della griglia, `<li>` se il contenitore è un elenco. Hanno `min-width: 0`, così un testo lungo non allarga la colonna.
 3. **Elemento a tutta riga** (`.grid__item--full`): per un titolo o un messaggio che deve occupare tutte le colonne.
 

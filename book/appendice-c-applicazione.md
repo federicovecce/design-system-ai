@@ -172,8 +172,6 @@ Aggiungi le regole proprie dell'applicazione:
 - i testi del dominio stanno in un dizionario dell'applicazione;
 - per poche opzioni si usa il select nativo con la classe input, il ComboBox serve
   per gli elenchi lunghi;
-- non si usa la utility grid di Tailwind, perché la classe .grid del pacchetto ha
-  lo stesso nome: per colonne che vanno a capo, flex-wrap con una base presa dai token;
 - le dipendenze entrano solo con conferma.
 Ogni percorso citato deve esistere.
 ```
@@ -200,10 +198,9 @@ La parte più utile è la tabella "Dove stanno le cose":
 
 **Perché così.** Il pacchetto non contiene il sorgente dei componenti, solo i tipi, e il file lo dice. Non è un limite: come spiega il capitolo 8, il tipo è il contratto. L'assistente legge `Button.d.ts`, vede le varianti che esistono, e non ne inventa altre.
 
-Le due regole su `select` e `grid` sono scritte qui, prima di ogni schermata. Riguardano scelte che un assistente fa da solo, e che nessun controllo automatico ferma:
+La regola su `select` è scritta qui, prima di ogni schermata, perché riguarda una scelta che un assistente fa da solo, e che nessun controllo automatico ferma. Un `ComboBox` usato per scegliere tra due lingue funziona, ma costringe a cancellare il testo per vedere le altre voci. Le regole d'uso del pacchetto lo dicono già: "Poche opzioni: usa un `<select class="input">`".
 
-- Un `ComboBox` usato per scegliere tra due lingue funziona, ma costringe a cancellare il testo per vedere le altre voci. Le regole d'uso del pacchetto lo dicono già: "Poche opzioni: usa un `<select class="input">`".
-- La utility `grid` esiste, quindi il controllo delle classi la accetta. Il suo effetto però lo annulla la classe `.grid` del componente `Grid`, che nel pacchetto sta fuori dai livelli di Tailwind e vince.
+Non serve invece una regola sulla utility `grid` di Tailwind. La classe del componente `Grid` nel pacchetto è `.ds-grid`, con il prefisso che l'appendice B consiglia (passo 6): la utility e il componente hanno nomi diversi, e un'applicazione può usare tutti e due.
 
 ### C3. I controlli dell'applicazione
 
@@ -271,10 +268,14 @@ pacchetto, poi build:lib, npm pack, e installa la 1.1.0 nell'applicazione.
 | --- | --- | --- |
 | `Paginazione` | Elenchi a pagine | Elenco degli ordini |
 | `Caricamento` | Segnaposto mentre i dati arrivano | Elenco, dettaglio, form |
-| `Notifica` (toni `informativo` ed `errore`) | Esito di un'azione, errore di caricamento | Elenco, form, accesso |
+| `Notifica` (toni `informativo` ed `errore`, testo facoltativo) | Esito di un'azione, errore di caricamento | Elenco, form, accesso |
 | `Card` con `tono="pericolo"` | Conferma di un'azione distruttiva, nella pagina | Elenco (eliminazione), form (uscita con modifiche) |
 | `BarraLaterale` | Navigazione principale, con `aria-current="page"` | Ogni pagina |
 | `BarraSuperiore` | Testata: marchio e sessione (avatar, nome, Esci o Accedi) | Ogni pagina |
+
+La `Notifica` è la stessa che l'appendice B costruisce al passo 3, con lo stesso contratto. Chi ha seguito l'appendice B ce l'ha già, e in questo passo la verifica invece di costruirla: i due toni, il testo facoltativo, la storia vuota. Il testo è facoltativo perché la regione deve esistere prima dell'esito: una regione di stato che nasce insieme al testo spesso non viene letta (passo C11).
+
+Ogni componente nuovo ha il suo `README.md` in `pacchetto/components/`: `notifica/`, `caricamento/`, `paginazione/`, oltre a quelli delle barre.
 
 I due componenti di struttura hanno firme piccole:
 
@@ -305,7 +306,7 @@ Il registro delle modifiche ha una voce per versione, e dice sempre che cosa far
 ### Aggiunto
 - Componente `Paginazione`, per gli elenchi a pagine.
 - Componente `Caricamento`, il segnaposto per le schermate che aspettano dati.
-- Componente `Notifica`, con i toni `informativo` ed `errore`.
+- Componente `Notifica`, con i toni `informativo` ed `errore`. Il testo è facoltativo: la notifica vuota resta nella pagina, pronta a ricevere l'esito.
 - Tono `pericolo` per `Card`: la conferma di un'azione distruttiva, nella pagina.
 - Componente `BarraLaterale`, la navigazione principale.
 - Componente `BarraSuperiore`, la testata con il marchio e la sessione.
@@ -378,7 +379,13 @@ export function useTraduttoreApp() {
 
 La lingua resta una sola, quella del `LinguaProvider` del pacchetto: cambiare lingua cambia insieme i testi del pacchetto e quelli dell'applicazione.
 
-**Verifica.** Una chiave mancante in tedesco fa fallire `npm run check`. Una frase scritta direttamente nel JSX viene segnalata con file e riga.
+Nello stesso passo arriva il controllo dei formati, `scripts/controlla-formati.mjs`, la versione per l'applicazione di quello del pacchetto (capitolo 17): `Intl.`, `toLocaleString` e simili, codici di lingua scritti a mano (`'it-IT'`), `parseFloat`, `Date.parse` e `new Date` con un argomento sono errori, con file e riga. L'unica eccezione è la regione predefinita in `src/preferenze/PreferenzeProvider.tsx`. I testi ISO del server si riconoscono al confine con `parseDataIso` e `parseIstanteIso` (passo C7), quindi anche `src/dati/confine.ts` passa senza eccezioni. Lo script `check` diventa:
+
+```json
+"check": "npm run typecheck && npm run lint:css && npm run check:i18n && npm run check:formati && npm run test && npm run build"
+```
+
+**Verifica.** Una chiave mancante in tedesco fa fallire `npm run check`. Una frase scritta direttamente nel JSX viene segnalata con file e riga, e così un `toLocaleDateString()` o un `parseFloat(testo)`.
 
 **Perché così.** Il traduttore dell'applicazione non ha una funzione per i plurali; quello del pacchetto sì (`plurale`). Le chiavi del pacchetto usano `plurale`, quelle dell'applicazione una coppia `.one`/`.other` scelta con `n === 1`. Per un'applicazione di queste dimensioni basta. Una più grande dovrebbe avere il plurale anche nel suo traduttore.
 
@@ -660,7 +667,7 @@ function Voce({ etichetta, children }: { etichetta: Chiave; children: ReactNode 
 - Caricamento, errore e vuoto si vedono con gli scenari del server finto.
 - Il dettaglio mette i dati su due colonne quando c'è spazio, su una sola a schermo stretto.
 
-**Perché così.** Il dettaglio usa `flex-wrap` con una base presa dal token, non la utility `grid`: è la regola scritta al passo C2. La gerarchia (titolo, cliente, dati in evidenza) viene dai token di `app.css` e dalle utility del tema, senza stili propri.
+**Perché così.** Il dettaglio usa `flex-wrap` con una base presa dal token: le colonne vanno a capo quando lo spazio non basta, senza una soglia di schermo. Una griglia (`Grid` del pacchetto, o la utility `grid`) farebbe lo stesso; con due voci per riga `flex-wrap` basta. La gerarchia (titolo, cliente, dati in evidenza) viene dai token di `app.css` e dalle utility del tema, senza stili propri.
 
 Due limiti sono scritti nel codice:
 
@@ -722,6 +729,8 @@ L'uscita con modifiche usa `useBlocker` del router. È il motivo per cui il rout
 - Con `?scenario=errore` il salvataggio fallisce, il form resta aperto con i dati scritti e mostra l'errore.
 - Uscire dopo aver scritto qualcosa chiede conferma.
 
+La conferma di uscita usa la stessa `Card` con `tono="pericolo"` del passo C11, con l'`id` del testo preso da `useId`.
+
 **Perché così.** Il riepilogo porta il focus al campo con una funzione, non con un'ancora: un link a `#cliente` scorre la pagina ma lascia il focus dov'era. Il `ComboBox` non accetta un `id`, e la richiesta lo prevede: il link raggiunge il suo campo con un `ref`, senza aggiungere proprietà al componente.
 
 ### C11. Azioni distruttive ed esiti
@@ -744,21 +753,21 @@ che dice che cosa elimina.
 Aggiungi le prove dell'eliminazione.
 ```
 
-**Che cosa è nato.** La conferma, nella pagina:
+**Che cosa è nato.** La conferma, nella pagina. L'`id` del testo viene da `useId` di React (`const avvisoId = useId();`), non è scritto a mano: due conferme nella stessa pagina, o la stessa pagina montata due volte, non producono `id` doppi (capitolo 8):
 
 ```tsx
 {confermaAperta && (
   <Card title={t('elenco.confermaTitolo')} tono="pericolo" level={2}
     actions={
       <>
-        <Button variant="danger" autoFocus aria-describedby="avviso-eliminazione" onClick={eliminaSelezionati}>
+        <Button variant="danger" autoFocus aria-describedby={avvisoId} onClick={eliminaSelezionati}>
           {plurale('elenco.confermaElimina', n)}
         </Button>
         <Button variant="secondary" onClick={annullaConferma}>{t('azione.annulla')}</Button>
       </>
     }
   >
-    <span id="avviso-eliminazione">{plurale('elenco.confermaTesto', n)}</span>
+    <span id={avvisoId}>{plurale('elenco.confermaTesto', n)}</span>
   </Card>
 )}
 ```
@@ -781,6 +790,15 @@ async function eliminaSelezionati() {
   }
 }
 ```
+
+Le due notifiche dell'esito esistono sempre nella pagina, vuote finché non c'è un esito. Ognuna riceve solo il testo del suo tono:
+
+```tsx
+<Notifica tono="informativo">{esito?.tono === 'informativo' ? esito.testo : null}</Notifica>
+<Notifica tono="errore">{esito?.tono === 'errore' ? esito.testo : null}</Notifica>
+```
+
+Scrivere `{esito && <Notifica tono={esito.tono}>…</Notifica>}` sembra uguale, e non lo è: la regione nascerebbe insieme al testo, e una regione di stato che nasce con il testo spesso non viene letta. Per lo stesso motivo le regioni sono due e non una che cambia tono: cambiare il tono cambia il ruolo (`status` o `alert`), e l'annuncio non è garantito. È la regola del README di `Notifica`, e il motivo per cui il suo testo è facoltativo (passo C4).
 
 ![La conferma con la Card di tono pericolo: nella pagina, con il focus sulla conferma e il ritorno al pulsante di partenza](images/c04-conferma-card-pericolo.svg)
 
@@ -816,6 +834,8 @@ Prove per la lettura delle scelte.
 useEffect(() => {
   scriviMemoria(JSON.stringify(scelta));
   document.documentElement.dataset.theme = scelta.tema;
+  // La lingua della pagina segue quella dei testi: lo screen reader sceglie la pronuncia da qui.
+  document.documentElement.lang = scelta.lingua;
 }, [scelta]);
 
 return (
@@ -827,7 +847,30 @@ return (
 );
 ```
 
-Per il tema scuro serve solo questo: nessuna pagina sa che esiste. Le scelte brevi usano il `select` del pacchetto:
+Per il tema scuro serve solo questo: nessuna pagina sa che esiste. Senza una scelta salvata, il tema predefinito è quello del sistema operativo, letto con `matchMedia('(prefers-color-scheme: dark)')` (capitolo 14, "Le preferenze del sistema").
+
+L'effetto, però, gira dopo il primo disegno della pagina. Chi ha scelto il tema scuro vedrebbe per un istante la pagina chiara: il lampo del tema del capitolo 14. Il rimedio è uno script breve in `index.html`, nell'`head`, che scrive `data-theme` prima che il corpo della pagina esista:
+
+```html
+<meta name="color-scheme" content="light dark" />
+<script>
+  (function () {
+    var ammessi = ['light', 'dark'];
+    var tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try {
+      var salvata = JSON.parse(window.localStorage.getItem('ordini.preferenze') || 'null');
+      if (salvata && ammessi.indexOf(salvata.tema) !== -1) tema = salvata.tema;
+    } catch (e) {
+      // Memoria bloccata o JSON rovinato: resta il tema del sistema.
+    }
+    document.documentElement.setAttribute('data-theme', tema);
+  })();
+</script>
+```
+
+Lo script legge la stessa chiave del `PreferenzeProvider` (`ordini.preferenze`) e accetta solo i valori ammessi: una memoria bloccata, un JSON rovinato o un tema sconosciuto lasciano il tema del sistema, senza errori. Il `meta` `color-scheme` dice al browser che la pagina ha tutti e due i temi, così le barre di scorrimento e i campi nativi seguono il tema fin dal primo disegno. Il nome della chiave ora sta in due file: chi lo cambia, li cambia insieme, e un commento nel provider lo ricorda.
+
+Le scelte brevi usano il `select` del pacchetto:
 
 ```tsx
 <select id={id} className="input" value={value}
@@ -842,6 +885,8 @@ Per il tema scuro serve solo questo: nessuna pagina sa che esiste. Le scelte bre
 - Passando all'inglese, i testi cambiano lingua e i numeri restano nel formato scelto. Sono due campi separati, e una prova (`scripts/preferenze.test.ts`) verifica che si salvino separatamente.
 - Un valore salvato non ammesso torna al predefinito senza toccare gli altri.
 - Il tema scuro colora tutta la pagina, grazie alla regola del `body` del passo C1, e `axe-core` non trova contrasti insufficienti.
+- Con il sistema in tema scuro e nessuna scelta salvata, `data-theme` vale `dark` prima che React parta; con il tema chiaro salvato, vale `light`. Lo abbiamo verificato con Playwright, leggendo l'attributo prima del caricamento dello script dell'applicazione.
+- Passando all'inglese, l'attributo `lang` della pagina diventa `en`.
 
 **Perché così.** La richiesta nomina il componente giusto per ogni campo, anche quando sembra ovvio. Un `ComboBox` per scegliere tra due temi funziona, ma filtra mentre si scrive, e con il valore già nel campo mostra solo quello. La regola del passo C2 e la richiesta di questo passo chiudono quella porta.
 
@@ -979,12 +1024,19 @@ sorgente, prima del primo push su main.
 **Che cosa è nato.** Tre pezzi:
 
 - lo script `"build:pages": "tsc --noEmit && vite build --base /design-system-ai/"`, e nel router `basename: import.meta.env.BASE_URL`;
-- `public/404.html`, che Pages mostra per ogni indirizzo che non è un file. Riporta l'indirizzo alla radice dell'applicazione come `/design-system-ai/?/ordini/nuovo`, e uno script in `index.html` lo rimette nella barra degli indirizzi prima che il router lo legga;
-- `.github/workflows/pages.yml`, che a ogni push su `main` esegue `npm ci`, `npm run check` e `npm run build:pages`, e pubblica.
+- `public/404.html`, che Pages mostra per ogni indirizzo che non è un file. Riporta l'indirizzo alla radice dell'applicazione come `/design-system-ai/?/ordini/nuovo`, e uno script in `index.html` lo rimette nella barra degli indirizzi prima che il router lo legga. Il numero di cartelle prima dell'applicazione è `segmentiBase`, in cima allo script: 1 per un sito di progetto di Pages (`/design-system-ai/`), 0 con un dominio proprio, dove l'applicazione sta alla radice. Si cambia insieme alla base di `build:pages`;
+- `.github/workflows/pages.yml`, che a ogni push su `main` esegue `npm ci`, `npm run check` e `npm run build:pages`, e pubblica. Usa le azioni `actions/checkout@v7`, `actions/setup-node@v7`, `actions/upload-pages-artifact@v5` e `actions/deploy-pages@v5`, le ultime versioni principali (verificato a dicembre 2026 sulle pagine delle azioni su GitHub). Un'etichetta come `@v7` può essere spostata da chi pubblica l'azione: fissare ogni azione all'identificativo completo di un commit è la prassi più sicura, al prezzo di aggiornarlo a mano.
 
 **Verifica.** Con un server statico che, come Pages, risponde 404 agli indirizzi sconosciuti, gli indirizzi diretti funzionano. Dopo il push su `main`, il sito mostra la pagina di accesso di Acme.
 
-**Perché così.** Il workflow è anche l'integrazione continua: se un controllo fallisce, il sito non viene pubblicato. Il repository deve avere un solo workflow di pubblicazione: se l'interfaccia di GitHub ne propone un secondo, per esempio con Jekyll, pubblicherebbe sullo stesso indirizzo.
+**Perché così.** `pages.yml` è un controllo prima della pubblicazione: se un controllo fallisce, il sito non viene pubblicato. Non è un cancello prima dell'unione, perché parte quando la modifica è già su `main`. Il cancello è l'altro workflow del repository, `.github/workflows/check.yml`, che esegue `npm ci` e `npm run check` dell'applicazione su ogni pull request (capitolo 17), insieme a quelli del pacchetto e del design system; per bloccare davvero l'unione serve una regola sul ramo `main`, da impostare su GitHub. Il repository deve avere un solo workflow di pubblicazione: se l'interfaccia di GitHub ne propone un secondo, per esempio con Jekyll, pubblicherebbe sullo stesso indirizzo.
+
+Il trucco del `404.html` ha un costo. Pages risponde a un indirizzo diretto con lo stato HTTP 404, anche quando la pagina esiste: la persona non se ne accorge, ma un motore di ricerca o uno strumento di controllo dei link vedono un errore. Le alternative sono due:
+
+- `HashRouter` al posto del router con gli indirizzi veri: gli indirizzi diventano `/design-system-ai/#/ordini/nuovo`, e il server vede sempre e solo `index.html`. Non serve il `404.html`, ma gli indirizzi sono meno leggibili, e `useBlocker` del passo C10 chiede un router con dati, che va creato con `createHashRouter`;
+- un servizio che ammette una regola di riscrittura: ogni indirizzo che non è un file riceve `index.html` con lo stato 200. È la soluzione giusta per un'applicazione vera; Pages non la offre.
+
+Gli script scritti dentro le pagine (in `index.html` quello del tema del passo C12 e quello che ripristina l'indirizzo, in `404.html` quello che lo riporta alla radice) hanno una conseguenza sulla sicurezza. Una politica di sicurezza dei contenuti (CSP) che vieta gli script in linea li blocca: ognuno va ammesso con la sua impronta (`'sha256-…'` in `script-src`), da ricalcolare a ogni modifica, oppure spostato in un file a parte. Pages non permette di impostare le intestazioni HTTP, quindi la politica andrebbe scritta in un `meta`; l'applicazione oggi non ne ha. Per lo stesso motivo il codice non usa `dangerouslySetInnerHTML`, e i dizionari non contengono HTML (regola 12): un testo tradotto è testo, mai codice.
 
 ### C16. Aggiornare il design system
 
@@ -1013,7 +1065,9 @@ Verifica la procedura rifacendo il passaggio da 1.0.0 a 1.1.0.
 
 **Obiettivo.** Tutti i criteri di chiusura veri, compresa la prova con un assistente che parte da zero.
 
-**La prova di accessibilità.** Si usa `axe-core`, aggiunto come dipendenza di sviluppo dopo conferma. È passato su ogni schermata, nel tema chiaro e in quello scuro:
+**Le versioni.** Le prove di questo passo sono state fatte a dicembre 2026 con Node 22.23.5, React 19.3.1, React Router 7.18.7, Vite 8.4.4, TypeScript 7.0.2, Tailwind 4.3.5 e il pacchetto 1.1.0.
+
+**La prova di accessibilità.** Si usa `axe-core` 4.14.1, aggiunto come dipendenza di sviluppo dopo conferma. La prova è fatta a mano nel browser: la libreria si carica nella pagina aperta e si esegue sul documento. È passata su ogni schermata, nel tema chiaro e in quello scuro:
 
 - accesso;
 - elenco;
@@ -1023,7 +1077,9 @@ Verifica la procedura rifacendo il passaggio da 1.0.0 a 1.1.0.
 - preferenze;
 - pagina non trovata.
 
-Nessuna violazione. Il controllo si fa nel browser. Portarlo dentro `npm run check` richiederebbe un browser di prova, cioè un'altra dipendenza.
+Nessuna violazione. Portare il controllo dentro `npm run check` richiederebbe un browser di prova, cioè un'altra dipendenza.
+
+`axe-core` non vede tutto. Controlla che l'attributo `lang` della pagina ci sia e sia valido, non che corrisponda alla lingua dei testi: per questo il passo C12 lo aggiorna con la lingua scelta, e la verifica è a mano (WCAG 3.1.1). E non sa quando una regione di stato parla. Nell'elenco, il conteggio dei risultati è una regione di stato, aggiornata dopo una pausa di circa mezzo secondo nella digitazione: annunciato a ogni tasto, coprirebbe quello che la persona sta scrivendo (capitolo 15). Lo abbiamo verificato con Playwright, leggendo il testo della regione prima e dopo la pausa.
 
 **La prova con l'assistente.** Una sessione nuova dell'assistente lavora da sola, in una copia isolata del repository. Riceve solo il prompt del passo C13: non ha visto niente di questa conversazione. Ha letto i due `CLAUDE.md` e la pagina esistente, e l'ha confrontata con il prompt, punto per punto. Alla fine ha eseguito `npm run check`, verde.
 
@@ -1034,14 +1090,16 @@ La prova dice due cose:
 - **Il prompt è completo.** Un assistente che non conosce la storia del progetto arriva alla stessa schermata, perché ogni decisione è scritta nel prompt o nel `CLAUDE.md`.
 - **Un assistente che parte da zero è un buon revisore.** Legge la schermata con le regole davanti, senza l'abitudine di chi l'ha scritta.
 
-**I criteri di chiusura.** Sono misurabili, non intenzioni. Tutti veri al 15 dicembre 2026, sul ramo `main`:
+**I criteri di chiusura.** Sono misurabili, non intenzioni. Tutti veri al 17 dicembre 2026; la prova con l'assistente è del 15 dicembre:
 
-- `npm run check` è verde: tipi, classi, testi, 25 prove, build.
+- `npm run check` è verde: tipi, classi, testi, formati, 25 prove, build.
 - Ogni schermata con dati gestisce caricamento, vuoto ed errore. Le preferenze dichiarano perché non hanno caricamento né errore del server.
 - `axe-core` non segnala violazioni su nessuna schermata, nei due temi.
-- Le tre lingue hanno le stesse chiavi e variabili, e nessun testo è scritto nel codice.
+- Le tre lingue hanno le stesse chiavi e variabili, e nessun testo è scritto nel codice, né tra i tag né in `aria-label`, `title`, `alt` e `placeholder`. Il controllo cerca riga per riga: un testo nel JSX spezzato su più righe, o costruito in un template, gli sfugge, e si trova rileggendo.
 - Importi, date e ore seguono le preferenze dell'utente.
 - Un assistente che parte da zero produce la schermata di elenco dal prompt, e passa i controlli.
+
+Due file e due controlli hanno lo stesso nome nel repository e fanno cose diverse. `CLAUDE.md` della radice parla a chi modifica il design system; `applicazione/CLAUDE.md` a chi lavora sull'applicazione, e rimanda al primo. `check:i18n` del design system controlla il dizionario del pacchetto (`src/i18n/controlla.mjs`); quello dell'applicazione, `scripts/controlla-testi.mjs`, controlla i dizionari JSON dell'applicazione e il suo codice.
 - L'appendice ha la spunta nel `README.md` della radice.
 
 ## Che cosa resta aperto
@@ -1054,8 +1112,19 @@ Un'applicazione finita non è un'applicazione senza limiti. Questi sono noti e s
 - **Filtri, paginazione e ordinamento** lavorano sui dati già caricati. Con un server vero vanno nella richiesta.
 - **I plurali** passano da due traduttori: quello del pacchetto, e la coppia `.one`/`.other` di quello dell'applicazione.
 - **Il titolo della scheda** del browser non cambia con la pagina.
-- **L'accesso** è simulato: un nome, nessuna password, nessun ruolo.
-- **Il nome della classe `.grid`** del pacchetto coincide con la utility di Tailwind. L'applicazione la evita, ma la correzione va fatta nel pacchetto, con una versione nuova.
+- **L'accesso** è simulato: un nome, nessuna password, nessun ruolo. La sezione seguente dice che cosa cambia con un server vero.
+
+## Dal prototipo al server vero
+
+L'applicazione parla con un server finto, e alcune scelte valgono solo per questo. Con un server vero il codice delle pagine resta quasi tutto com'è, perché passa da un solo punto di accesso (`src/dati/ordini.ts`); cambiano cinque cose, che qui descriviamo senza scriverle.
+
+- **Errori con un tipo.** Oggi una richiesta fallita è solo `fallita` (`src/dati/richiesta.ts`): un 401, un 500 e una rete assente producono lo stesso messaggio e lo stesso "Riprova". Con un server vero l'errore porta un tipo, per esempio `rete`, `server`, `non_autorizzato`, e la pagina sceglie il testo e l'azione: "Riprova" ha senso per la rete, non per un permesso che manca.
+- **Il 401 in un punto solo.** Una sessione scaduta si scopre in una richiesta qualunque. La gestisce il livello dei dati, non ogni pagina: manda alla pagina di accesso con l'indirizzo di partenza, e dopo l'accesso riporta lì. Il capitolo 15 elenca la sessione scaduta tra gli stati di una schermata.
+- **La sessione in un cookie.** Oggi l'utente collegato sta nel `localStorage` (`src/sessione/SessioneProvider.tsx`), leggibile da qualunque script della pagina. Una sessione vera sta in un cookie `HttpOnly` e `Secure`, che il codice JavaScript non legge: l'applicazione chiede al server chi è collegato.
+- **La protezione dalle richieste contraffatte.** Con la sessione in un cookie, il browser lo manda anche alle richieste partite da un altro sito. Il cookie con `SameSite` e un token anti-CSRF nelle richieste che cambiano i dati chiudono la porta.
+- **I permessi sul server.** Nascondere o disabilitare un pulsante è una cortesia per chi usa la pagina, non una protezione: il server controlla ogni azione, e risponde 403 se l'utente non può farla (capitolo 15, il caso dell'accesso negato).
+
+Sono modifiche al livello dei dati e alla sessione, non ai componenti del pacchetto, e non chiedono dipendenze nuove: `fetch` basta.
 
 ## Dove sono i file
 

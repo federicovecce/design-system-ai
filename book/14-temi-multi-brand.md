@@ -129,7 +129,9 @@ Il selettore è un attributo, non `:root`. Un tema si applica quindi a tutta la 
 
 Le storie usano la seconda possibilità: ognuna sta in un contenitore con il suo tema.
 
-L'attributo ha due limiti. Il primo: cambia le variabili, non dipinge niente. Il contenitore che lo riceve deve usare `surface.default` come sfondo e `text.default` come colore del testo, come il `<body>` dell'esempio; senza, i componenti diventano scuri su una pagina rimasta bianca. Il secondo: non esiste un blocco per il tema chiaro, che è il valore di partenza. Dentro un contenitore scuro non si può tornare al chiaro.
+L'attributo ha due limiti. Il primo: cambia le variabili, non dipinge niente. Il contenitore che lo riceve deve usare `surface.default` come sfondo e `text.default` come colore del testo, come il `<body>` dell'esempio; senza, i componenti diventano scuri su una pagina rimasta bianca. Il secondo: non esiste un blocco per il tema chiaro, che è il valore di partenza. Dentro un contenitore scuro non si può tornare al chiaro. Non è una dimenticanza. Un'isola chiara dentro un contenitore scuro romperebbe il blocco di combinazione tra tema e marchio che vediamo più avanti, `[data-theme="dark"] [data-brand]`: quel blocco vale per ogni marchio dentro il contenitore scuro, anche dentro l'isola, e lì metterebbe il focus quasi bianco su un fondo bianco. Se un prodotto chiede un'isola chiara, la strada è un blocco chiaro esplicito e una regola per cui vince il tema dell'elemento più vicino, con `@scope`: una modifica alla build, da proporre.
+
+Il terzo limite riguarda i contenuti che si mostrano sopra la pagina. Un portale di React (`createPortal`) monta il contenuto in fondo a `<body>`, fuori dal contenitore che porta `data-theme`: una finestra aperta da una sezione scura comparirebbe chiara. Per questo l'applicazione mette il tema su `<html>`, che contiene tutto. Un `<dialog>` aperto con `showModal()`, o un elemento con l'attributo `popover`, si mostra sopra la pagina senza spostarsi nel DOM: il browser lo disegna nel *top layer* come se fosse fratello della radice del documento, ma l'elemento resta dov'è, e le variabili del tema le eredita ancora dal suo contenitore (verificato a dicembre 2026 sulla specifica CSS Positioned Layout 4 e su Chromium). Se un portale serve davvero, va montato dentro il contenitore del tema, o deve copiarne gli attributi.
 
 La build scrive gli stessi blocchi anche in `tokens/theme.css`, con i valori finali al posto dei riferimenti. Una pagina che carica solo il CSS di Tailwind, senza `tokens.css`, ha così il tema scuro per le utility come `bg-surface-default`.
 
@@ -171,22 +173,42 @@ Il valore non è il nome del tema. `color-scheme` accetta solo `light` e `dark`,
 
 La build copia quel valore nel blocco CSS, e la validazione rifiuta un tema che non lo dichiara. Senza questa regola un tema `alto-contrasto` produrrebbe `color-scheme: alto-contrasto`, una riga che il browser ignora senza dire niente.
 
+Il nome della chiave segue una raccomandazione dello standard DTCG: le chiavi di `$extensions` dovrebbero usare la notazione a dominio rovesciato, come i nomi dei pacchetti Java, per non scontrarsi con quelle di altri strumenti. Un sistema aziendale userebbe il suo dominio, per esempio `com.azienda.color-scheme`; questo progetto, che non ne ha uno, usa il suo nome come prefisso.
+
 ### La scelta dell'utente
 
-Il repository non salva la scelta, e l'applicazione di esempio non ha un selettore di tema: il tema si prova nel catalogo. Un'applicazione reale parte dalla preferenza del sistema, salva la scelta dell'utente, per esempio in `localStorage`, e la rimette come attributo al caricamento. Serve JavaScript: il CSS non può scrivere un attributo.
+Il design system non salva la scelta, e l'applicazione di esempio non ha un selettore di tema: il tema si prova nel catalogo. Un'applicazione reale parte dalla preferenza del sistema, salva la scelta dell'utente, per esempio in `localStorage`, e la rimette come attributo al caricamento. Serve JavaScript: il CSS non può scrivere un attributo.
 
 Il rischio è un lampo: la pagina appare chiara per una frazione di secondo e poi diventa scura. Si evita mettendo l'attributo prima che il corpo della pagina venga disegnato, con un piccolo script nell'`<head>`:
 
 ```html
+<meta name="color-scheme" content="light dark">
 <script>
-  const salvato = localStorage.getItem('tema');
-  const sistema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : null;
-  const tema = salvato ?? sistema;
-  if (tema === 'dark') document.documentElement.dataset.theme = 'dark';
+  (function () {
+    var ammessi = ['light', 'dark'];
+    var tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try {
+      var salvato = localStorage.getItem('tema');
+      if (ammessi.indexOf(salvato) !== -1) tema = salvato;
+    } catch (e) {
+      // Memoria bloccata (modalità privata, criteri aziendali): resta il sistema.
+    }
+    document.documentElement.setAttribute('data-theme', tema);
+  })();
 </script>
 ```
 
-Questo script non è nel repository: è lo schema da cui partire.
+Ogni riga ha un motivo. Il `meta` dice al browser, prima ancora del CSS, che la pagina ha due temi: lo sfondo iniziale e le barre di scorrimento prendono quello giusto. La funzione che si esegue subito non lascia nomi globali. `localStorage` può lanciare un errore, e senza `try` lo script si fermerebbe lasciando la pagina chiara. L'elenco dei valori ammessi scarta un valore vecchio o scritto a mano. E la preferenza del sistema è il ripiego quando non c'è una scelta salvata. L'applicazione dell'appendice C usa questo schema, con la chiave e il JSON delle sue preferenze (passo C12).
+
+Tre casi restano fuori da questo schema. Con più schede aperte, una scelta fatta in una non arriva alle altre finché non si ricaricano: le raggiunge l'evento `storage`. Con il rendering sul server il tema si legge da un cookie, e il server scrive l'attributo direttamente nell'HTML. Con una Content Security Policy rigida, uno script in linea non parte senza un `nonce` o il suo hash nella politica.
+
+### Le preferenze del sistema
+
+Il tema scuro non è l'unica preferenza che il sistema operativo comunica alla pagina. Tre media query contano per un design system:
+
+- **`forced-colors: active`**: il contrasto elevato di Windows sostituisce i colori della pagina con quelli dell'utente. Non è un tema da disegnare: è un controllo da superare, con i segnali fatti di bordi e non di sfondi (capitolo 3, riquadro "Limiti noti").
+- **`prefers-contrast: more`**: l'utente chiede più contrasto. È la porta naturale verso un tema ad alto contrasto, che il sistema non ha (lo vediamo nelle domande frequenti): il tema si attiverebbe con questa preferenza come il tema scuro con `prefers-color-scheme`.
+- **`prefers-reduced-motion: reduce`**: l'utente chiede meno movimento. Oggi nessun componente si anima: nel CSS dei componenti non ci sono `transition`, `animation` né `@keyframes`. Per questo `CLAUDE.md` ha una regola per il futuro: un'animazione o una transizione nuova rispetta `prefers-reduced-motion`.
 
 ### Tailwind e la variante `dark:`
 
@@ -248,7 +270,7 @@ L'ordine nel file però non basta. In un'applicazione il caso più comune è un 
 
 Il selettore dice "un elemento con un marchio, dentro un tema scuro": ridefinisce `focus` proprio sull'elemento del marchio, e ha due attributi contro uno, quindi vince. Così "vince il tema" è vero nei tre casi: stesso elemento, marchio dentro il tema, tema dentro il marchio. Il blocco è generato: se domani un marchio sostituisce un altro ruolo che anche il tema tocca, compare da solo.
 
-Il limite del meccanismo è che un marchio non può avere valori diversi per tema. Il viola è lo stesso nel chiaro e nello scuro, e sul fondo scuro la forma del pulsante dà 2,4 a 1: si regge sul testo, come il verde. Un marchio con colori scuri suoi chiede una voce per ogni coppia marchio e tema. Con molti marchi è il punto in cui conviene il Resolver.
+Il limite del meccanismo è che un marchio non può avere valori diversi per tema. Il viola è lo stesso nel chiaro e nello scuro, e sul fondo scuro la forma del pulsante dà 2,4 a 1: si regge sul testo, come il verde. Queste coppie sotto la soglia non sono nascoste: sono l'elenco dei limiti noti di `tokens/contrast.mjs` (capitolo 17), ognuna con il suo minimo, e un debito dichiarato del sistema (capitolo 18). Un marchio con colori scuri suoi chiede una voce per ogni coppia marchio e tema. Con molti marchi è il punto in cui conviene il Resolver.
 
 ### Quando un marchio chiede un'eccezione
 
@@ -259,6 +281,14 @@ Prima o poi un marchio chiederà un componente che nel design system non esiste,
 3. Il valore è un primitivo nuovo? Allora va proposto come token, come dice `CLAUDE.md`, prima di entrare nel file.
 
 Un no motivato è una risposta valida. Un sì si dà quando il bisogno è dello stesso tipo degli altri, e l'eccezione diventa un ruolo.
+
+> **Quando serve un terzo livello.** Il sistema ha due livelli di token, primitivi e semantici (capitolo 2). Molti sistemi grandi ne hanno un terzo, i token di componente, come `button.primary.background`. Serve quando compaiono questi segnali:
+>
+> - un marchio vuole cambiare un componente senza cambiare il ruolo condiviso: il pulsante viola, ma i link del colore di prima;
+> - due squadre sovrascrivono lo stesso componente in modi diversi;
+> - un ruolo è usato da un solo componente, e quindi è già un token di componente con un altro nome.
+>
+> La decisione la prende chi possiede il sistema, come nel capitolo 18, non chi ha il problema. E la regola resta quella dei temi: un token di componente punta sempre a un semantico, mai a un primitivo né a un valore fisso, così il tema e il contrasto continuano a valere.
 
 ## La densità
 
@@ -401,6 +431,7 @@ La cartella `design-system/capitolo-13/` non cambia: resta la versione storica.
 
 - **Nel tema scuro un pezzo di un componente resta chiaro, o sparisce.** Quel pezzo ha un colore fisso, come `#0f172a`, o usa un primitivo come `--color-neutral-900`: non passa da un ruolo, quindi il tema non lo raggiunge. Cerca nel CSS del componente i valori che iniziano con `#` e le variabili che non sono ruoli, e sostituiscili con il ruolo semantico.
 - **I componenti diventano scuri, ma la pagina resta bianca.** L'attributo cambia le variabili, non dipinge lo sfondo. Il contenitore con `data-theme` deve avere `surface.default` come sfondo e `text.default` come colore del testo.
+- **Una finestra o un menu compaiono chiari in una pagina scura.** Il contenuto è montato con un portale in fondo a `<body>`, fuori dal contenitore con `data-theme`. Usa `<dialog>` o `popover`, che restano al loro posto nel DOM, o metti il tema su `<html>`.
 - **Il tema scuro non si applica a un contenitore.** Il selettore è `[data-theme="dark"]`, non `:root`: l'attributo va messo sul contenitore o su un suo antenato, e vale per tutto ciò che sta dentro.
 - **Nel tema scuro il focus del marchio 2 non è viola.** È voluto: tema e marchio sostituiscono entrambi `focus`, e vince il tema, anche se il marchio sta su un elemento dentro quello del tema.
 - **`lint:css` rifiuta una classe che inizia con `dark:`.** La variante non si usa: scrivi la utility del ruolo, come `bg-surface-subtle`, che cambia già con il tema.

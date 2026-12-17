@@ -27,7 +27,7 @@ Questo file è l'unico posto dove stanno le soglie di pagina del sistema. I valo
 ## Come si cambia una soglia
 
 1. Cambia il valore in `tokens/tokens.json`, nel gruppo `layout.breakpoint`.
-2. Cambia la copia in `tokens/tokens.css`.
+2. Rigenera i file con `npm run build:tokens`: `tokens/tokens.css` e `tokens/tokens.ts` non si cambiano a mano.
 3. Cambia la tabella di questo file.
 4. Cerca nel CSS delle pagine il commento `soglia: layout.breakpoint.` e aggiorna le media query che lo citano.
 

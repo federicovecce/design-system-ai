@@ -33,7 +33,7 @@ Le media query guardano la larghezza della finestra (`viewport`). Le **container
 
 Il contenitore (`.card-slot`) dichiara `container-type: inline-size`: il browser misura la sua larghezza. La regola `@container` sta sul figlio e si applica quando la larghezza del contenitore supera la soglia. La card non sa quale schermo la ospita, e può stare ovunque senza essere riscritta.
 
-Le container query sono supportate dai browser moderni. Per un sistema che deve durare anni conviene però verificare il supporto del pubblico reale prima di usarle ovunque, e tenere una versione semplice come fallback: una colonna sola funziona sempre.
+Le container query sono in tutti i browser principali dal 2023: Chrome 105, Firefox 110, Safari 16 (verificato a dicembre 2026 sui dati di MDN). Per un sistema che deve durare anni conviene comunque verificare il supporto del pubblico reale, e tenere una versione semplice come fallback: una colonna sola funziona sempre.
 
 ## Una soglia non entra in una media query
 
@@ -55,7 +55,7 @@ Non funziona. Le variabili CSS non si possono usare dentro `@media`: il browser 
 
 Il sistema ha quindi due strade, e il libro ne sceglie una per combinazione di casi.
 
-1. **Container query, nei componenti.** Le soglie dei componenti non sono media query: sono soglie di contenitore, scritte nel CSS del componente accanto al suo README. Il componente resta autonomo.
+1. **Container query, nei componenti.** Le soglie dei componenti non sono media query: sono soglie di contenitore, scritte nel CSS del componente accanto al suo README. Il componente resta autonomo. La soglia di un componente è locale: si scrive in `rem` nel suo CSS, con un commento che dice perché quel valore, e non diventa un token. Anche qui le variabili CSS non entrano nella condizione: `@container (min-width: var(--x))` non funziona, per la stessa ragione di `@media`.
 2. **Media query, nelle pagine e nel layout.** Per la struttura della pagina (per esempio la navigazione) servono le media query. Le soglie stanno in un solo file, `docs/breakpoint.md`, e nel CSS si scrivono con un commento che rimanda a quel file.
 
 ```css
@@ -95,7 +95,7 @@ Le strade sono tre, e nessuna è perfetta:
 - **Un'estensione.** `$extensions` può contenere i dati dello strumento, ma il valore fluido resterebbe fuori dal formato e nessuno strumento lo leggerebbe in modo standard.
 - **`clamp()` scritto a mano.** Rompe la regola "usa solo token" e ogni pagina può inventare la propria curva.
 
-Il nostro sistema, per ora, non ne ha bisogno: la scala dei font è una sola a ogni larghezza, e chi vuole il testo più grande lo ottiene con il carattere del browser o con lo zoom, perché i font sono in `rem` (lo vediamo tra poco). Il giorno in cui servirà, i passi fissi avranno un costo: cambiano a scatti, e la scala va pensata con cura. Ma tengono la regola del sistema, e il file dei token resta la fonte di verità.
+Se un giorno il testo fluido servirà, la forma accessibile combina un valore in `rem` con uno in `cqi` o `vw`, come nell'esempio sopra: con i soli `vw` il testo segue la finestra e non lo zoom, e chi ingrandisce il testo non vede cambiare nulla (WCAG 1.4.4). Il nostro sistema, per ora, non ne ha bisogno: la scala dei font è una sola a ogni larghezza, e chi vuole il testo più grande lo ottiene con il carattere del browser o con lo zoom, perché i font sono in `rem` (lo vediamo tra poco). Il giorno in cui servirà, i passi fissi avranno un costo: cambiano a scatti, e la scala va pensata con cura. Ma tengono la regola del sistema, e il file dei token resta la fonte di verità.
 
 ## Dai px ai rem
 
@@ -178,6 +178,13 @@ Il sistema non è obbligato a 44 px, ma conviene scegliere in modo esplicito. La
 
 Il pulsante prende `min-height: var(--target-min)`. Il valore diventa 44 px, il testo resta centrato, e il pulsante cresce solo se il contenuto lo richiede. Il cambio tocca tutti i pulsanti, quindi va verificato come ogni modifica ai token: cercare dove il componente è usato, e controllare le schermate con un pulsante primario.
 
+Il token non vale per tutto, e conviene saperlo. Nella versione attiva:
+
+- **usano `--target-min`:** `Button` e `Checkbox` (capitolo 15); nel pacchetto anche `BarraLaterale` e `BarraSuperiore`, e `Paginazione`, che usa `Button` (misurati 44 px);
+- **non lo usano:** `Input` e il `select` con la classe del campo, alti 42 px; il pulsante che toglie un chip della combo box, 24 px, il minimo AA, per scelta, perché sta dentro il campo; il pulsante di ordinamento della `Table`, che occupa l'intestazione.
+
+Portare a 44 px anche questi è una decisione da prendere caso per caso, non un errore da correggere in silenzio.
+
 ## Le regole che ne derivano
 
 Queste regole entrano in `CLAUDE.md` nel capitolo 16. Le anticipiamo qui perché spiegano le scelte del capitolo:
@@ -230,6 +237,8 @@ Poi apri `components/grid/grid.html` e restringi la finestra a 320 px, o usa la 
 **Una media query in un componente.** Il componente funziona nella pagina in cui è nato e si rompe quando lo si sposta in una colonna stretta. Nei componenti si usa la container query.
 
 **La container query senza contenitore.** Una regola `@container` non si applica mai se nessun antenato dichiara `container-type: inline-size`. Il componente sembra non reagire, e l'errore non compare da nessuna parte.
+
+**Il contenitore che collassa.** `container-type: inline-size` fa ignorare al browser il contenuto quando calcola la larghezza del contenitore. In un elemento che prende la larghezza dal contenuto, come un figlio di un flex senza larghezza o un `inline-block`, il contenitore si riduce a zero e il contenuto esce. Il contenitore deve avere una larghezza che viene da fuori: un blocco normale, o un elemento flex con `flex: 1`.
 
 **Una soglia scelta a occhio.** `@media (max-width: 767px)` funziona, ma è una soglia che non sta in `docs/breakpoint.md`. Quando le soglie cambiano, nessuno la trova.
 

@@ -4,13 +4,13 @@
  * in orizzontale su schermi stretti: il contenitore è focusabile, così la tastiera lo raggiunge.
  * Vedi README.md per quando usarla e per l'ordinamento.
  */
-.table-wrap {
+.ds-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-md);
 }
 
-.table {
+.ds-table {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--font-family-sans);
@@ -19,35 +19,35 @@
   color: var(--color-text-default);
 }
 
-.table__caption {
+.ds-table__caption {
   padding: var(--space-sm) var(--space-md);
   text-align: start;
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-default);
 }
 
-.table th,
-.table td {
+.ds-table th,
+.ds-table td {
   padding: var(--space-sm) var(--space-md);
   text-align: start;
   border-top: 1px solid var(--color-border-default);
   vertical-align: top;
 }
 
-.table thead th {
+.ds-table thead th {
   background-color: var(--color-surface-subtle);
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
 }
 
 /* Colonna numerica: allineata a destra, così le cifre si confrontano */
-.table__cell--num {
+.ds-table__cell--num {
   text-align: end;
   font-variant-numeric: tabular-nums;
 }
 
 /* Pulsante di ordinamento dentro l'intestazione: stessa larghezza del testo */
-.table__sort {
+.ds-table__sort {
   all: unset;
   display: inline-flex;
   align-items: center;
@@ -57,13 +57,13 @@
   color: inherit;
 }
 
-.table__sort:focus-visible {
+.ds-table__sort:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
 
-.table__sort-mark {
+.ds-table__sort-mark {
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
 }

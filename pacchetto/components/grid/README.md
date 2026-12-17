@@ -11,9 +11,11 @@ Non usarla per un form o per dati da confrontare riga per riga. Un form resta in
 
 ## Anatomia
 
-1. **Contenitore** (`.grid`): definisce le colonne e lo spazio tra gli elementi. Se gli elementi sono una serie dello stesso tipo, come una lista di ordini, usa un `<ul>`: lo screen reader annuncia quanti sono. Gli stili dell'elenco sono già azzerati.
-2. **Elementi** (`.grid__item`): i figli diretti della griglia, `<li>` se il contenitore è un elenco. Hanno `min-width: 0`, così un testo lungo non allarga la colonna.
-3. **Elemento a tutta riga** (`.grid__item--full`): per un titolo o un messaggio che deve occupare tutte le colonne.
+Le classi hanno il prefisso `ds-`: `.grid` avrebbe lo stesso nome della utility di Tailwind che imposta `display: grid`, e in un'applicazione con Tailwind le due regole si scontrerebbero.
+
+1. **Contenitore** (`.ds-grid`): definisce le colonne e lo spazio tra gli elementi. Se gli elementi sono una serie dello stesso tipo, come una lista di ordini, usa un `<ul>` con `role="list"`: lo screen reader annuncia quanti sono. Gli stili dell'elenco sono già azzerati, e per questo serve il ruolo esplicito: Safari con VoiceOver toglie il ruolo di elenco a un `<ul>` con `list-style: none`. Il componente React lo mette da solo.
+2. **Elementi** (`.ds-grid__item`): i figli diretti della griglia, `<li>` se il contenitore è un elenco. Hanno `min-width: 0`, così un testo lungo non allarga la colonna.
+3. **Elemento a tutta riga** (`.ds-grid__item--full`): per un titolo o un messaggio che deve occupare tutte le colonne.
 
 ## Comportamento
 
@@ -35,14 +37,14 @@ La griglia non ha stati. Gli elementi dentro hanno i loro: una card resta una ca
 ## Esempio
 
 ```html
-<ul class="grid">
-  <li class="grid__item">
+<ul class="ds-grid">
+  <li class="ds-grid__item">
     <article class="card">
       <h3 class="card__title">Ordine n. 1042</h3>
       <p class="card__body">Consegna prevista giovedì.</p>
     </article>
   </li>
-  <li class="grid__item">
+  <li class="ds-grid__item">
     <article class="card">
       <h3 class="card__title">Ordine n. 1043</h3>
       <p class="card__body">In preparazione.</p>

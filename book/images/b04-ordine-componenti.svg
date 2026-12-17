@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 430" role="img" aria-labelledby="tb04 db04">
   <title id="tb04">Ordine dei componenti: quali esistono già nel repository e quali vanno scritti</title>
-  <desc id="db04">Otto componenti in ordine consigliato, numerati, in tre file. Pulsante, campo, casella di spunta, card, griglia, combo box e tabella hanno già componenti e storie nella cartella di riferimento, con il capitolo che li spiega. La notifica è tratteggiata: nella cartella di riferimento non esiste, il capitolo 15 la elenca tra i componenti mancanti, e il suo codice è in questa appendice.</desc>
+  <desc id="db04">Otto componenti in ordine consigliato, numerati, in tre file. Pulsante, campo, casella di spunta, card, griglia, combo box e tabella hanno già componenti e storie nella cartella di riferimento, con il capitolo che li spiega. La notifica è tratteggiata: nella cartella di riferimento non esiste, il capitolo 15 la elenca tra i componenti mancanti, e il suo codice è in questa appendice, con lo stesso contratto della Notifica che il pacchetto del repository ha dalla versione 1.1.0.</desc>
   <rect width="800" height="430" fill="#ffffff"/>
   <rect x="30" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
   <text x="145" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">1. Pulsante</text>

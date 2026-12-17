@@ -25,7 +25,7 @@ design-system-ai/
 ├── CLAUDE.md        # Istruzioni per l'assistente AI, lette prima di ogni modifica
 ├── LICENSE          # Licenza del codice (GPL v3)
 ├── LICENSE-TESTO    # Licenza del testo e delle figure (CC BY-NC 4.0)
-├── .githooks/       # Controllo prima del commit (capitolo 17), da attivare con git config core.hooksPath .githooks
+├── .githooks/       # Controlli prima del commit e sul messaggio (capitolo 17), da attivare con git config core.hooksPath .githooks
 ├── book/            # Capitoli del libro in Markdown (figure in book/images/)
 ├── example-app/     # Rimando: dal capitolo 8 l'applicazione di esempio è in design-system/capitolo-NN/example-app/
 ├── design-system/
@@ -48,8 +48,8 @@ design-system-ai/
 ├── pacchetto/       # Il design system come pacchetto npm (appendice B, passo 6; appendice C)
 ├── applicazione/    # L'applicazione di gestione ordini dell'appendice C, con il suo CLAUDE.md
 ├── stampa/          # Script per il PDF di stampa del libro
-├── .github/         # Pubblicazione dell'applicazione su GitHub Pages (appendice C)
-└── ai/              # Prompt di esempio, richieste di prova e controllo dei rimandi di CLAUDE.md
+├── .github/         # Controlli su pull request e main (check.yml, capitolo 17) e pubblicazione su GitHub Pages (pages.yml, appendice C)
+└── ai/              # Prompt di esempio, richieste di prova, controllo dei rimandi di CLAUDE.md e dei commit che toccano i controlli
 ```
 
 ## Percorso di lettura

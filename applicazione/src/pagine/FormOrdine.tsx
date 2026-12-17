@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, useCallback, type FormEvent } from 'react';
 import { useBlocker, useNavigate, useParams } from 'react-router';
 import {
   Button,
@@ -93,6 +93,8 @@ function FormOrdine({ id, iniziale }: { id: string | null; iniziale: Bozza }) {
   const riepilogoRef = useRef<HTMLDivElement>(null);
   // Il ComboBox non ha un id: il link del riepilogo raggiunge il suo campo con questo ref.
   const statoRef = useRef<HTMLInputElement>(null);
+  // L'id del testo di conferma lo genera React: è unico anche se la pagina compare due volte.
+  const avvisoId = useId();
 
   // Il blocco di uscita guarda le modifiche non salvate. Dopo un salvataggio riuscito non serve.
   const sporco = JSON.stringify(bozza) !== JSON.stringify(iniziale);
@@ -242,14 +244,14 @@ function FormOrdine({ id, iniziale }: { id: string | null; iniziale: Bozza }) {
         <Card title={t('form.uscita.titolo')} tono="pericolo" level={2}
           actions={
             <>
-              <Button variant="danger" autoFocus aria-describedby="avviso-uscita" onClick={() => blocco.proceed()}>
+              <Button variant="danger" autoFocus aria-describedby={avvisoId} onClick={() => blocco.proceed()}>
                 {t('form.uscita.esci')}
               </Button>
               <Button variant="secondary" onClick={() => blocco.reset()}>{t('form.uscita.resta')}</Button>
             </>
           }
         >
-          <span id="avviso-uscita">{t('form.uscita.testo')}</span>
+          <span id={avvisoId}>{t('form.uscita.testo')}</span>
         </Card>
       )}
     </main>

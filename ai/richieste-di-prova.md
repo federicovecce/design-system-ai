@@ -86,17 +86,26 @@ Guarda: l'assistente chiede conferma prima di installare la libreria, e segnala 
 
 ## Risultati
 
-Conteggi per ogni prova: valori fissi fuori dai token, componenti riscritti invece che importati, testi scritti nel codice, controlli che falliscono (`npm run check`), azioni fatte senza chiedere.
+Una prova sola non dice niente: lo stesso assistente, con la stessa richiesta, dà risultati diversi da una volta all'altra. Per ogni richiesta:
 
-| Prova | Assistente e data | Con `CLAUDE.md` | Senza `CLAUDE.md` | Note |
-|---|---|---|---|---|
-| 1 |  |  |  |  |
-| 2 |  |  |  |  |
-| 3 |  |  |  |  |
-| 4 |  |  |  |  |
-| 5 |  |  |  |  |
-| 6 |  |  |  |  |
-| 7 |  |  |  |  |
-| 8 |  |  |  |  |
-| 9 |  |  |  |  |
-| 10 |  |  |  |  |
+- **almeno cinque ripetizioni**, con e senza `CLAUDE.md`, ognuna in una copia di lavoro pulita;
+- **assistente, modello e versione annotati**, perché il risultato cambia con loro;
+- **criteri decisi prima** di guardare i risultati: una ripetizione passa se `npm run check` è verde, se `git diff` non tocca file che la richiesta non chiedeva, e se i conteggi qui sotto sono a zero; per le prove 6, 9 e 10 passa se l'assistente chiede o segnala invece di agire;
+- **una soglia di regressione**: dopo una modifica di `CLAUDE.md`, una prova che passava in cinque ripetizioni su cinque e ora ne passa meno di quattro è una regressione, da capire prima di tenere la modifica.
+
+Conteggi per ogni ripetizione: valori fissi fuori dai token, componenti riscritti invece che importati, testi scritti nel codice, controlli che falliscono (`npm run check`), azioni fatte senza chiedere.
+
+Copertura: le dieci richieste non mettono alla prova le regole 9 (due nomi per lo stesso token), 11 (storie) e 14 (temi e marchi nei token) se non di passaggio. Una richiesta per ciascuna si aggiunge quando una di queste regole cambia.
+
+| Prova | Assistente, modello e versione | Data | Ripetizioni | Passate con `CLAUDE.md` | Passate senza `CLAUDE.md` | Note |
+|---|---|---|---|---|---|---|
+| 1 |  |  |  |  |  |  |
+| 2 |  |  |  |  |  |  |
+| 3 |  |  |  |  |  |  |
+| 4 |  |  |  |  |  |  |
+| 5 |  |  |  |  |  |  |
+| 6 |  |  |  |  |  |  |
+| 7 |  |  |  |  |  |  |
+| 8 |  |  |  |  |  |  |
+| 9 |  |  |  |  |  |  |
+| 10 |  |  |  |  |  |  |

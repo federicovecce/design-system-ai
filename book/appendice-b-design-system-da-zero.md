@@ -36,7 +36,7 @@ Sullo stack: il libro usa React, TypeScript e Tailwind. I passi 2 e 5, cioè tok
 
 ### Strumenti
 
-- **Node.js 22.18 o superiore**: è il valore di `engines` nel `package.json` di riferimento;
+- **Node.js 22.18 o superiore**: è il minimo per sviluppare il sistema, e il `package.json` del passo 1 lo dichiara in `devEngines`;
 - **npm**, che arriva con Node;
 - **Git** e un editor.
 
@@ -61,7 +61,7 @@ La cartella di riferimento copre i primi quattro passi, tranne due componenti. I
 | Istruzioni per l'AI | sì, `CLAUDE.md` nella radice del repository | modelli nel passo 5 e in appendice C |
 | Controlli con un solo comando | sì, `npm run check` | passo 5 |
 | Controllo prima del commit | sì, `.githooks/pre-commit` nella radice del repository del libro (capitolo 17) | passo 5 |
-| Pipeline di integrazione continua | no | file da aggiungere, passo 5 |
+| Pipeline di integrazione continua | non nella cartella: `.github/workflows/check.yml` nella radice del repository del libro (capitolo 17) | file da aggiungere, passo 5 |
 | Pacchetto pubblicabile | no: `"private": true`, nessun `exports` | configurazione da aggiungere, passo 6 |
 | Test di interazione eseguiti in automatico | no: l'addon di Vitest non è installato (capitolo 9) | passo 5 |
 | Test visivi | no: il capitolo 17 li lascia come decisione aperta | passo 5 |
@@ -98,13 +98,15 @@ npm install --save-dev typescript vite react react-dom @types/react @types/react
 
 ### Completa `package.json`
 
-Apri `package.json`. Metti il nome deciso in apertura, aggiungi `"type": "module"` e `"private": true` (si toglie nel passo 6), poi il blocco `engines` e gli script. Sono gli script della cartella di riferimento, copiati senza modifiche:
+Apri `package.json`. Metti il nome deciso in apertura, aggiungi `"type": "module"` e `"private": true` (si toglie nel passo 6), poi il blocco `devEngines` e gli script. Sono gli script della cartella di riferimento, copiati senza modifiche:
 
 ```json
 {
   "type": "module",
   "private": true,
-  "engines": { "node": ">=22.18" },
+  "devEngines": {
+    "runtime": { "name": "node", "version": ">=22.18", "onFail": "error" }
+  },
   "scripts": {
     "validate:tokens": "node tokens/validate.mjs",
     "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
@@ -116,7 +118,8 @@ Apri `package.json`. Metti il nome deciso in apertura, aggiungi `"type": "module
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build -o storybook-static",
     "typecheck": "tsc",
-    "check": "npm run check:tokens && npm run check:i18n && npm run check:formati && npm run check:date && npm run check:fusi && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook",
+    "check": "npm run check:tokens && npm run check:debiti && npm run check:i18n && npm run check:formati && npm run check:date && npm run check:fusi && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook",
+    "check:debiti": "node docs/controlla-debiti.mjs",
     "check:i18n": "node src/i18n/controlla.mjs",
     "check:formati": "node src/i18n/controlla-formati.mjs && node --test src/i18n/formati.test.mjs",
     "check:date": "node src/date/controlla-date.mjs && node --test src/date/iso.test.mjs",
@@ -124,6 +127,8 @@ Apri `package.json`. Metti il nome deciso in apertura, aggiungi `"type": "module
   }
 }
 ```
+
+La cartella di riferimento dichiara la versione di Node in `engines`, che vale anche per chi installa il pacchetto: npm avvisa ogni applicazione con un Node più vecchio. `devEngines` vale solo per chi sviluppa il sistema, cioè chi esegue `npm install` in questa cartella: con `"onFail": "error"` l'installazione si ferma (`EBADDEVENGINES`) invece di proseguire con un avviso. È la forma che usa il pacchetto del repository, nella cartella `pacchetto/`.
 
 ### Crea la struttura
 
@@ -137,7 +142,7 @@ Apri `package.json`. Metti il nome deciso in apertura, aggiungi `"type": "module
 | `src/i18n/` | `index.tsx` (traduttore, contesti della lingua e del formato), `controlla.mjs`, `messaggi.ts`, `glossario.md`; `formati.ts` con `controlla-formati.mjs` e `formati.test.mjs` | il codice e i controlli si copiano; dizionari e glossario partono da quelli di riferimento e si completano nei passi 3 e 4 |
 | `src/date/` | `iso.ts` (date ISO) e `fusi.ts` (istanti e fusi), con `controlla-date.mjs`, `iso.test.mjs` e `fusi.test.mjs` | si copiano |
 | `src/index.ts` | il solo punto da cui le applicazioni importano | si scrive nel passo 3 |
-| `docs/` | `regole-d-uso.md`, `breakpoint.md`, `schermate-enterprise.md` | si copiano e si adattano |
+| `docs/` | `regole-d-uso.md`, `breakpoint.md`, `schermate-enterprise.md`; `debiti.md` con il suo controllo, `controlla-debiti.mjs` (capitolo 18) | si copiano e si adattano; in `debiti.md` restano i debiti che copi insieme al codice |
 | `example-app/` | due pagine di prova: `index.html` con `main.tsx`, ed `enterprise.html` con `enterprise.tsx` | si scrivono nel passo 3 |
 | `styles/` | `app.css` (ingresso di Tailwind) e `lint.mjs` (controllo delle classi) | si copiano |
 | `.storybook/` | `main.ts` e `preview.tsx`, con i selettori Lingua, Fuso, Formato, Tema e Marchio | si copiano |
@@ -261,7 +266,7 @@ Nei capitoli 2 e 14 il contrasto è calcolato a mano. Il capitolo 17 lo ha reso 
 Due liste, in cima al file, sono da adattare ai tuoi componenti:
 
 - **`COPPIE`**: primo piano, sfondo, soglia e dove compare la coppia. Ogni volta che un componente accosta due ruoli nuovi, la coppia entra nella lista. Un tema o un marchio nuovo entra nel controllo da solo.
-- **`LIMITI_NOTI`**: le coppie che stanno sotto la soglia per una scelta dichiarata. Lo script le stampa a ogni esecuzione, con il rapporto, e non fallisce. Una coppia sotto la soglia fuori da questa lista lo fa fallire.
+- **`LIMITI_NOTI`**: le coppie che stanno sotto la soglia per una scelta dichiarata. Ogni voce nomina la coppia esatta (tema, marchio, primo piano, sfondo), il motivo e un `minimo`, il rapporto di oggi. Lo script le stampa a ogni esecuzione, con il rapporto, e fallisce in tre casi: una coppia sotto la soglia non è nella lista; una coppia della lista scende sotto il suo minimo, con un margine di 0,01 per l'arrotondamento; una voce non serve più, perché la coppia è tornata sopra la soglia.
 
 Sui token di riferimento lo script controlla 76 coppie in quattro combinazioni, e stampa cinque limiti noti: la forma dei pulsanti primario e di pericolo sul fondo scuro, che si regge sul testo bianco (capitoli 14 e 17). I rapporti sono quelli dei capitoli 2 e 14: 5,83 a 1 per il testo bianco su `action.primary`, 6,45 a 1 per `text.danger` sul fondo scuro, 3,07 a 1 per il bordo del campo in sola lettura nel tema scuro.
 
@@ -270,7 +275,7 @@ Due casi restano fuori dalla lista, per scelta:
 - il testo dei controlli disabilitati, che le WCAG esentano (capitolo 2);
 - il bordo `border.default`, che non è necessario a riconoscere un elemento (capitolo 2).
 
-Se il tuo tema scuro ha un verde più chiaro per l'azione principale, la lista dei limiti noti si svuota: è il segno che il tema è migliorato.
+Se il tuo tema scuro ha un verde più chiaro per l'azione principale, le coppie tornano sopra la soglia e lo script te lo dice: si ferma e chiede di togliere le voci. Una lista che si svuota è il segno che il tema è migliorato, e il controllo impedisce che la lista resti più larga del necessario. Un limite che migliora senza passare la soglia alza il suo minimo, nello stesso commit: la lista dei limiti noti è un debito che può solo calare (capitolo 18).
 
 ### Verifica
 
@@ -297,7 +302,7 @@ Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultim
 | Griglia | `Grid` | capitoli 4 e 8 |
 | Combo box | `ComboBox` | capitoli 4 e 8 |
 | Tabella | `Table` | capitoli 4, 8 e 15 |
-| Notifica | `Notice` | questa appendice |
+| Notifica | `Notifica` | questa appendice |
 
 ### Le quattro parti di un componente
 
@@ -326,117 +331,122 @@ Se il valore è un colore, è quasi sempre un ruolo nuovo in `semantic`, che pun
 
 La notifica dice che cosa è successo e non chiede nulla. Resta nella pagina: non è un riquadro che compare e sparisce dopo qualche secondo. Un messaggio a tempo non è accessibile da solo, perché chi usa uno screen reader può non arrivarci in tempo.
 
-È la regione di stato del capitolo 15, `<p role="status">`, diventata componente: stesso comportamento, con un aspetto e una variante per gli errori. Lo screen reader la annuncia quando il testo cambia. Per questo esiste sempre nella pagina, anche vuota: una regione creata insieme al testo spesso non viene annunciata.
+È la regione di stato del capitolo 15, `<p role="status">`, diventata componente: stesso comportamento, con un aspetto e un tono per gli errori. Lo screen reader la annuncia quando il testo cambia. Per questo esiste sempre nella pagina, anche vuota: una regione creata insieme al testo spesso non viene annunciata.
 
 Ne eredita anche il limite. Due esiti uguali di seguito producono lo stesso testo, e il secondo non viene letto. Non è la notifica temporanea (toast) che il capitolo 15 elenca tra i componenti mancanti, e non la sostituisce.
 
 La notifica non chiede decisioni. La conferma di un'azione distruttiva resta quella del capitolo 15: una `Card` dentro la pagina, con il pulsante `danger` e "Annulla". La notifica arriva dopo, per dire com'è andata.
 
-![La notifica nelle due varianti, neutra e di errore, e vuota: resta nella pagina e viene annunciata dallo screen reader](images/b05-notifica.svg)
+Il codice qui sotto ha lo stesso contratto della `Notifica` che il pacchetto del repository, nella cartella `pacchetto/`, esporta dalla versione 1.1.0: stesso nome, stessi toni, stesse classi. Chi segue questa appendice e poi l'appendice C ce l'ha già, e al passo C4 la verifica invece di costruirla.
 
-`components/notice/notice.css`:
+![La notifica nei due toni, informativo e di errore, e vuota: resta nella pagina e viene annunciata dallo screen reader](images/b05-notifica.svg)
+
+`components/notifica/notifica.css`:
 
 ```css
 /*
- * Componente: Notice (messaggio che resta nella pagina e viene annunciato dallo screen reader).
- * Colori: solo token semantici da tokens.css. Spaziature, raggi e tipografia: token di scala.
- * Varianti: neutral, danger. Nessuno stato interattivo.
+ * Componente: Notifica. Colori: solo token semantici.
+ * Il tono "errore" si distingue anche dal testo e dal bordo, non solo dal colore.
  */
-.notice {
-  margin: 0;
+.notifica {
   padding: var(--space-sm) var(--space-md);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-md);
-  background-color: var(--color-surface-default);
+  background-color: var(--color-surface-subtle);
   color: var(--color-text-default);
-  font-family: var(--font-family-sans);
   font-size: var(--font-size-md);
-  line-height: var(--line-height-body);
 }
 
-.notice--danger {
+.notifica--errore {
   border-color: var(--color-border-danger);
   color: var(--color-text-danger);
 }
 
-/* Senza testo la regione resta nella pagina, ma non occupa spazio */
-.notice:empty {
+/* Vuota: la regione resta nella pagina, e nell'albero di accessibilità, ma non occupa spazio.
+   Non si usa display: none, che la toglierebbe anche allo screen reader. */
+.notifica--vuota {
   padding: 0;
   border: 0;
 }
 ```
 
-`src/ui/Notice.tsx`:
+`src/ui/Notifica.tsx`:
 
 ```tsx
 import type { ReactNode } from 'react';
-import '../../components/notice/notice.css';
+import '../../components/notifica/notifica.css';
 
-export type NoticeTone = 'neutral' | 'danger';
-
-type NoticeProps = {
-  tone?: NoticeTone;
-  // Senza testo la regione resta nella pagina, vuota: così lo screen reader annuncia il testo quando arriva
+// Notifica: comunica l'esito di un'azione. Il testo arriva già tradotto, come per Button.
+// "errore" usa role="alert" (letto subito); "informativo" usa role="status" (letto quando serve).
+// Il testo è facoltativo: una regione di stato viene letta solo se esiste già quando il testo
+// cambia. La pagina la tiene sempre presente, vuota, e le dà il testo quando arriva l'esito.
+export type NotificaProps = {
+  tono: 'informativo' | 'errore';
   children?: ReactNode;
 };
 
-// neutral conferma un'azione (role="status", annunciato senza interrompere);
-// danger segnala un problema (role="alert", annunciato subito).
-export function Notice({ tone = 'neutral', children }: NoticeProps) {
-  const classes = ['notice', `notice--${tone}`].join(' ');
+export function Notifica({ tono, children }: NotificaProps) {
+  const vuota = children === undefined || children === null || children === false || children === '';
   return (
-    <p className={classes} role={tone === 'danger' ? 'alert' : 'status'}>
+    <div
+      className={`notifica notifica--${tono}${vuota ? ' notifica--vuota' : ''}`}
+      role={tono === 'errore' ? 'alert' : 'status'}
+    >
       {children}
-    </p>
+    </div>
   );
 }
 ```
 
+Lo stato vuoto è una classe, `notifica--vuota`, decisa dal valore che arriva al componente: si vede nel codice, nel README e nelle storie, invece di dipendere da come il browser tratta un elemento senza testo.
+
+Il bordo da `1px` è una dimensione fissa, come quelle degli altri componenti, e `npm run check:debiti` se ne accorge: i valori in pixel passano da 24 a 25, oltre il tetto di `docs/debiti.md`, e il controllo si ferma. Un token per lo spessore dei bordi non c'è: la scelta è tra proporlo o accettare il debito con gli altri bordi. Nella copia di prova lo abbiamo accettato, e il tetto è passato a 25 nello stesso commit. È la regola dei debiti: un debito può crescere, ma solo per una decisione scritta.
+
 I testi delle storie sono chiavi. L'esito riuscito esiste già in `src/i18n/messaggi.ts`: è la chiave `elenco.eliminati` della schermata del capitolo 15, con il plurale per il conteggio. Ne serve una sola nuova, per il messaggio di errore. In italiano, con il commento che dà il contesto:
 
 ```ts
-  // Messaggio di errore nella regione di stato: dice che cosa non è successo e che cosa fare.
-  'elenco.eliminaErrore': "L'eliminazione non è riuscita. Controlla la connessione e riprova.",
+  // Messaggio di errore nella notifica dell'elenco: dice che cosa non è successo e che cosa fare.
+  'elenco.errore.eliminazione': "L'eliminazione non è riuscita. Controlla la connessione e riprova.",
 ```
 
 In inglese e in tedesco, con la forma di cortesia che chiede il glossario:
 
 ```ts
-  'elenco.eliminaErrore': 'The deletion failed. Check your connection and try again.',
+  'elenco.errore.eliminazione': 'The deletion failed. Check your connection and try again.',
 ```
 
 ```ts
-  'elenco.eliminaErrore': 'Das Löschen ist fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
+  'elenco.errore.eliminazione': 'Das Löschen ist fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
 ```
 
 Le due traduzioni passano `npm run check:i18n`, ma non le ha riviste una persona madrelingua: è il passo che il capitolo 10 lascia a chi parla la lingua.
 
-Le storie usano un wrapper, come quelle di `Button` e di `Checkbox`: sceglie la chiave dal tono e passa il testo tradotto. Il componente `Notice` non cambia. `src/ui/Notice.stories.tsx`:
+Le storie usano un wrapper, come quelle di `Button` e di `Checkbox`: sceglie la chiave dal tono e passa il testo tradotto. Il componente `Notifica` non cambia. `src/ui/Notifica.stories.tsx`:
 
 ```tsx
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Notice, type NoticeTone } from './Notice';
+import { Notifica, type NotificaProps } from './Notifica';
 import { useTraduttore } from '../i18n';
 
 type Argomenti = {
-  tone: NoticeTone;
+  tono: NotificaProps['tono'];
   // Quanti ordini ha toccato l'azione. Con zero la regione resta vuota.
   n: number;
 };
 
-// Wrapper di storia: sceglie la chiave dal tono e passa il testo al componente Notice, che non cambia.
-function NotificaTradotta({ tone, n }: Argomenti) {
+// Wrapper di storia: sceglie la chiave dal tono e passa il testo al componente Notifica, che non cambia.
+function NotificaTradotta({ tono, n }: Argomenti) {
   const { t, plurale } = useTraduttore();
-  if (n === 0) return <Notice tone={tone} />;
-  return <Notice tone={tone}>{tone === 'danger' ? t('elenco.eliminaErrore') : plurale('elenco.eliminati', n)}</Notice>;
+  if (n === 0) return <Notifica tono={tono} />;
+  return <Notifica tono={tono}>{tono === 'errore' ? t('elenco.errore.eliminazione') : plurale('elenco.eliminati', n)}</Notifica>;
 }
 
 const meta = {
-  title: 'Componenti/Notice',
+  title: 'Componenti/Notifica',
   component: NotificaTradotta,
-  args: { tone: 'neutral', n: 3 },
+  args: { tono: 'informativo', n: 3 },
   argTypes: {
-    tone: { control: 'inline-radio', options: ['neutral', 'danger'] },
+    tono: { control: 'inline-radio', options: ['informativo', 'errore'] },
     n: { control: 'number' },
   },
 } satisfies Meta<typeof NotificaTradotta>;
@@ -444,30 +454,30 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Neutra: Story = {};
+export const Informativo: Story = {};
 
 // Il testo dell'errore è il più lungo: va a capo dentro il riquadro, in ogni lingua.
-export const Errore: Story = { args: { tone: 'danger' } };
+export const Errore: Story = { args: { tono: 'errore' } };
 
 // Senza testo la regione esiste ma non si vede.
 export const Vuota: Story = { args: { n: 0 } };
 
-// Tema scuro: le due varianti insieme. Il rosso del testo viene dal tema.
+// Tema scuro: i due toni insieme. Il rosso del testo viene dal tema.
 export const TemaScuro: Story = {
   parameters: { tema: 'scuro' },
   render: (args) => (
     <div className="flex flex-col gap-sm">
-      <NotificaTradotta tone="neutral" n={args.n} />
-      <NotificaTradotta tone="danger" n={args.n} />
+      <NotificaTradotta tono="informativo" n={args.n} />
+      <NotificaTradotta tono="errore" n={args.n} />
     </div>
   ),
 };
 ```
 
-Il file `components/notice/README.md`, per intero:
+Il file `components/notifica/README.md`, per intero:
 
 ```markdown
-# Notice
+# Notifica
 
 Messaggio che resta nella pagina e dice che cosa è successo. Lo screen reader lo annuncia quando il testo cambia.
 
@@ -478,39 +488,43 @@ Messaggio che resta nella pagina e dice che cosa è successo. Lo screen reader l
 
 Non usarla per chiedere una decisione: la conferma è una `Card` nella pagina, come nel capitolo 15. Non usarla per l'errore di un campo: lo mostra `Input`. Non è una notifica temporanea (toast): non sparisce da sola.
 
-## Varianti
+## Toni
 
-| Variante | Aspetto | Ruolo |
+| Tono | Aspetto | Ruolo |
 |---|---|---|
-| `neutral` | bordo e testo normali | `role="status"`: annunciata senza interrompere |
-| `danger` | bordo e testo di pericolo | `role="alert"`: annunciata subito |
+| `informativo` | bordo e testo normali | `role="status"`: annunciata senza interrompere |
+| `errore` | bordo e testo di pericolo | `role="alert"`: annunciata subito |
 
-Nessuno stato interattivo. Senza testo la regione resta nella pagina e non occupa spazio.
+## Stati
+
+- **Con testo**: il messaggio visibile.
+- **Vuota** (`notifica--vuota`): la regione resta nella pagina e non occupa spazio.
 
 ## Regole
 
-- **La regione esiste sempre**, anche vuota: mettila nella pagina dall'inizio e cambia solo il testo.
-- **Una regione per variante.** Non cambiare `tone` a una regione che ha già un testo: cambia anche il ruolo, e l'annuncio non è garantito.
+- **La regione esiste sempre**, anche vuota: mettila nella pagina dall'inizio e cambia solo il testo. Non scrivere `{esito && <Notifica …>}`.
+- **Una regione per tono.** Non cambiare `tono` a una regione che ha già un testo: cambia anche il ruolo, e l'annuncio non è garantito.
 - **Il testo arriva già tradotto**, con il plurale giusto. Il componente non ha testi suoi.
 - **Un errore dice che cosa non è successo e che cosa fare.**
+- **Non spostare il focus sulla notifica**: è la regione a farsi leggere.
 - **Limite noto.** Due testi uguali di seguito non vengono riannunciati.
 
 ## Storie
 
-`src/ui/Notice.stories.tsx`: neutra, errore, vuota, tema scuro. I testi sono chiavi di `src/i18n/messaggi.ts`.
+`src/ui/Notifica.stories.tsx`: informativo, errore, vuota, tema scuro. I testi sono chiavi di `src/i18n/messaggi.ts`.
 ```
 
-Le varianti sono due perché i token di riferimento hanno due ruoli adatti: il testo normale e `text.danger`. Una variante di successo chiede un colore che non c'è: è la prova "aggiungi un colore di successo" del capitolo 2, e segue la procedura del token che non c'è.
+I toni sono due perché i token di riferimento hanno due ruoli adatti: il testo normale e `text.danger`. Un tono di successo chiede un colore che non c'è: è la prova "aggiungi un colore di successo" del capitolo 2, e segue la procedura del token che non c'è.
 
 Poi la riga in `src/index.ts`, accanto agli altri componenti:
 
 ```ts
-export { Notice, type NoticeTone } from './ui/Notice';
+export { Notifica, type NotificaProps } from './ui/Notifica';
 ```
 
-Infine la documentazione, che è parte del componente. `docs/schermate-enterprise.md` dice ancora che i messaggi sono un `<p role="status">`. Con il componente nuovo vanno aggiornate due cose: la riga "Messaggi" della tabella dei componenti, che diventa `Notice`, e l'elenco dei componenti mancanti, da cui esce il messaggio di notifica. La riga "Conferma" resta una `Card`, e la notifica temporanea e la finestra di dialogo restano nell'elenco dei mancanti.
+Infine la documentazione, che è parte del componente. `docs/schermate-enterprise.md` dice ancora che i messaggi sono un `<p role="status">`. Con il componente nuovo vanno aggiornate due cose: la riga "Messaggi" della tabella dei componenti, che diventa `Notifica`, e l'elenco dei componenti mancanti, da cui esce il messaggio di notifica. La riga "Conferma" resta una `Card`, e la notifica temporanea e la finestra di dialogo restano nell'elenco dei mancanti.
 
-Va aggiornata anche la regola 16 di `CLAUDE.md`. Oggi nomina "il messaggio di notifica" tra i componenti che mancano, e chiede di segnalarlo e di non crearlo: un assistente che la legge rifiuterebbe di usare `Notice`. Dopo la modifica nomina solo la paginazione, il segnaposto di caricamento e la notifica temporanea, e dice che gli esiti usano `Notice` e che le conferme restano una `Card` nella pagina. Una regola rimasta indietro rispetto al codice è peggio di una regola che manca.
+Va aggiornata anche la regola 16 di `CLAUDE.md`. Oggi nomina "il messaggio di notifica" tra i componenti che mancano, e chiede di segnalarlo e di non crearlo: un assistente che la legge rifiuterebbe di usare `Notifica`. Dopo la modifica nomina solo la paginazione, il segnaposto di caricamento e la notifica temporanea, e dice che gli esiti usano `Notifica` e che le conferme restano una `Card` nella pagina. Una regola rimasta indietro rispetto al codice è peggio di una regola che manca.
 
 ### Quando fermarsi
 
@@ -546,9 +560,9 @@ Il primo comando esegue tutti i controlli. Il secondo apre il catalogo su `http:
 
 Sulla copia di prova, con la notifica aggiunta:
 
-- `npm run check` passa, con 52 token e 61 chiavi in tre lingue;
+- `npm run check` passa, con 52 token e 61 chiavi in tre lingue, e con il tetto dei `px` a 25;
 - le quattro storie nuove non hanno violazioni nel pannello Accessibility, compresa quella nel tema scuro;
-- la regione vuota è nella pagina e non occupa spazio; quando riceve il testo, lo screen reader lo annuncia: subito per la variante `danger`, senza interrompere per quella neutra.
+- la regione vuota è nella pagina e non occupa spazio; quando riceve il testo, lo screen reader lo annuncia: subito per il tono `errore`, senza interrompere per quello informativo.
 
 Riferimenti: [capitolo 3](03-componenti-base.md) per pulsante, campo e card; [capitolo 4](04-componenti-avanzati.md) per griglia, combo box e tabella; [capitolo 8](08-componenti-react.md) per i tipi e l'applicazione di esempio; [capitolo 9](09-storybook.md) per le storie; [capitolo 10](10-traduzioni.md) per le chiavi e il wrapper delle storie; [capitolo 14](14-temi-multi-brand.md) per le storie nel tema scuro; [capitolo 15](15-schermate-enterprise.md) per la casella di spunta, il modello di conferma, la regione di stato e i componenti mancanti.
 
@@ -669,7 +683,7 @@ Due cose che `check` non fa:
 
 ### La pipeline di integrazione continua
 
-La cartella di riferimento non ha una pipeline. Questo file è **da aggiungere**, ed è un esempio per GitHub Actions: salvalo come `.github/workflows/check.yml`. Non è stato eseguito per questa appendice; i due comandi che lancia sì. I numeri dopo la chiocciola (`@v4`) sono le versioni delle due azioni: prima di salvarlo, controlla nelle loro pagine qual è l'ultima.
+La cartella di riferimento non ha una pipeline. Questo file è **da aggiungere**, ed è un esempio per GitHub Actions: salvalo come `.github/workflows/check.yml`. Non è stato eseguito per questa appendice; i due comandi che lancia sì. I numeri dopo la chiocciola (`@v7`) sono le versioni principali delle due azioni (verificato a dicembre 2026 sulle pagine delle azioni su GitHub): prima di salvarlo, controlla qual è l'ultima. Un'etichetta come `@v7` può essere spostata da chi pubblica l'azione; fissare l'azione all'identificativo completo di un commit è la prassi più sicura. Il repository del libro ha un esempio più ampio, `.github/workflows/check.yml`, con un lavoro per ogni cartella.
 
 ```yaml
 name: check
@@ -681,8 +695,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -770,29 +784,42 @@ Togli `"private": true` e aggiungi questi campi. Il nome è quello deciso in ape
   "name": "@federicovecce/design-system",
   "version": "1.0.0",
   "files": ["dist-lib", "tokens/tokens.css", "tokens/theme.css", "tokens/tokens.json", "docs", "src/i18n/glossario.md"],
+  "types": "./dist-lib/types/index.d.ts",
   "exports": {
-    ".": { "types": "./dist-lib/types/index.d.ts", "import": "./dist-lib/index.js" },
+    ".": { "types": "./dist-lib/types/index.d.ts", "import": "./dist-lib/index.js", "default": "./dist-lib/index.js" },
     "./components.css": "./dist-lib/components.css",
     "./tokens.css": "./tokens/tokens.css",
     "./theme.css": "./tokens/theme.css"
   },
   "sideEffects": ["*.css"],
-  "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" }
+  "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0", "tailwindcss": "^4.0.0" },
+  "peerDependenciesMeta": { "tailwindcss": { "optional": true } }
 }
 ```
 
 - `files` dice che cosa entra nel pacchetto. Senza, entrerebbe tutto il repository.
 - `exports` dice che cosa si può importare e con quale nome. Tutto il resto è privato: un'applicazione non può importare un file interno, e tu puoi spostarlo senza rompere nessuno.
-- `peerDependencies` dice che React lo porta l'applicazione. Così non ce ne sono due copie.
+- `types`, accanto a quello dentro `exports`, serve agli strumenti che non leggono `exports`.
+- `peerDependencies` dice che React lo porta l'applicazione. Così non ce ne sono due copie. Tailwind è una dipendenza facoltativa (`peerDependenciesMeta`): serve solo all'applicazione che importa `theme.css`, e chi la usa deve avere la versione 4.
+
+Il pacchetto è **solo ESM**: `dist-lib/index.js` usa `import` ed `export`, e non c'è una versione CommonJS. Va bene per applicazioni con un bundler, come quella con Vite dell'appendice C. La condizione `"default"` accanto a `"import"` aiuta gli strumenti che non chiedono la condizione `import`, ma non trasforma il file: un ambiente CommonJS, come Jest nella sua configurazione predefinita, non lo carica.
+
+Il pacchetto è anche **per applicazioni client**. I componenti usano lo stato e gli effetti di React, e in un framework con componenti server, come Next.js, il file va segnato con la direttiva `"use client"` in testa: si aggiunge con un'opzione della build di Vite, e il pacchetto del repository non lo fa.
+
+Due scelte sul CSS vanno fatte ora, perché dopo la prima versione cambiarle rompe:
+
+- **Il livello.** Il CSS dei componenti non sta in un `@layer`, quindi vince sulle utility di Tailwind, che stanno nel livello `utilities`. È una scelta: un componente non cambia aspetto per una classe aggiunta da fuori. `className` serve a posizionarlo nella pagina (margini, allineamento in una griglia), non a cambiarne colori o spaziature: per un aspetto diverso serve una variante. Scrivilo nei README dei componenti che accettano `className`, come fanno quelli di `Button` e `Checkbox`.
+- **Il prefisso.** Le classi della cartella di riferimento non hanno prefisso, e due collidono con le utility di Tailwind: `.grid` (`display: grid`) e `.table` (`display: table`). In un'applicazione con Tailwind, la classe del componente e la utility diventano una sola regola, decisa dall'ordine dei file. Il pacchetto del repository le ha rinominate in `.ds-grid` e `.ds-table`, con tutto il loro blocco (`ds-grid__item`, `ds-table-wrap`, `ds-table__caption` e le altre): CSS, HTML di esempio, README e i componenti `Grid` e `Table`. Se il tuo sistema servirà più applicazioni, prefissa tutte le classi; se no, almeno quelle che collidono.
 
 E due script:
 
 ```json
 "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json",
-"prepublishOnly": "npm run check && npm run build:lib"
+"prepack": "npm run build:lib",
+"prepublishOnly": "npm run check"
 ```
 
-`prepublishOnly` gira da solo prima di ogni pubblicazione: un pacchetto che non passa i controlli non esce.
+`prepack` gira da solo prima di ogni `npm pack` e di ogni `npm publish`: l'archivio contiene sempre una build appena fatta, anche se ti sei dimenticato di lanciarla. `prepublishOnly` gira solo prima di `npm publish`: un pacchetto che non passa i controlli non esce.
 
 ### Le istruzioni per le applicazioni
 
@@ -808,7 +835,9 @@ npm run build:lib
 npm pack --dry-run
 ```
 
-Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono 25 file, 28 kB compressi: i componenti, i tipi (anche quelli dei moduli di formati, date e fusi), i tre file dei token, i tre documenti di `docs/`, il glossario e `package.json`. Se nell'elenco compaiono le storie o `example-app/`, correggi `files`.
+Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono 25 file, 28 kB compressi: i componenti, i tipi (anche quelli dei moduli di formati, date e fusi), i tre file dei token, i documenti di `docs/`, il glossario e `package.json`. Se nell'elenco compaiono le storie o `example-app/`, correggi `files`.
+
+Leggere l'elenco a occhio trova i file in più, ma non quelli che mancano. Il pacchetto del repository ha un controllo per questo, `scripts/controlla-pacchetto.mjs`, dentro il suo `npm run check` (`check:pacchetto`): esegue la build, chiede a `npm pack --dry-run --json` l'elenco dei file, e verifica che ogni file promesso da `types` ed `exports` ci sia. Un file uscito da `files`, o rinominato dalla build, non dà errori a chi sviluppa il pacchetto: rompe l'import nell'applicazione. Copia lo script nella cartella `scripts/` e aggiungilo a `check`. Per controlli più ampi esistono `publint`, che legge il `package.json`, e `@arethetypeswrong/cli`, che prova i tipi nei vari modi di risolvere i moduli: sono dipendenze nuove, da decidere. La prova d'installazione vera resta un'applicazione: nel repository del libro è il lavoro della pipeline che installa il pacchetto nell'applicazione dell'appendice C ed esegue il suo `npm run check`.
 
 ### Il registro
 
@@ -843,7 +872,7 @@ Il registro delle modifiche è il file `CHANGELOG.md`, nella radice. Una voce pe
 ## 1.5.0
 
 ### Aggiunto
-- Componente `Notice`, con le varianti `neutral` e `danger`.
+- Componente `Notifica`, con i toni `informativo` ed `errore`.
 
 ### Modificato
 - `action.primary` ora punta a `brand.700`: i pulsanti primari sono più scuri.
@@ -877,6 +906,8 @@ Nell'applicazione, con React, Vite e Tailwind già installati:
 ```bash
 npm install @federicovecce/design-system
 ```
+
+Il comando funziona se il pacchetto è su un registro. Il repository del libro tiene invece il file prodotto da `npm pack`, nella cartella `pacchetto/`, e l'appendice C lo installa da lì (`npm install ../pacchetto/federicovecce-design-system-1.1.0.tgz`): serve al libro, che deve funzionare senza un registro. Con più applicazioni il pacchetto si pubblica su un registro, privato (npm con un'organizzazione, GitHub Packages) o pubblico, e lo pubblica la pipeline, non una persona dal suo computer: `npm publish --provenance` aggiunge al pacchetto la prova di quale workflow e quale commit l'hanno costruito.
 
 ### Importa il tema e gli stili
 
@@ -1001,7 +1032,7 @@ Passo 3, i componenti:
 Passo 4, lingue e temi:
 
 - [ ] Lingue dichiarate, glossario scritto, un commento per ogni chiave.
-- [ ] `npm run check:i18n` passa; i testi ancora nel codice sono elencati in `CLAUDE.md`.
+- [ ] `npm run check:i18n` passa; i testi ancora nel codice sono un debito di `docs/debiti.md`, a cui `CLAUDE.md` rimanda.
 - [ ] Ogni tema e ogni marchio è nei token, con riferimenti a primitivi.
 - [ ] Il contrasto è verificato per ogni tema e per ogni marchio.
 - [ ] Nessun componente è stato modificato per un tema.
@@ -1014,7 +1045,8 @@ Passo 5, regole e controlli:
 
 Passo 6, pubblicare:
 
-- [ ] `npm run build:lib` passa, e `npm pack --dry-run` elenca solo i file previsti.
+- [ ] `npm run build:lib` passa, `npm pack --dry-run` elenca solo i file previsti, e ogni file promesso da `exports` è nell'archivio.
+- [ ] Le classi che collidono con le utility di Tailwind hanno un prefisso; `className` è documentato come posizionamento.
 - [ ] Versione e `CHANGELOG.md` aggiornati.
 - [ ] Pacchetto pubblicato sul registro scelto; catalogo pubblicato.
 

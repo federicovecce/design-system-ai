@@ -74,7 +74,7 @@ Un gruppo può anche ereditare i token di un altro gruppo con `$extends`, e poi 
 | `$extends` | gruppo | Eredita i token da un altro gruppo. |
 | `$ref` | al posto di un valore | Riferimento in formato JSON Pointer (vedi "I riferimenti"). |
 
-Nel repository usiamo `$value`, `$type` e `$description`, e dal capitolo 14 `$extensions` per dichiarare se un tema è chiaro o scuro. `$deprecated` servirà quando rinomineremo un token, come descritto nel capitolo 18.
+Nel repository usiamo `$value`, `$type` e `$description`, e dal capitolo 14 `$extensions` per dichiarare se un tema è chiaro o scuro. `$deprecated` è ammesso e, dal capitolo 18, letto da due controlli: `tokens/validate.mjs` verifica che valga `true` o una stringa, che il sostituto nominato esista, e che durante la migrazione ogni tema e ogni marchio sostituiscano anche il vecchio nome; `tokens/usage.mjs` avvisa quando un componente lo usa. Oggi nessun token è deprecato. `$root`, `$extends` e `$ref` sono dello standard, ma la build del repository non li gestisce: `validate.mjs` li rifiuta con un messaggio che lo dice, invece di saltarli in silenzio.
 
 ### Come si stabilisce il tipo
 
@@ -288,7 +288,7 @@ Un controllo minimo, fatto con uno script, cerca queste cose:
 
 ![I sette controlli su un file di token, ognuno con un riquadro da spuntare: JSON valido, nomi, struttura a token e gruppi, tipi, forma dei valori, riferimenti e hex](images/36-sette-controlli-token.svg)
 
-Non serve uno strumento complesso: è uno script breve, `tokens/validate.mjs`, introdotto nel capitolo 6.
+Non serve uno strumento complesso: è uno script breve, `tokens/validate.mjs`, introdotto nel capitolo 6. Al punto 2 lo script è più severo della specifica: accetta solo le chiavi `$value`, `$type`, `$description`, `$extensions`, `$deprecated` e `$schema`. Una chiave inventata, come `$colore`, è una "proprietà sconosciuta"; per `$root`, `$extends` e `$ref` il messaggio dice che la chiave "è prevista dallo standard, ma non è supportata da questo repository". Lo script controlla anche le regole del repository che lo standard non ha: i temi e i marchi del capitolo 14, e `$deprecated` come detto sopra.
 
 ## Errori tipici
 
@@ -302,7 +302,7 @@ Non serve uno strumento complesso: è uno script breve, `tokens/validate.mjs`, i
 
 **Il riferimento a un token rinominato.** Se rinomini `color.brand.600` senza aggiornare i riferimenti, i semantici puntano al nulla. Prima di rinominare, cerca dove il token è usato, oppure segna il vecchio nome con `$deprecated` finché la migrazione non è finita.
 
-**Una chiave con `$` inventata.** `$colore` o `$nota` non sono proprietà della specifica. Per una nota usa `$description`; per i dati di uno strumento, `$extensions`.
+**Una chiave con `$` inventata.** `$colore` o `$nota` non sono proprietà della specifica. Per una nota usa `$description`; per i dati di uno strumento, `$extensions`. Nel repository `validate.mjs` la rifiuta come proprietà sconosciuta.
 
 **Il riferimento dentro una stringa.** `"rgba({color.brand.600}, 0.5)"` non è un riferimento: le graffe devono occupare tutto il valore. Se ti serve un colore trasparente, definisci un token a parte con il campo `alpha`.
 

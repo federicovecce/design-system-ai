@@ -11,20 +11,22 @@ Non usarla per disporre elementi che hanno una propria struttura, come le card: 
 
 ## Anatomia
 
-1. **Contenitore** (`.table-wrap`): fa scorrere la tabella in orizzontale su schermi stretti. È focusabile (`tabindex="0"`) e ha un nome (`aria-labelledby`), così la tastiera può scorrerlo.
-2. **Tabella** (`.table`): la tabella vera e propria.
-3. **Titolo** (`caption`, con classe `.table__caption`): dice che cosa contiene la tabella. Va sempre presente.
+Le classi hanno il prefisso `ds-`: `.table` avrebbe lo stesso nome della utility di Tailwind che imposta `display: table`, e in un'applicazione con Tailwind le due regole si scontrerebbero.
+
+1. **Contenitore** (`.ds-table-wrap`): fa scorrere la tabella in orizzontale su schermi stretti. È focusabile (`tabindex="0"`) e ha un nome (`aria-labelledby`), così la tastiera può scorrerlo.
+2. **Tabella** (`.ds-table`): la tabella vera e propria.
+3. **Titolo** (`caption`, con classe `.ds-table__caption`): dice che cosa contiene la tabella. Va sempre presente.
 4. **Intestazioni** (`th scope="col"`): una per colonna. Le righe hanno l'intestazione `th scope="row"` solo sulla prima colonna, quando identifica la riga.
 5. **Celle** (`td`): i valori.
-6. **Colonna numerica** (`.table__cell--num`): allineata a destra, con cifre a larghezza uguale.
+6. **Colonna numerica** (`.ds-table__cell--num`): allineata a destra, con cifre a larghezza uguale.
 
 ## Riflusso su schermi stretti
 
-A 320 px di larghezza la tabella non va a capo: scorre in orizzontale dentro `.table-wrap`. È un'eccezione dichiarata al criterio WCAG 1.4.10 (reflow), che ammette tabelle e contenuti che hanno bisogno di due dimensioni. Il contenitore resta focusabile, così lo scorrimento è raggiungibile con la tastiera. Non trasformare la tabella in schede senza un componente nuovo con il suo README.
+A 320 px di larghezza la tabella non va a capo: scorre in orizzontale dentro `.ds-table-wrap`. È un'eccezione dichiarata al criterio WCAG 1.4.10 (reflow), che ammette tabelle e contenuti che hanno bisogno di due dimensioni. Il contenitore resta focusabile, così lo scorrimento è raggiungibile con la tastiera. Non trasformare la tabella in schede senza un componente nuovo con il suo README.
 
 ## Ordinamento
 
-Una colonna ordinabile ha un pulsante dentro la sua intestazione (`.table__sort`). Il `th` dichiara lo stato con `aria-sort`:
+Una colonna ordinabile ha un pulsante dentro la sua intestazione (`.ds-table__sort`). Il `th` dichiara lo stato con `aria-sort`:
 
 | Valore | Significato |
 |---|---|
@@ -48,7 +50,7 @@ La tabella non ha stati interattivi, a parte l'ordinamento. Le righe non cambian
 
 - **Ogni tabella ha un titolo** (`caption`). Chi usa uno screen reader la trova nell'elenco delle tabelle e sa di che cosa parla.
 - **Le intestazioni sono `th`**, con `scope`. Un `td` in grassetto non è un'intestazione per lo screen reader.
-- **I numeri sono allineati a destra** con `.table__cell--num`, e nella stessa unità: non mescolare euro e percentuali nella stessa colonna.
+- **I numeri sono allineati a destra** con `.ds-table__cell--num`, e nella stessa unità: non mescolare euro e percentuali nella stessa colonna.
 - **Niente celle unite** (`colspan`, `rowspan`) nelle tabelle di dati: rendono difficile seguire una colonna con lo screen reader. Se servono, la tabella probabilmente va divisa.
 - **Il contenitore scorre**, non la pagina: una tabella larga non deve spingere fuori tutto il layout.
 - **Niente combo box o menu dentro la tabella.** Il contenitore ha `overflow-x: auto` e taglierebbe l'elenco dei suggerimenti.
@@ -56,19 +58,19 @@ La tabella non ha stati interattivi, a parte l'ordinamento. Le righe non cambian
 ## Esempio
 
 ```html
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="ordini-caption">
-  <table class="table">
-    <caption id="ordini-caption" class="table__caption">Ordini del mese</caption>
+<div class="ds-table-wrap" tabindex="0" role="region" aria-labelledby="ordini-caption">
+  <table class="ds-table">
+    <caption id="ordini-caption" class="ds-table__caption">Ordini del mese</caption>
     <thead>
       <tr>
         <th scope="col">Ordine</th>
-        <th scope="col" class="table__cell--num">Totale</th>
+        <th scope="col" class="ds-table__cell--num">Totale</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <th scope="row">1042</th>
-        <td class="table__cell--num">249,00 €</td>
+        <td class="ds-table__cell--num">249,00 €</td>
       </tr>
     </tbody>
   </table>

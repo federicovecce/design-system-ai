@@ -57,7 +57,7 @@ fusoCanonico('Asia/Calcutta')  // "Asia/Kolkata"
 fusoValido('Europa/Roma')      // false
 ```
 
-L'ultimo esempio mostra un problema meno noto. L'archivio IANA cambia nome ai fusi quando cambia il nome della città: `Europe/Kiev` è diventato `Europe/Kyiv`, `Asia/Calcutta` è diventato `Asia/Kolkata`. I motori JavaScript però seguono gli identificatori del CLDR, che non cambiano mai, e restituiscono il nome vecchio anche quando ricevono quello nuovo: chiedendo `Europe/Kyiv`, Node 22 risponde `Europe/Kiev`. Per un'applicazione che mostra il nome del fuso a un utente ucraino non è un dettaglio. Il repository tiene una piccola tabella dei nomi cambiati, e sia `fusoCanonico` sia `fusiDisponibili` restituiscono quello attuale. La tabella copre i nomi più visibili; un nome che manca resta quello del runtime, che è comunque valido.
+L'ultimo esempio mostra un problema meno noto. L'archivio IANA cambia nome ai fusi quando cambia il nome della città: `Europe/Kiev` è diventato `Europe/Kyiv`, `Asia/Calcutta` è diventato `Asia/Kolkata`. I motori JavaScript però seguono gli identificatori del CLDR, che non cambiano mai, e restituiscono il nome vecchio anche quando ricevono quello nuovo: chiedendo `Europe/Kyiv`, Node 22.23 e Chromium 158 rispondono `Europe/Kiev` (verificato a dicembre 2026). Per un'applicazione che mostra il nome del fuso a un utente ucraino non è un dettaglio. Il repository tiene una piccola tabella dei nomi cambiati, e sia `fusoCanonico` sia `fusiDisponibili` restituiscono quello attuale. La tabella copre i nomi più visibili; un nome che manca resta quello del runtime, che è comunque valido. Se un giorno un motore restituirà già il nome attuale, la tabella non farà nulla: non va tolta, perché altri motori possono restare indietro.
 
 ### L'archivio cambia
 
@@ -138,7 +138,7 @@ Per un evento futuro nel luogo, il disegno che regge è: l'ora locale (`timestam
 
 All'ingresso un'API può ricevere istanti con qualunque scostamento: `2026-12-13T09:00:00+01:00` e `2026-12-13T08:00:00Z` sono lo stesso istante. Il server li riconosce con `parseIstanteIso` e li salva in UTC. Lo scostamento che il client ha mandato non dice il fuso: `+01:00` può essere Roma, Parigi o Lagos. Se il fuso serve, si manda in un campo a parte, con il nome IANA.
 
-Per il caso dell'evento futuro esiste un formato standard che tiene insieme le due cose: RFC 9557, del 2024, aggiunge a RFC 3339 il fuso tra parentesi quadre, `2026-05-10T09:00:00+02:00[Europe/Rome]`. È il formato che usa `Temporal`. Il repository non lo legge ancora; è la strada da seguire quando un'API lo propone.
+Per il caso dell'evento futuro esiste un formato standard che tiene insieme le due cose: RFC 9557, del 2024, aggiunge a RFC 3339 il fuso tra parentesi quadre, `2026-05-10T09:00:00+02:00[Europe/Rome]`. È il formato che usa `Temporal` (capitolo 12). Il repository non lo legge ancora; è la strada da seguire quando un'API lo propone.
 
 ## Quale fuso usare
 
@@ -248,7 +248,7 @@ Il conto alla rovescia è una durata, ma il suo traguardo spesso no. "L'offerta 
 
 ## Lavori pianificati e promemoria
 
-Un lavoro pianificato ogni notte alle 02:30 ora di Roma non gira il 29 marzo, perché le 02:30 non esistono, e il 25 ottobre può girare due volte. Che cosa faccia lo scheduler dipende dall'implementazione: alcuni recuperano l'esecuzione saltata, altri no; alcuni evitano il doppio giro, altri no. Le regole che reggono sono due. I lavori tecnici (backup, pulizie, sincronizzazioni) si pianificano in UTC, che non ha cambi d'ora. I lavori legati alla giornata di un luogo (il riepilogo delle 8:00 per il team di Milano) si pianificano nel fuso del luogo, fuori dalla fascia tra l'01:00 e le 03:00 in cui cadono i cambi d'ora europei.
+Un lavoro pianificato ogni notte alle 02:30 ora di Roma non gira il 29 marzo, perché le 02:30 non esistono, e il 25 ottobre può girare due volte. Che cosa faccia lo scheduler dipende dall'implementazione: alcuni recuperano l'esecuzione saltata, altri no; alcuni evitano il doppio giro, altri no. Le regole che reggono sono due. I lavori tecnici (backup, pulizie, sincronizzazioni) si pianificano in UTC, che non ha cambi d'ora. I lavori legati alla giornata di un luogo (il riepilogo delle 8:00 per il team di Milano) si pianificano nel fuso del luogo, fuori dalla fascia in cui cadono i cambi d'ora europei. Nell'Unione Europea l'ora cambia alle 01:00 UTC in tutti i paesi insieme, cioè tra l'01:00 (Londra, Lisbona) e le 04:00 (Helsinki, Atene) locali: il 29 marzo 2026 Londra è passata dalle 01 alle 02, Roma dalle 02 alle 03, Helsinki dalle 03 alle 04. Se un lavoro deve stare per forza in quella fascia, si controlla la sua ora con `esitoOra`, che dice se esiste, se è ripetuta o se manca.
 
 Un promemoria per un utente si calcola come istante, nel momento in cui lo si fissa, a partire dall'ora locale dell'evento e dal suo fuso: la riunione delle 9:00 di Milano con un promemoria 15 minuti prima è un istante, le 06:45 UTC d'estate. Se l'evento è ricorrente, il promemoria si ricalcola per ogni occorrenza da `prossimeOccorrenze`, non si sposta di una settimana in millisecondi.
 
@@ -289,7 +289,7 @@ La tecnica è una sola, e conviene conoscerla. Per sapere l'orologio di un luogo
 
 Il capitolo 12 aveva scritto che le sue funzioni non coprono i fusi, e che quando il progetto ne avesse avuto bisogno la strada sarebbe stata una libreria o `Temporal`. Questo capitolo prende un'altra strada, e la scelta va spiegata.
 
-`Temporal.ZonedDateTime` è la soluzione standard: un oggetto che porta con sé il fuso, con l'aritmetica del calendario corretta e il formato di RFC 9557. Ma Node 22, la versione minima del repository, non lo ha (`typeof Temporal` è `undefined`), e nei browser il supporto è arrivato in tempi diversi: Firefox lo ha dal 2025, per gli altri la tabella di compatibilità va controllata il giorno in cui si decide. Una libreria (`Luxon`, o `date-fns` con il suo modulo per i fusi) risolve tutto, ma è una dipendenza nuova, e la regola 7 di `CLAUDE.md` chiede la conferma dell'utente.
+`Temporal.ZonedDateTime` è la soluzione standard: un oggetto che porta con sé il fuso, con l'aritmetica del calendario corretta e il formato di RFC 9557. Ma Node 22, la versione minima del repository, non lo ha (`typeof Temporal` è `undefined`), e nei browser il supporto è arrivato in tempi diversi: Chrome 144, Firefox 139, Safari 27.3, e Node dalla 26 (verificato a dicembre 2026 sui dati di MDN). Una libreria (`Luxon`, o `date-fns` con il suo modulo per i fusi) risolve tutto, ma è una dipendenza nuova, e la regola 7 di `CLAUDE.md` chiede la conferma dell'utente.
 
 Le funzioni di `fusi.ts` sono poche, si appoggiano all'archivio di `Intl` e non lo copiano, e i test fissano i casi difficili. È una soluzione che regge per questo repository. Quando `Temporal` sarà disponibile dove serve, le funzioni di `fusi.ts` resteranno la facciata e cambierà solo il loro interno: chi usa il design system non cambia codice. Se i casi crescono (ricorrenze con eccezioni, calendari condivisi, fusi storici), la scelta si rifà con l'utente.
 

@@ -107,3 +107,13 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* Colori forzati (per esempio il contrasto elevato di Windows): il browser sostituisce i colori
+   con quelli di sistema e toglie gli sfondi. La barra dello stato indeterminato è uno sfondo, e
+   sparirebbe: la si disegna con il colore del testo di sistema. La spunta è un bordo e resta. */
+@media (forced-colors: active) {
+  .checkbox__input:indeterminate + .checkbox__box::after {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

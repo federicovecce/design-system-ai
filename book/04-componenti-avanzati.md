@@ -41,6 +41,8 @@ Una griglia dispone elementi uguali in colonne. Il caso tipico è una lista di c
 
 La griglia è un elenco (`ul`), e ogni card sta in un elemento dell'elenco (`li`). A occhio non cambia nulla, perché la griglia azzera gli stili dell'elenco. Per lo screen reader cambia molto: annuncia "elenco, 2 elementi", e l'utente sa subito quanti ordini ci sono e può saltare da uno all'altro. Se gli elementi non sono una serie dello stesso tipo, per esempio i riquadri eterogenei di un cruscotto, va bene anche un `div`.
 
+C'è un'eccezione da conoscere: Safari con VoiceOver toglie la semantica di elenco a un `ul` senza marcatori, cioè con `list-style: none`, proprio come la nostra griglia. Per non perderla si scrive il ruolo in modo esplicito, `<ul class="grid" role="list">`. La versione attiva e il pacchetto lo fanno, e il componente React del capitolo 8 lo mette da solo; l'esempio di questo capitolo resta senza, per mostrare la forma più semplice. Non l'abbiamo potuto provare su VoiceOver: il comportamento è documentato, ma la verifica richiede un Mac.
+
 ![La stessa griglia di card su schermo largo, con tre colonne affiancate, e su schermo stretto, con una colonna sola](images/08-griglia-colonne.svg)
 
 *Figura 4.1: la griglia cambia numero di colonne secondo lo spazio, senza breakpoint.*
@@ -242,7 +244,7 @@ Le scelte sono sempre visibili, anche quando l'elenco si chiude. Non nasconderle
 
 ## La tabella di dati
 
-Una tabella serve a confrontare valori dello stesso tipo, riga per riga: ordini, movimenti, prodotti con prezzo e disponibilità. Come la griglia, non ha stati interattivi, a parte l'ordinamento delle colonne.
+Una tabella serve a confrontare valori dello stesso tipo, riga per riga: ordini, movimenti, prodotti con prezzo e disponibilità. Nella forma di questo capitolo l'unico controllo è l'ordinamento delle colonne: le altre interazioni, come la selezione delle righe, arrivano più avanti.
 
 ```html
 <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ordini-caption">
@@ -300,6 +302,19 @@ Non ordinare solo cambiando l'aspetto, senza `aria-sort`: lo screen reader non s
 
 - **Per disporre card o riquadri.** Quelli sono elementi con una struttura propria: per quelli serve la griglia.
 - **Per impaginare una pagina.** Una tabella serve a leggere dati. Usarla per allineare elementi di layout confonde lo screen reader, che la annuncia come una tabella di dati.
+
+### Quando la tabella non basta
+
+La tabella di questo capitolo serve a leggere e ordinare. I bisogni che la superano, uno per riga:
+
+- **selezione delle righe**, con una casella per riga e una per tutte: capitolo 15;
+- **intestazione fissa** mentre si scorre: un `position: sticky` sulle intestazioni, che il componente non ha;
+- **densità**, cioè righe più basse per vedere più dati: il capitolo 14 spiega perché il sistema non la ha ancora;
+- **paginazione**: capitolo 15 e appendice C; con migliaia di righe caricate un po' alla volta (virtualizzazione), la tabella dichiara il totale con `aria-rowcount` e la posizione di ogni riga con `aria-rowindex`;
+- **navigazione con le frecce** da una cella all'altra: richiede un altro ruolo, come spiegato sotto;
+- **stati vuoto e caricamento**: capitolo 15 e appendice C.
+
+Il criterio per scegliere: `table` per leggere dati, anche con un pulsante o una casella in qualche cella. Il ruolo `grid` (da non confondere con la nostra griglia di card) serve solo quando le celle sono interattive e ci si muove tra loro con le frecce, come in un foglio di calcolo. Allora è un componente nuovo, con la sua tastiera e il suo README: si propone, non si ottiene aggiungendo un attributo alla tabella.
 - **Per un form.** Un form con etichette e campi non è una tabella, anche se a occhio ci somiglia.
 
 ### Regole della tabella
@@ -329,6 +344,8 @@ La prima: l'elenco della combo box non deve essere tagliato dalla card. Per ques
 La seconda: la tabella dentro una card deve scorrere nel suo contenitore. Il `.table-wrap` ha `overflow-x: auto`, quindi una tabella larga scorre dentro la card senza allargarla.
 
 Le due regole insieme hanno una conseguenza: una combo box non va messa dentro una tabella. Un contenitore che scorre taglia tutto ciò che esce dai suoi bordi, compreso l'elenco dei suggerimenti, che resterebbe nascosto a metà. Se una riga deve essere modificabile, la modifica avviene fuori dalla tabella, per esempio in un form sotto, o in una pagina di dettaglio.
+
+È un limite del nostro componente, non una regola del web. Un elenco mostrato con l'attributo `popover` sale nel *top layer*, un livello sopra la pagina che nessun contenitore taglia, e l'*anchor positioning* del CSS lo aggancia al campo (`anchor-name`). Il supporto c'è nei browser principali: `popover` da Chrome 114, Firefox 125 e Safari 17; `anchor-name` da Chrome 125, Firefox 147 e Safari 26 (verificato a dicembre 2026 sui dati di MDN). La nostra combo box non lo usa: finché non lo fa, la regola resta.
 
 ## Il repository dopo questo capitolo
 

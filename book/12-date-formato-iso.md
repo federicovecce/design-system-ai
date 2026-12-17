@@ -55,6 +55,8 @@ RFC 3339 è un profilo di ISO 8601 pensato per Internet: prende poche forme dell
 
 Quando un'API parla di istanti, la forma da usare è quella di RFC 3339 con la `T` maiuscola, perché tutti i linguaggi la leggono senza sorprese. Il repository accetta la `T` e non lo spazio. Per il giorno di calendario la forma resta `AAAA-MM-GG`.
 
+Il repository si discosta da RFC 3339 in tre punti, dichiarati nel commento di `parseIstanteIso`. Accetta i minuti senza secondi (`T09:00Z`), che RFC 3339 non ammette. Rifiuta il secondo intercalare `:60`, che `Date` non sa rappresentare. Accetta `-00:00`, ma lo tratta come UTC, e perde il significato di "fuso del luogo sconosciuto".
+
 ### Durate, intervalli e settimane
 
 ISO definisce anche le durate (`P3D` per tre giorni, `PT2H` per due ore), gli intervalli (`2026-12-01/2026-12-31`) e le settimane (`2026-W51`, la cinquantunesima settimana del 2026). Il repository non usa durate e intervalli nelle interfacce: nei form servono due date, e la durata si calcola. Sono utili negli scambi tra sistemi, quando un'API deve descrivere un periodo. Le settimane hanno una trappola propria, che il capitolo tratta nella sezione sui calcoli.
@@ -117,7 +119,7 @@ return formatoData.format(new Date(anno, mese - 1, giorno));
 
 ## Lo strumento
 
-JavaScript ha una proposta di standard, `Temporal`, con tipi distinti per ogni caso: `PlainDate` per il giorno di calendario, `Instant` per l'istante, `PlainDateTime` per la data e ora locali. È la soluzione più pulita, e i tre tipi del repository ne ricalcano i nomi. Ma Node 22, la versione minima del repository, non lo ha: `typeof Temporal` restituisce `undefined`. Nei browser il supporto è arrivato in tempi diversi, e la tabella di compatibilità va controllata il giorno in cui si decide.
+JavaScript ha uno standard nuovo, `Temporal`, previsto in ES2027, con tipi distinti per ogni caso: `PlainDate` per il giorno di calendario, `Instant` per l'istante, `PlainDateTime` per la data e ora locali. È la soluzione più pulita, e i tre tipi del repository ne ricalcano i nomi. Ma Node 22, la versione minima del repository, non lo ha: `typeof Temporal` restituisce `undefined`. Nei browser il supporto è arrivato in tempi diversi: Chrome 144, Firefox 139, Safari 27.3, e Node dalla 26 (verificato a dicembre 2026 sui dati di MDN). Finché il minimo del repository è Node 22, la decisione resta.
 
 Le alternative sono due. Una libreria di date (per esempio `date-fns` o `Luxon`) risolve i casi difficili, ma è una dipendenza nuova, e la regola 7 di `CLAUDE.md` richiede la conferma dell'utente. La seconda è scrivere poche funzioni proprie, sul solo caso che il repository usa, senza calcoli sui fusi.
 
@@ -142,7 +144,7 @@ Il repository sceglie la seconda strada, in `design-system/capitolo-12/src/date/
 
 Tre scelte meritano una spiegazione. Le festività non sono nel codice: cambiano per paese, per regione e per azienda, e un elenco fisso diventerebbe sbagliato in pochi mesi. Chi usa la funzione le passa come lista. `aggiungiMesi` tronca al giorno che esiste: il 31 gennaio più un mese dà il 28 febbraio, non il 3 marzo. L'aritmetica dei mesi non può inventare un giorno. E il file non usa mai `Date.UTC(anno, …)` da solo, per la trappola degli anni da 0 a 99: costruisce le date con `setUTCFullYear`, che prende l'anno com'è.
 
-La decisione ha un costo. Le funzioni coprono il caso del repository e nient'altro: niente fusi, niente ore legali, niente calendari diversi da quello gregoriano. Quando il progetto ne ha bisogno, la strada è la libreria o `Temporal`, e la scelta va fatta con l'utente.
+La decisione ha un costo. Le funzioni coprono il caso del repository e nient'altro: niente fusi, niente ore legali, niente calendari diversi da quello gregoriano. Quando il progetto ne ha bisogno, la strada è la libreria o `Temporal`, lo standard previsto in ES2027, e la scelta va fatta con l'utente.
 
 ## Dal dato alla visualizzazione
 
@@ -205,6 +207,10 @@ Il componente non ha testi fissi. Il testo viene dai formattatori, e la sola sce
 | th-TH | 13 ธ.ค. 2569 | buddista |
 | fa-IR | ۲۲ آذر ۱۴۰۵ | persiano |
 | th-TH-u-ca-gregory | 13 ธ.ค. 2026 | gregoriano, forzato |
+| ar-SA | ١٣‏/١٢‏/٢٠٢٦ | gregoriano, con cifre arabo-indiane |
+| ar-SA-u-ca-islamic-umalqura | ٤ رجب ١٤٤٨ هـ | islamico, chiesto in modo esplicito |
+
+Il calendario predefinito dipende dai dati CLDR del motore, e può cambiare da una versione all'altra: per l'Arabia Saudita, per esempio, oggi è il gregoriano. I valori della tabella sono verificati a dicembre 2026 su Node 22.23 e Chromium.
 
 Per una persona thailandese 2569 è l'anno giusto: è così che lo scrive. Ma un programma che legge quell'anno come gregoriano sbaglia di 543 anni, e la lettura delle date digitate del capitolo 11, che ricava l'ordine dei campi da `Intl`, prenderebbe 2569 come anno. Il dato resta comunque gregoriano: ISO 8601 usa solo quel calendario.
 
@@ -346,7 +352,7 @@ I giorni lavorativi hanno due domande diverse, e due funzioni.
 
 Entrambe accettano la lista delle festività. Una scadenza "entro due giorni lavorativi" dal 23 dicembre è il 28 se si passa il 25 come festività, il 25 se non lo si passa. Una scadenza calcolata senza le festività del paese dell'utente è sbagliata proprio nei mesi in cui conta di più.
 
-Accettano anche i giorni di fine settimana, che non sono sabato e domenica dappertutto: in Egitto e in Arabia Saudita sono venerdì e sabato. Il valore predefinito è sabato e domenica, quello delle quattro regioni del repository. `Intl.Locale` ha una proprietà `weekInfo` che dà il fine settimana e il primo giorno della settimana per una regione: Node 22 la ha, non tutti i browser ancora. Se servirà, entrerà nelle preferenze di formato, accanto al primo giorno della settimana, e non nel codice delle date.
+Accettano anche i giorni di fine settimana, che non sono sabato e domenica dappertutto: in Egitto e in Arabia Saudita sono venerdì e sabato. Il valore predefinito è sabato e domenica, quello delle quattro regioni del repository. Lo standard dà il fine settimana e il primo giorno della settimana di una regione con il metodo `getWeekInfo()` di `Intl.Locale`; Node 22 ha solo la vecchia proprietà `weekInfo`. Chi lo legge oggi prova entrambe: `locale.getWeekInfo?.() ?? locale.weekInfo` (il supporto è nel capitolo 11). Se servirà, entrerà nelle preferenze di formato, accanto al primo giorno della settimana, e non nel codice delle date.
 
 ### Inizio di settimana e numero di settimana
 
@@ -474,7 +480,7 @@ Infine apri Storybook (`npm run storybook`) e cerca la storia `Componenti/Data`.
 
 ## Domande frequenti
 
-**Perché non usiamo `Temporal`?** Perché Node 22, la versione minima del repository, non lo ha, e nei browser il supporto va verificato. Quando il supporto ci sarà dove serve, la scelta si rifà con l'utente; i tre tipi del repository corrispondono già ai tipi di `Temporal`.
+**Perché non usiamo `Temporal`?** Perché Node 22, la versione minima del repository, non lo ha: è uno standard previsto in ES2027, arrivato in Node con la 26. Quando il supporto ci sarà dove serve, la scelta si rifà con l'utente; i tre tipi del repository corrispondono già ai tipi di `Temporal`.
 
 **Perché non una libreria di date?** Perché il repository ha bisogno di poche funzioni, e una dipendenza nuova va confermata (regola 7 di `CLAUDE.md`). Se i casi crescono, con fusi e calendari diversi, la libreria diventa la scelta giusta: la decisione è dell'utente.
 

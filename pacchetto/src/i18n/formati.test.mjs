@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { creaFormatori, leggiData, leggiNumero, normalizzaPerRicerca, preferenzeDi } from './formati.ts';
+import { creaTraduttore } from './traduttore.ts';
 
 // Intl separa il simbolo della valuta con uno spazio non separabile: lo confrontiamo come spazio normale.
 const sp = (testo) => testo.replace(/\s/g, ' ');
@@ -104,6 +105,13 @@ test('confronta ordina numeri e date per valore e il testo come la regione', () 
   assert.ok(it.confronta('è', 'f') < 0, 'la è si ordina con la e, non dopo la z');
 });
 
+test("l'ordine dei testi non dipende dall'ordine dei dati", () => {
+  const atteso = ['perche', 'Perche', 'perché', 'pèrche'];
+  for (const partenza of [['pèrche', 'perché', 'Perche', 'perche'], ['Perche', 'perche', 'pèrche', 'perché']]) {
+    assert.deepEqual([...partenza].sort(it.confronta), atteso);
+  }
+});
+
 // Capitolo 13: il fuso è una preferenza come la regione, e un'ora di un altro luogo si mostra con il suo.
 test('lo stesso istante nel fuso delle preferenze o in quello indicato', () => {
   const istante = new Date('2026-12-13T08:00:00Z');
@@ -142,4 +150,12 @@ test('un giorno di calendario non si mostra nel fuso delle preferenze', () => {
     if (originale === undefined) delete process.env.TZ;
     else process.env.TZ = originale;
   }
+});
+
+// Capitolo 10 e 11: la lingua decide la forma del plurale, il formato decide come si scrive il numero.
+test('il numero dentro un plurale segue il formato, non la lingua dei testi', () => {
+  // In italiano il separatore delle migliaia compare da 10.000: per questo il numero è 12345.
+  assert.equal(creaTraduttore('en', 'it-IT').plurale('elenco.risultati', 12345), '12.345 orders found.');
+  assert.equal(creaTraduttore('en').plurale('elenco.risultati', 12345), '12,345 orders found.', 'senza formato segue la lingua');
+  assert.equal(creaTraduttore('it', 'en-US').plurale('elenco.risultati', 1), '1 ordine trovato.', 'la forma resta quella della lingua');
 });

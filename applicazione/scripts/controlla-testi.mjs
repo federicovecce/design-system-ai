@@ -3,7 +3,9 @@
 //    oppure in src/i18n/app-it.json, app-en.json, app-de.json.
 // 2. Le tre lingue dell'applicazione hanno le stesse chiavi e le stesse variabili {nome}.
 // 3. Una chiave dell'applicazione non collide con una del pacchetto.
-// 4. Nel codice (JSX) non ci sono testi scritti a mano.
+// 4. Nel codice (JSX) non ci sono testi scritti a mano: né tra un tag e l'altro, né negli attributi
+//    che si leggono o si sentono (aria-label, title, alt, placeholder).
+// Limiti: un testo su più righe tra due tag e un testo dentro un template (`...`) non si vedono.
 // Il pacchetto pubblica il dizionario come tipi (dist-lib/types/i18n/messaggi.d.ts); le chiavi si leggono da lì.
 // Uso: node scripts/controlla-testi.mjs
 
@@ -77,11 +79,11 @@ let usate = 0;
 for (const file of files(join(ROOT, 'src'), /\.(ts|tsx|js|jsx)$/)) {
   const text = readFileSync(file, 'utf8');
   const luogo = (index) => `${relative(ROOT, file)}:${text.slice(0, index).split('\n').length}`;
-  for (const m of text.matchAll(/\bt\(\s*'([^']+)'/g)) {
+  for (const m of text.matchAll(/\bt\(\s*['"]([^'"]+)['"]/g)) {
     usate += 1;
     if (!chiaviValide.has(m[1])) errori.push(`${luogo(m.index)}: chiave "${m[1]}" non esiste né nel pacchetto né nell'applicazione`);
   }
-  for (const m of text.matchAll(/\bplurale\(\s*'([^']+)'/g)) {
+  for (const m of text.matchAll(/\bplurale\(\s*['"]([^'"]+)['"]/g)) {
     usate += 1;
     for (const forma of ['one', 'other']) {
       if (!chiaviValide.has(`${m[1]}.${forma}`)) {
@@ -93,6 +95,10 @@ for (const file of files(join(ROOT, 'src'), /\.(ts|tsx|js|jsx)$/)) {
     // Testo tra un tag e l'altro: >testo< con almeno una lettera, senza { } che indicano codice.
     for (const m of text.matchAll(/>([^<>{}\n]*[A-Za-zÀ-ÿ][^<>{}\n]*)</g)) {
       errori.push(`${luogo(m.index)}: testo scritto nel codice "${m[1].trim()}": usa una chiave del dizionario`);
+    }
+    // Attributi con un testo fisso: aria-label="Chiudi" non passa, aria-label={t('azione.chiudi')} sì.
+    for (const m of text.matchAll(/\b(aria-label|title|alt|placeholder)=(["'])([^"']*[A-Za-zÀ-ÿ][^"']*)\2/g)) {
+      errori.push(`${luogo(m.index)}: testo scritto nel codice nell'attributo ${m[1]}="${m[3]}": usa una chiave del dizionario`);
     }
   }
 }

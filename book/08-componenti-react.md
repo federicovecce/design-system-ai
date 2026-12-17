@@ -20,7 +20,7 @@ import { Button } from '../src';
 
 Perché React? Non è l'unico modo: un design system può essere scritto per Vue, per Angular, o solo come web component. React è il più diffuso, e il codice che gli assistenti AI producono per React è quello più affidabile, perché gli esempi nei dati di addestramento sono moltissimi. Il contratto, però, non cambia: le varianti, gli stati e le regole di accessibilità dei capitoli 3 e 4 valgono in qualunque tecnologia. Cambia soltanto chi li fa rispettare.
 
-Un componente React, in breve, è una funzione che riceve delle proprietà e restituisce l'elemento da mostrare. Le proprietà sono dati; lo stato è ciò che il componente ricorda tra un'azione e l'altra, come il testo scritto in un campo. Questo capitolo non insegna React: usa solo le funzioni, le proprietà e lo stato, con gli hook `useState` e `useId`.
+Un componente React, in breve, è una funzione che riceve delle proprietà e restituisce l'elemento da mostrare. Le proprietà sono dati; lo stato è ciò che il componente ricorda tra un'azione e l'altra, come il testo scritto in un campo. Questo capitolo non insegna React: usa solo le funzioni, le proprietà e lo stato, con gli hook `useState` e `useId`; la combo box usa anche `useRef` e `useEffect`, per raggiungere il campo e il suo form.
 
 ## Le varianti diventano tipi
 
@@ -98,7 +98,7 @@ Chi usa il componente scrive `<Input label="Email" hint="Ti scriviamo solo per l
 
 `useId` genera un id unico per ogni campo, anche quando lo stesso componente compare più volte nella pagina. È il motivo per cui non si usano id scritti a mano, che si ripeterebbero.
 
-Le proprietà del campo vengono da `ComponentPropsWithRef<'input'>`, che include `ref`. Senza, la pagina non potrebbe portare il focus sul primo campo in errore, come chiede il capitolo 3. In React 19 `ref` è una proprietà come le altre, e il componente la passa all'`input`.
+Le proprietà del campo vengono da `ComponentPropsWithRef<'input'>`, che include `ref`. Senza, la pagina non potrebbe portare il focus sul primo campo in errore, come chiede il capitolo 3. In React 19 `ref` è una proprietà come le altre, e il componente la passa all'`input`. `forwardRef` non serve più; lo trovi ancora nel codice in stile React 18, ed è quello che l'AI propone spesso.
 
 ### Card
 
@@ -281,6 +281,7 @@ Il controllo è fatto a mano. Il form ha `noValidate`, quindi il browser non mos
 La pagina rimette a posto i suoi valori, ma una parte dello stato non è della pagina: il testo scritto nella combo box vive dentro il componente, e né il browser né la pagina lo raggiungono. Per questo anche il componente ascolta l'evento `reset` del suo form. Quando arriva, svuota il testo, chiude l'elenco e, se c'è una scelta, la toglie: `null` per la singola, lista vuota per la multipla.
 
 ```tsx
+// Il listener si riaggancia a ogni render, così legge sempre i valori correnti.
 useEffect(() => {
   const form = inputRef.current?.form;
   if (!form) return;
@@ -298,7 +299,7 @@ useEffect(() => {
 });
 ```
 
-Il listener è sul form, non sul pulsante, perché il reset arriva dal form. Il campo ha due riferimenti: quello della pagina, che arriva con `ref`, e quello interno, che serve a raggiungere il form. Il componente li unisce in una sola funzione `setInputRef`.
+L'effetto non ha l'elenco delle dipendenze, ed è un'eccezione voluta, non uno schema da copiare: si riaggancia a ogni render perché `onReset` legga sempre il valore e `onChange` correnti. React 19.2 ha `useEffectEvent` per lo stesso scopo; non lo usiamo perché richiederebbe a chi usa il sistema almeno quella versione. Il listener è sul form, non sul pulsante, perché il reset arriva dal form. Il campo ha due riferimenti: quello della pagina, che arriva con `ref`, e quello interno, che serve a raggiungere il form. Il componente li unisce in una sola funzione `setInputRef`.
 
 Per provarlo nel browser, chiudi prima l'elenco con Esc. Finché è aperto, l'elenco sta sopra la parte di pagina sotto il campo (capitolo 4), pulsanti compresi: nella modalità multipla resta aperto dopo ogni scelta, e un clic nel punto in cui c'è Annulla arriva all'opzione che lo copre, che viene scelta o tolta. Non è un difetto del reset, ma è un effetto dell'elenco sovrapposto da conoscere.
 

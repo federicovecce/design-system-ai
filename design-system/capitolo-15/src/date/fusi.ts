@@ -16,8 +16,10 @@ const GIORNO_UTC_MS = 86_400_000;
 
 // I nomi che l'archivio IANA ha cambiato e che i motori JavaScript restituiscono ancora nella forma
 // vecchia. I motori seguono gli identificatori del CLDR, che non cambiano mai: chiedendo `Europe/Kyiv`,
-// Node 22 risponde `Europe/Kiev`. Nei dati e nei selettori si usa il nome attuale. La tabella copre i
-// nomi più visibili; un nome che manca resta come lo scrive il runtime, ed è comunque valido.
+// Node 22.23 e Chromium 158 rispondono `Europe/Kiev` (verificato a dicembre 2026). Nei dati e nei
+// selettori si usa il nome attuale. La tabella copre i nomi più visibili; un nome che manca resta
+// come lo scrive il runtime, ed è comunque valido. Se un motore restituisce già il nome attuale, la
+// tabella non fa nulla: non va tolta.
 const nomiAttuali: Record<string, Fuso> = {
   'Europe/Kiev': 'Europe/Kyiv',
   'Asia/Calcutta': 'Asia/Kolkata',

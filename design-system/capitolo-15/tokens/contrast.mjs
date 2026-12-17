@@ -2,8 +2,9 @@
 // WCAG 2 delle coppie di ruoli che i componenti usano davvero, e lo confronta con la soglia.
 // Nessuna dipendenza esterna: la formula è quella di WCAG 2.2, luminanza relativa sRGB.
 //
-// Esce con 1 se una coppia sta sotto la soglia e non è un limite noto.
-// Un limite noto si stampa sempre, con il suo motivo: non si nasconde.
+// Esce con 1 se una coppia sta sotto la soglia e non è un limite noto, se un limite noto scende
+// sotto il suo minimo, o se un limite noto non serve più. Un limite noto si stampa sempre, con il
+// suo motivo: non si nasconde.
 // Aggiungere una coppia, cambiare una soglia o un limite noto si chiede prima (CLAUDE.md).
 // È la versione del repository dello script dell'appendice B: in più elenca le forme dei pulsanti,
 // come limiti noti, e la superficie attenuata.
@@ -42,10 +43,18 @@ const COPPIE = [
 ];
 
 // Limiti noti (CLAUDE.md, regola 15): la forma dei pulsanti primario e di pericolo sul fondo
-// scuro sta vicina o sotto i 3 a 1 e si regge sul testo. Valgono solo nel tema scuro.
+// scuro sta sotto i 3 a 1 e si regge sul testo. Ogni voce è una coppia esatta, con il rapporto
+// di oggi come minimo: il limite può solo migliorare. Se la coppia torna sopra la soglia, la voce
+// va tolta, e lo script lo dice.
 const LIMITI_NOTI = [
-  { tema: 'dark', primo: /^action\./, sfondo: 'surface.default', motivo: 'la forma del pulsante si regge sul testo (regola 15)' },
+  { tema: 'dark', marchio: 'predefinito', primo: 'action.primaryHover', sfondo: 'surface.default', minimo: 2.28, motivo: 'la forma del pulsante si regge sul testo (regola 15)' },
+  { tema: 'dark', marchio: 'predefinito', primo: 'action.dangerHover', sfondo: 'surface.default', minimo: 2.76, motivo: 'la forma del pulsante si regge sul testo (regola 15)' },
+  { tema: 'dark', marchio: 'marchio-2', primo: 'action.primary', sfondo: 'surface.default', minimo: 2.42, motivo: 'la forma del pulsante e il riquadro della casella di spunta selezionata si reggono sul testo e sulla spunta (regola 15)' },
+  { tema: 'dark', marchio: 'marchio-2', primo: 'action.primaryHover', sfondo: 'surface.default', minimo: 1.85, motivo: 'la forma del pulsante si regge sul testo (regola 15)' },
+  { tema: 'dark', marchio: 'marchio-2', primo: 'action.dangerHover', sfondo: 'surface.default', minimo: 2.76, motivo: 'la forma del pulsante si regge sul testo (regola 15)' },
 ];
+// Margine per l'arrotondamento a due decimali dei minimi.
+const TOLLERANZA = 0.01;
 
 function luminanza(componenti) {
   const lin = componenti.map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
@@ -81,11 +90,17 @@ for (const tema of temi) {
     for (const [primo, sfondo, soglia, dove] of COPPIE) {
       const r = rapporto(colore(primo, tema, marchio), colore(sfondo, tema, marchio));
       controllate++;
-      if (r >= soglia) continue;
+      const limite = LIMITI_NOTI.find(
+        (l) => l.tema === tema.name && l.marchio === marchio.name && l.primo === primo && l.sfondo === sfondo,
+      );
       const riga = `${tema.name} + ${marchio.name}: ${primo} su ${sfondo} dà ${formato(r)} a 1, soglia ${formato(soglia)} (${dove})`;
-      const limite = LIMITI_NOTI.find((l) => l.tema === tema.name && l.primo.test(primo) && l.sfondo === sfondo);
-      if (limite) limiti.push(`${riga}: limite noto, ${limite.motivo}`);
-      else errori.push(riga);
+      if (r >= soglia) {
+        if (limite) errori.push(`${riga}: il limite noto non serve più, togli la voce da LIMITI_NOTI`);
+        continue;
+      }
+      if (!limite) errori.push(riga);
+      else if (r < limite.minimo - TOLLERANZA) errori.push(`${riga}: limite noto peggiorato, il minimo è ${formato(limite.minimo)}`);
+      else limiti.push(`${riga}: limite noto, ${limite.motivo}`);
     }
   }
 }
@@ -95,9 +110,10 @@ if (limiti.length) {
   for (const l of limiti) console.log('  ' + l);
 }
 if (errori.length) {
-  console.error(`${errori.length} coppie sotto la soglia:`);
+  console.error(`${errori.length} problemi di contrasto:`);
   for (const e of errori) console.error('  ' + e);
   console.error('\nUn ruolo che non passa si corregge nel tema o nel marchio, non nel componente (regola 15).');
+  console.error('I limiti noti non si aggiungono né si allargano senza chiedere.');
   process.exit(1);
 }
 console.log(`Contrasto: ${controllate} coppie in ${temi.length * marchi.length} combinazioni di tema e marchio, nessuna sotto la soglia fuori dai limiti noti.`);

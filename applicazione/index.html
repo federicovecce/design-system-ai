@@ -4,6 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Applicazione</title>
+    <!-- Il browser sa che la pagina ha un tema chiaro e uno scuro: sfondo e barre di scorrimento
+         prendono quello giusto già prima del CSS. -->
+    <meta name="color-scheme" content="light dark" />
+    <!-- Tema prima di React (passo C12): senza questo script la pagina compare chiara e poi diventa
+         scura. Legge la stessa chiave e lo stesso JSON di src/preferenze/PreferenzeProvider.tsx: se
+         cambiano lì, cambiano qui. Un valore non ammesso, o la memoria bloccata, lascia il tema
+         del sistema. È uno script in linea: con una CSP rigida richiede il suo hash. -->
+    <script>
+      (function () {
+        var ammessi = ['light', 'dark'];
+        var tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try {
+          var salvata = JSON.parse(window.localStorage.getItem('ordini.preferenze') || 'null');
+          if (salvata && ammessi.indexOf(salvata.tema) !== -1) tema = salvata.tema;
+        } catch (e) {
+          // Memoria bloccata o JSON rovinato: resta il tema del sistema.
+        }
+        document.documentElement.setAttribute('data-theme', tema);
+      })();
+    </script>
     <!-- GitHub Pages, passo C15: 404.html riporta qui un indirizzo diretto come ?/percorso.
          Lo rimette nella barra degli indirizzi prima che il router lo legga. -->
     <script>

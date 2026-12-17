@@ -64,7 +64,10 @@ export function creaFormatori(p: Preferenze) {
   const compatti = new Intl.NumberFormat(p.regione, { notation: 'compact', maximumFractionDigits: 1 });
   const percentuali = new Intl.NumberFormat(p.regione, { style: 'percent', maximumFractionDigits: 1 });
   const giorni = new Intl.RelativeTimeFormat(p.regione, { numeric: 'auto' });
-  const collatore = new Intl.Collator(p.regione, { numeric: true, sensitivity: 'base' });
+  // Per ordinare servono tutte le differenze, accenti e maiuscole compresi: con sensitivity 'base'
+  // "perche" e "perché" sarebbero uguali, e il loro ordine dipenderebbe dall'ordine dei dati.
+  // La ricerca, che deve ignorarle, passa da normalizzaPerRicerca.
+  const collatore = new Intl.Collator(p.regione, { numeric: true });
 
   const stili = { corto: 'short', medio: 'medium', esteso: 'long' } as const;
 
@@ -202,8 +205,8 @@ export function creaFormatori(p: Preferenze) {
     return intervalli.formatRange(da, a);
   }
 
-  // Il tempo relativo per le date vicine: "ieri", "domani", "tra 3 giorni". Oltre una settimana
-  // la data completa è più chiara, e la funzione la restituisce.
+  // Il tempo relativo per le date vicine: "ieri", "domani", "dopodomani", "tra 3 giorni". Da sette
+  // giorni in poi la data completa è più chiara, e la funzione la restituisce.
   // "Oggi" e "ieri" sono giorni del fuso scelto: a mezzanotte di Roma non sono quelli di New York.
   function tempoRelativo(d: Date, riferimento: Date = new Date()): string {
     const differenza = differenzaGiorni(giornoNelFuso(d, p.fuso), giornoNelFuso(riferimento, p.fuso));
@@ -211,8 +214,9 @@ export function creaFormatori(p: Preferenze) {
     return giorni.format(differenza, 'day');
   }
 
-  // Confronto di testi per ordinare: rispetta la regione e tratta "10" dopo "9". Ignora maiuscole
-  // e accenti al primo livello, come fa un vocabolario.
+  // Confronto di testi per ordinare: rispetta la regione e tratta "10" dopo "9". Le lettere contano
+  // prima di accenti e maiuscole, come in un vocabolario: "è" sta vicino a "e", e a parità di
+  // lettere viene prima la parola senza accento.
   function confronta(a: unknown, b: unknown): number {
     if (typeof a === 'number' && typeof b === 'number') return a - b;
     if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
@@ -261,8 +265,10 @@ const simboliValuta = /\p{Sc}/gu;
 // "1.234,5" è 1234.5 in it-IT, ma "1,234.5" in en-US; "1.234,5" in en-US non è un numero valido
 // e restituisce null. Un gruppo di migliaia deve avere esattamente tre cifre: "1.5" in it-IT non
 // è 1,5, e va segnalato. Restituisce null se il testo non è un numero in quella regione.
-// Il simbolo della valuta e il meno tipografico sono ammessi, così il testo che importo() ha
-// scritto nel campo si rilegge. Attenzione: "1.234" è 1234 in it-IT e 1,234 in en-US, ed entrambe
+// Il simbolo della valuta e il meno tipografico sono ammessi, per il testo incollato da un foglio
+// di calcolo. Il giro del campo (si scrive, si esce, si rilegge) vale per il numero senza valuta:
+// nel campo va numero(), non importo(), e la valuta si mostra accanto al campo. Con un codice
+// come "USD" o "CHF" il testo di importo() non si rilegge. Attenzione: "1.234" è 1234 in it-IT e 1,234 in en-US, ed entrambe
 // le letture sono valide. La funzione non può accorgersene: l'interfaccia mostra il valore letto.
 export function leggiNumero(testo: string, regione: Regione): number | null {
   const { gruppo: gruppoGrezzo, decimale } = separatoriDi(regione);

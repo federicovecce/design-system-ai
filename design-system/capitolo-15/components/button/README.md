@@ -29,6 +29,7 @@ Pulsante per le azioni dell'utente. È il primo componente del design system di 
 - Il testo deve dire cosa succede ("Salva", "Elimina"), non "OK" o "Clicca qui".
 - Un pulsante con sola icona deve avere `aria-label`.
 - Scrivi sempre `type`: `type="button"` per le azioni, `type="submit"` per inviare un form. Senza `type`, un pulsante dentro un form lo invia.
+- `className` serve al posizionamento nella pagina (margini, allineamento in una griglia), non all'aspetto. Il CSS del componente non sta in un `@layer`, quindi vince sulle utility di Tailwind: una classe che cambia colore o spaziatura non ha effetto, ed è voluto. Per un aspetto diverso serve una variante, da chiedere.
 
 ## Esempio
 

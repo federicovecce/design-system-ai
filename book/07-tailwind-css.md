@@ -42,6 +42,19 @@ Tailwind cerca nei file indicati con `@source` (e, per impostazione, nel progett
 - una classe costruita a runtime, come `'text-' + colore`, non viene trovata: Tailwind vede `text-` e non sa quale colore sarà. Le classi vanno scritte per intero, anche in un file JavaScript o TypeScript;
 - un commento o una stringa che contiene `p-4` viene trovato lo stesso. La scansione non distingue il markup dal testo.
 
+Quando la classe dipende da un dato, la forma sicura è una mappa con le classi intere, che la scansione trova:
+
+```ts
+const coloreTesto = {
+  spedito: 'text-text-default',
+  in_ritardo: 'text-text-danger',
+} as const;
+
+<span className={coloreTesto[stato]}>…</span>
+```
+
+Tailwind ha anche la direttiva `@source inline()`, che elenca nel CSS classi da generare comunque: con la mappa non serve, perché le classi sono già scritte nel codice.
+
 ### 2. La generazione
 
 Per ogni stringa trovata, Tailwind verifica se corrisponde a una utility e a un valore esistente. Se sì, scrive la regola CSS. Se no, non scrive nulla. Nel nostro `dist/app.css` compaiono `.bg-action-primary` e `.bg-surface-subtle`, perché i valori esistono nel tema. Non compare `.bg-blue-500`: il valore non esiste, e la classe non genera niente. Un errore di battitura non rompe la build: la regola semplicemente manca, e l'elemento non ha lo stile.
@@ -52,11 +65,13 @@ Il blocco `@theme` non genera solo utility: scrive anche variabili CSS nel layer
 
 ```css
 @layer theme {
-  :root {
+  :root, :host {
     --color-action-primary: #1f6f78;
   }
 }
 ```
+
+`:host` è la radice di un componente con Shadow DOM: Tailwind la aggiunge perché le variabili valgano anche lì.
 
 L'utility `bg-action-primary` diventa una regola che legge quella variabile:
 
@@ -197,7 +212,7 @@ Due scelte della tabella meritano una spiegazione.
 
 **Solo i semantici.** Il tema contiene `color.action.primary` (il semantico), non `color.brand.600` (il primitivo). Lo script esclude i primitivi: un'utility `bg-brand-600` non esiste, perché il nome del primitivo non è nel tema. È la regola del capitolo 2, ora imposta dalla build.
 
-**Le soglie sono anche contenitori.** Il capitolo 5 ha definito `sm`, `md` e `lg` per la pagina. Tailwind li usa per `md:` (la finestra) e per `@md:` (il contenitore). Lo script scrive lo stesso valore in entrambi i namespace: così il sistema ha una sola scala di larghezze, e un'interfaccia che cambia a 48rem cambia allo stesso punto sia nella pagina sia in un contenitore.
+**Le soglie sono anche contenitori.** Il capitolo 5 ha definito `sm`, `md` e `lg` per la pagina. Tailwind li usa per `md:` (la finestra) e per `@md:` (il contenitore). Lo script scrive lo stesso valore in entrambi i namespace: così il sistema ha una sola scala di larghezze, e un'interfaccia che cambia a 48rem cambia allo stesso punto sia nella pagina sia in un contenitore. La scala unica è pensata per la pagina. Per un contenitore 48rem è grande: una card in una colonna laterale non ci arriva mai, e la soglia utile è spesso `@sm:`. Un componente che ha bisogno di una soglia sua la scrive nel proprio CSS, come dice il capitolo 5.
 
 La scelta ha un prezzo, e va detto all'AI. In Tailwind standard `@md:` scatta a 28rem; qui a 48rem.
 
@@ -232,7 +247,7 @@ Un dettaglio sulle soglie. Il valore predefinito di `sm` è 40rem; il nostro è 
 
 `tokens.css` usa `var(--color-brand-600)` per i riferimenti, perché il browser li risolve. Il tema potrebbe fare lo stesso, perché `@theme` accetta `var()`. Ma i primitivi non sono nel tema: `var(--color-brand-600)` funzionerebbe solo nelle pagine che caricano anche `tokens.css`, e altrove il colore sparirebbe. Per questo `theme.css` contiene valori finali, come `#1f6f78`, calcolati dalla stessa funzione di lettura di `tokens.ts`. Le versioni non possono divergere, perché `npm run check:tokens` confronta `tokens.css`, `tokens.ts` e `theme.css` con `tokens.json`.
 
-Una conseguenza da sapere. Una pagina che carica sia il CSS di Tailwind sia `tokens.css`, come la pagina di login, ha due definizioni di `--color-action-primary`: quella del tema, nel layer `theme`, e quella di `tokens.css`, fuori dai layer. Vince la seconda, per la regola dei layer vista sopra. Oggi le due danno lo stesso colore, perché vengono dallo stesso `tokens.json`; è un'altra ragione per non modificarne una a mano.
+Una conseguenza da sapere. Una pagina che carica sia il CSS di Tailwind sia `tokens.css`, come la pagina di login, ha due definizioni di `--color-action-primary`: quella del tema, nel layer `theme`, e quella di `tokens.css`, fuori dai layer. Vince la seconda, per la regola dei layer vista sopra. Le due danno sempre lo stesso colore, nel tema chiaro e in quello scuro: la build le scrive dallo stesso `tokens.json`, e `npm run check:tokens` fallisce se divergono. È un'altra ragione per non modificarne una a mano.
 
 ### Due nomi per lo stesso token
 
@@ -275,6 +290,8 @@ Ci sono tre strade:
 3. **Uso misto**: le utility per il layout e la composizione della pagina, i componenti per tutto ciò che ha stati e varianti.
 
 Il libro sceglie la terza. Le utility servono a disporre gli elementi: margini, colonne, allineamenti. I componenti servono a ciò che ha stati e varianti: un pulsante ha `primary`, `danger`, `hover`, `focus-visible`, `disabled`. Scriverli con sole utility vuol dire ripetere la stessa lista di classi in ogni pulsante della pagina, e cambiare il pulsante diventa una modifica in cento posti.
+
+La seconda strada, `@apply`, la scartiamo per una ragione precisa: i componenti devono funzionare anche senza Tailwind, con il solo `tokens.css`, come nella pagina di login. Un CSS di componente scritto con `@apply` esiste solo dopo la compilazione di Tailwind. I componenti React del capitolo 8 usano le stesse classi, quindi la scelta vale anche lì.
 
 Ecco il pulsante del capitolo 3, con Tailwind. Lo stesso aspetto, con le utility del tema:
 

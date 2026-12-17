@@ -11,10 +11,12 @@
     "docs",
     "src/i18n/glossario.md"
   ],
+  "types": "./dist-lib/types/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist-lib/types/index.d.ts",
-      "import": "./dist-lib/index.js"
+      "import": "./dist-lib/index.js",
+      "default": "./dist-lib/index.js"
     },
     "./components.css": "./dist-lib/components.css",
     "./tokens.css": "./tokens/tokens.css",
@@ -25,7 +27,13 @@
   ],
   "peerDependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
   },
   "scripts": {
     "validate:tokens": "node tokens/validate.mjs",
@@ -36,18 +44,24 @@
     "dev": "vite",
     "build:app": "vite build",
     "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json",
-    "prepublishOnly": "npm run check && npm run build:lib",
+    "prepack": "npm run build:lib",
+    "prepublishOnly": "npm run check",
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build -o storybook-static",
     "typecheck": "tsc",
-    "check": "npm run check:tokens && npm run check:i18n && npm run check:formati && npm run check:date && npm run check:fusi && npm run lint:css && npm run typecheck && npm run build:app && npm run build:storybook",
+    "check": "npm run check:tokens && npm run check:i18n && npm run check:formati && npm run check:date && npm run check:fusi && npm run lint:css && npm run typecheck && npm run check:pacchetto && npm run build:app && npm run build:storybook",
     "check:i18n": "node src/i18n/controlla.mjs",
     "check:formati": "node src/i18n/controlla-formati.mjs && node --test src/i18n/formati.test.mjs",
     "check:date": "node src/date/controlla-date.mjs && node --test src/date/iso.test.mjs",
-    "check:fusi": "node --test src/date/fusi.test.mjs"
+    "check:fusi": "node --test src/date/fusi.test.mjs",
+    "check:pacchetto": "npm run build:lib && node scripts/controlla-pacchetto.mjs"
   },
-  "engines": {
-    "node": ">=22.18"
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=22.18",
+      "onFail": "error"
+    }
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^11.0.5",

@@ -117,6 +117,8 @@ export function differenzaGiorni(a: DataIso, b: DataIso): number {
 }
 
 // Il giorno della settimana, con 0 = domenica e 6 = sabato, come in Date.getDay().
+// Intl e la preferenza primoGiorno di formati.ts contano invece come ISO 8601, da 1 = lunedì a
+// 7 = domenica. Da Intl a qui: n % 7; da qui a Intl: n === 0 ? 7 : n.
 export function giornoDellaSettimana(dato: DataIso): number {
   return new Date(comeUtc(dato)).getUTCDay();
 }
@@ -159,8 +161,10 @@ export function anniCompiuti(nascita: DataIso, al: DataIso): number {
 }
 
 // I giorni di fine settimana, come in Date.getDay() (0 = domenica, 6 = sabato). Sabato e domenica
-// valgono per le regioni del repository; in Egitto o in Arabia Saudita sono venerdì e sabato.
-// Per una regione li dà la proprietà weekInfo.weekend del Locale di Intl, in formati.ts (con 7 = domenica).
+// valgono per le regioni del repository, e sono scritti qui a mano; in Egitto o in Arabia Saudita
+// sono venerdì e sabato. Intl li dà con getWeekInfo().weekend di un Locale, la forma
+// standard; Node 22 ha solo la vecchia proprietà weekInfo. I numeri di Intl vanno da 1 = lunedì a
+// 7 = domenica: si convertono con n % 7.
 export type FineSettimana = readonly number[];
 const sabatoEDomenica: FineSettimana = [6, 0];
 
@@ -233,6 +237,9 @@ function oraValida(testo: string): boolean {
 // Vero se il testo è un istante RFC 3339 con la `Z` o con lo scostamento (`+01:00`), e se ogni parte
 // esiste. Non basta Date.parse: V8 accetta `2026-02-30T10:00:00Z` e lo sposta al 2 marzo, e accetta
 // `T24:00`. Un istante senza fuso non lo accettiamo: è una data e ora locali, con il suo tipo.
+// Tre scostamenti da RFC 3339, voluti: i secondi sono facoltativi (`T09:00Z` passa, RFC li
+// richiede); il secondo intercalare `:60` non passa (RFC lo ammette, Date non lo rappresenta);
+// `-00:00` passa ed è trattato come UTC, senza il significato "fuso del luogo sconosciuto".
 const formaIstante = /^(\d{4}-\d{2}-\d{2})[Tt]([^Zz+-]+)([Zz]|[+-](\d{2}):(\d{2}))$/;
 export function parseIstanteIso(testo: string): IstanteIso | null {
   const m = formaIstante.exec(testo);

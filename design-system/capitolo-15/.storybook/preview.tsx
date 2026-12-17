@@ -66,7 +66,6 @@ const preview: Preview = {
   globalTypes: {
     lingua: {
       description: 'Lingua dei testi',
-      defaultValue: 'it',
       toolbar: {
         title: 'Lingua',
         icon: 'globe',
@@ -77,7 +76,6 @@ const preview: Preview = {
     // Il fuso decide in quale orologio si mostrano le ore: è separato dalla lingua e dal formato.
     fuso: {
       description: 'Fuso orario in cui si mostrano le ore',
-      defaultValue: '',
       toolbar: {
         title: 'Fuso',
         icon: 'clock',
@@ -88,7 +86,6 @@ const preview: Preview = {
     // Il formato è separato dalla lingua: regione, ore e separatori per i numeri e le date.
     formato: {
       description: 'Formato di numeri, date e ore',
-      defaultValue: 'it-IT',
       toolbar: {
         title: 'Formato',
         icon: 'ruler',
@@ -98,7 +95,6 @@ const preview: Preview = {
     },
     tema: {
       description: 'Tema del design system',
-      defaultValue: 'chiaro',
       toolbar: {
         title: 'Tema',
         icon: 'mirror',
@@ -111,7 +107,6 @@ const preview: Preview = {
     },
     marchio: {
       description: 'Marchio del prodotto',
-      defaultValue: 'predefinito',
       toolbar: {
         title: 'Marchio',
         icon: 'component',
@@ -122,6 +117,15 @@ const preview: Preview = {
         ],
       },
     },
+  },
+  // I valori di partenza dei selettori. Da Storybook 11 stanno qui, non in defaultValue dentro
+  // globalTypes, che è stato rimosso.
+  initialGlobals: {
+    lingua: 'it',
+    fuso: '',
+    formato: 'it-IT',
+    tema: 'chiaro',
+    marchio: 'predefinito',
   },
   // Il primo decoratore sta più vicino alla storia: lingua, formato e fuso dentro, tema e marchio fuori.
   decorators: [decoratoreLingua, decoratoreTema],

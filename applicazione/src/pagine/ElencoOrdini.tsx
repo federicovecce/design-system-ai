@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import {
   Button,
@@ -50,6 +50,8 @@ export function ElencoOrdini() {
   const titoloRef = useRef<HTMLHeadingElement>(null);
   const azioniRef = useRef<HTMLDivElement>(null);
   const n = selezionati.length;
+  // L'id del testo di conferma lo genera React: è unico anche se la pagina compare due volte.
+  const avvisoId = useId();
 
   // La conferma si chiude da sola se la selezione si svuota (come la scheda del modello enterprise).
   useEffect(() => {
@@ -140,7 +142,10 @@ export function ElencoOrdini() {
         )}
       </section>
 
-      {esito && <Notifica tono={esito.tono}>{esito.testo}</Notifica>}
+      {/* Le due notifiche esistono sempre, vuote finché non c'è un esito: una regione di stato
+          viene letta solo se c'è già quando il testo cambia (README di Notifica). */}
+      <Notifica tono="informativo">{esito?.tono === 'informativo' ? esito.testo : null}</Notifica>
+      <Notifica tono="errore">{esito?.tono === 'errore' ? esito.testo : null}</Notifica>
 
       {stato.stato === 'in_corso' && <Caricamento />}
 
@@ -173,14 +178,14 @@ export function ElencoOrdini() {
         <Card title={t('elenco.confermaTitolo')} tono="pericolo" level={2}
           actions={
             <>
-              <Button variant="danger" autoFocus aria-describedby="avviso-eliminazione" onClick={eliminaSelezionati}>
+              <Button variant="danger" autoFocus aria-describedby={avvisoId} onClick={eliminaSelezionati}>
                 {plurale('elenco.confermaElimina', n)}
               </Button>
               <Button variant="secondary" onClick={annullaConferma}>{t('azione.annulla')}</Button>
             </>
           }
         >
-          <span id="avviso-eliminazione">{plurale('elenco.confermaTesto', n)}</span>
+          <span id={avvisoId}>{plurale('elenco.confermaTesto', n)}</span>
         </Card>
       )}
     </main>
@@ -214,17 +219,30 @@ function ListaRiuscita({
   const visibili = applicaFiltri(ordini, filtri);
   const pagina = paginaDi(visibili, filtri.pagina);
 
+  // Il conteggio è una regione di stato. Mentre si scrive nella ricerca cambierebbe a ogni tasto e
+  // interromperebbe lo screen reader: si aggiorna dopo mezzo secondo senza cambiamenti.
+  // Con zero risultati la stessa regione dice che nessun ordine corrisponde ai filtri: resta lo
+  // stesso elemento, nella stessa posizione, così lo screen reader legge anche questo cambio.
+  const testoRisultati = visibili.length === 0 ? t('elenco.vuotoTitolo') : plurale('elenco.risultati', visibili.length);
+  const [annuncio, setAnnuncio] = useState(testoRisultati);
+  useEffect(() => {
+    const attesa = window.setTimeout(() => setAnnuncio(testoRisultati), 500);
+    return () => window.clearTimeout(attesa);
+  }, [testoRisultati]);
+
   if (ordini.length === 0 || visibili.length === 0) {
     const conFiltri = filtri.q !== '' || filtri.stati.length > 0;
     if (ordini.length === 0) {
       return <p>{t('elenco.vuotoAssoluto')}</p>;
     }
     return (
-      <div>
-        <p>{t('elenco.vuotoTitolo')}</p>
-        <p>{t('elenco.vuotoTesto')}</p>
-        {conFiltri && <Button variant="secondary" onClick={rimuoviFiltri}>{t('elenco.rimuoviFiltri')}</Button>}
-      </div>
+      <>
+        <p role="status">{annuncio}</p>
+        <div>
+          <p>{t('elenco.vuotoTesto')}</p>
+          {conFiltri && <Button variant="secondary" onClick={rimuoviFiltri}>{t('elenco.rimuoviFiltri')}</Button>}
+        </div>
+      </>
     );
   }
 
@@ -279,7 +297,7 @@ function ListaRiuscita({
 
   return (
     <>
-      <p>{plurale('elenco.risultati', visibili.length)}</p>
+      <p role="status">{annuncio}</p>
       <div ref={azioniRef}>
         <Button
           variant="secondary"

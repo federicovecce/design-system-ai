@@ -17,6 +17,18 @@ Nel capitolo 10 questo non era possibile. Un solo valore, `Lingua`, guidava i te
 - `LinguaProvider` decide i testi, presi dai dizionari in `src/i18n/messaggi.ts`;
 - `FormatoProvider` decide regione, ore, valuta e primo giorno della settimana, con i valori in `src/i18n/formati.ts`.
 
+Chi decide che cosa, in sintesi:
+
+| Che cosa | Lo decide |
+| --- | --- |
+| testi e plurali | la lingua |
+| il numero dentro un plurale ("12.345 ordini") | il formato: con un `FormatoProvider`, `plurale` scrive il numero con la regione dell'utente |
+| numeri, importi, date, nomi dei mesi, tempo relativo, ordinamento | la regione |
+| ore su 12 o 24, valuta, primo giorno della settimana | la preferenza, con la regione come valore predefinito |
+| fuso orario | la preferenza, solo per gli istanti (capitolo 13) |
+
+La tabella fa emergere un caso che sorprende: una pagina in inglese con il formato `it-IT` mostra il tempo relativo in italiano, "ieri", perché il tempo relativo appartiene alla regione e la regione porta con sé una lingua. La prossima sezione spiega perché.
+
 Il valore di `regione` è un codice di lingua nel formato BCP 47, lo stesso che Intl riceve: una lingua e un paese. `it-IT` è l'italiano dell'Italia, `it-CH` quello della Svizzera, `en-US` l'inglese degli Stati Uniti, `en-GB` quello del Regno Unito, `de-AT` il tedesco dell'Austria. Nel libro lo chiamiamo "regione" perché qui serve solo per i formati, ma contiene anche una lingua, e la prossima sezione spiega perché la cosa conta. Il repository supporta quattro regioni (`it-IT`, `en-GB`, `en-US`, `de-DE`), e l'elenco sta in `regioni`. Aggiungerne una significa aggiungere la voce e il suo valore predefinito, non riscrivere i componenti.
 
 ### Il formato porta con sé una lingua
@@ -52,11 +64,11 @@ Le preferenze da offrire sono poche. Ogni preferenza in più è una scelta che l
 | Preferenza | Valori | Esempio |
 | --- | --- | --- |
 | `regione` | `it-IT`, `en-GB`, `en-US`, `de-DE` | separatori, ordine di data, simbolo della valuta |
-| `ora` | `'24'` o `'12'` | 17:05 oppure 05:05 PM |
+| `ora` | `'24'` o `'12'` | 17:05 oppure 5:05 PM |
 | `valuta` | codice ISO 4217 | `EUR`, `USD`, `GBP` |
 | `primoGiorno` | `'lunedi'` o `'domenica'` | la prima colonna del calendario |
 
-Le ore sono una preferenza a parte perché non seguono sempre la regione. Un utente americano che lavora per un'azienda europea può volere tutti i formati degli Stati Uniti ma le ore su 24, che usa già nei turni o negli orari dei voli. Un utente di Londra può volere il contrario, le 12 ore che usa nel parlato. Il codice di lingua può esprimere la stessa scelta con un'estensione Unicode, come `en-GB-u-hc-h23` (ore da 0 a 23) o `de-DE-u-fw-mon` (lunedì come primo giorno). Il repository usa l'opzione `hourCycle` di Intl invece dell'estensione, perché è più leggibile nel codice; le due forme danno lo stesso risultato.
+Le ore sono una preferenza a parte perché non seguono sempre la regione. Un utente americano che lavora per un'azienda europea può volere tutti i formati degli Stati Uniti ma le ore su 24, che usa già nei turni o negli orari dei voli. Un utente di Londra può volere il contrario, le 12 ore che usa nel parlato. Il codice di lingua può esprimere la stessa scelta con un'estensione Unicode, come `en-GB-u-hc-h23` (ore da 0 a 23) o `de-DE-u-fw-mon` (lunedì come primo giorno). Il repository usa l'opzione `hourCycle` di Intl invece dell'estensione, perché è più leggibile nel codice. Per le ore le due forme danno lo stesso risultato: `de-DE-u-hc-h12` e `hourCycle: 'h12'` scrivono entrambe `5 PM`. L'estensione `-u-fw-` invece cambia solo il primo giorno che `Intl.Locale` restituisce, perché nessun formattatore lo usa.
 
 Il valore predefinito della valuta non è un'opinione: dipende dal paese in cui l'applicazione è usata, e non dalla lingua. Chi lavora in inglese da Milano ha probabilmente bisogno dell'euro.
 
@@ -82,7 +94,9 @@ function Importo({ valore }: { valore: number }) {
 
 I formattatori disponibili sono `numero`, `importo`, `percentuale`, `compatto`, `data`, `ora`, `intervallo`, `tempoRelativo` e `confronta`. Sono creati una volta per cambio di preferenze, con `useMemo`, e non a ogni riga di una tabella: un `Intl.NumberFormat` creato per ogni cella di mille righe è una spesa inutile. I formattatori che dipendono da un argomento, come `importo` con la sua valuta o `numero` con i suoi decimali, si creano al primo uso e si tengono in memoria dentro `creaFormatori`: una tabella con mille importi in dollari crea un solo formattatore per il dollaro.
 
-La regola è che nessun componente, storia o pagina chiama `Intl` direttamente. Il capitolo 10 aveva già casi così: `Formati.stories.tsx`, `Table.stories.tsx`, `example-app/main.tsx`, con `new Intl.NumberFormat('it-IT', …)` sparsi. Il problema non è il risultato, che era corretto per l'italiano, ma che il codice fissava il formato in più punti: cambiare regione voleva dire trovarli tutti. Il controllo `npm run check:formati` cerca ora due cose: l'uso di `Intl.` fuori dal modulo dei formati, e i codici di lingua scritti a mano come `'it-IT'`. Il modulo dei formati e il plurale del traduttore sono le uniche eccezioni, e sono elencate nel controllo.
+La regola è che nessun componente, storia o pagina chiama `Intl` direttamente. Il capitolo 10 aveva già casi così: `Formati.stories.tsx`, `Table.stories.tsx`, `example-app/main.tsx`, con `new Intl.NumberFormat('it-IT', …)` sparsi. Il problema non è il risultato, che era corretto per l'italiano, ma che il codice fissava il formato in più punti: cambiare regione voleva dire trovarli tutti. Il controllo `npm run check:formati` cerca ora tre cose: l'uso di `Intl.` fuori dal modulo dei formati, i metodi `toLocaleString`, `toLocaleDateString` e `toLocaleTimeString`, che usano Intl di nascosto, e i codici di lingua scritti a mano come `'it-IT'`. Il modulo dei formati, il traduttore (`src/i18n/traduttore.ts`, per il plurale) e il modulo dei fusi sono le uniche eccezioni, e sono elencate nel controllo.
+
+Il plurale del traduttore merita una riga. "12.345 ordini trovati" ha un testo, che segue la lingua, e un numero, che segue il formato. Dentro un `FormatoProvider`, `useTraduttore()` legge anche la regione, e `plurale` scrive il numero con quella: testi in inglese con il formato italiano danno "12.345 orders found.". Senza un `FormatoProvider`, come nel capitolo 10, il numero segue la lingua.
 
 Il design system fornisce le funzioni, l'applicazione sceglie le preferenze. Il componente `Table` non sa se l'utente vuole le date americane: riceve un valore `Date` e il formattatore dal contesto. Questo è il confine: il design system dice come si formatta, l'applicazione dice cosa vuole l'utente.
 
@@ -90,7 +104,7 @@ Il design system fornisce le funzioni, l'applicazione sceglie le preferenze. Il 
 
 Il separatore decimale e quello delle migliaia non sono gli stessi in tutto il mondo. In italiano si scrive `1.234,56`, in inglese `1,234.56`, nel tedesco della Svizzera `1'234.56` e in francese `1 234,56`, con uno spazio stretto che non va a capo. Intl conosce queste regole, e il codice non deve scriverle. Le regole cambiano anche nel tempo: l'apostrofo svizzero era tipografico (`’`) nelle versioni precedenti dei dati Unicode, ed è diventato quello della tastiera (`'`). Un'applicazione che scrive i separatori a mano resta indietro; una che usa Intl si aggiorna con il browser.
 
-Le sorprese sono reali. In italiano, secondo i dati Unicode che Intl usa, il separatore delle migliaia compare solo da 10.000 in su: `1120,00 €` ma `12.500,00 €`. In tedesco no: `1.120,00 €`. È una regola che pochi conoscono, e che chi scrive i separatori a mano sbaglia di sicuro. Un test del repository la fissa (`it.importo(1120)`): non per controllare Intl, ma per accorgersi se un giorno cambia, come è successo per l'apostrofo svizzero. La regola vale anche per la lettura: `1234,5` e `1.234,5` sono entrambi validi in italiano, e `leggiNumero` li accetta tutti e due.
+Le sorprese sono reali. In italiano, secondo i dati Unicode che Intl usa, il separatore delle migliaia compare solo da 10.000 in su: `1120,00 €` ma `12.500,00 €`. In tedesco no: `1.120,00 €`. E l'inglese dell'India raggruppa le cifre a due a due dopo le prime tre: `en-IN` scrive `12,34,567.5`. È una regola che pochi conoscono, e che chi scrive i separatori a mano sbaglia di sicuro. Un test del repository la fissa (`it.importo(1120)`): non per controllare Intl, ma per accorgersi se un giorno cambia, come è successo per l'apostrofo svizzero. La regola vale anche per la lettura: `1234,5` e `1.234,5` sono entrambi validi in italiano, e `leggiNumero` li accetta tutti e due.
 
 I decimali fissi servono per gli importi e non per le quantità. Il formattatore `numero(n, decimali)` li accetta; senza decimali, Intl ne mostra al massimo tre. L'arrotondamento è quello di Intl, con la metà arrotondata lontano dallo zero: `numero(2.345, 2)` dà `2,35` in italiano.
 
@@ -144,7 +158,7 @@ Le ore seguono la stessa logica. `ora(d)` scrive `17:05` in 24 ore e `5:05 PM` i
 
 "Ieri", "domani", "tra 3 giorni" sono più leggibili di una data per le cose recenti: una notifica, l'ultimo accesso, una consegna prevista. `tempoRelativo(d, riferimento)` le produce con `Intl.RelativeTimeFormat`, usando i giorni di calendario e non le ore esatte: la notifica delle 23:50 di ieri è "ieri" anche alle 00:10 di oggi, e non "tra 0 giorni".
 
-Oltre una settimana la funzione restituisce la data completa. È una scelta voluta: "tra 40 giorni" costringe chi legge a fare un conto, e la data dice subito di che giorno si tratta. Il limite di sei giorni è scritto nel codice di `tempoRelativo`, e si cambia lì se il prodotto ha esigenze diverse.
+Da sette giorni in poi la funzione restituisce la data completa. È una scelta voluta: "tra 40 giorni" costringe chi legge a fare un conto, e la data dice subito di che giorno si tratta. Il limite è scritto nel codice di `tempoRelativo` (oltre sei giorni, la data), e si cambia lì se il prodotto ha esigenze diverse. Con l'opzione `numeric: 'auto'` anche due giorni hanno un nome: "dopodomani" e "l'altro ieri".
 
 Il tempo relativo ha un problema che il formato di data non ha: cambia da solo. Una pagina aperta alle 10 dice "oggi" e alle 18 dice ancora "oggi", ma il giorno dopo quella stessa notifica dice "ieri" solo se la pagina viene ridisegnata. Per le schermate che restano aperte a lungo, il tempo relativo va ricalcolato a intervalli, o accompagnato dalla data esatta al passaggio del mouse.
 
@@ -154,7 +168,7 @@ Un intervallo si scrive in forma compatta: "03–05 dic 2026" invece di "3 dic 2
 
 ### Il primo giorno della settimana
 
-Nei calendari il primo giorno cambia con la regione: in Italia è lunedì, negli Stati Uniti domenica. Il repository lo tiene nella preferenza `primoGiorno`, e il formattatore `primo` restituisce il numero di Intl (1 per lunedì, 7 per domenica), pronto per un componente calendario. Il design system non ha ancora un calendario: quando lo avrà, il componente userà questo valore e non deciderà da solo. I valori predefiniti di `preferenzeDi` sono scritti a mano per le quattro regioni. I browser più recenti li espongono con `Intl.Locale` (`getWeekInfo()`), ma non tutti: per quattro regioni il valore scritto nel codice è più sicuro, e il test lo tiene fermo.
+Nei calendari il primo giorno cambia con la regione: in Italia è lunedì, negli Stati Uniti domenica. Il repository lo tiene nella preferenza `primoGiorno`, e il formattatore `primo` restituisce il numero di Intl (1 per lunedì, 7 per domenica), pronto per un componente calendario. Il design system non ha ancora un calendario: quando lo avrà, il componente userà questo valore e non deciderà da solo. I valori predefiniti di `preferenzeDi` sono scritti a mano per le quattro regioni. Lo standard li espone con il metodo `getWeekInfo()` di `Intl.Locale`, da Chrome 130, Firefox 153, Safari 17 e Node 24; Node 22 ha solo la vecchia proprietà `weekInfo` (verificato a dicembre 2026 sui dati di MDN e su Node 22.23). Chi lo legge oggi prova entrambe: `locale.getWeekInfo?.() ?? locale.weekInfo`. Per quattro regioni il valore scritto nel codice è più sicuro, e il test lo tiene fermo. Attenzione a una differenza di numerazione: Intl e `primo` contano come ISO, 1 per lunedì e 7 per domenica; `src/date/iso.ts` conta come `getDay()` di JavaScript, 0 per domenica. Da ISO a `getDay()` si passa con `n % 7`, al contrario con `n === 0 ? 7 : n`.
 
 ## Leggere ciò che l'utente digita
 
@@ -162,7 +176,7 @@ Il problema inverso è più difficile. Un utente digita `1.234,5` e un altro `1,
 
 Il modo corretto è interpretare il testo secondo il formato dell'utente, e poi salvare il risultato in forma neutra: un numero con il punto decimale, `1234.5`, che il database e le API leggono senza ambiguità. Il formato non va mai salvato nel dato.
 
-`leggiNumero(testo, regione)` fa questo. Ricava i separatori da Intl (`separatoriDi`), e controlla che il testo abbia la forma giusta: un gruppo di migliaia deve avere esattamente tre cifre, e il decimale deve essere quello della regione. Gli spazi, il simbolo della valuta e il meno tipografico sono ammessi: il testo che `importo` ha scritto nel campo deve potersi rileggere. Il risultato è questo:
+`leggiNumero(testo, regione)` fa questo. Ricava i separatori da Intl (`separatoriDi`), e controlla che il testo abbia la forma giusta: un gruppo di migliaia deve avere esattamente tre cifre, e il decimale deve essere quello della regione. Gli spazi, il simbolo della valuta e il meno tipografico sono ammessi, perché un numero incollato da un foglio di calcolo li porta con sé. Il risultato è questo:
 
 | Testo | Regione | Risultato |
 | --- | --- | --- |
@@ -179,7 +193,7 @@ Il caso di `1.5` è il più importante. Un italiano che scrive `1.5` probabilmen
 
 Le ultime due righe mostrano il limite di questa difesa. `1.234` è un numero valido sia in italiano sia in inglese, e vale due cose diverse: 1234 per un italiano, poco più di uno per un americano. Il testo ha la forma giusta in entrambe le regioni, e nessuna regola sulla forma può rifiutarlo. Succede davvero, per esempio quando un utente con il formato `en-US` incolla un numero copiato da un documento italiano.
 
-La difesa, in questo caso, è nell'interfaccia: il campo mostra il valore letto, riscritto nel formato dell'utente, appena l'utente esce dal campo. Chi ha il formato `en-US` e incolla `1.234` in un campo importo, pensando a milleduecentotrentaquattro dollari, vede comparire `$1.23`: la differenza si nota. Per gli importi grandi o per le operazioni che non si annullano, la conferma riepiloga il valore in lettere o con la valuta, prima di salvarlo.
+La difesa, in questo caso, è nell'interfaccia: il campo mostra il valore letto, riscritto nel formato dell'utente, appena l'utente esce dal campo. Chi ha il formato `en-US` e incolla `1.234` in un campo importo, pensando a milleduecentotrentaquattro dollari, vede comparire `1.23`: la differenza si nota. Per gli importi grandi o per le operazioni che non si annullano, la conferma riepiloga il valore in lettere o con la valuta, prima di salvarlo.
 
 ### Testo incollato e cifre diverse
 
@@ -199,7 +213,7 @@ Il formato accettato è volutamente stretto. Il repository non legge l'anno a du
 
 Il campo `<input type="number">` sembra la soluzione, ma non lo è per questo problema. Il formato che accetta dipende dal browser e dalla lingua del browser, non dalle preferenze dell'applicazione: uno accetta la virgola, un altro solo il punto, nessuno accetta i separatori delle migliaia. Un utente italiano che scrive `1.234,5` può vedere il campo rifiutare il testo, e il valore letto dal codice è vuoto, senza un messaggio. Il campo numerico ha anche altri difetti per gli importi: la rotella del mouse cambia il valore, e le frecce aumentano di uno. L'attributo `inputmode="decimal"` apre la tastiera numerica sul telefono, ma non cambia il formato accettato.
 
-Per questo il campo di un importo è un campo di testo, con `inputmode="decimal"` e con la lettura del testo al momento giusto. Quando? Mentre l'utente scrive, il valore non va riformattato: cambierebbe il cursore sotto le sue dita. Quando esce dal campo, il testo si normalizza: `12345,5` diventa `12.345,50 €` e il valore neutro, `12345.5`, va nello stato dell'applicazione. Se l'utente torna nel campo, il testo con il simbolo e i separatori si rilegge senza errori: è il motivo per cui `leggiNumero` accetta il simbolo della valuta. Se il testo non si legge, il campo mostra l'errore e non cancella ciò che l'utente ha scritto. L'errore, come ogni testo, viene dai dizionari, e contiene un esempio scritto con il formattatore, non a mano: "Scrivi l'importo così: 1234,50", che in italiano, come si è visto, non ha il punto delle migliaia.
+Per questo il campo di un importo è un campo di testo, con `inputmode="decimal"` e con la lettura del testo al momento giusto. Quando? Mentre l'utente scrive, il valore non va riformattato: cambierebbe il cursore sotto le sue dita. Quando esce dal campo, il testo si normalizza con il formattatore dei numeri, senza valuta: `12345,5` diventa `12.345,50` e il valore neutro, `12345.5`, va nello stato dell'applicazione. Se l'utente torna nel campo, il testo con i separatori si rilegge senza errori. La valuta non sta nel campo: è un'etichetta accanto, scritta con il formattatore, o nel testo di aiuto, come fa il modulo dell'ordine nell'appendice C ("Importo in euro"). Così il giro "esci, rientra, rileggi" lavora solo sul numero, e non dipende da come ogni regione scrive il simbolo o il codice della valuta. `leggiNumero` accetta comunque il simbolo, ma per il testo incollato, non per il giro del campo. Se il testo non si legge, il campo mostra l'errore e non cancella ciò che l'utente ha scritto. L'errore, come ogni testo, viene dai dizionari, e contiene un esempio scritto con il formattatore, non a mano: "Scrivi l'importo così: 1234,50", che in italiano, come si è visto, non ha il punto delle migliaia.
 
 Il design system non ha ancora un campo numerico né un campo importo. Il capitolo ne segna la necessità: un componente che gestisce questo ciclo (scrittura, uscita, errore, valore neutro) è più sicuro di dieci pagine che lo reinventano. Ma crearlo senza chiederlo viola la regola 10, e il repository lo lascia da proporre.
 
@@ -217,11 +231,13 @@ Il primo e il secondo punto sono quelli che sbagliano più spesso: una colonna d
 
 Il terzo punto ha una scelta nascosta: l'ordine alfabetico dipende dalla lingua, non dal paese. In tedesco la `ä` si ordina con la `a`, in svedese dopo la `z`. Il repository ordina con la regione del formato, perché è l'unico codice completo a disposizione del formattatore; per le quattro regioni supportate il risultato coincide con quello della lingua. Se un giorno il prodotto avrà lo svedese, il collatore dovrà ricevere la lingua dei testi, che è quella in cui l'utente legge i nomi.
 
-Due dettagli completano la regola. Il collatore usa `sensitivity: 'base'`, quindi `e` ed `è` sono uguali per il confronto: in una colonna con entrambe le parole, l'ordine tra le due dipende dall'ordine dei dati. Le celle vuote vanno trattate a parte: oggi `confronta` le ordina come testo, e un valore `null` diventa la parola "null". Una tabella con molti campi vuoti deve metterli tutti in fondo, in entrambe le direzioni; il repository non lo fa ancora, ed è un limite da dichiarare nella documentazione della `Table`.
+Due dettagli completano la regola. Il collatore non usa `sensitivity: 'base'`, che renderebbe `e` ed `è` uguali: con quell'opzione, in una colonna con entrambe le parole l'ordine tra le due dipenderebbe dall'ordine dei dati. Senza, le lettere di base decidono per prime, e a parità di lettere decidono gli accenti e poi le maiuscole, come fa un vocabolario: `perche`, `Perche`, `perché`, `pèrche` escono sempre in quest'ordine, da qualunque ordine partano, e un test lo verifica. Le celle vuote vanno trattate a parte: oggi `confronta` le ordina come testo, e un valore `null` diventa la parola "null". Una tabella con molti campi vuoti deve metterli tutti in fondo, in entrambe le direzioni; il repository non lo fa ancora, ed è un limite da dichiarare nella documentazione della `Table`.
 
 La ricerca segue una regola simile. `normalizzaPerRicerca` toglie gli accenti e le maiuscole prima del confronto, così "perche" trova "perché" e "Muller" trova "Müller". Il confronto avviene sul testo normalizzato da entrambe le parti, non solo sulla ricerca: un nome con l'accento nel database e uno senza devono trovarsi con la stessa query.
 
 La funzione toglie i segni, ma non traslittera. In tedesco la grafia senza dieresi di "Müller" è "Mueller", con la `e`, e "Mueller" non trova "Müller": i due testi normalizzati sono `mueller` e `muller`. Lo stesso vale per la `ß`, che si scrive `ss`. Una ricerca su nomi tedeschi ha bisogno di una regola in più, che sostituisce `ü` con `ue` da entrambe le parti; è una regola della lingua, e va aggiunta solo se il prodotto la richiede, con un test.
+
+Altri casi che la normalizzazione non copre, da conoscere prima di promettere una ricerca "senza accenti": `ł`, `ø`, `đ` e `ß` non cambiano, perché non sono lettere con un accento ma lettere diverse, e "Lodz" non trova "Łódź"; in giapponese toglie il segno che cambia la sillaba, e `ガ` diventa `カ`, un'altra sillaba; in turco la `ı` senza punto non trova la `i`. Per tutti questi serve la traslitterazione, che il capitolo lascia tra le proposte.
 
 Un altro limite va dichiarato: la normalizzazione toglie gli accenti, ma in alcune lingue un accento cambia il significato. In tedesco `schön` e `schon` sono parole diverse, e per quella ricerca va accettato che tornino entrambe. Chi cerca un nome proprio è quasi sempre contento del risultato più ampio; chi cerca un termine tecnico può non esserlo.
 
@@ -257,6 +273,8 @@ Le regole sono tre:
 
 Il caso difficile è il file CSV aperto in Excel. Excel legge il CSV con le impostazioni del computer: in Italia si aspetta il punto e virgola come separatore di colonna e la virgola come decimale. Un CSV in forma neutra, con la virgola tra le colonne e il punto nei decimali, si apre in una sola colonna, o con le cifre trasformate in date. Non c'è una soluzione che funzioni per tutti: o si producono due esportazioni, una per i programmi e una per le persone, o si esporta in un formato che porta i tipi, come un file Excel vero. In entrambi i casi la scelta va presa e documentata, non lasciata al caso.
 
+Due dettagli del CSV per le persone. Excel riconosce la codifica UTF-8 solo se il file comincia con il BOM, tre byte invisibili (`EF BB BF`): senza, "perché" diventa "perchÃ©". E una cella che comincia con `=`, `+`, `-` o `@` viene letta come una formula: un nome cliente come `=HYPERLINK(...)` diventa un link che nessuno ha scritto. La difesa è anteporre un apostrofo a queste celle, che Excel mostra come testo.
+
 ## Accessibilità dei formati
 
 Un lettore di schermo legge ciò che c'è scritto, e alcuni formati si leggono male. `1,2 Mln` può essere letto lettera per lettera; `13 dic` come "13 dic", senza capire che è dicembre. Per i numeri compatti Intl offre la forma lunga (`compactDisplay: 'long'` scrive `1,2 milioni`), adatta quando lo spazio lo permette. Per le date, il capitolo 12 introduce l'elemento `time` con la data in forma ISO nell'attributo `datetime`.
@@ -287,7 +305,7 @@ Un assistente AI che scrive un'interfaccia tende a scrivere `toFixed(2)` per un 
 
 > Numeri, importi, percentuali, date e ore si formattano e si leggono solo con le funzioni di `src/i18n/formati.ts` (`useFormati()`), mai con `Intl` né con codici di lingua scritti a mano (`'it-IT'`). La lingua dei testi e il formato dell'utente sono due scelte separate: non si deduce uno dall'altro. Un numero o una data digitati dall'utente si leggono con `leggiNumero` o `leggiData`, non con `parseFloat` o `new Date(testo)`.
 
-Ogni parte della regola risponde a un errore visto nel capitolo. Il divieto di `Intl` diretto evita i formati fissi sparsi nel codice. La separazione tra lingua e formato evita di dedurre le date dall'inglese. La lettura con `leggiNumero` evita che `1.234,5` diventi `1.2345`, cioè il numero sbagliato di un fattore mille.
+Ogni parte della regola risponde a un errore visto nel capitolo. Il divieto di `Intl` diretto evita i formati fissi sparsi nel codice. La separazione tra lingua e formato evita di dedurre le date dall'inglese. La lettura con `leggiNumero` evita che `1.234,5` diventi `1.234`, cioè il numero sbagliato di un fattore mille.
 
 Il prompt di esempio nel repository chiede una tabella con importi e date nel formato dell'utente. È in `ai/prompt-di-esempio.md`, e dice all'assistente di passare dai formattatori senza scrivere le regioni a mano.
 

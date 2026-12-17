@@ -6,7 +6,7 @@
  * Va bene su un <ul>: gli stili dell'elenco sono azzerati.
  * Vedi README.md per quando usarla e quando no.
  */
-.grid {
+.ds-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(var(--layout-column-min), 100%), 1fr));
   gap: var(--space-md);
@@ -16,11 +16,11 @@
 }
 
 /* Un elemento della griglia: evita che il contenuto lungo allarghi la colonna */
-.grid__item {
+.ds-grid__item {
   min-width: 0;
 }
 
 /* Elemento che occupa tutta la riga, per esempio un'intestazione di sezione */
-.grid__item--full {
+.ds-grid__item--full {
   grid-column: 1 / -1;
 }

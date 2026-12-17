@@ -104,6 +104,64 @@ for (const token of tokens) {
   }
 }
 
+// Struttura del file, su tutto l'albero (temi e marchi compresi):
+// - un nome di token o di gruppo non contiene ".", "{" o "}", che servono ai riferimenti;
+// - una chiave con "$" è una di quelle dello standard che il repository supporta;
+// - un token (un oggetto con $value) non ha figli.
+const CHIAVI_AMMESSE = new Set(['$value', '$type', '$description', '$extensions', '$deprecated', '$schema']);
+const CHIAVI_NON_SUPPORTATE = new Set(['$root', '$extends', '$ref']);
+const deprecati = [];
+(function walk(node, path) {
+  if (node === null || typeof node !== 'object' || Array.isArray(node)) return;
+  const isToken = '$value' in node;
+  for (const [key, child] of Object.entries(node)) {
+    const where = path ? `${path}.${key}` : key;
+    if (key.startsWith('$')) {
+      if (CHIAVI_NON_SUPPORTATE.has(key)) fail(where, `${key} è prevista dallo standard, ma non è supportata da questo repository`);
+      else if (!CHIAVI_AMMESSE.has(key)) fail(where, `proprietà sconosciuta ${key}`);
+      continue;
+    }
+    if (/[.{}]/.test(key)) fail(where, `il nome "${key}" contiene ".", "{" o "}", che servono ai riferimenti`);
+    if (isToken) {
+      fail(where, 'un token con $value non può avere figli');
+      continue;
+    }
+    walk(child, where);
+  }
+  if (isToken && '$deprecated' in node) deprecati.push({ path, value: node.$value, deprecated: node.$deprecated });
+})(root, '');
+
+// $deprecated: true, oppure una stringa che dice che cosa usare. Se la stringa nomina un token
+// (un percorso con i punti, come semantic.color.action.primary), quel token deve esistere.
+// Durante la migrazione, ogni tema e ogni marchio che sostituisce il nome nuovo sostituisce anche
+// il vecchio (capitolo 18): altrimenti il vecchio nome perde il colore del tema o del marchio.
+const gruppiDiPrimoLivello = new Set(Object.keys(root).filter((k) => !k.startsWith('$')));
+const overrides = ['themes', 'brands'].flatMap((group) => collectOverrides(root, group).map((o) => ({ ...o, group })));
+for (const d of deprecati) {
+  if (d.path.startsWith('themes.') || d.path.startsWith('brands.')) {
+    fail(d.path, '$deprecated si scrive sul token di base, non nella sostituzione di un tema o di un marchio');
+    continue;
+  }
+  if (d.deprecated !== true && (typeof d.deprecated !== 'string' || d.deprecated.trim() === '')) {
+    fail(d.path, '$deprecated vale true oppure una stringa che dice che cosa usare');
+    continue;
+  }
+  const nominati = typeof d.deprecated === 'string'
+    ? [...d.deprecated.matchAll(/\b[A-Za-z][\w-]*(?:\.[\w-]+)+/g)].map((m) => m[0]).filter((p) => gruppiDiPrimoLivello.has(p.split('.')[0]))
+    : [];
+  for (const nome of nominati) {
+    if (!byPath.has(nome)) fail(d.path, `$deprecated nomina ${nome}, che non esiste`);
+  }
+  const nuovo = nominati.find((n) => byPath.has(n)) ?? refTarget(d.value);
+  if (!nuovo) continue;
+  for (const o of overrides) {
+    const paths = new Set(o.tokens.map((t) => t.path));
+    if (paths.has(nuovo) && !paths.has(d.path)) {
+      fail(`${o.group}.${o.name}`, `sostituisce ${nuovo} ma non ${d.path}, che è deprecato a suo favore: durante la migrazione sostituisci anche il vecchio nome`);
+    }
+  }
+}
+
 // I ruoli semantici hanno una descrizione: è scritto nell'appendice A e nel capitolo 6.
 for (const token of tokens) {
   if (token.path.startsWith('semantic.') && !token.description) {

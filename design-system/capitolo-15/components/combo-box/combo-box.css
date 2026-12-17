@@ -43,6 +43,16 @@
   font-weight: var(--font-weight-semibold);
 }
 
+/* Colori forzati: il browser toglie l'ombra, e con lei la barra. L'opzione evidenziata usa i
+   colori di sistema per la selezione, come le liste native. */
+@media (forced-colors: active) {
+  .combo-box__option--active {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
 /* Opzione già scelta, nella selezione multipla: il segno di spunta è decorativo,
    lo stato è in aria-selected="true" */
 .combo-box__option--selected::after {

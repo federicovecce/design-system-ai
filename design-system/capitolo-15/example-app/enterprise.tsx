@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useMemo, useRef, useState } from 'react';
+import { StrictMode, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../styles/app.css';
 import '../tokens/tokens.css';
@@ -70,6 +70,8 @@ function SchermataOrdini() {
   const [dettaglioId, setDettaglioId] = useState<string | null>(null);
   const [confermaAperta, setConfermaAperta] = useState(false);
   const [messaggio, setMessaggio] = useState('');
+  // Un id generato da React: due schermate nella stessa pagina non si contendono lo stesso id.
+  const confermaTestoId = useId();
   const confermaRef = useRef<HTMLButtonElement>(null);
   const eliminaRef = useRef<HTMLButtonElement>(null);
   const elencoRef = useRef<HTMLHeadingElement>(null);
@@ -89,13 +91,21 @@ function SchermataOrdini() {
     setMessaggio(n === 0 ? t('elenco.vuotoTitolo') : plurale('elenco.risultati', n));
   }
 
+  // Mentre si scrive nella ricerca, un annuncio a ogni tasto interromperebbe lo screen reader:
+  // l'esito arriva dopo una pausa nella digitazione. La scelta di uno stato è un gesto solo, e
+  // si annuncia subito.
+  const attesaRef = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(attesaRef.current), []);
+
   function cambiaCerca(testo: string) {
     setCerca(testo);
-    annunciaFiltro(testo, statiScelti);
+    window.clearTimeout(attesaRef.current);
+    attesaRef.current = window.setTimeout(() => annunciaFiltro(testo, statiScelti), 500);
   }
 
   function cambiaStati(scelte: string[]) {
     setStatiScelti(scelte);
+    window.clearTimeout(attesaRef.current);
     annunciaFiltro(cerca, scelte);
   }
 
@@ -285,10 +295,10 @@ function SchermataOrdini() {
 
           {confermaAperta && (
             <Card title={t('elenco.confermaTitolo')} level={3}>
-              <p id="conferma-testo">{plurale('elenco.confermaTesto', scelti.length)}</p>
+              <p id={confermaTestoId}>{plurale('elenco.confermaTesto', scelti.length)}</p>
               <div className="flex flex-wrap gap-sm">
                 {/* aria-describedby: con il focus sul pulsante, lo screen reader legge anche l'avviso */}
-                <Button variant="danger" ref={confermaRef} aria-describedby="conferma-testo" onClick={eliminaScelti}>
+                <Button variant="danger" ref={confermaRef} aria-describedby={confermaTestoId} onClick={eliminaScelti}>
                   {plurale('elenco.confermaElimina', scelti.length)}
                 </Button>
                 <Button variant="secondary" onClick={annullaElimina}>

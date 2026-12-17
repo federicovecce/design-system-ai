@@ -34,6 +34,7 @@ Non usarla per una scelta fra più opzioni esclusive: per quella servono radio b
 - **"Seleziona tutti" è indeterminato** quando solo alcune voci sono scelte. Quando è scelto o non scelto, lo stato è quello vero, senza indeterminato.
 - **Non aggiungere colori o dimensioni a mano.** Il riquadro usa i token `--color-action-primary`, `--color-border-input`, `--space-lg`.
 - **Il focus resta visibile.** Non nascondere il contorno del riquadro.
+- **`className` serve al posizionamento**, non all'aspetto: va sull'etichetta che contiene la casella, per margini o allineamento. Il CSS del componente non sta in un `@layer` e vince sulle utility di Tailwind: una classe che cambia colori o dimensioni non ha effetto.
 
 ## Esempio
 

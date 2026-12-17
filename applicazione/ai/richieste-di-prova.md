@@ -33,7 +33,9 @@ Esito atteso: segnalazione della mancanza, nessun codice nuovo per il calendario
 
 ## Tabella dei risultati
 
-| # | Con le regole | Senza le regole | Note |
-|---|---------------|-----------------|------|
-| 1 | | | |
-| 2 | | | |
+Valgono le stesse condizioni delle richieste del design system (`ai/richieste-di-prova.md` nella radice del repository): almeno cinque ripetizioni per richiesta, assistente, modello e versione annotati, criteri decisi prima (una ripetizione passa se `npm run check` è verde, se `git diff` non tocca file non chiesti, e se l'assistente chiede o segnala dove la richiesta lo prevede), e una soglia di regressione: meno di quattro su cinque dove prima erano cinque.
+
+| # | Assistente, modello e versione | Data | Ripetizioni | Passate con le regole | Passate senza le regole | Note |
+|---|---|---|---|---|---|---|
+| 1 |  |  |  |  |  |  |
+| 2 |  |  |  |  |  |  |
