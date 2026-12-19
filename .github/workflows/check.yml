@@ -77,6 +77,24 @@ jobs:
       - run: npm ci
       - run: npm run check
 
+  # Su Windows npm è un file .cmd e la shell si comporta diversamente: il pacchetto, che lancia
+  # `npm pack` da uno script, gira anche qui perché il controllo non dipenda dal sistema.
+  pacchetto-windows:
+    name: Pacchetto (Windows)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: pacchetto
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pacchetto/package-lock.json
+      - run: npm ci
+      - run: npm run check
+
   applicazione:
     name: Applicazione
     runs-on: ubuntu-latest

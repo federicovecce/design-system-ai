@@ -6,7 +6,7 @@
 // Uso: node scripts/controlla-pacchetto.mjs
 
 import { readFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,8 +14,13 @@ const radice = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(radice, 'package.json'), 'utf8'));
 
 // L'elenco dei file che `npm pack` metterebbe nell'archivio, senza crearlo e senza eseguire
-// prepack (la build è già stata fatta).
-const uscita = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: radice, encoding: 'utf8' });
+// prepack (la build è già stata fatta). Su Windows npm è un file `.cmd` e senza shell
+// `execFileSync('npm', ...)` fallisce con ENOENT: lì il comando, fisso e senza dati esterni,
+// passa da `execSync`.
+const opzioni = { cwd: radice, encoding: 'utf8' };
+const uscita = process.platform === 'win32'
+  ? execSync('npm pack --dry-run --json --ignore-scripts', opzioni)
+  : execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], opzioni);
 const impacchettati = new Set(JSON.parse(uscita)[0].files.map((f) => f.path));
 
 // Tutte le destinazioni: le stringhe dentro `exports`, a ogni livello, più `types` e `main`.
