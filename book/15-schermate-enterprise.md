@@ -30,7 +30,7 @@ La schermata di questo capitolo sta dentro una pagina a sé. Nella pagina ci son
 
 L'intestazione generale dell'applicazione, la navigazione laterale e il percorso di navigazione (breadcrumb) non ci sono. Non c'è un componente di navigazione nel sistema: quando servirà, andrà proposto e documentato come gli altri. Su schermi piccoli la colonna del dettaglio scende sotto l'elenco, come mostra la classe `lg:flex-row`: la soglia `lg` è quella di `docs/breakpoint.md`, e il layout a due colonne parte solo da 64 rem.
 
-Il titolo della pagina è un `h1`, una sola volta. Ogni sezione ha un `h2` (Filtri, Elenco), e i pannelli usano `Card` con il livello di titolo giusto.
+Il titolo della pagina è un `h1`, una sola volta. Ogni sezione ha un `h2` (Filtri, Elenco), e i pannelli usano `Card` con il livello di titolo giusto. *(Nota ingegneristica: per schermate enterprise che gestiscono dataset massicci con migliaia di righe, è consigliabile implementare tecniche di virtualizzazione della tabella per preservare le performance di rendering).*
 
 ## Filtri e ordinamento
 

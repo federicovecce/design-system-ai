@@ -76,7 +76,7 @@ Per aggiungere un colore conviene partire dall'hex e ricavare i `components`. Ap
 "16a34a".match(/../g).map(c => +(parseInt(c, 16) / 255).toFixed(6))
 ```
 
-Il risultato, `[0.086275, 0.639216, 0.290196]`, va nel campo `components`, e l'hex nel campo `hex`. Se lavori con un assistente AI, puoi anche chiedergli di aggiungere il token: conosce la specifica e fa il calcolo. Controlla però che l'hex sia quello che hai chiesto.
+Il risultato, `[0.086275, 0.639216, 0.290196]`, va nel campo `components`, e l'hex nel campo `hex`. Se lavori con un assistente AI, puoi anche chiedergli di aggiungere il token: conosce la specifica e fa il calcolo. Controlla però che l'hex sia quello che hai chiesto. *(Nota di ingegneria: nei flussi di produzione avanzati, questo calcolo viene interamente delegato a script di build o transformatori DTCG per azzerare l'errore umano).*
 
 ## Due livelli di token: primitivi e semantici
 
