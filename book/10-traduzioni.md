@@ -22,7 +22,7 @@ Internazionalizzare non vuol dire solo "togliere i testi dal codice". Sono sei c
 2. **Le variabili e i plurali**: "1 ordine" e "3 ordini" sono la stessa frase, con regole che cambiano da lingua a lingua.
 3. **I formati**: date, numeri, valute, unità. `13/12/2026` in Italia è `12/13/2026` negli Stati Uniti.
 4. **L'ordinamento e la ricerca**: l'ordine alfabetico non è uguale ovunque.
-5. **Lo spazio**: i testi tradotti sono più lunghi o più corti, e il layout deve reggere. *(Fenomeno noto come **string expansion**: parole in tedesco o inglese possono espandersi del 30-40% rispetto all'italiano, richiedendo componenti flessibili che non vadano in overflow).*
+5. **Lo spazio**: i testi tradotti sono più lunghi o più corti, e il layout deve reggere.
 6. **La direzione**: alcune lingue si leggono da destra a sinistra.
 
 ### La lingua ha un codice

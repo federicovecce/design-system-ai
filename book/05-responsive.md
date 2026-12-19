@@ -33,7 +33,7 @@ Le media query guardano la larghezza della finestra (`viewport`). Le **container
 
 Il contenitore (`.card-slot`) dichiara `container-type: inline-size`: il browser misura la sua larghezza. La regola `@container` sta sul figlio e si applica quando la larghezza del contenitore supera la soglia. La card non sa quale schermo la ospita, e può stare ovunque senza essere riscritta.
 
-Le container query sono in tutti i browser principali dal 2023: Chrome 105, Firefox 110, Safari 16 (verificato a dicembre 2026 sui dati di MDN). Per un sistema che deve durare anni conviene comunque verificare il supporto del pubblico reale, e tenere una versione semplice come fallback: una colonna sola funziona sempre. *(Nota progettuale: l'uso delle container queries nei design system riduce drasticamente la dipendenza dai breakpoint globali, rendendo i componenti veri e propri moduli autonomi e riusabili in qualsiasi contesto di layout).*
+Le container query sono in tutti i browser principali dal 2023: Chrome 105, Firefox 110, Safari 16 (verificato a dicembre 2026 sui dati di MDN). Per un sistema che deve durare anni conviene comunque verificare il supporto del pubblico reale, e tenere una versione semplice come fallback: una colonna sola funziona sempre.
 
 ## Una soglia non entra in una media query
 

@@ -57,7 +57,7 @@ Rinominare e ritirare sono i cambi che rompono. Hanno una sola procedura, e il m
 
 ### Tre tempi
 
-La procedura ha tre tempi, come spiega il capitolo 2 e come riprende l'appendice B: *(Nota per l'uso con l'AI: quando un token o un componente viene marcato come `$deprecated` nel sistema, è fondamentale aggiornare `CLAUDE.md` affinché l'assistente AI riceva il divieto esplicito di utilizzarlo nelle nuove generazioni).*
+La procedura ha tre tempi, come spiega il capitolo 2 e come riprende l'appendice B:
 
 ![Tre riquadri in fila: aggiungere il nuovo nome accanto al vecchio, migrare le schermate, togliere il vecchio solo quando nessuno lo usa più](images/59-tre-tempi-rinomina.svg)
 
@@ -204,6 +204,8 @@ Il controllo è `npm run check:debiti` (`docs/controlla-debiti.mjs`), dentro `np
 - i valori scendono sotto il tetto e il tetto resta dov'è: qualcuno ne ha tolto uno senza abbassarlo.
 
 Il terzo caso sembra pignolo, ed è il più utile. Un tetto che non scende lascia spazio: chi toglie due `px` e chi ne aggiunge due il giorno dopo passerebbe senza che nessuno se ne accorga. Così il tetto segue la misura, e un debito può solo calare. Un debito senza data non fa fallire nulla: lo script lo ricorda con un avviso, e la data la decide chi possiede il sistema. Oggi le tre voci non hanno data, e l'avviso compare a ogni esecuzione.
+
+Sulle dimensioni fisse, il capitolo 17 lasciava aperta una scelta: o token di spessore, o un elenco di eccezioni. Il tetto sui `px` è una via più leggera, che intanto tiene fermo il debito: finché i valori restano nei 24 dichiarati il controllo li accetta, e superare il tetto lo fa fallire. Tokenizzarli resta una decisione aperta.
 
 Il contrasto è lo stesso schema in un altro file. `LIMITI_NOTI` in `tokens/contrast.mjs` elenca le cinque coppie che stanno sotto la soglia, ognuna con il rapporto di oggi come minimo. Se una coppia peggiora, lo script si ferma; se migliora fino a passare la soglia, si ferma lo stesso e chiede di togliere la voce. `debiti.md` lo cita senza copiare i numeri, così la fonte resta una. Un colore che migliora alza il minimo nel commit che lo cambia, e la riga `Controllo-modificato` del capitolo 17 lo rende visibile.
 

@@ -14,7 +14,7 @@ Nei capitoli 2 e 5 abbiamo tenuto allineati due file: `tokens.json` e `tokens.cs
 
 Quando i team sono più di uno, la disciplina non basta. Una persona aggiorna il colore nel JSON e dimentica il CSS. Un'altra copia il CSS in un progetto che non lo ha mai ricevuto. Dopo sei mesi nessuno sa quale dei due file è quello giusto.
 
-La soluzione non è stare più attenti. È togliere la copia: un solo file scritto a mano, e tutti gli altri generati da lui. *(Nota di robustezza: gli script di build che generano i file derivati devono implementare controlli rigorosi per intercettare subito riferimenti circolari, chiavi mancanti o tipi errati nel `tokens.json` prima di sovrascrivere il codice).*
+La soluzione non è stare più attenti. È togliere la copia: un solo file scritto a mano, e tutti gli altri generati da lui.
 
 Cosa resta valido della prima parte: i token, la loro struttura in primitivi e ruoli, i componenti e le regole d'uso. Cambia soltanto il modo in cui i valori arrivano al codice.
 

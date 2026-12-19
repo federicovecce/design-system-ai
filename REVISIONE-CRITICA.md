@@ -1,5 +1,7 @@
 # Documento di Revisione Critica Integrale: *"Design System per sviluppare con l'AI"*
 
+> **Stato del documento (19 dicembre 2026).** È una revisione esterna importata con la pull request #1 (ramo `revisione-gemini`). Non è stata verificata prima dell'unione, non fa parte del libro e non è collegata da `README.md`. Le sue affermazioni vanno lette come spunti, non come errata: alcune proposte erano già nel libro, altre sono state respinte o corrette. In fondo c'è la nota di stato con l'esito dei suggerimenti e le correzioni apportate.
+
 Questo documento raccoglie l'analisi critica, capitolo per capitolo (dal Capitolo 1 all'Appendice C), evidenziando per ciascuna sezione i punti di forza, eventuali semplificazioni didattiche, rischi di fraintendimento o suggerimenti mirati di miglioramento.
 
 ---
@@ -51,7 +53,7 @@ Questo documento raccoglie l'analisi critica, capitolo per capitolo (dal Capitol
 * **Tema:** Integrazione del design system con Tailwind CSS e tematizzazione tramite token.
 * **Punti di forza:** Utile per chi usa Tailwind, mostrando come imbrigliare la flessibilità del framework affinché l'AI non inventi classi arbitrarie.
 * **Suggerimenti/Criticità:**
-  * Spiegare chiaramente come sincronizzare il file di configurazione di Tailwind direttamente con il file DTCG dei token.
+  * Mostrare come il tema di Tailwind 4 si genera dai token: la configurazione non sta in un file JavaScript ma nel CSS, dentro `@theme` in `tokens/theme.css`, che `styles/app.css` importa (`book/07:142-166`).
 
 ### Capitolo 8: Componenti in React
 * **Tema:** Traduzione dei componenti in componenti React tipizzati con TypeScript.
@@ -60,7 +62,7 @@ Questo documento raccoglie l'analisi critica, capitolo per capitolo (dal Capitol
   * Sfruttare rigorosamente i tipi unione (es. `variant: 'primary' | 'secondary'`) per impedire all'AI di inventare varianti non previste dal design system.
 
 ### Capitolo 9: Storybook
-* **Tema:** Creazione del catalogo dei componenti, storie per ogni stato e test di accessibilità integrati.
+* **Tema:** Creazione del catalogo dei componenti, storie per ogni stato e pannello di accessibilità. Le funzioni `play` e il controllo su tutte le storie non girano in `npm run check` (`book/09:280`; `book/17:139-141`).
 * **Punti di forza:** Storybook è lo standard de facto per la documentazione visiva e il testing dei componenti.
 * **Suggerimenti/Criticità:**
   * Inserire una nota sui problemi comuni di configurazione tra Storybook, Tailwind e i CSS custom dei token, che spesso spiazzano i lettori.
@@ -76,10 +78,10 @@ Questo documento raccoglie l'analisi critica, capitolo per capitolo (dal Capitol
   * Avvisare il lettore che l'AI tende a non rispettare la lunghezza delle stringhe tradotte (string expansion), rischiando di rompere il layout dei bottoni o delle card.
 
 ### Capitolo 11: Formati e preferenze dell'utente
-* **Tema:** Formattazione di numeri, valute e date tramite le API standard `Intl`.
+* **Tema:** Formattazione di numeri, valute e date con `useFormati()`, che usa le API standard `Intl` in un unico modulo.
 * **Punti di forza:** Scelta eccellente di evitare librerie esterne pesanti affidandosi alle API native del browser.
 * **Suggerimenti/Criticità:**
-  * Esigere nel file di istruzioni per l'AI che non vengano mai scritte funzioni di formattazione manuali o custom, ma usata esclusivamente l'API `Intl`.
+  * Chiedere nel file di istruzioni per l'AI che numeri, date e ore passino solo da `useFormati()`, mai da `Intl`, `toLocaleString` o codici di lingua scritti a mano (regola 17 di `CLAUDE.md`; `book/11:97`).
 
 ### Capitolo 12 & 13: Date (Formato ISO) e Fusi orari
 * **Tema:** Salvataggio in formato ISO 8601 (UTC), visualizzazione locale e gestione complessa di fusi orari e ora legale.
@@ -126,3 +128,12 @@ Questo documento raccoglie l'analisi critica, capitolo per capitolo (dal Capitol
 * **Appendice B (Da zero):** Creazione e pubblicazione di un design system come pacchetto npm.
 * **Appendice C (Applicazione):** Applicazione reale costruita sul pacchetto dell'appendice B.
 * **Giudizio sulle Appendici:** Monumentali e di estrema utilità pratica per chi vuole replicare l'intero stack da zero.
+
+## Nota di stato (19 dicembre 2026)
+
+Questo documento è arrivato con la PR #1 e non è stato verificato prima dell'unione. Riletto contro il libro:
+
+- **Suggerimenti già soddisfatti dal libro** (nessuna modifica necessaria): capitoli 2, 3, 5, 6, 8, 10, 14, 15, 16, 17, 18. Per esempio le container query sono l'argomento del capitolo 5 (`book/05:15-36`), i tipi unione sono nel capitolo 8 (`book/08:30`), il terzo livello di token nel capitolo 14 (`book/14:285-291`), la virtualizzazione nel capitolo 15 (`book/15:78` e `:89`), la lunghezza del file di regole nel capitolo 16 (`book/16:279-299`), i test visivi tra le decisioni aperte del capitolo 17 (`book/17:365-373`) e `$deprecated` nel capitolo 18 (`book/18:80-103`).
+- **Suggerimenti respinti o corretti:** il capitolo 11 non chiede di «usare esclusivamente `Intl`», ma il contrario: nei componenti si usa `useFormati()` e `Intl` resta nel modulo dei formati (regola 17 di `CLAUDE.md`; `book/11:97`). Tailwind, nel capitolo 7, è nella versione 4 con configurazione CSS-first: non c'è un file di configurazione da sincronizzare (`book/07:142-166`). I test di accessibilità del capitolo 9 non sono «integrati» in `npm run check`: girano nel pannello di Storybook, storia per storia (`book/09:280`; `book/17:139-141`).
+- **Integrazione del 19 dicembre 2026 (commit `cfdef7b` e `6a836d5`):** le note aggiunte a piè di paragrafo in 14 capitoli sono state rimosse o riscritte nel corpo del testo. Restano le aggiunte del capitolo 1 (direttiva (UE) 2019/882), del capitolo 4 (guida APG con URL) e le correzioni di coerenza dei capitoli 17 e 18.
+- **Capitoli non esaminati:** 12, 13 e appendici A–C sono stati giudicati senza rilievi e senza verifica; il giudizio sulle appendici è un elenco di complimenti, non di osservazioni. L'Appendice D (fonti e riferimenti) è successiva a questa revisione.

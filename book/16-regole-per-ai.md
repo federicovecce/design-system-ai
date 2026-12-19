@@ -26,7 +26,7 @@ Un assistente che lavora nel repository legge `CLAUDE.md` come contesto prima di
 
 Quando una regola e un esempio dicono cose diverse, l'assistente tende a seguire l'esempio. Per questo una regola deve essere coerente con il codice che la mostra, e il codice deve essere coerente con la regola.
 
-**Una regola vaga viene ignorata, una precisa viene seguita.** "Usa testi chiari" non dice a chi scrive il codice che cosa controllare. "I pulsanti descrivono l'azione ('Salva', 'Elimina'), non 'OK' o 'Clicca qui'" dice quale parola cercare e quale usare al suo posto. La differenza non è di stile: la seconda regola si può seguire e si può controllare. *(Nota sui contesti enormi: con i modelli linguistici moderni dotati di finestre di contesto amplissime, un file di istruzioni eccessivamente prolisso rischia di indurre distrazione o "attention drift"; le regole devono quindi restare modulari, concise e gerarchiche).*
+**Una regola vaga viene ignorata, una precisa viene seguita.** "Usa testi chiari" non dice a chi scrive il codice che cosa controllare. "I pulsanti descrivono l'azione ('Salva', 'Elimina'), non 'OK' o 'Clicca qui'" dice quale parola cercare e quale usare al suo posto. La differenza non è di stile: la seconda regola si può seguire e si può controllare.
 
 **Che cosa l'assistente non può sapere se non glielo si scrive.** Non sa quale versione del design system è attiva, né che le cartelle `capitolo-NN` sono copie storiche. Non sa che i componenti non si possono aggiungere senza chiedere, né che `npm run check` esiste. Non sa quali termini hanno una traduzione fissa. Tutto questo va scritto nel file, con il percorso esatto. Quello che non è scritto, per l'assistente non esiste.
 

@@ -6,7 +6,7 @@ Il codice di questo capitolo sta nella versione attiva, `design-system/capitolo-
 
 Una regola di metodo vale per tutto il capitolo: ogni controllo che descriviamo è un comando che hai eseguito tu. Dove un controllo manca, il testo lo dice. Un test visivo che non esiste nel repository è un test visivo *da fare*, non un test che c'è.
 
-![Nove passi in fila dentro un riquadro etichettato npm run check: token, traduzioni, formati, date, fusi, classi, tipi, applicazione, catalogo; il passo dei token comprende anche i colori scritti a mano e il contrasto. Sotto, un riquadro tratteggiato elenca ciò che il comando non guarda: funzioni play, accessibilità, test visivi, dimensioni fisse nel CSS, e i rimandi di CLAUDE.md, che hanno un controllo a parte](images/58-passi-di-npm-run-check.svg)
+![Dieci passi in fila dentro un riquadro etichettato npm run check: token, debiti, traduzioni, formati, date, fusi, classi, tipi, applicazione, catalogo; il passo dei token comprende anche i colori scritti a mano e il contrasto, e quello dei debiti controlla scadenze e tetti dei debiti dichiarati. Sotto, un riquadro tratteggiato elenca ciò che il comando non guarda o guarda solo in parte: funzioni play, accessibilità, test visivi, dimensioni fisse nel CSS (contate da check:debiti ma non tokenizzate), e i rimandi di CLAUDE.md, che hanno un controllo a parte](images/58-passi-di-npm-run-check.svg)
 
 ## Promesse da mantenere
 
@@ -25,11 +25,9 @@ Altri capitoli hanno rimandato a questo. La tabella dice che cosa è stato conse
 
 Le voci "non esiste" non sono dimenticanze del capitolo, e non hanno tutte lo stesso motivo. I test visivi e quelli di interazione richiedono una dipendenza nuova, e il repository non ne aggiunge senza conferma. Le dimensioni fisse richiedono una decisione di progetto. Le decisioni sono raccolte in una tabella, alla fine del capitolo; quella sulla pipeline è stata presa, e la sezione "Quando si eseguono i controlli" racconta come.
 
-> **Nota per i team di produzione (Evoluzione consigliata):** Quando si sviluppa con l'assistenza dell'AI su larga scala, l'aggiunta di test di **regressione visiva automatizzata** (tramite strumenti come Playwright con il confronto di screenshot o servizi dedicati) rappresenta il completamento ideale della pipeline di `npm run check`. Questo previene alterazioni visive silenziose generate dai modelli quando vengono modificati i token o i componenti.
-
 ## Che cosa controlla già il sistema
 
-Il comando unico è `npm run check`, dalla cartella `design-system/capitolo-15/`. Esegue in ordine nove passi. Il primo è in realtà cinque comandi, e i passi sui formati e sulle date sono due ciascuno, una ricerca nel codice e i test:
+Il comando unico è `npm run check`, dalla cartella `design-system/capitolo-15/`. Esegue in ordine dieci passi. Il primo è in realtà cinque comandi, e i passi sui formati e sulle date sono due ciascuno, una ricerca nel codice e i test:
 
 1. **`check:tokens`**:
    - `tokens/validate.mjs` controlla che ogni token sia valido, che i riferimenti puntino a token esistenti e che il valore `hex` corrisponda ai `components`.
@@ -37,16 +35,15 @@ Il comando unico è `npm run check`, dalla cartella `design-system/capitolo-15/`
    - `tokens/usage.mjs` verifica che ogni `var(--...)` usato in `components/` sia un token o una variabile dichiarata nello stesso file.
    - `tokens/fixed-colors.mjs`, nuovo, cerca i colori scritti a mano in `components/`, `src/` ed `example-app/`.
    - `tokens/contrast.mjs`, nuovo, calcola il contrasto delle coppie di ruoli in ogni tema e marchio.
-2. **`check:i18n`**: `src/i18n/controlla.mjs` confronta i dizionari di italiano, inglese e tedesco. Ogni chiave italiana deve esistere nelle altre lingue, le variabili come `{n}` devono coincidere, e una chiave in più è un errore.
-3. **`check:formati`**: `src/i18n/controlla-formati.mjs` cerca `Intl`, i metodi `toLocaleString`, `toLocaleDateString` e `toLocaleTimeString`, e i codici di lingua scritti a mano (`'it-IT'`) fuori dai pochi file che possono usarli, il modulo dei formati per primo; poi `formati.test.mjs` verifica i formattatori e la lettura dei numeri e delle date digitati.
-4. **`check:date`**: `src/date/controlla-date.mjs` cerca le forme che spostano il giorno o il fuso: `new Date` e `Date.parse` con una data scritta tra virgolette, `toISOString()` usato per ricavare un giorno, `valueAsDate`, `getTimezoneOffset`, uno scostamento come `+01:00` scritto a mano, un giorno in millisecondi. Poi `iso.test.mjs` verifica le conversioni e i calcoli sul calendario.
-5. **`check:fusi`**: solo test, `fusi.test.mjs`: conversioni tra fusi, cambi d'ora, nomi dei fusi, ricorrenze. Le forme da evitare nel codice le cerca già `check:date`.
-6. **`lint:css`**: prima compila il CSS con Tailwind, poi `styles/lint.mjs` controlla le classi usate in `examples/`, `components/`, `src/` ed `example-app/`. Rifiuta i valori arbitrari (`bg-[#1f6f78]`), la scala numerica (`p-4`), le dimensioni prese dalla spaziatura (`max-w-md`), la variante `dark:` e le classi che non esistono.
-7. **`typecheck`**: `tsc` controlla i tipi di componenti, storie e applicazione. Le storie sono comprese perché stanno in `src/`.
-8. **`build:app`**: `vite build` costruisce l'applicazione di esempio.
-9. **`build:storybook`**: costruisce il catalogo. Un errore in una storia blocca il controllo, anche se l'applicazione è a posto.
-
-Il capitolo 18 aggiunge un decimo passo, `check:debiti`, subito dopo `check:tokens`: controlla le scadenze e il tetto dei debiti dichiarati in `docs/debiti.md`.
+2. **`check:debiti`**: `docs/controlla-debiti.mjs` legge i debiti dichiarati in `docs/debiti.md` e controlla che le scadenze non siano passate e che i valori in pixel nel CSS dei componenti non superino il tetto. Un debito senza data non fa fallire il controllo: lo script lo ricorda con un avviso. Il passo arriva con il capitolo 18; qui è elencato perché è già nell'ordine con cui gira `npm run check`.
+3. **`check:i18n`**: `src/i18n/controlla.mjs` confronta i dizionari di italiano, inglese e tedesco. Ogni chiave italiana deve esistere nelle altre lingue, le variabili come `{n}` devono coincidere, e una chiave in più è un errore.
+4. **`check:formati`**: `src/i18n/controlla-formati.mjs` cerca `Intl`, i metodi `toLocaleString`, `toLocaleDateString` e `toLocaleTimeString`, e i codici di lingua scritti a mano (`'it-IT'`) fuori dai pochi file che possono usarli, il modulo dei formati per primo; poi `formati.test.mjs` verifica i formattatori e la lettura dei numeri e delle date digitati.
+5. **`check:date`**: `src/date/controlla-date.mjs` cerca le forme che spostano il giorno o il fuso: `new Date` e `Date.parse` con una data scritta tra virgolette, `toISOString()` usato per ricavare un giorno, `valueAsDate`, `getTimezoneOffset`, uno scostamento come `+01:00` scritto a mano, un giorno in millisecondi. Poi `iso.test.mjs` verifica le conversioni e i calcoli sul calendario.
+6. **`check:fusi`**: solo test, `fusi.test.mjs`: conversioni tra fusi, cambi d'ora, nomi dei fusi, ricorrenze. Le forme da evitare nel codice le cerca già `check:date`.
+7. **`lint:css`**: prima compila il CSS con Tailwind, poi `styles/lint.mjs` controlla le classi usate in `examples/`, `components/`, `src/` ed `example-app/`. Rifiuta i valori arbitrari (`bg-[#1f6f78]`), la scala numerica (`p-4`), le dimensioni prese dalla spaziatura (`max-w-md`), la variante `dark:` e le classi che non esistono.
+8. **`typecheck`**: `tsc` controlla i tipi di componenti, storie e applicazione. Le storie sono comprese perché stanno in `src/`.
+9. **`build:app`**: `vite build` costruisce l'applicazione di esempio.
+10. **`build:storybook`**: costruisce il catalogo. Un errore in una storia blocca il controllo, anche se l'applicazione è a posto.
 
 Nella prova di questo capitolo, `npm run check` è passato. Hanno risposto:
 
@@ -118,7 +115,7 @@ La tabella è anche un modo di leggere i messaggi. Ogni riga dice dove guardare:
 
 ### Un errore letto riga per riga
 
-L'assistente ha scritto, in un esempio, un pulsante con la classe `bg-blue-500`. `npm run check` si ferma al passo sei:
+L'assistente ha scritto, in un esempio, un pulsante con la classe `bg-blue-500`. `npm run check` si ferma al passo sette:
 
 ```text
 Done in 88ms
@@ -138,7 +135,7 @@ Una correzione sbagliata è aggiungere `blue-500` al tema, che rende valido l'er
 
 Quattro cose che un revisore umano controlla, e che il sistema non controlla:
 
-- **Le dimensioni fisse nel CSS dei componenti.** I colori ora hanno un controllo; le dimensioni no. Nessun comando segnala un `px` scritto a mano dentro `components/`.
+- **Le dimensioni fisse nel CSS dei componenti.** I colori ora hanno un controllo; le dimensioni no. Dal capitolo 18 `check:debiti` conta i `px` contro un tetto, ma nessun comando verifica che ognuno passi da un token o da un'eccezione scritta.
 - **I test di interazione in `check`.** Il file `ComboBox.stories.tsx` contiene tre storie con una funzione `play`. Il repository non ha un test runner: `check` non le esegue, e le scene girano solo quando qualcuno apre la storia nel catalogo.
 - **L'accessibilità di tutte le storie insieme.** Il pannello Accessibility controlla la storia aperta. Nessun comando le apre tutte.
 - **I test visivi.** Non esistono. Il repository non ha un confronto di immagini, e nessun comando fotografa le storie.
@@ -392,7 +389,7 @@ Tre modifiche ai file per l'assistente.
 Cambiano questi file:
 
 - `design-system/capitolo-15/tokens/fixed-colors.mjs` e `tokens/contrast.mjs`, nuovi;
-- `design-system/capitolo-15/package.json`: `check:tokens` esegue i due script dopo `usage.mjs`. I passi di `check` restano nove;
+- `design-system/capitolo-15/package.json`: `check:tokens` esegue i due script dopo `usage.mjs`. In questo capitolo i passi di `check` restano nove: il decimo, `check:debiti`, arriva con il capitolo 18;
 - `.githooks/pre-commit` e `.githooks/commit-msg`, nuovi, nella radice, con `ai/controlla-controlli.mjs`;
 - `.github/workflows/check.yml`, nuovo: i controlli su ogni pull request e su `main`;
 - `CLAUDE.md`: la voce sull'esecuzione di `check` e su `--no-verify`, e il nome del controllo nelle regole 1 e 15;
@@ -408,6 +405,7 @@ Dalla cartella `design-system/capitolo-15/`, esegui `npm run check`. L'esito att
 - `tokens.json`: `52 token validi`, con i file generati aggiornati;
 - `Colori: nessun colore scritto a mano nei componenti e nelle pagine`;
 - i cinque limiti noti del contrasto, tutti nel tema scuro, e poi `Contrasto: 76 coppie in 4 combinazioni di tema e marchio, nessuna sotto la soglia fuori dai limiti noti`;
+- `check:debiti` non fallisce e stampa tre avvisi, uno per i debiti `testi`, `contrasto` e `px`: `avviso: testi: senza data in "Entro": la decide chi possiede il sistema`, e lo stesso per gli altri due. Nessuno dei tre ha ancora una data; il capitolo 18 spiega perché l'avviso è previsto;
 - `Traduzioni: 60 chiavi, 3 lingue, nessun problema`;
 - `Formati: nessun uso di Intl o di codici di lingua fuori dal modulo dei formati`, e i test dei formati con `fail 0`;
 - `Date: nessun uso diretto che sposta il giorno e nessuno scostamento scritto a mano`, e i test delle date e dei fusi con `fail 0`;
@@ -440,7 +438,7 @@ Dalla radice del repository, esegui `node ai/controlla-regole.mjs`: deve dire ch
 ## Domande frequenti
 
 **Se `check` passa, il lavoro è finito?**
-No. `check` non vede le dimensioni fisse nel CSS, l'accessibilità a runtime, le funzioni `play`, l'aspetto e i testi scritti dentro i componenti. Passa, e la checklist resta necessaria.
+No. `check` non vede l'accessibilità a runtime, le funzioni `play`, l'aspetto e i testi scritti dentro i componenti; delle dimensioni fisse conta i `px` contro un tetto (capitolo 18), ma non verifica che ognuno passi da un token. Passa, e la checklist resta necessaria.
 
 **Perché il contrasto passa se cinque coppie sono sotto la soglia?**
 Perché quelle cinque sono limiti dichiarati: la forma del pulsante sul fondo scuro, che si regge sul testo bianco. Lo script li stampa a ogni esecuzione, perché nessuno li dimentichi, e fallisce se uno peggiora sotto il suo minimo o se non serve più. Correggerli vuol dire scegliere un verde più chiaro per il tema scuro: un primitivo nuovo, da proporre.
