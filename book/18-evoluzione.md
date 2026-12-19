@@ -57,7 +57,7 @@ Rinominare e ritirare sono i cambi che rompono. Hanno una sola procedura, e il m
 
 ### Tre tempi
 
-La procedura ha tre tempi, come spiega il capitolo 2 e come riprende l'appendice B: *(Nota per l'uso con l'AI: quando un token o un componente viene marcato come `$deprecated` nel sistema, è fondamentale aggiornare `CLAUDE.md` affinché l'assistente AI riceva il divieto esplicito di utilizzarlo nelle nuove generazioni).*
+La procedura ha tre tempi, come spiega il capitolo 2 e come riprende l'appendice B:
 
 ![Tre riquadri in fila: aggiungere il nuovo nome accanto al vecchio, migrare le schermate, togliere il vecchio solo quando nessuno lo usa più](images/59-tre-tempi-rinomina.svg)
 

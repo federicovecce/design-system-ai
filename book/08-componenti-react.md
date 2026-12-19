@@ -32,7 +32,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'danger';
 
 ![Due prove sulla variante: variant tertiary non compila, perché non è nel tipo ButtonVariant; variant primary compila e produce il pulsante del sistema](images/26-varianti-tipi.svg)
 
-Se chi scrive il codice passa `variant="tertiary"`, il compilatore segnala l'errore prima di eseguire la pagina. La prova è nel file `example-app/esempi-errori.tsx`, che contiene l'errore marcato con `@ts-expect-error`: se il compilatore smettesse di segnalarlo, il controllo fallirebbe. *(Nota strategica: l'uso rigoroso di tipi unione in TypeScript per le props impedisce all'assistente AI di inventare varianti estemporanee non autorizzate dal design system).*
+Se chi scrive il codice passa `variant="tertiary"`, il compilatore segnala l'errore prima di eseguire la pagina. La prova è nel file `example-app/esempi-errori.tsx`, che contiene l'errore marcato con `@ts-expect-error`: se il compilatore smettesse di segnalarlo, il controllo fallirebbe.
 
 ### Il pulsante con sola icona
 

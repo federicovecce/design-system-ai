@@ -416,7 +416,7 @@ Alla fine ripristina il file com'era.
 
 **Disabilitato invece di sola lettura.** Un codice cliente in un campo `disabled` non si può copiare, non si raggiunge con Tab e ha un contrasto ridotto. Se il valore va letto, il campo è `readonly`.
 
-**Un colore fisso per il bordo dell'errore.** Scrivere `border-color: red` in una pagina aggira i token. Il bordo di errore è `border.danger`, e se cambia il brand cambia in un punto solo. *(Regola aurea: i componenti non devono mai contenere valori di colore hardcoded ma fare affidamento esclusivo sui token semantici).*
+**Un colore fisso per il bordo dell'errore.** Scrivere `border-color: red` in una pagina aggira i token. Il bordo di errore è `border.danger`, e se cambia il brand cambia in un punto solo.
 
 **Il bordo del campo troppo chiaro.** Usare `border.default` per i campi fa sembrare disabilitati anche quelli attivi. Il bordo dei campi è `border.input`.
 
