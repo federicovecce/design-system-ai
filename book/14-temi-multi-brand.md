@@ -11,10 +11,11 @@ Versione del design system: `design-system/capitolo-14/`.
 Un tema è un insieme di valori diversi per gli stessi token semantici. Il tema chiaro assegna a `semantic.color.surface.default` il bianco; il tema scuro gli assegna un blu quasi nero. Il nome del ruolo non cambia, e nemmeno il componente che lo usa: il pulsante secondario continua a dire `background-color: var(--color-surface-default)`, e il browser sceglie il valore in base al tema attivo.
 
 Tre assi indipendenti decidono l'aspetto di una schermata:
-
 - il **tema**, chiaro o scuro, che cambia colori e superfici;
 - il **marchio**, che cambia il colore dell'azione principale e del focus e, in un caso più ampio, font e raggi;
 - la **densità**, comoda o compatta, che cambia le spaziature.
+
+*(Nota avanzata: quando i marchi aziendali divergono radicalmente nella struttura visiva anziché solo nei colori o nelle superfici, l'architettura dei token può richiedere un terzo livello — i token di componente — per evitare che i semantici globali vengano sovraccaricati di eccezioni).*
 
 Ognuno si può combinare con gli altri: un marchio nel tema scuro e in densità compatta è una combinazione valida. Il componente non deve sapere quale combinazione sta usando.
 

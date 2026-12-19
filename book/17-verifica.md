@@ -25,6 +25,8 @@ Altri capitoli hanno rimandato a questo. La tabella dice che cosa è stato conse
 
 Le voci "non esiste" non sono dimenticanze del capitolo, e non hanno tutte lo stesso motivo. I test visivi e quelli di interazione richiedono una dipendenza nuova, e il repository non ne aggiunge senza conferma. Le dimensioni fisse richiedono una decisione di progetto. Le decisioni sono raccolte in una tabella, alla fine del capitolo; quella sulla pipeline è stata presa, e la sezione "Quando si eseguono i controlli" racconta come.
 
+> **Nota per i team di produzione (Evoluzione consigliata):** Quando si sviluppa con l'assistenza dell'AI su larga scala, l'aggiunta di test di **regressione visiva automatizzata** (tramite strumenti come Playwright con il confronto di screenshot o servizi dedicati) rappresenta il completamento ideale della pipeline di `npm run check`. Questo previene alterazioni visive silenziose generate dai modelli quando vengono modificati i token o i componenti.
+
 ## Che cosa controlla già il sistema
 
 Il comando unico è `npm run check`, dalla cartella `design-system/capitolo-15/`. Esegue in ordine nove passi. Il primo è in realtà cinque comandi, e i passi sui formati e sulle date sono due ciascuno, una ricerca nel codice e i test:

@@ -104,7 +104,7 @@ Dopo, con il componente e i token:
 <button class="button button--primary" type="button" onclick="salva()">Salva</button>
 ```
 
-Nel secondo esempio non c'è nessun colore, font o spaziatura scritta a mano: quei valori arrivano dal componente, che a sua volta usa i token. Anche il focus visibile è definito nel componente, una volta per tutte, e nessuna schermata può dimenticarlo. Il design system non è solo estetica: porta con sé anche l'accessibilità di base.
+Nel secondo esempio non c'è nessun colore, font o spaziatura scritta a mano: quei valori arrivano dal componente, che a sua volta usa i token. Anche il focus visibile è definito nel componente, una volta per tutte, e nessuna schermata può dimenticarlo. Il design system non è solo estetica: porta con sé anche l'accessibilità di base. *(Nota: oggi l'accessibilità — come la conformità alle WCAG — non è solo una buona pratica ma spesso un requisito normativo e legale, come stabilito dall'European Accessibility Act).*
 
 ## Il costo dell'incoerenza
 
