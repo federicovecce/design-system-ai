@@ -40,6 +40,7 @@ const CAPITOLI = [
   'appendice-a-dtcg.md',
   'appendice-b-design-system-da-zero.md',
   'appendice-c-applicazione.md',
+  'appendice-d-fonti.md',
 ];
 
 const TITOLO = 'Design system per sviluppare con l\u2019AI';

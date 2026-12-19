@@ -62,7 +62,7 @@ design-system-ai/
 6. **Dai token al codice**: TypeScript e generazione automatica di CSS e tipi da `tokens.json`, senza più copie a mano.
 7. **Tailwind CSS**: il tema generato dai token, quando usare le utility e quando le classi dei componenti.
 8. **Componenti in React**: pulsanti, campi, card e combo box come componenti tipizzati, nell'applicazione di esempio.
-9. **Storybook**: il catalogo dei componenti, con una storia per ogni stato, i controlli per cambiare le proprietà e i test su tastiera e accessibilità.
+9. **Storybook**: il catalogo dei componenti, con una storia per ogni stato, i controlli per cambiare le proprietà, le storie con test di interazione e il pannello di accessibilità.
 10. **Traduzioni e localizzazione**: testi in più lingue, plurali, date e valute, lingue da destra a sinistra, traduzione automatica con l'AI.
 11. **Formati e preferenze dell'utente**: numeri, valute, date e ore nel formato scelto dall'utente, distinto dalla lingua, e la lettura di ciò che l'utente digita.
 12. **Date: formato ISO e formato di visualizzazione**: come si salva e si scambia una data, come si mostra, e le conversioni tra le due forme.
@@ -75,6 +75,7 @@ design-system-ai/
 19. **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
 20. **Appendice B: un design system da zero**: da una cartella vuota e dalla versione del capitolo 15 a un design system proprio, pubblicato come pacchetto e pronto per le applicazioni future.
 21. **Appendice C: un'applicazione con il design system**: un'applicazione intera costruita sul pacchetto dell'appendice B, con più pagine, dati dal server, form, lingue, preferenze e temi.
+22. **Appendice D: fonti e riferimenti**: gli indirizzi delle fonti esterne citate dal libro, dagli standard di accessibilità a RFC 3339, dall'archivio IANA alla documentazione degli assistenti AI.
 
 ## Come iniziare
 
@@ -91,7 +92,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 
 ## Stato del progetto
 
-🚧 In lavorazione. Capitoli e codice vengono pubblicati in ordine.
+✅ Completo. Capitoli, appendici e codice sono pubblicati.
 
 - [x] [Capitolo 1: perché un design system aiuta l'AI](book/01-perche-un-design-system.md) · design system: [`capitolo-01`](design-system/capitolo-01/)
 - [x] [Capitolo 2: token di design](book/02-token-di-design.md) · design system: [`capitolo-02`](design-system/capitolo-02/)
@@ -114,6 +115,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Appendice A: lo standard DTCG](book/appendice-a-dtcg.md)
 - [x] [Appendice B: un design system da zero](book/appendice-b-design-system-da-zero.md)
 - [x] [Appendice C: un'applicazione con il design system](book/appendice-c-applicazione.md)
+- [x] [Appendice D: fonti e riferimenti](book/appendice-d-fonti.md)
 
 ## Come viene usata l'intelligenza artificiale
 
