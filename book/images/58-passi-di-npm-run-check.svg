@@ -1,43 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 880 360" role="img" aria-labelledby="t58 d58">
-  <title id="t58">I nove passi di npm run check e ciò che non controllano</title>
-  <desc id="d58">Un riquadro contiene nove passi in fila, da sinistra a destra: token, traduzioni, formati, date, fusi orari, classi CSS, tipi, applicazione e catalogo. Il passo dei token comprende anche i colori scritti a mano e il contrasto per tema e marchio. Sotto il riquadro, un riquadro tratteggiato elenca ciò che il comando non guarda: funzioni play, accessibilità nel browser, test visivi, dimensioni fisse nel CSS dei componenti e i rimandi di CLAUDE.md, che hanno un controllo a parte.</desc>
+  <title id="t58">I dieci passi di npm run check e ciò che non controllano</title>
+  <desc id="d58">Un riquadro contiene dieci passi in fila, da sinistra a destra: token, debiti, traduzioni, formati, date, fusi orari, classi CSS, tipi, applicazione e catalogo. Il passo dei token comprende anche i colori scritti a mano e il contrasto per tema e marchio; il passo dei debiti controlla scadenze e tetti di docs/debiti.md. Sotto il riquadro, un riquadro tratteggiato elenca ciò che il comando non guarda o guarda solo in parte: funzioni play, accessibilità nel browser, test visivi, dimensioni fisse nel CSS dei componenti (contate da check:debiti, non tokenizzate) e i rimandi di CLAUDE.md, che hanno un controllo a parte.</desc>
   <rect width="880" height="360" fill="#ffffff"/>
   <text x="30" y="34" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">npm run check, dalla cartella design-system/capitolo-15</text>
   <rect x="24" y="50" width="832" height="120" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
-  <rect x="34" y="82" width="84" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
-  <text x="76" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Token</text>
-  <text x="76" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">check:tokens</text>
-  <rect x="126" y="82" width="84" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
-  <text x="168" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Traduzioni</text>
-  <text x="168" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">check:i18n</text>
-  <rect x="218" y="82" width="84" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
-  <text x="260" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Formati</text>
-  <text x="260" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">check:formati</text>
-  <rect x="310" y="82" width="84" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
-  <text x="352" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Date</text>
-  <text x="352" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">check:date</text>
-  <rect x="402" y="82" width="84" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
-  <text x="444" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Fusi</text>
-  <text x="444" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">check:fusi</text>
-  <rect x="494" y="82" width="84" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
-  <text x="536" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Classi CSS</text>
-  <text x="536" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">lint:css</text>
-  <rect x="586" y="82" width="84" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
-  <text x="628" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Tipi</text>
-  <text x="628" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">typecheck</text>
-  <rect x="678" y="82" width="84" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
-  <text x="720" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Applicazione</text>
-  <text x="720" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">build:app</text>
-  <rect x="770" y="82" width="84" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
-  <text x="812" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Catalogo</text>
-  <text x="812" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">build:storybook</text>
-  <text x="44" y="160" font-family="system-ui, sans-serif" font-size="11" fill="#33415a">Ogni passo si ferma al primo errore: l'ordine conta. Il passo dei token controlla anche i colori scritti a mano e il contrasto.</text>
+  <rect x="34" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="71" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Token</text>
+  <text x="71" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">check:tokens</text>
+  <rect x="116" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="153" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Debiti</text>
+  <text x="153" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">check:debiti</text>
+  <rect x="198" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="235" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Traduzioni</text>
+  <text x="235" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">check:i18n</text>
+  <rect x="280" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="317" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Formati</text>
+  <text x="317" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">check:formati</text>
+  <rect x="362" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="399" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Date</text>
+  <text x="399" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">check:date</text>
+  <rect x="444" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="481" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Fusi</text>
+  <text x="481" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">check:fusi</text>
+  <rect x="526" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="563" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Classi CSS</text>
+  <text x="563" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">lint:css</text>
+  <rect x="608" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="645" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Tipi</text>
+  <text x="645" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">typecheck</text>
+  <rect x="690" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="727" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Applicazione</text>
+  <text x="727" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">build:app</text>
+  <rect x="772" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="809" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Catalogo</text>
+  <text x="809" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">build:storybook</text>
+  <text x="44" y="160" font-family="system-ui, sans-serif" font-size="11" fill="#33415a">Ogni passo si ferma al primo errore: l'ordine conta. Token: colori scritti a mano e contrasto. Debiti: scadenze e tetti.</text>
   <rect x="24" y="196" width="832" height="140" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="44" y="224" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Non controllato da npm run check</text>
-    <text x="44" y="252" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Funzioni play: girano solo aprendo la storia nel catalogo.</text>
+  <text x="44" y="224" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Non controllato da npm run check, o controllato solo in parte</text>
+  <text x="44" y="252" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Funzioni play: girano solo aprendo la storia nel catalogo.</text>
   <text x="44" y="274" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Accessibilità: il pannello vede solo le storie aperte.</text>
   <text x="44" y="296" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Test visivi: non esistono nel repository.</text>
-  <text x="480" y="252" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Dimensioni fisse nel CSS (1px, 2px): decisione aperta.</text>
-  <text x="480" y="274" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Rimandi di CLAUDE.md: node ai/controlla-regole.mjs,</text>
-  <text x="480" y="292" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">dalla radice, a parte.</text>
+  <text x="480" y="250" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Dimensioni fisse nel CSS (1px, 2px): check:debiti</text>
+  <text x="480" y="268" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">le conta contro un tetto, senza tokenizzarle (cap. 18).</text>
+  <text x="480" y="292" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Rimandi di CLAUDE.md: node ai/controlla-regole.mjs,</text>
+  <text x="480" y="310" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">dalla radice, a parte.</text>
 </svg>
