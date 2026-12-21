@@ -1,5 +1,5 @@
 // Genera il PDF dell'interno per la stampa su Amazon KDP.
-// Formato 17 × 24 cm (6,69 × 9,61 pollici), senza abbondanza, colore standard.
+// Formato 17 × 24 cm (6,69 × 9,61 pollici), senza abbondanza, interno in bianco e nero su carta bianca.
 // Usa Chrome già installato e nessun pacchetto npm: Markdown → HTML → PDF.
 // Due passate: la prima misura le pagine dei titoli (dal segnalibro del PDF),
 // la seconda scrive i numeri di pagina nell'indice.
@@ -48,6 +48,9 @@ const SOTTOTITOLO = 'Token, componenti e regole perché l\u2019assistente scriva
 const AUTORE = 'Federico Vecce';
 const ANNO = '2026';
 const REPOSITORY = 'github.com/federicovecce/design-system-ai';
+const ISBN = '9798155329060';
+// QR code del repository, generato una volta con il pacchetto npm qrcode (correzione M).
+const QR_REPOSITORY = readFileSync(join(qui, 'qr-repository.svg'), 'utf8');
 
 // ---------------------------------------------------------------- Markdown
 
@@ -269,6 +272,9 @@ body { margin: 0; }
 .frontespizio .autore { font: 13pt 'Segoe UI', sans-serif; }
 .colophon { break-after: page; height: 200mm; display: flex; flex-direction: column; justify-content: flex-end; font-size: 8pt; line-height: 1.5; color: #333; }
 .colophon p { margin: 0 0 3mm; text-indent: 0; }
+.colophon .qr { display: flex; align-items: center; gap: 5mm; margin: 0 0 9mm; }
+.colophon .qr svg { width: 26mm; height: 26mm; flex: 0 0 auto; }
+.colophon .qr p { margin: 0; font-size: 8.5pt; text-align: left; hyphens: manual; }
 
 .indice { break-before: right; }
 .indice .titolo-indice { font: 600 18pt 'Segoe UI', sans-serif; margin: 0 0 8mm; }
@@ -342,10 +348,11 @@ function costruisciHtml(pagine, bianche = new Set()) {
     <div class="autore">${esc(AUTORE)}</div>
   </div>
   <div class="colophon">
+    <div class="qr">${QR_REPOSITORY}<p><strong>Il codice degli esempi</strong><br>Inquadra il QR code per aprire il repository del libro: il design system capitolo per capitolo, gli esempi e l\u2019applicazione dell\u2019appendice C.<br>${esc(REPOSITORY)}</p></div>
     <p><strong>${esc(TITOLO)}</strong><br>${esc(AUTORE)}</p>
     <p>© ${ANNO} ${esc(AUTORE)}. Tutti i diritti riservati, salvo quanto indicato qui sotto.</p>
     <p>Il testo e le figure sono distribuiti anche con licenza Creative Commons Attribuzione - Non commerciale 4.0 Internazionale (CC BY-NC 4.0). Il codice di esempio è distribuito con licenza GNU General Public License v3.0.</p>
-    <p>Il codice, le versioni del design system capitolo per capitolo e l\u2019applicazione dell\u2019appendice C sono nel repository ${esc(REPOSITORY)}.</p>
+    <p>ISBN ${ISBN}</p>
     <p>Prima edizione: ${ANNO}.</p>
   </div>
 </div>
