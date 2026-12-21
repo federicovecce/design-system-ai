@@ -12,7 +12,7 @@ Ogni passo ha la stessa forma:
 - **Verifica**: come si controlla che il passo sia finito.
 - **Perché così**: le scelte del passo, e i limiti che restano.
 
-![I diciassette passi, raggruppati in cinque fasi: fondamenta, dati e struttura, schermate, AI e verifica, rilascio](images/c01-percorso-passi.svg)
+![I diciassette passi, raggruppati in cinque fasi: fondamenta, dati e struttura, schermate, AI e verifica, rilascio](images/c-01-percorso-passi.svg)
 
 *Figura C.1: i diciassette passi, raggruppati in cinque fasi.*
 
@@ -60,7 +60,7 @@ Tutto il resto parte da questa distinzione. Quando l'assistente ha un dubbio, la
 | Formati di numeri, date e fusi (`useFormati`, `Data`) | Dati, server finto, confine con il server |
 | Modelli di schermata (`docs/schermate-enterprise.md`) | Marchio e logo di Acme, preferenze salvate nel browser |
 
-![I livelli dell'applicazione: le pagine usano il pacchetto per l'aspetto e il livello dei dati per i contenuti; non parlano mai con il server](images/c03-livelli-applicazione.svg)
+![I livelli dell'applicazione: le pagine usano il pacchetto per l'aspetto e il livello dei dati per i contenuti; non parlano mai con il server](images/c-02-livelli-applicazione.svg)
 
 *Figura C.2: i livelli dell'applicazione; le pagine non parlano mai con il server.*
 
@@ -82,7 +82,7 @@ A ogni passo il ciclo è lo stesso.
 5. **La revisione è di una persona.** I controlli trovano i colori scritti a mano e le chiavi mancanti. Il focus che si perde, o una selezione che resta su righe nascoste, li trova chi prova la schermata.
 6. **Un commit per passo.** Si fa solo quando chi lavora lo chiede.
 
-![Il ciclo di ogni passo: richiesta, lettura delle istruzioni, codice, controlli, revisione, commit; le conferme fermano il ciclo finché l'utente non risponde](images/c02-ciclo-richiesta.svg)
+![Il ciclo di ogni passo: richiesta, lettura delle istruzioni, codice, controlli, revisione, commit; le conferme fermano il ciclo finché l'utente non risponde](images/c-03-ciclo-richiesta.svg)
 
 *Figura C.3: il ciclo di ogni passo, dalla richiesta al commit.*
 
@@ -616,7 +616,7 @@ Il logo è una "A" a forma di vetta in un quadrato con gli angoli arrotondati. I
 
 ## Fase 3: le schermate
 
-![Gli stati della schermata di elenco e il componente del pacchetto che li mostra: caricamento, errore con nuovo tentativo, vuoto con e senza filtri, elenco](images/c05-stati-elenco.svg)
+![Gli stati della schermata di elenco e il componente del pacchetto che li mostra: caricamento, errore con nuovo tentativo, vuoto con e senza filtri, elenco](images/c-04-stati-elenco.svg)
 
 *Figura C.4: gli stati della schermata di elenco e il componente che li mostra.*
 
@@ -821,7 +821,7 @@ Le due notifiche dell'esito esistono sempre nella pagina, vuote finché non c'è
 
 Scrivere `{esito && <Notifica tono={esito.tono}>…</Notifica>}` sembra uguale, e non lo è: la regione nascerebbe insieme al testo, e una regione di stato che nasce con il testo spesso non viene letta. Per lo stesso motivo le regioni sono due e non una che cambia tono: cambiare il tono cambia il ruolo (`status` o `alert`), e l'annuncio non è garantito. È la regola del README di `Notifica`, e il motivo per cui il suo testo è facoltativo (passo C4). Il dettaglio e la modifica la seguono allo stesso modo: una regione d'errore sempre presente, che riceve l'errore di caricamento o l'ordine non trovato.
 
-![La conferma con la Card di tono pericolo: nella pagina, con il focus sulla conferma e il ritorno al pulsante di partenza](images/c04-conferma-card-pericolo.svg)
+![La conferma con la Card di tono pericolo: nella pagina, con il focus sulla conferma e il ritorno al pulsante di partenza](images/c-05-conferma-card-pericolo.svg)
 
 *Figura C.5: la conferma con la `Card` di tono pericolo, nella pagina.*
 

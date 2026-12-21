@@ -6,7 +6,7 @@ Il codice di questo capitolo sta nella versione attiva, `design-system/capitolo-
 
 Una regola di metodo vale per tutto il capitolo: ogni controllo che descriviamo è un comando che hai eseguito tu. Dove un controllo manca, il testo lo dice. Un test visivo che non esiste nel repository è un test visivo *da fare*, non un test che c'è.
 
-![Dieci passi in fila dentro un riquadro etichettato npm run check: token, debiti, traduzioni, formati, date, fusi, classi, tipi, applicazione, catalogo; il passo dei token comprende anche i colori scritti a mano e il contrasto, e quello dei debiti controlla scadenze e tetti dei debiti dichiarati. Sotto, un riquadro tratteggiato elenca ciò che il comando non guarda o guarda solo in parte: funzioni play, accessibilità, test visivi, dimensioni fisse nel CSS (contate da check:debiti ma non tokenizzate), e i rimandi di CLAUDE.md, che hanno un controllo a parte](images/58-passi-di-npm-run-check.svg)
+![Dieci passi in fila dentro un riquadro etichettato npm run check: token, debiti, traduzioni, formati, date, fusi, classi, tipi, applicazione, catalogo; il passo dei token comprende anche i colori scritti a mano e il contrasto, e quello dei debiti controlla scadenze e tetti dei debiti dichiarati. Sotto, un riquadro tratteggiato elenca ciò che il comando non guarda o guarda solo in parte: funzioni play, accessibilità, test visivi, dimensioni fisse nel CSS (contate da check:debiti ma non tokenizzate), e i rimandi di CLAUDE.md, che hanno un controllo a parte](images/17-01-passi-di-npm-run-check.svg)
 
 *Figura 17.1: i dieci passi di `npm run check`, nell'ordine in cui girano, e sotto ciò che il comando non controlla o controlla solo in parte.*
 

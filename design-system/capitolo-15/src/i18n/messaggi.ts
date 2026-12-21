@@ -22,7 +22,7 @@ export const it = {
   // Pulsante di pericolo: cancella in modo definitivo l'elemento selezionato.
   'azione.elimina': 'Elimina',
   // Pulsante con sola icona: chiude un pannello o una finestra, non un ordine.
-  // Il testo diventa aria-label: lo legge lo screen reader. Massimo 12 caratteri.
+  // Il testo diventa aria-label: lo legge il lettore di schermo. Massimo 12 caratteri.
   'azione.chiudi': 'Chiudi',
   // Testo di prova per il layout: il pulsante più lungo che il prodotto può avere.
   'azione.testoLungo': 'Invia la richiesta di rimborso al servizio clienti',
@@ -87,12 +87,12 @@ export const it = {
   'elenco.confermaTesto.other': "Verranno eliminati {n} ordini selezionati. L'azione non si può annullare.",
   'elenco.confermaElimina.one': 'Elimina {n} ordine',
   'elenco.confermaElimina.other': 'Elimina {n} ordini',
-  // Messaggi di esito, letti dallo screen reader nella regione di stato. Una frase con il punto.
+  // Messaggi di esito, letti dal lettore di schermo nella regione di stato. Una frase con il punto.
   'elenco.spediti.one': '{n} ordine segnato come spedito.',
   'elenco.spediti.other': '{n} ordini segnati come spediti.',
   'elenco.eliminati.one': '{n} ordine eliminato.',
   'elenco.eliminati.other': '{n} ordini eliminati.',
-  // Esito di un filtro, letto dallo screen reader nella regione di stato: quanti ordini restano.
+  // Esito di un filtro, letto dal lettore di schermo nella regione di stato: quanti ordini restano.
   'elenco.risultati.one': '{n} ordine trovato.',
   'elenco.risultati.other': '{n} ordini trovati.',
   // Stato vuoto: i filtri non trovano ordini. Titolo della card, spiegazione, pulsante per uscirne.

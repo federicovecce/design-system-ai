@@ -104,7 +104,7 @@ Un livello semantico anche per le spaziature (per esempio `space.inset.button`) 
 
 Nel repository, `tokens.json` ha due parti: i primitivi, in `color`, `space`, `radius` e `typography`, e i semantici dei colori, in `semantic.color`. I semantici sono tutti riferimenti, per esempio `"{color.brand.600}"`, e ognuno ha una `$description` che dice dove si usa.
 
-![Tre blocchi collegati da frecce: primitivi, semantici e componenti. I primitivi dicono quale colore è, i semantici a cosa serve, i componenti usano i semantici per i colori](images/04-due-livelli-token.svg)
+![Tre blocchi collegati da frecce: primitivi, semantici e componenti. I primitivi dicono quale colore è, i semantici a cosa serve, i componenti usano i semantici per i colori](images/02-01-due-livelli-token.svg)
 
 *Figura 2.1: i due livelli di token e chi li usa. Le frecce seguono il percorso del valore: dal primitivo al semantico, dal semantico al componente.*
 

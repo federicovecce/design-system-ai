@@ -8,7 +8,7 @@ Il codice è in `design-system/capitolo-05/`. Rispetto al capitolo 4, cambiano i
 
 ## Lo stesso componente, in posti diversi
 
-![Stessa card in due contenitori: su un'area larga ha immagine e testo affiancati, in una colonna laterale stretta sono impilati](images/17-card-in-due-posti.svg)
+![Stessa card in due contenitori: su un'area larga ha immagine e testo affiancati, in una colonna laterale stretta sono impilati](images/05-01-card-in-due-posti.svg)
 
 *Figura 5.1: la stessa card in un'area larga e in una colonna laterale. Reagisce allo spazio del contenitore, non allo schermo.*
 
@@ -53,7 +53,7 @@ Qui il libro incontra un limite concreto. Nel capitolo 2 abbiamo detto che i val
 
 Non funziona. Le variabili CSS non si possono usare dentro `@media`: il browser valuta la condizione prima di sostituire i valori. È un limite del linguaggio, non un errore di scrittura, e l'assistente AI lo incontra spesso perché sembra logico.
 
-![Due strade per una soglia: nei componenti una container query con la soglia nel loro CSS, nelle pagine una media query con la soglia copiata da docs/breakpoint.md](images/18-soglie-componenti-pagine.svg)
+![Due strade per una soglia: nei componenti una container query con la soglia nel loro CSS, nelle pagine una media query con la soglia copiata da docs/breakpoint.md](images/05-02-soglie-componenti-pagine.svg)
 
 *Figura 5.2: le due strade per una soglia. Nei componenti una container query, nelle pagine una media query con il valore copiato da `docs/breakpoint.md`.*
 
@@ -91,7 +91,7 @@ font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
 
 Lo standard DTCG (appendice A) non ha un tipo per questo. Una `dimension` ha un numero e un'unità, `px` o `rem`, e nient'altro. Una funzione come `clamp()` non è un valore del formato.
 
-![Grafico: la dimensione del testo cresce con una curva continua tratteggiata, oppure a gradini fissi che cambiano solo a una soglia](images/19-font-passi-contro-clamp.svg)
+![Grafico: la dimensione del testo cresce con una curva continua tratteggiata, oppure a gradini fissi che cambiano solo a una soglia](images/05-03-font-passi-contro-clamp.svg)
 
 *Figura 5.3: testo fluido con `clamp()` contro passi fissi a una soglia. Solo i passi restano dentro il formato DTCG.*
 
@@ -158,7 +158,7 @@ Il pulsante `Menu` è visibile solo sotto la soglia `layout.breakpoint.md`. Sopr
 
 Lo stesso ragionamento vale per una tabella di dati che, su un telefono, diventa un elenco di schede. Il capitolo 4 ha scelto lo scorrimento in `.table-wrap`. È la soluzione più semplice e quella da preferire, perché la tabella resta una tabella per il lettore di schermo. La trasformazione in schede è possibile, ma diventa un componente nuovo, e va proposta con la forma vista nel capitolo 3.
 
-![Decisione: se cambia quanti elementi, griglia senza soglie; se cambia dove sta un elemento, soglia di layout; se cambia che cosa è, componente nuovo](images/20-decisione-griglia-soglia-componente.svg)
+![Decisione: se cambia quanti elementi, griglia senza soglie; se cambia dove sta un elemento, soglia di layout; se cambia che cosa è, componente nuovo](images/05-04-decisione-griglia-soglia-componente.svg)
 
 *Figura 5.4: che cosa scegliere secondo ciò che cambia con lo spazio: quanti elementi, dove stanno o che cosa sono.*
 

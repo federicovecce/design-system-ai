@@ -18,7 +18,7 @@ Tre assi indipendenti decidono l'aspetto di una schermata:
 
 Ognuno si può combinare con gli altri: un marchio nel tema scuro e in densità compatta è una combinazione valida. Il componente non deve sapere quale combinazione sta usando.
 
-![Tre riquadri, uno per asse (tema, marchio, densità), con frecce che scendono verso un solo componente: il pulsante, la casella di testo e la tabella restano gli stessi](images/44-tre-assi-tema-marchio-densita.svg)
+![Tre riquadri, uno per asse (tema, marchio, densità), con frecce che scendono verso un solo componente: il pulsante, la casella di testo e la tabella restano gli stessi](images/14-01-tre-assi-tema-marchio-densita.svg)
 
 *Figura 14.1: tre assi indipendenti, tema, marchio e densità. Il componente è lo stesso in ogni combinazione: cambiano i token che legge.*
 
@@ -68,7 +68,7 @@ Nessun ruolo nuovo è servito. I quindici ruoli già esistenti bastano anche per
 
 Il componente `Input` mostra la differenza in modo chiaro: il codice è lo stesso, cambiano i valori che legge.
 
-![Due pannelli affiancati con lo stesso pulsante primario e lo stesso campo di testo: a sinistra il tema chiaro, a destra il tema scuro. Sotto, tre ruoli con i loro valori nei due temi: superficie, testo principale e focus](images/45-stesso-componente-due-temi.svg)
+![Due pannelli affiancati con lo stesso pulsante primario e lo stesso campo di testo: a sinistra il tema chiaro, a destra il tema scuro. Sotto, tre ruoli con i loro valori nei due temi: superficie, testo principale e focus](images/14-02-stesso-componente-due-temi.svg)
 
 *Figura 14.2: lo stesso pulsante e lo stesso campo nei due temi. Il codice non cambia; cambiano i valori di superficie, testo e focus.*
 
@@ -78,7 +78,7 @@ Il contrasto del capitolo 2 è una proprietà di una coppia di colori, non di un
 
 Il caso più istruttivo è il testo di errore. Il rosso `danger 600`, usato per il bordo, sul fondo scuro dà 3,7 a 1: sufficiente per un bordo, che deve raggiungere 3 a 1, ma non per un testo, che deve arrivare a 4,5 a 1. Il rosso `danger 400`, più chiaro, dà 6,5 a 1. Per questo testo e bordo dell'errore sono due ruoli distinti, `text.danger` e `border.danger`: nel tema scuro il primo prende `danger 400`, il secondo resta `danger 600`.
 
-![Tabella di sette coppie nel tema scuro, ciascuna con il rapporto di contrasto e la soglia WCAG: il testo principale passa a 17,1 a 1, il rosso del bordo non passa come testo a 3,7 a 1, il rosso più chiaro passa a 6,5 a 1](images/47-contrasto-tema-scuro.svg)
+![Tabella di sette coppie nel tema scuro, ciascuna con il rapporto di contrasto e la soglia WCAG: il testo principale passa a 17,1 a 1, il rosso del bordo non passa come testo a 3,7 a 1, il rosso più chiaro passa a 6,5 a 1](images/14-03-contrasto-tema-scuro.svg)
 
 *Figura 14.3: sette coppie del tema scuro con il loro contrasto. Il rosso del bordo non basta per il testo: per questo testo e bordo dell'errore sono due ruoli.*
 
@@ -152,7 +152,7 @@ Un tema che scrive `#0f172a` al posto di `{color.neutral.900}` non passa la vali
 
 Nemmeno un tema che punta a un altro ruolo passa, per esempio `surface.default` con il valore `{semantic.color.text.default}`. Il riferimento esiste e ha il tipo giusto, ma il ruolo a cui punta può cambiare a sua volta con il tema o con il marchio, e il valore finale dipenderebbe dall'ordine dei blocchi. Un tema sceglie primitivi, che non cambiano mai.
 
-![Quattro passi da sinistra a destra: i primitivi con i valori fissi, i ruoli semantici, il blocco del tema che sostituisce solo i ruoli che cambiano, e il componente che legge il ruolo senza conoscere il tema attivo](images/46-cascata-primitivi-ruoli-tema.svg)
+![Quattro passi da sinistra a destra: i primitivi con i valori fissi, i ruoli semantici, il blocco del tema che sostituisce solo i ruoli che cambiano, e il componente che legge il ruolo senza conoscere il tema attivo](images/14-04-cascata-primitivi-ruoli-tema.svg)
 
 *Figura 14.4: dal primitivo al componente. Il blocco del tema sostituisce solo i ruoli che cambiano; il componente legge il ruolo e non sa quale tema è attivo.*
 
@@ -260,7 +260,7 @@ Il repository mostra la forma più semplice: un marchio, `marchio-2`, che sostit
 
 La build scrive il marchio come blocco `[data-brand="marchio-2"]`. Il selettore è un attributo, come per il tema: un contenitore può avere un marchio diverso dal resto della pagina.
 
-![Due file di pulsanti: nel marchio predefinito il pulsante principale è verde petrolio, nel marchio 2 è viola; il secondario e il pericolo restano uguali. A destra, i tre ruoli sostituiti dal marchio e l'elenco di ciò che non cambia](images/48-marchio-due-azione-e-focus.svg)
+![Due file di pulsanti: nel marchio predefinito il pulsante principale è verde petrolio, nel marchio 2 è viola; il secondario e il pericolo restano uguali. A destra, i tre ruoli sostituiti dal marchio e l'elenco di ciò che non cambia](images/14-05-marchio-due-azione-e-focus.svg)
 
 *Figura 14.5: il marchio 2 sostituisce tre ruoli, azione principale, il suo passaggio del mouse e focus. Spaziature, font, raggi e le altre varianti restano quelli del sistema.*
 

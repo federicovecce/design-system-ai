@@ -22,7 +22,7 @@ export const it = {
   // Pulsante di pericolo: cancella in modo definitivo l'elemento selezionato.
   'azione.elimina': 'Elimina',
   // Pulsante con sola icona: chiude un pannello o una finestra, non un ordine.
-  // Il testo diventa aria-label: lo legge lo screen reader. Massimo 12 caratteri.
+  // Il testo diventa aria-label: lo legge il lettore di schermo. Massimo 12 caratteri.
   'azione.chiudi': 'Chiudi',
   // Testo di prova per il layout: il pulsante più lungo che il prodotto può avere.
   'azione.testoLungo': 'Invia la richiesta di rimborso al servizio clienti',

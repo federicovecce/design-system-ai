@@ -30,7 +30,7 @@ Il pulsante del capitolo 3 ha tre varianti. In HTML, `button--tertiary` è una c
 export type ButtonVariant = 'primary' | 'secondary' | 'danger';
 ```
 
-![Due prove sulla variante: variant tertiary non compila, perché non è nel tipo ButtonVariant; variant primary compila e produce il pulsante del sistema](images/26-varianti-tipi.svg)
+![Due prove sulla variante: variant tertiary non compila, perché non è nel tipo ButtonVariant; variant primary compila e produce il pulsante del sistema](images/08-01-varianti-tipi.svg)
 
 *Figura 8.1: la variante è un tipo: `tertiary` non compila, `primary` sì.*
 
@@ -94,7 +94,7 @@ const describedBy =
     .filter(Boolean).join(' ') || undefined;
 ```
 
-![Il componente Input con un messaggio d'errore: etichetta, campo con aria-invalid, testo di aiuto e messaggio d'errore collegati dagli id generati con useId](images/27-campo-react.svg)
+![Il componente Input con un messaggio d'errore: etichetta, campo con aria-invalid, testo di aiuto e messaggio d'errore collegati dagli id generati con useId](images/08-02-campo-react.svg)
 
 *Figura 8.2: il componente `Input` collega da solo etichetta, aiuto ed errore al campo.*
 
@@ -155,13 +155,13 @@ function compare(a: unknown, b: unknown): number {
 }
 ```
 
-Senza `numeric: true`, il testo "1100" verrebbe prima di "999", perché il confronto si ferma alla prima cifra diversa. Il caso è comune: i numeri d'ordine sono stringhe, non numeri. L'intestazione ordinata cambia `aria-sort` da `none` a `ascending` o `descending`, come nel capitolo 4.
+Senza `numeric: true`, il testo "1100" verrebbe prima di "999", perché il confronto si ferma alla prima cifra diversa. Il caso è comune: i numeri d'ordine sono stringhe, non numeri. L'intestazione ordinata riceve `aria-sort` con `ascending` o `descending`, e le altre non hanno l'attributo, come nel capitolo 4: ARIA lo vuole su una colonna alla volta.
 
 La didascalia della tabella dà il nome alla regione che scorre (`aria-labelledby`). Il suo `id` nasce da `useId`, come nei campi: due tabelle nella stessa pagina non si rubano il nome.
 
 ### ComboBox
 
-La combo box è il componente più difficile del libro. Nel capitolo 4 era uno script di circa 250 righe, con la tastiera, lo stato del campo e i chip gestiti a mano. In React lo stato è dichiarato, e il comportamento segue dallo stato:
+La combo box è il componente più difficile del libro. Nel capitolo 4 era uno script di circa 260 righe, con la tastiera, lo stato del campo e i chip gestiti a mano. In React lo stato è dichiarato, e il comportamento segue dallo stato:
 
 ```tsx
 const [query, setQuery] = useState('');
@@ -171,7 +171,7 @@ const [active, setActive] = useState(-1);
 
 Le opzioni visibili sono quelle che contengono il testo scritto. Non serve aggiornare la lista a mano: è un calcolo sullo stato. Nella modalità multipla le voci già scelte restano nell'elenco con `aria-selected="true"` e il segno di spunta, come nel capitolo 4: Invio su una voce scelta la toglie, e l'evidenziazione resta dov'è.
 
-![Le due modalità della combo box: a scelta singola il valore è una stringa o null, a scelta multipla è una lista di stringhe con i chip](images/28-combo-modalita.svg)
+![Le due modalità della combo box: a scelta singola il valore è una stringa o null, a scelta multipla è una lista di stringhe con i chip](images/08-03-combo-modalita.svg)
 
 *Figura 8.3: le due modalità della combo box, separate dal tipo del valore.*
 
@@ -201,7 +201,7 @@ Il compilatore non controlla però il rapporto tra il testo e il valore, che son
 
 Nella modalità multipla le scelte diventano chip, e ogni chip ha un pulsante per toglierlo con `aria-label="Rimuovi Italiano"`. Un campo nascosto per ogni scelta fa arrivare al form il valore, con lo stesso nome del campo. Backspace su un campo vuoto toglie l'ultimo chip.
 
-L'elenco si apre con le frecce o scrivendo, non quando il campo riceve il focus: chi attraversa il form con Tab non vede elenchi aprirsi e chiudersi a ogni passaggio. È la tabella dei tasti del capitolo 4, invariata.
+L'elenco si apre con le frecce o scrivendo, non quando il campo riceve il focus: chi attraversa il form con Tab non vede elenchi aprirsi e chiudersi a ogni passaggio. È la tabella dei tasti del capitolo 4, invariata. Anche il mouse fa quello che faceva: il passaggio su un'opzione la evidenzia, il clic la sceglie.
 
 Il componente accetta anche `hint`, il testo di aiuto, collegato con `aria-describedby` come nell'`Input`, e un `ref` che arriva al campo di testo.
 
@@ -209,7 +209,7 @@ Il componente accetta anche `hint`, il testo di aiuto, collegato con `aria-descr
 
 Nel capitolo 4 la combo box controllava da sola il valore obbligatorio, all'invio del form. In React il controllo passa alla pagina: `required` mette `aria-required`, ma il messaggio lo decide chi usa il componente, e lo passa con `error`. Il motivo è che in React il form è uno solo. Se ogni componente validasse per conto suo, la pagina avrebbe più punti che decidono se il form si può inviare, e nessuno che sappia quale campo è il primo in errore. La pagina invece li conosce tutti: controlla, mostra i messaggi e porta il focus sul primo campo sbagliato, grazie al `ref`.
 
-![Tre stati della combo box: chiusa con il valore scelto, aperta con una voce evidenziata collegata dal campo, e nessun risultato annunciato come messaggio di stato](images/29-combo-stati.svg)
+![Tre stati della combo box: chiusa con il valore scelto, aperta con una voce evidenziata collegata dal campo, e nessun risultato annunciato come messaggio di stato](images/08-04-combo-stati.svg)
 
 *Figura 8.4: tre stati della combo box: chiusa, aperta con una voce evidenziata, senza risultati.*
 

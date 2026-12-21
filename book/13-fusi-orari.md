@@ -17,7 +17,7 @@ Gli errori tipici sono due, e vengono quasi sempre dalla stessa abitudine: scriv
 
 Le due cose hanno la stessa radice: l'ora è stata salvata senza il luogo a cui appartiene, o con un luogo sbagliato. Le regole di questo capitolo la evitano.
 
-![Un istante salvato in UTC e letto da tre riquadri: Milano legge le 09:00, Londra le 08:00 e New York le 03:00. Il dato è uno solo; cambia l'orologio con cui lo si legge](images/55-stesso-istante-tre-orologi.svg)
+![Un istante salvato in UTC e letto da tre riquadri: Milano legge le 09:00, Londra le 08:00 e New York le 03:00. Il dato è uno solo; cambia l'orologio con cui lo si legge](images/13-01-stesso-istante-tre-orologi.svg)
 
 *Figura 13.1: un solo istante salvato in UTC, letto con tre orologi: Milano, Londra e New York.*
 
@@ -77,7 +77,7 @@ Due volte l'anno l'orologio di molti paesi cambia. In Italia l'ultima domenica d
 
 **I giorni di 23 e di 25 ore.** Il 29 marzo ha 23 ore: va da 23:00 UTC del 28 a 22:00 UTC del 29. Il 25 ottobre ne ha 25. Un calcolo che somma 24 ore a un istante sbaglia due giorni l'anno, senza che nessuno se ne accorga.
 
-![Due linee del tempo dell'orologio di Roma. Il 29 marzo le 02:30 non esistono e l'orologio salta alle 03:00. Il 25 ottobre le 02:30 si ripetono, una alle 00:30 UTC e una alle 01:30 UTC](images/56-ora-legale-salto-e-ripetizione.svg)
+![Due linee del tempo dell'orologio di Roma. Il 29 marzo le 02:30 non esistono e l'orologio salta alle 03:00. Il 25 ottobre le 02:30 si ripetono, una alle 00:30 UTC e una alle 01:30 UTC](images/13-02-ora-legale-salto-e-ripetizione.svg)
 
 *Figura 13.2: il 29 marzo le 02:30 non esistono; il 25 ottobre esistono due volte, alle 00:30 e alle 01:30 UTC.*
 

@@ -12,7 +12,7 @@ La forma nei dati serve al programma: si confronta, si ordina, si salva in un da
 
 La prima forma si sceglie una volta. La seconda cambia con l'utente. Un ordine creato il 13 dicembre 2026 è lo stesso giorno per un utente italiano, che lo legge "13/12/2026", e per un utente americano, che lo legge "12/13/2026". Nel database è una sola data.
 
-![Due colonne a confronto: nei dati la data è 2026-12-13, una sola forma; sullo schermo la stessa data diventa 13 dicembre 2026 o 13/12/26 secondo la regione](images/53-due-forme-della-data.svg)
+![Due colonne a confronto: nei dati la data è 2026-12-13, una sola forma; sullo schermo la stessa data diventa 13 dicembre 2026 o 13/12/26 secondo la regione](images/12-01-due-forme-della-data.svg)
 
 *Figura 12.1: nei dati la data ha una sola forma, ISO; sullo schermo prende il formato dell'utente, e si rifà sempre dal dato.*
 
@@ -154,7 +154,7 @@ Il dato entra nel sistema come ISO e ne esce come ISO. Quando serve mostrarlo, p
 
 Il percorso va in una sola direzione:
 
-![Schema a due percorsi: dal testo digitato al dato, con leggiData e dataIsoDaDate; dal dato alla visualizzazione, con dateDaDataIso, il formattatore della regione e l'elemento time](images/54-conversioni-iso-testo.svg)
+![Schema a due percorsi: dal testo digitato al dato, con leggiData e dataIsoDaDate; dal dato alla visualizzazione, con dateDaDataIso, il formattatore della regione e l'elemento time](images/12-02-conversioni-iso-testo.svg)
 
 *Figura 12.2: le due direzioni della conversione, dal testo digitato al dato e dal dato alla visualizzazione, con una funzione per passo.*
 
@@ -198,7 +198,7 @@ import { Data, comeDataIso, parseIstanteIso, parseDataOraLocale } from '../src';
 <Data tipo="locale" valore={negozio.apertura} />
 ```
 
-Per il giorno, `valore` è un `DataIso`. Per l'istante è un `IstanteIso`, e il componente lo mostra con data e ora nel fuso e nel formato di chi guarda; con `conOra={false}` mostra solo la data. Per la data e ora locali è un `DataOraLocale`, mostrato così com'è, senza conversioni di fuso. Un limite va detto: il componente la ricostruisce nel fuso del browser, quindi un'ora che lì non esiste (le 02:30 del 29 marzo per chi è in Italia) viene mostrata come 03:30. Il componente non accetta un `Date`: la conversione passa da `dataIsoDaDate` in un punto solo, all'ingresso.
+Per il giorno, `valore` è un `DataIso`. Per l'istante è un `IstanteIso`, e il componente lo mostra con data e ora nel fuso e nel formato di chi guarda; con `conOra={false}` mostra solo la data. Per la data e ora locali è un `DataOraLocale`, mostrato così com'è, senza conversioni di fuso. Qui c'è una trappola. Se il componente ricostruisse l'ora nel fuso del browser, un'ora che lì non esiste diventerebbe un'altra: le 02:30 del 29 marzo, per chi è in Italia, comparirebbero come 03:30. Per questo il formattatore `dataOraLocale` costruisce il `Date` in UTC con le stesse cifre, con `dateUtcDaDataOraLocale`, e lo mostra in UTC, dove l'ora legale non esiste. Il componente non accetta un `Date`: la conversione passa da `dataIsoDaDate` in un punto solo, all'ingresso.
 
 Il componente non ha testi fissi. Il testo viene dai formattatori, e la sola scelta della pagina è lo stile. Per questo non ha chiavi nei dizionari.
 
@@ -424,7 +424,7 @@ Le regole da aggiungere sono queste:
 - Ogni campo che contiene una data dichiara il suo tipo: `DataIso` per il giorno, `IstanteIso` per l'istante, `DataOraLocale` per la data e ora senza fuso. Il tipo non cambia lungo il percorso.
 - Non scrivere `new Date(stringa)` né `Date.parse` su una data. Per un giorno si usa `dateDaDataIso`; per riconoscere un testo che arriva da un'API si usano le funzioni `parse…` di `iso.ts`; per un testo digitato, `leggiData`.
 - Nei dati che si salvano o si mandano non c'è un `Date`. Non usare `toISOString()` per ricavare il giorno, né `valueAsDate`.
-- La visualizzazione passa dai formattatori (`data`, `ora`, `dataOra`) e dal componente `Data`. Non si compongono data e ora concatenando testi. In un campo di testo la data si scrive con `dataPerCampo`, la forma che `leggiData` rilegge.
+- La visualizzazione passa dai formattatori (`data`, `ora`, `dataOra`, `dataOraLocale`) e dal componente `Data`. Non si compongono data e ora concatenando testi. In un campo di testo la data si scrive con `dataPerCampo`, la forma che `leggiData` rilegge.
 - "Oggi" si ottiene con `oggi()`, e nei test con un orologio fisso.
 
 Le regole entrano in `CLAUDE.md` come sezione a parte, "Date (capitolo 12)", e da qui valgono per ogni versione attiva: tutte le versioni successive, fino alla 15, contengono `src/date/iso.ts` e il controllo `check:date`.
@@ -437,7 +437,7 @@ La versione del capitolo 12 è in `design-system/capitolo-12/`. Parte dal capito
 
 - `src/date/iso.ts`: i tre tipi di data e le funzioni sulle date ISO, senza dipendenze nuove.
 - `src/date/iso.test.mjs` e `src/date/controlla-date.mjs`: i test delle conversioni, ripetuti in cinque fusi, e il controllo degli errori tipici.
-- I formattatori `dataOra` e `dataPerCampo` in `src/i18n/formati.ts`, con i loro test.
+- I formattatori `dataOra`, `dataOraLocale` e `dataPerCampo` in `src/i18n/formati.ts`, con i loro test.
 - `src/ui/Data.tsx` e `src/ui/Data.stories.tsx`: il componente che mostra una data, con il tipo di dato come proprietà, e le sue storie a date fisse.
 - La chiave `campo.dataErrore` nei tre dizionari, con l'esempio nel formato della regione.
 - Il comando `npm run check:date`, aggiunto a `npm run check`.

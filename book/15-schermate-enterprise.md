@@ -8,7 +8,7 @@ Versione del design system: `design-system/capitolo-15/`. Applicazione: `example
 
 La versione parte da quella del capitolo 14: ha già le traduzioni del capitolo 10, i formati dell'utente, le date e i fusi dei capitoli 11, 12 e 13, e i temi del capitolo 14. La schermata li usa: ogni testo è una chiave, ogni importo e ogni data passano dai formati dell'utente, e ogni colore è un ruolo che cambia con il tema.
 
-![Anatomia della schermata Ordini: titolo, filtri, azioni di gruppo sopra la tabella, pannello di dettaglio a destra e regione di stato](images/50-anatomia-schermata-enterprise.svg)
+![Anatomia della schermata Ordini: titolo, filtri, azioni di gruppo sopra la tabella con le colonne Ordine, Cliente, Stato, Data e Totale, pannello di dettaglio a destra e regione di stato](images/15-01-anatomia-schermata-enterprise.svg)
 
 *Figura 15.1: le parti della schermata Ordini, dall'alto: titolo, filtri, regione di stato, azioni di gruppo e tabella, con il pannello di dettaglio a destra.*
 
@@ -38,7 +38,7 @@ Il titolo della pagina è un `h1`, una sola volta. Ogni sezione ha un `h2` (Filt
 
 Il filtro è una scelta della pagina, non della tabella. La pagina tiene lo stato dei filtri (testo cercato, stati scelti), calcola le righe che passano con `useMemo`, e passa alla `Table` solo quelle. La tabella fa una cosa sola: ordinare le righe che riceve.
 
-![Dalla ricerca alla tabella ordinata: i filtri nella pagina scelgono le righe, la tabella riceve solo quelle e mostra l'ordinamento con aria-sort](images/41-filtri-ordinamento-flusso.svg)
+![Dalla ricerca alla tabella ordinata: i filtri nella pagina scelgono le righe, la tabella riceve solo quelle e mostra l'ordinamento con aria-sort](images/15-02-filtri-ordinamento-flusso.svg)
 
 *Figura 15.2: la pagina filtra, la tabella ordina. Solo la colonna ordinata dichiara `aria-sort`; il segno ▲ è decorativo.*
 
@@ -102,7 +102,7 @@ Il "seleziona tutti" sta nell'intestazione della colonna di selezione. `Table` l
 
 Un'azione che elimina più dati chiede sempre conferma. Nell'esempio la conferma è una card che compare sotto i pulsanti, con il conteggio dei selezionati e la scritta "L'azione non si può annullare". Il focus va sul pulsante di conferma, e il pulsante "Annulla" riporta la schermata com'era. Il pulsante di conferma ha `aria-describedby` sul testo della card: con il focus sul pulsante il lettore di schermo legge "Elimina 3 ordini" e poi l'avviso, che altrimenti resterebbe un paragrafo mai letto.
 
-![Eliminazione di gruppo con conferma: il pulsante apre una card che riceve il focus, la conferma riporta il conteggio, Annulla non cambia nulla](images/42-azioni-massive-conferma.svg)
+![Eliminazione di gruppo con conferma: il pulsante apre una card che riceve il focus, la conferma riporta il conteggio, Annulla non cambia nulla](images/15-03-azioni-massive-conferma.svg)
 
 *Figura 15.3: l'eliminazione di gruppo in tre passi. La conferma riceve il focus e scrive il conteggio; Annulla non cambia nulla e riporta il focus al pulsante di partenza.*
 
@@ -158,7 +158,7 @@ Il pannello è una `aside` con un nome, dato da `aria-label`, e con `tabIndex={-
 
 Una schermata ha quattro stati che l'utente può vedere, e ognuno va pensato.
 
-![Gli stati della schermata: pieno e nessun risultato sono nell'esempio, caricamento ed errore non hanno un componente, l'accesso negato è una decisione di prodotto](images/43-stati-schermata.svg)
+![Gli stati della schermata: pieno e nessun risultato sono nell'esempio, caricamento ed errore non hanno un componente, l'accesso negato è una decisione di prodotto](images/15-04-stati-schermata.svg)
 
 *Figura 15.4: quattro stati della schermata. Due sono nell'esempio, due chiedono un componente che il sistema non ha, l'accesso negato è una decisione di prodotto.*
 
@@ -183,7 +183,6 @@ Tutti gli stati, in una tabella:
 | Sessione scaduta | il server risponde 401 | l'accesso, poi il ritorno alla stessa pagina | il titolo della pagina di accesso |
 | Conflitto di modifica | qualcun altro ha cambiato il dato | il valore nuovo e la scelta tra tenere e sovrascrivere | il messaggio, subito |
 | Accesso negato | l'azione non è permessa | l'azione nascosta o disabilitata, con il motivo | il motivo, legato all'azione |
-
 
 Ogni stato che il sistema supporta ha la sua storia in Storybook. Lo stato "Nessun risultato" della schermata è nell'esempio della pagina, non in una storia, perché la schermata non sta in `src/ui/`: la regola 11 di `CLAUDE.md` chiede storie per i componenti, non per le pagine.
 

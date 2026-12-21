@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   aggiungiGiorni, aggiungiGiorniLavorativi, aggiungiMesi, anniCompiuti, comeDataIso, dataIsoDaDate,
-  dateDaDataIso, dateDaDataOraLocale, differenzaGiorni, fineMese, giorniLavorativi, inizioMese,
+  dateDaDataIso, dateDaDataOraLocale, dateUtcDaDataOraLocale, differenzaGiorni, fineMese, giorniLavorativi, inizioMese,
   inizioSettimana, nelIntervallo, oggi, parseDataIso, parseDataOraLocale, parseIstanteIso, settimanaIso,
 } from './iso.ts';
 
@@ -112,6 +112,10 @@ test('data e ora locali: senza fuso, e con un\'ora che esiste', () => {
   const d = dateDaDataOraLocale('2026-12-14T09:00');
   assert.equal(d.getHours(), 9);
   assert.equal(dataIsoDaDate(d), '2026-12-14');
+  // In UTC le cifre restano quelle scritte, anche per un'ora che in Italia non esiste.
+  const salto = dateUtcDaDataOraLocale('2026-03-29T02:30');
+  assert.deepEqual([salto.getUTCDate(), salto.getUTCHours(), salto.getUTCMinutes()], [29, 2, 30]);
+  assert.equal(dateUtcDaDataOraLocale('0050-06-15T09:00').getUTCFullYear(), 50);
 });
 
 test('oggi usa l\'orologio che riceve', () => {

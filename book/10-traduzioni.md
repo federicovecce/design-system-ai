@@ -38,7 +38,7 @@ La coppia lingua e paese si chiama ***locale***. È la parola che si incontra in
 
 Tutti i sistemi di internazionalizzazione, dal più piccolo alla libreria più completa, hanno gli stessi quattro pezzi:
 
-![I quattro pezzi: lingua corrente, catalogo dei messaggi, funzione di traduzione, formato. Sotto, il nome di ogni pezzo nel repository, in i18next e in react-intl](images/49-pezzi-sistema-i18n.svg)
+![I quattro pezzi: lingua corrente, catalogo dei messaggi, funzione di traduzione, formato. Sotto, il nome di ogni pezzo nel repository, in i18next e in react-intl](images/10-01-pezzi-sistema-i18n.svg)
 
 *Figura 10.1: i quattro pezzi di ogni sistema di i18n, con il loro nome nel repository, in i18next e in react-intl.*
 
@@ -61,7 +61,7 @@ Nei capitoli precedenti i testi stavano dentro i file: `<button>Salva</button>`,
 
 Il metodo è un altro. Il codice conosce una **chiave**, un nome che dice a cosa serve il testo. I testi stanno in un file a parte, uno per lingua:
 
-![A sinistra il testo scritto nel codice, a destra la chiave e i tre dizionari con la sua traduzione](images/37-chiavi-fuori-dal-codice.svg)
+![A sinistra il testo scritto nel codice, a destra la chiave e i tre dizionari con la sua traduzione](images/10-02-chiavi-fuori-dal-codice.svg)
 
 *Figura 10.2: il codice conosce solo la chiave; i testi stanno in un dizionario per lingua, con le stesse chiavi.*
 
@@ -395,7 +395,7 @@ Anche l'ordine alfabetico dipende dalla lingua. In svedese la *ä* viene dopo la
 
 La stessa frase, in lingue diverse, ha lunghezze diverse. Il tedesco e il francese superano spesso l'inglese del 20 o 30 per cento, e il tedesco può raddoppiare una parola composta. Una larghezza fissa rompe il layout nella lingua più lunga:
 
-![Pulsanti con larghezza fissa che escono dal bordo in tedesco, e pulsanti con larghezza flessibile che si adattano al testo](images/39-testo-allungato-tre-lingue.svg)
+![Pulsanti con larghezza fissa che escono dal bordo in tedesco, e pulsanti con larghezza flessibile che si adattano al testo](images/10-03-testo-allungato-tre-lingue.svg)
 
 *Figura 10.3: con la larghezza fissa il testo tedesco esce dal pulsante; con la larghezza flessibile il pulsante segue il testo.*
 
@@ -438,7 +438,7 @@ Per convenzione la lingua finta ha il codice `en-XA`, e ne esiste una per la dir
 
 Nel capitolo 9 la barra degli strumenti di Storybook aveva già il selettore Viewport e lo sfondo. Ora ha anche la lingua:
 
-![La barra degli strumenti di Storybook con il selettore Lingua aperto: Italiano, English, Deutsch](images/38-selettore-lingua-storybook.svg)
+![La barra degli strumenti di Storybook con il selettore Lingua aperto: Italiano, English, Deutsch](images/10-04-selettore-lingua-storybook.svg)
 
 *Figura 10.4: il selettore Lingua nella barra di Storybook cambia il testo della storia, non il componente.*
 
@@ -475,7 +475,7 @@ Una cosa va ricordata: il selettore cambia la lingua dei testi, non il component
 
 Tradurre dieci chiavi a mano è facile. Tradurne mille, ogni volta che una schermata cambia, no. Il flusso che proponiamo è questo:
 
-![Il flusso in cinque passi: testo in italiano, chiavi mancanti, traduzione con l'AI, revisione umana, controllo](images/40-flusso-traduzione-ai.svg)
+![Il flusso in cinque passi: testo in italiano, chiavi mancanti, traduzione con l'AI, revisione umana, controllo](images/10-05-flusso-traduzione-ai.svg)
 
 *Figura 10.5: il flusso delle traduzioni con l'AI, dal testo italiano al controllo finale, con la revisione di una persona.*
 
@@ -505,7 +505,7 @@ Il traduttore, umano o automatico, indovina il significato da una parola sola. `
 
 ```ts
 // Pulsante con sola icona: chiude un pannello o una finestra, non un ordine.
-// Il testo diventa aria-label: lo legge lo screen reader. Massimo 12 caratteri.
+// Il testo diventa aria-label: lo legge il lettore di schermo. Massimo 12 caratteri.
 'azione.chiudi': 'Chiudi',
 ```
 

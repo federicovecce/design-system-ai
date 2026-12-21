@@ -4,7 +4,7 @@ Il capitolo 10 ha legato tutto alla lingua: scelto l'italiano, anche date, numer
 
 Versione del design system: `design-system/capitolo-11/`.
 
-![Due scelte separate, lingua e formato, che entrano nella stessa schermata: la lingua decide i testi, il formato decide numeri, date e ore](images/51-lingua-e-formato-due-scelte.svg)
+![Due scelte separate, lingua e formato, che entrano nella stessa schermata: la lingua decide i testi, il formato decide numeri, date e ore](images/11-01-lingua-e-formato-due-scelte.svg)
 
 *Figura 11.1: la lingua decide i testi, il formato decide numeri, date e ore; il dato resta in forma neutra.*
 
@@ -203,7 +203,7 @@ Un numero digitato e un numero incollato non sono la stessa cosa. Chi copia da u
 
 Non tutte le regioni scrivono le cifre come noi. In arabo egiziano `1234,5` si scrive `١٬٢٣٤٫٥`, con cifre e separatori diversi. Il repository non supporta regioni con cifre non latine, e `leggiNumero` le rifiuterebbe. Se il prodotto le aggiunge, la lettura deve convertire le cifre prima del controllo della forma; per la scrittura, Intl le gestisce già, e un codice come `ar-EG-u-nu-latn` chiede le cifre latine a chi le preferisce. Il capitolo 10 ha trattato le lingue da destra a sinistra; le cifre sono un problema diverso, e un'applicazione può avere l'uno senza l'altro.
 
-![Lo stesso testo letto secondo la regione: 1.234,5 in italiano è 1234,5; 1,234.5 in inglese è lo stesso numero; 1,234.5 in italiano è rifiutato con un messaggio](images/52-leggere-numero-due-regioni.svg)
+![Lo stesso testo letto secondo la regione: 1.234,5 in italiano è 1234,5; 1,234.5 in inglese è lo stesso numero; 1,234.5 in italiano è rifiutato con un messaggio](images/11-02-leggere-numero-due-regioni.svg)
 
 *Figura 11.2: lo stesso testo letto secondo la regione dell'utente: un numero valido, lo stesso numero, oppure un errore.*
 
@@ -319,7 +319,7 @@ Il repository ha una nuova versione, `design-system/capitolo-11/`, copia della v
 
 Restano fuori, e il capitolo li segnala come proposte: il campo importo, il calendario, la schermata delle preferenze, gli elenchi, le unità e i nomi con `Intl.DisplayNames`, la traslitterazione per la ricerca in tedesco, le celle vuote in fondo all'ordinamento.
 
-Il modulo nuovo è `src/i18n/formati.ts`. Il traduttore passa in `src/i18n/traduttore.ts`, perché il numero dentro il plurale segue la regione; i provider e gli hook restano in `src/i18n/index.tsx`, e il controllo sta in `src/i18n/controlla-formati.mjs`. Le figure del capitolo sono in `book/images/51-…` e `52-…`.
+Il modulo nuovo è `src/i18n/formati.ts`. Il traduttore passa in `src/i18n/traduttore.ts`, perché il numero dentro il plurale segue la regione; i provider e gli hook restano in `src/i18n/index.tsx`, e il controllo sta in `src/i18n/controlla-formati.mjs`. Le figure del capitolo sono in `book/images/`, con i nomi che cominciano per `11-`.
 
 ## Prova
 

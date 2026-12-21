@@ -45,6 +45,13 @@ test('data e ora in un formattatore solo: la regione decide come si uniscono', (
   assert.equal(sp(us.dataOra(d, 'esteso')), 'December 13, 2026 at 10:30 AM');
 });
 
+test('la data e ora locali restano come sono scritte, anche nel salto dell\'ora legale', () => {
+  // Il 29 marzo 2026 in Italia e l'8 marzo negli Stati Uniti le 02:30 non esistono: nel fuso del
+  // browser diventerebbero le 03:30.
+  assert.equal(sp(it.dataOraLocale('2026-03-29T02:30')), '29 mar 2026, 02:30');
+  assert.equal(sp(us.dataOraLocale('2026-03-08T02:30')), 'Mar 8, 2026, 2:30 AM');
+});
+
 test('la data per un campo si rilegge con leggiData', () => {
   const d = new Date(2026, 11, 13);
   assert.equal(it.dataPerCampo(d), '13/12/2026');

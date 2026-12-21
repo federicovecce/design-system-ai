@@ -8,7 +8,7 @@ Il codice è in `design-system/capitolo-06/`. Rispetto al capitolo 5 non cambian
 
 ## Il limite della copia a mano
 
-![Prima e dopo: tokens.json e tokens.css copiati a mano, con ogni modifica da fare due volte; dopo, tokens.json come unica fonte e i due file generati con npm run build:tokens](images/22-copia-a-mano-contro-generata.svg)
+![Prima e dopo: tokens.json e tokens.css copiati a mano, con ogni modifica da fare due volte; dopo, tokens.json come unica fonte e i due file generati con npm run build:tokens](images/06-01-copia-a-mano-contro-generata.svg)
 
 *Figura 6.1: prima, due file allineati a mano; dopo, una sola fonte scritta a mano e i file generati da `npm run build:tokens`.*
 
@@ -52,7 +52,7 @@ design-system/capitolo-06/
 
 ## Generare invece di copiare
 
-![Catena di generazione: tokens.json passa per validate e build; build scrive tokens.css e tokens.ts; usage controlla i componenti, typecheck controlla i tipi](images/23-pipeline-generazione-token.svg)
+![Catena di generazione: tokens.json passa per validate e build; build scrive tokens.css e tokens.ts; usage controlla i componenti, typecheck controlla i tipi](images/06-02-pipeline-generazione-token.svg)
 
 *Figura 6.2: la catena di generazione, da `tokens.json` ai file generati e ai controlli.*
 
@@ -105,7 +105,7 @@ In questo capitolo nessuna pagina importa `tokens.ts`: il browser non legge Type
 
 ### Come si risolvono i riferimenti
 
-![Lo stesso token in due output: tokens.css conserva il riferimento var(--color-brand-600), tokens.ts contiene il valore esadecimale già risolto](images/24-riferimenti-css-contro-ts.svg)
+![Lo stesso token in due output: tokens.css conserva il riferimento var(--color-brand-600), tokens.ts contiene il valore esadecimale già risolto](images/06-03-riferimenti-css-contro-ts.svg)
 
 *Figura 6.3: lo stesso token in `tokens.css`, dove il riferimento resta, e in `tokens.ts`, dove è già risolto.*
 
@@ -150,7 +150,7 @@ Su Windows c'è un dettaglio. Git può riscrivere i file con le fini riga di Win
 
 La copia a mano dei capitoli 2 e 5 scompare. Non scompare il bisogno di controllare, che si sposta su `tokens.json` e sulla build.
 
-![I quattro controlli di npm run check: validate su tokens.json, check:tokens sui file generati, usage sui componenti, typecheck sui tipi](images/25-quattro-controlli.svg)
+![I quattro controlli di npm run check: validate su tokens.json, check:tokens sui file generati, usage sui componenti, typecheck sui tipi](images/06-04-quattro-controlli.svg)
 
 *Figura 6.4: i quattro controlli che `npm run check` esegue, in locale e nella pipeline.*
 

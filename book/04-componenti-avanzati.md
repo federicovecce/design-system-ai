@@ -43,7 +43,7 @@ La griglia è un elenco (`ul`), e ogni card sta in un elemento dell'elenco (`li`
 
 C'è un'eccezione da conoscere: Safari con VoiceOver toglie la semantica di elenco a un `ul` senza marcatori, cioè con `list-style: none`, proprio come la nostra griglia. Per non perderla si scrive il ruolo in modo esplicito, `<ul class="grid" role="list">`. La versione attiva e il pacchetto lo fanno, e il componente React del capitolo 8 lo mette da solo; l'esempio di questo capitolo resta senza, per mostrare la forma più semplice. Non l'abbiamo potuto provare su VoiceOver: il comportamento è documentato, ma la verifica richiede un Mac.
 
-![La stessa griglia di card su schermo largo, con tre colonne affiancate, e su schermo stretto, con una colonna sola](images/08-griglia-colonne.svg)
+![La stessa griglia di card su schermo largo, con tre colonne affiancate, e su schermo stretto, con una colonna sola](images/04-01-griglia-colonne.svg)
 
 *Figura 4.1: la griglia cambia numero di colonne secondo lo spazio, senza breakpoint.*
 
@@ -104,7 +104,7 @@ Una combo box fatta a mano è il componente più delicato del sistema. Il modell
 
 Per questo la prima domanda è sempre se serve davvero. Per una scelta tra poche opzioni, fino a sette o otto, il `select` nativo è la soluzione migliore: funziona ovunque, con la tastiera e con ogni lettore di schermo, senza una riga di JavaScript. Il sistema lo documenta nel README dell'input, come `<select class="input">`: è la "forma minima" di cui parlava il capitolo 3. La combo box serve quando le opzioni sono tante da dover essere filtrate scrivendo.
 
-![Una combo box con il campo scritto "I" e tre suggerimenti filtrati, con Italia evidenziata. A destra i tasti: freccia giù, Invio ed Esc](images/09-combo-box-tastiera.svg)
+![Una combo box con il campo scritto "I" e tre suggerimenti filtrati, con Italia evidenziata. A destra i tasti: freccia giù, Invio ed Esc](images/04-02-combo-box-tastiera.svg)
 
 *Figura 4.2: la combo box con il focus sul campo e l'opzione evidenziata con le frecce.*
 
@@ -197,7 +197,7 @@ Alcune combo box devono accettare più valori: le lingue parlate, i reparti a cu
 </div>
 ```
 
-![Selezione multipla: un campo con due chip, Italiano e Inglese, ciascuno con una X per toglierlo, e un elenco con le due scelte segnate da una spunta](images/10-selezione-multipla.svg)
+![Selezione multipla: un campo con due chip, Italiano e Inglese, ciascuno con una X per toglierlo, e un elenco con le due scelte segnate da una spunta](images/04-03-selezione-multipla.svg)
 
 *Figura 4.3: nella modalità multipla le scelte sono chip sotto il campo, e l'elenco resta aperto.*
 
@@ -270,7 +270,7 @@ Una tabella serve a confrontare valori dello stesso tipo, riga per riga: ordini,
 </div>
 ```
 
-![Anatomia di una tabella: titolo sopra, intestazioni con freccia di ordinamento, colonna Totale allineata a destra](images/11-tabella-dati.svg)
+![Anatomia di una tabella: titolo sopra, intestazioni con freccia di ordinamento, colonna Totale allineata a destra](images/04-04-tabella-dati.svg)
 
 *Figura 4.4: le parti di una tabella di dati, dal titolo alla colonna numerica.*
 

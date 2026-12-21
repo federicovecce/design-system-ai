@@ -15,6 +15,7 @@ Le regole del libro stanno nel repository. Le fonti esterne che il testo cita so
 
 ## Date, ore e formati
 
+- **ISO 8601-1:2019** — Date and time — Representations for information interchange — Part 1: Basic rules, con la modifica Amd 1:2022. Il testo è a pagamento; la scheda è nel catalogo ISO, `https://www.iso.org/standard/70907.html`, e sul sito del comitato tecnico che la cura, ISO/TC 154: `https://www.isotc154.org/standards/iso-8601-1-2019/`. RFC 3339, qui sotto, ne è un profilo pubblico e gratuito (capitoli 12 e 13).
 - **RFC 3339** — Date and Time on the Internet: Timestamps: `https://www.rfc-editor.org/rfc/rfc3339` (capitoli 12 e 13).
 - **RFC 9557** — Date and Time on the Internet: Timestamps with additional information, che aggiunge il fuso tra parentesi quadre: `https://www.rfc-editor.org/rfc/rfc9557` (capitolo 13).
 - **Archivio IANA dei fusi orari** — la tz database: `https://www.iana.org/time-zones` (capitolo 13).

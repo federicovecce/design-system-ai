@@ -14,7 +14,7 @@ Storybook è un'officina per i componenti: un programma che mostra ogni storia d
 - al centro, l'**anteprima**: il componente, disegnato con gli stili reali del design system;
 - a destra, il **pannello** con le schede Controls, Actions, Interactions e Accessibility.
 
-![Il catalogo Storybook con la barra laterale a sinistra, l'anteprima del pulsante al centro e il pannello con Controls e Interactions a destra; in alto, l'indirizzo con args=variant:danger](images/30-catalogo-tre-zone.svg)
+![Il catalogo Storybook con la barra laterale a sinistra, l'anteprima del pulsante al centro e il pannello con Controls e Interactions a destra; in alto, l'indirizzo con args=variant:danger](images/09-01-catalogo-tre-zone.svg)
 
 *Figura 9.1: le tre zone del catalogo: barra laterale, anteprima e pannello.*
 
@@ -34,7 +34,7 @@ Storybook lavora in due pezzi che comunicano tra loro:
 
 Quando scegli una storia, l'interfaccia dice all'anteprima quale storia caricare e con quali argomenti. L'anteprima la disegna e rimanda indietro i risultati: errori, violazioni, passi dei test. Per questo una storia rotta non rompe la barra laterale: l'errore resta nella sua anteprima.
 
-![Lo schema di funzionamento: i file *.stories.tsx, letti da main.ts, diventano la barra laterale; l'interfaccia manda la storia all'anteprima, un iframe separato, che restituisce errori, violazioni e passi dei test](images/31-manager-anteprima.svg)
+![Lo schema di funzionamento: i file *.stories.tsx, letti da main.ts, diventano la barra laterale; l'interfaccia manda la storia all'anteprima, un iframe separato, che restituisce errori, violazioni e passi dei test](images/09-02-manager-anteprima.svg)
 
 *Figura 9.2: l'interfaccia di Storybook e l'anteprima, un iframe separato, comunicano tra loro.*
 
@@ -210,7 +210,7 @@ Un catalogo è utile solo se le sue storie restano vere: quando un componente ca
 | Interazione | Che una sequenza di tasti dia il risultato atteso | pannello Interactions | sì, due storie |
 | Visivo | Che l'aspetto non sia cambiato rispetto a prima | fuori dal catalogo | no, capitolo 17 |
 
-![I quattro livelli di verifica, dal più automatico al più umano: tipi, accessibilità e interazione sono in questo capitolo, il visivo è rimandato al capitolo 17](images/32-quattro-livelli-test.svg)
+![I quattro livelli di verifica, dal più automatico al più umano: tipi, accessibilità e interazione sono in questo capitolo, il visivo è rimandato al capitolo 17](images/09-03-quattro-livelli-test.svg)
 
 *Figura 9.3: i quattro livelli di verifica, dal più automatico al più umano.*
 

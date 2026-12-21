@@ -252,13 +252,25 @@ export function parseDataOraLocale(testo: string): DataOraLocale | null {
   return testo as DataOraLocale;
 }
 
-// Dalla data e ora locali a un Date, nel fuso del computer che esegue il codice: serve solo per
-// mostrarla a chi sta nello stesso luogo. Per mostrarla "all'ora del negozio" a chi sta altrove
-// serve il fuso del negozio (capitolo 13).
+// Dalla data e ora locali a un Date, nel fuso del computer che esegue il codice. Un'ora che in quel
+// fuso non esiste, nel salto dell'ora legale, si sposta in avanti: le 02:30 diventano le 03:30. Per
+// mostrarla com'è scritta si usa dataOraLocale di formati.ts. Per mostrarla "all'ora del negozio" a chi
+// sta altrove serve il fuso del negozio (capitolo 13).
 export function dateDaDataOraLocale(valore: DataOraLocale): Date {
   const [giorno, ora] = valore.split('T');
   const d = dateDaDataIso(giorno as DataIso);
   const [h, min, s = '0'] = ora.split(':');
   d.setHours(Number(h), Number(min), Math.floor(Number(s)));
+  return d;
+}
+
+// La data e ora locali come un Date in UTC con le stesse cifre. Non è l'istante dell'evento: serve
+// solo a mostrarla in UTC, dove l'ora legale non esiste e ogni ora del calendario c'è.
+export function dateUtcDaDataOraLocale(valore: DataOraLocale): Date {
+  const [giorno, ora] = valore.split('T');
+  const [anno, mese, g] = giorno.split('-').map(Number);
+  const [h, min, s = '0'] = ora.split(':');
+  const d = new Date(msUtc(anno, mese, g));
+  d.setUTCHours(Number(h), Number(min), Math.floor(Number(s)));
   return d;
 }

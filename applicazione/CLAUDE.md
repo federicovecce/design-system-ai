@@ -71,7 +71,7 @@ Alcune regole del design system parlano di file e comandi che nel pacchetto non 
 
 ### Componenti che mancano
 
-Dalla versione 1.1.0 il pacchetto esporta i componenti che le schermate richiedono (passo C4): `Paginazione`, `Caricamento`, `Notifica`, `BarraLaterale`, `BarraSuperiore`, e il tono `pericolo` di `Card`. Le conferme di azioni distruttive (eliminazione, uscita dal form con modifiche) usano `Card` con `tono="pericolo"`, nella pagina, come nel modello di schermata del pacchetto. Se una schermata ha bisogno di un componente che non c'è, si segnala e non si crea qui.
+Dalla versione 1.1.0 il pacchetto esporta i componenti che le schermate richiedono (passo C4): `Paginazione`, `Caricamento`, `Notifica`, `BarraLaterale`, `BarraSuperiore`, e il tono `pericolo` di `Card`. Le conferme di azioni distruttive (eliminazione, uscita dal form con modifiche) usano `Card` con `tono="pericolo"`, nella pagina, come nel modello di schermata del pacchetto. Gli esempi di componenti mancanti della regola 16 della radice qui non valgono: ci sono. Se una schermata ha bisogno di un componente che non c'è, si segnala e non si crea qui.
 
 ### Dipendenze
 

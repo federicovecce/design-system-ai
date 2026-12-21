@@ -59,7 +59,7 @@ Rinominare e ritirare sono i cambi che rompono. Hanno una sola procedura, e il m
 
 La procedura ha tre tempi, come spiega il capitolo 2 e come riprende l'appendice B:
 
-![Tre riquadri in fila: aggiungere il nuovo nome accanto al vecchio, migrare le schermate, togliere il vecchio solo quando nessuno lo usa più](images/59-tre-tempi-rinomina.svg)
+![Tre riquadri in fila: aggiungere il nuovo nome accanto al vecchio, migrare le schermate, togliere il vecchio solo quando nessuno lo usa più](images/18-01-tre-tempi-rinomina.svg)
 
 *Figura 18.1: la rinomina in tre tempi. Il vecchio nome esce solo quando la ricerca non trova più usi.*
 
@@ -165,7 +165,7 @@ Una rinomina che tocca cento file si fa con una ricerca e sostituzione controlla
 
 Una modifica al sistema tocca quasi sempre cinque posti nel repository: il token o il componente, le storie, la documentazione, i testi, le regole. Se cambia il contratto, ce n'è un sesto fuori dal repository: le applicazioni, che lo sanno dal registro delle modifiche.
 
-![Cinque posti nel repository, ognuno con il suo controllo o con la sola lettura, e un sesto fuori: le applicazioni, raggiunte dal registro delle modifiche](images/60-cinque-posti-di-una-modifica.svg)
+![Cinque posti nel repository, ognuno con il suo controllo o con la sola lettura, e un sesto fuori: le applicazioni, raggiunte dal registro delle modifiche](images/18-02-cinque-posti-di-una-modifica.svg)
 
 *Figura 18.2: i cinque posti che una modifica tocca nel repository, ognuno con il suo controllo, e il sesto fuori: le applicazioni.*
 
@@ -328,7 +328,7 @@ Un prompt di esempio per la rinomina di un ruolo semantico in tutto il repositor
 Cambiano questi file:
 
 - `book/18-evoluzione.md`, questo capitolo;
-- `book/images/59-tre-tempi-rinomina.svg` e `book/images/60-cinque-posti-di-una-modifica.svg`, nuovi;
+- `book/images/18-01-tre-tempi-rinomina.svg` e `book/images/18-02-cinque-posti-di-una-modifica.svg`, nuovi;
 - `design-system/capitolo-15/docs/debiti.md` e `design-system/capitolo-15/docs/controlla-debiti.mjs`, nuovi, e lo script `check:debiti` nel `package.json` della versione attiva, dentro `check`;
 - `design-system/capitolo-15/tokens/validate.mjs` e `tokens/usage.mjs`: la lettura di `$deprecated`, con la stessa modifica in `pacchetto/tokens/`;
 - `CLAUDE.md`: le regole 1, 12 e 15 rimandano a `docs/debiti.md`, e `docs/controlla-debiti.mjs` entra nell'elenco degli script protetti;

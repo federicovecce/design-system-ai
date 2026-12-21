@@ -36,7 +36,7 @@ Un file di token è un oggetto JSON. Ogni nodo è un **gruppo**, cioè un oggett
 
 Il percorso del token è la catena dei nomi: `color.brand.600`. Il percorso è anche il nome che si usa nei riferimenti e, con le trasformazioni descritte nel capitolo 2, nel CSS.
 
-![Il file come albero: color e brand sono gruppi senza valore, 600 è un token con $value e $type; a destra il percorso color.brand.600 e le due regole su $value e figli](images/33-albero-token-dtcg.svg)
+![Il file come albero: color e brand sono gruppi senza valore, 600 è un token con $value e $type; a destra il percorso color.brand.600 e le due regole su $value e figli](images/a-01-albero-token-dtcg.svg)
 
 *Figura A.1: il file come albero. I gruppi non hanno valore; il token ha `$value` e `$type`, e il suo percorso è il nome usato nei riferimenti.*
 
@@ -88,7 +88,7 @@ Il tipo di un token si stabilisce in quest'ordine:
 
 La specifica vieta agli strumenti di indovinare il tipo guardando il valore: `{ "value": 16, "unit": "px" }` senza `$type` non diventa una dimensione per deduzione.
 
-![Il tipo di un token in tre passi: se il valore è un riferimento, il tipo è quello del token puntato; altrimenti il $type del token o del gruppo; altrimenti il token non è valido. Sotto, una dimensione senza $type che non diventa una dimensione](images/34-tipo-del-token.svg)
+![Il tipo di un token in tre passi: se il valore è un riferimento, il tipo è quello del token puntato; altrimenti il $type del token o del gruppo; altrimenti il token non è valido. Sotto, una dimensione senza $type che non diventa una dimensione](images/a-02-tipo-del-token.svg)
 
 *Figura A.2: come si stabilisce il tipo di un token, in tre passi. Il tipo non si deduce mai dal valore.*
 
@@ -136,7 +136,7 @@ Lo stesso formato può sostituire anche un token intero: `"$ref": "#/color/brand
 
 La figura seguente mette a confronto i due formati: le graffe occupano tutto il valore, `$ref` può puntare a una sua parte.
 
-![Confronto tra graffe e $ref: "{color.brand.600}" è valido perché occupa tutto il valore, la stringa rgba con le graffe dentro non lo è; $ref raggiunge la prima componente del colore con un percorso JSON Pointer](images/35-graffe-contro-ref.svg)
+![Confronto tra graffe e $ref: "{color.brand.600}" è valido perché occupa tutto il valore, la stringa rgba con le graffe dentro non lo è; $ref raggiunge la prima componente del colore con un percorso JSON Pointer](images/a-03-graffe-contro-ref.svg)
 
 *Figura A.3: le graffe puntano a un token intero e occupano tutto il valore; `$ref` può raggiungere una parte del valore.*
 
@@ -301,7 +301,7 @@ Un controllo minimo, fatto con uno script, cerca queste cose:
 6. Ogni riferimento `{...}` punta a un token che esiste, senza cicli.
 7. Dove c'è un `hex`, corrisponde ai `components`.
 
-![I sette controlli su un file di token, ognuno con un riquadro da spuntare: JSON valido, nomi, struttura a token e gruppi, tipi, forma dei valori, riferimenti e hex](images/36-sette-controlli-token.svg)
+![I sette controlli su un file di token, ognuno con un riquadro da spuntare: JSON valido, nomi, struttura a token e gruppi, tipi, forma dei valori, riferimenti e hex](images/a-04-sette-controlli-token.svg)
 
 *Figura A.4: i sette controlli minimi su un file di token.*
 

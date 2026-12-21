@@ -112,7 +112,7 @@ Un campo di testo sembra semplice, ed è il componente in cui si sbagliano più 
 </div>
 ```
 
-![Anatomia di un campo di testo: etichetta sopra, campo al centro, messaggio sotto. Accanto a ogni parte una nota dice la sua funzione](images/05-anatomia-campo.svg)
+![Anatomia di un campo di testo: etichetta sopra, campo al centro, messaggio sotto. Accanto a ogni parte una nota dice la sua funzione](images/03-01-anatomia-campo.svg)
 
 *Figura 3.1: le tre parti di un campo, sempre nello stesso ordine.*
 
@@ -144,7 +144,7 @@ Il componente quindi richiede l'etichetta visibile. Il placeholder resta un esem
 
 ### Gli stati
 
-![Quattro stati del campo: predefinito con bordo grigio, focus con contorno verde petrolio, errore con bordo rosso e messaggio, disabilitato con sfondo grigio](images/06-stati-campo.svg)
+![Quattro stati del campo: predefinito con bordo grigio, focus con contorno verde petrolio, errore con bordo rosso e messaggio, disabilitato con sfondo grigio](images/03-02-stati-campo.svg)
 
 *Figura 3.2: quattro stati del campo; la sola lettura è descritta nella tabella. L'errore usa tre segnali insieme, non solo il colore.*
 
@@ -246,7 +246,7 @@ Una card raggruppa informazioni che stanno insieme: un ordine, una spedizione, u
 </article>
 ```
 
-![Confronto tra una card da evitare, con l'intero riquadro cliccabile e non raggiungibile da tastiera, e una card da fare, con un pulsante dentro raggiungibile con Tab](images/07-card-giusta-sbagliata.svg)
+![Confronto tra una card da evitare, con l'intero riquadro cliccabile e non raggiungibile da tastiera, e una card da fare, con un pulsante dentro raggiungibile con Tab](images/03-03-card-giusta-sbagliata.svg)
 
 *Figura 3.3: a sinistra, la card cliccabile da evitare. A destra, la card con l'azione dentro.*
 

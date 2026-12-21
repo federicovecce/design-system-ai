@@ -1,5 +1,7 @@
 // Formati dei dati: numeri, importi, percentuali, date, ore e tempo relativo.
 // La lingua (messaggi.ts) decide i testi; il formato (questo file) decide come si scrivono i dati.
+import { dateUtcDaDataOraLocale, type DataOraLocale } from '../date/iso.ts';
+
 // Questo è il solo file del design system che chiama Intl per formattare o leggere i dati:
 // `npm run check:formati` segnala ogni altro uso.
 //
@@ -107,6 +109,16 @@ export function creaFormatori(p: Preferenze) {
         hourCycle: cicloOre,
       }),
   );
+  // Lo stesso formattatore in UTC, per la data e ora locali (vedi dataOraLocale).
+  const dateOreUtc = memo(
+    (stile) =>
+      new Intl.DateTimeFormat(p.regione, {
+        dateStyle: stili[stile as keyof typeof stili],
+        timeStyle: 'short',
+        hourCycle: cicloOre,
+        timeZone: 'UTC',
+      }),
+  );
 
   // Il numero con i decimali indicati. Senza decimali, Intl sceglie quelli della regione.
   function numero(n: number, decimali?: number): string {
@@ -145,6 +157,13 @@ export function creaFormatori(p: Preferenze) {
   // Non si concatenano data() e ora(): la regione decide come si uniscono.
   function dataOra(d: Date, stile: keyof typeof stili = 'medio'): string {
     return dateOre(stile).format(d);
+  }
+
+  // La data e ora locali (l'apertura di un negozio) come sono scritte. Il Date si costruisce in UTC e
+  // si mostra in UTC, dove l'ora legale non esiste: nel fuso del browser le 02:30 del giorno in cui
+  // l'orologio salta in avanti non esistono, e diventerebbero le 03:30.
+  function dataOraLocale(valore: DataOraLocale, stile: keyof typeof stili = 'medio'): string {
+    return dateOreUtc(stile).format(dateUtcDaDataOraLocale(valore));
   }
 
   // La data per un campo di testo: l'esempio nel testo di aiuto e nel messaggio di errore, o il
@@ -187,6 +206,7 @@ export function creaFormatori(p: Preferenze) {
     data,
     ora,
     dataOra,
+    dataOraLocale,
     dataPerCampo,
     intervallo,
     tempoRelativo,

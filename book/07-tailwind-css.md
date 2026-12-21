@@ -33,7 +33,7 @@ Le due strade non si escludono, e il capitolo le confronta alla fine. Qui il pun
 
 Tailwind non è una libreria di stili pronti da includere. È un compilatore: legge i tuoi file, trova le classi che usi, e scrive un CSS che contiene solo quelle. Per capirlo servono quattro aspetti: la scansione, la generazione, il tema come variabili e i layer.
 
-![Quattro passi in fila: pagine e componenti, scansione, generazione e dist/app.css. Sotto la generazione arriva theme.css, generato dai token](images/12-pipeline-tailwind.svg)
+![Quattro passi in fila: pagine e componenti, scansione, generazione e dist/app.css. Sotto la generazione arriva theme.css, generato dai token](images/07-01-pipeline-tailwind.svg)
 
 *Figura 7.1: dalle classi scritte nel markup a `dist/app.css`, con il tema generato dai token.*
 
@@ -101,7 +101,7 @@ Il layer `properties` contiene solo valori di riserva per alcune variabili inter
 - `components` è disponibile per i CSS di componente che vogliamo tenere in un layer;
 - `utilities` contiene le classi come `.p-md`.
 
-![Cinque fasce di priorità: in cima il CSS senza layer, come tokens.css e button.css, che batte tutti i layer; sotto utilities, components, base e theme](images/14-layer-cascata.svg)
+![Cinque fasce di priorità: in cima il CSS senza layer, come tokens.css e button.css, che batte tutti i layer; sotto utilities, components, base e theme](images/07-02-layer-cascata.svg)
 
 *Figura 7.2: le fasce di priorità della cascata, dal CSS senza layer, che vince su tutti, al layer `theme`.*
 
@@ -213,7 +213,7 @@ Il file `tokens/theme.css` è un terzo output della build del capitolo 6, accant
 | `layout.column.min` | `--container-column-min` | `min-w-column-min` |
 | `target.min` | `--spacing-target-min` | `min-h-target-min` |
 
-![Tre esempi di corrispondenza: il token semantic.color.action.primary diventa la variabile --color-action-primary e la utility bg-action-primary; space.md diventa --spacing-md e p-md; layout.breakpoint.md diventa --breakpoint-md e --container-md, usate da md: e @md:](images/13-token-tema-utility.svg)
+![Tre esempi di corrispondenza: il token semantic.color.action.primary diventa la variabile --color-action-primary e la utility bg-action-primary; space.md diventa --spacing-md e p-md; layout.breakpoint.md diventa --breakpoint-md e --container-md, usate da md: e @md:](images/07-03-token-tema-utility.svg)
 
 *Figura 7.3: dal token alla variabile del tema e alla utility, in tre esempi.*
 
@@ -317,7 +317,7 @@ Ecco il pulsante del capitolo 3, con Tailwind. Lo stesso aspetto, con le utility
 </button>
 ```
 
-![Pulsante prima e dopo: a sinistra due classi di componente, a destra venticinque utility elencate su dodici righe, con lo stesso pulsante Salva](images/15-pulsante-prima-dopo.svg)
+![Pulsante prima e dopo: a sinistra due classi di componente, a destra venticinque utility elencate su dodici righe, con lo stesso pulsante Salva](images/07-04-pulsante-prima-dopo.svg)
 
 *Figura 7.4: lo stesso pulsante con due classi di componente e con venticinque utility.*
 
@@ -365,7 +365,7 @@ examples/pagina-login.html:16: "shadow-sm" — classe che non esiste nel tema n�
 
 `shadow-sm` è l'errore più facile da non vedere: compare in quasi ogni esempio di Tailwind, quindi un assistente lo scrive spesso, e nella pagina non dà nessun segnale. Un controllo che guardasse solo parentesi quadre e numeri lo lascerebbe passare.
 
-![Controllo delle utility: a sinistra tre classi bocciate, bg-[#1f6f78], p-4 e gap-2; a destra le equivalenti ammesse, bg-action-primary, p-md e gap-sm](images/16-lint-utility.svg)
+![Controllo delle utility: a sinistra tre classi bocciate, bg-[#1f6f78], p-4 e gap-2; a destra le equivalenti ammesse, bg-action-primary, p-md e gap-sm](images/07-05-lint-utility.svg)
 
 *Figura 7.5: tre classi che il controllo rifiuta e le equivalenti con i nomi dei token.*
 

@@ -54,7 +54,7 @@ Alcune regole non servono più nel file, perché uno strumento le controlla già
 
 Una regola che l'assistente segue ha sei parti. Non tutte sono obbligatorie, ma l'assenza di una va giustificata.
 
-![Anatomia di una regola: cosa fare, perché in una riga, un esempio da fare, un esempio da non fare, il controllo che la verifica e il caso non previsto, in cui l'assistente si ferma e chiede](images/57-anatomia-regola.svg)
+![Anatomia di una regola: cosa fare, perché in una riga, un esempio da fare, un esempio da non fare, il controllo che la verifica e il caso non previsto, in cui l'assistente si ferma e chiede](images/16-01-anatomia-regola.svg)
 
 *Figura 16.1: le sei parti di una regola, sull'esempio della regola 1. Una parte che manca si dichiara, con il motivo.*
 

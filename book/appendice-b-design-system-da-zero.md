@@ -6,7 +6,7 @@ Niente spiegazioni lunghe. Per ogni passo ci sono tre cose: che cosa fare, come 
 
 Riferimento: `design-system/capitolo-15/`, la versione attiva dopo il capitolo 15: ha già tre lingue, i formati dell'utente, le date ISO e i fusi orari, il tema scuro, un secondo marchio e una schermata di esempio. Questa appendice non introduce una versione nuova del design system. I file e i comandi di quella cartella sono citati con il loro nome. Tutto ciò che in quella cartella non esiste, e che scrivi tu, è segnato con la dicitura **da aggiungere**: il codice è riportato per intero ed è stato provato su una copia della cartella, ma in quella cartella non c'è. La notifica e la configurazione di pubblicazione si trovano già pronte nel pacchetto del repository, nella cartella `pacchetto/`.
 
-![I sette passi, dalla cartella vuota al design system, con la manutenzione in fondo](images/b01-sette-passi.svg)
+![I sette passi, dalla cartella vuota al design system, con la manutenzione in fondo](images/b-01-sette-passi.svg)
 
 *Figura B.1: i sette passi, dalla cartella vuota al design system, con la manutenzione in fondo.*
 
@@ -136,7 +136,7 @@ Apri `package.json`. Metti il nome deciso in apertura, aggiungi `"type": "module
 
 ### Crea la struttura
 
-![Le cartelle del repository di riferimento: CLAUDE.md, tokens, components, src con ui, i18n e date, docs, example-app, styles e .storybook](images/b02-struttura-repository.svg)
+![Le cartelle del repository di riferimento: CLAUDE.md, tokens, components, src con ui, i18n e date, docs, example-app, styles e .storybook](images/b-02-struttura-repository.svg)
 
 *Figura B.2: le cartelle del repository di riferimento.*
 
@@ -261,7 +261,7 @@ npm run build:tokens
 
 Il terzo comando, `npm run check:tokens`, verifica anche che i file generati siano aggiornati, che i componenti usino solo variabili esistenti, che nessun colore sia scritto a mano e che le coppie di ruoli passino il contrasto. Legge la cartella `components/`: funziona per intero dal passo 3, quando c'è il primo componente.
 
-![La catena dei token: il file validato, costruito e controllato; sotto, i controlli che girano dentro npm run check](images/b03-pipeline-token-e-controlli.svg)
+![La catena dei token: il file validato, costruito e controllato; sotto, i controlli che girano dentro npm run check](images/b-03-pipeline-token-e-controlli.svg)
 
 *Figura B.3: la catena dei token e i controlli che girano dentro `npm run check`.*
 
@@ -299,7 +299,7 @@ Riferimenti: [capitolo 2](02-token-di-design.md) per primitivi, ruoli, nomi e co
 
 Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultimi. I primi sette sono nella cartella di riferimento: per ciascuno copia il file in `src/ui/`, le sue storie e la sua cartella in `components/`, poi adattalo ai tuoi token. L'ultimo lo scrivi con il codice di questa appendice.
 
-![Gli otto componenti in ordine. Verdi: presenti nella cartella di riferimento, con il capitolo che li spiega. Tratteggiata: la notifica, con il codice in questa appendice](images/b04-ordine-componenti.svg)
+![Gli otto componenti in ordine. Verdi: presenti nella cartella di riferimento, con il capitolo che li spiega. Tratteggiata: la notifica, con il codice in questa appendice](images/b-04-ordine-componenti.svg)
 
 *Figura B.4: gli otto componenti in ordine; tratteggiata la notifica, da aggiungere.*
 
@@ -349,7 +349,7 @@ La notifica non chiede decisioni. La conferma di un'azione distruttiva resta que
 
 Il codice qui sotto ha lo stesso contratto della `Notifica` che il pacchetto del repository, nella cartella `pacchetto/`, esporta dalla versione 1.1.0: stesso nome, stessi toni, stesse classi, e le stesse storie e lo stesso README. Chi segue questa appendice e poi l'appendice C ce l'ha già, e al passo C4 la verifica invece di costruirla.
 
-![La notifica nei due toni, informativo e di errore, e vuota: resta nella pagina e viene annunciata dal lettore di schermo](images/b05-notifica.svg)
+![La notifica nei due toni, informativo e di errore, e vuota: resta nella pagina e viene annunciata dal lettore di schermo](images/b-05-notifica.svg)
 
 *Figura B.5: la notifica nei due toni e vuota.*
 
@@ -582,7 +582,7 @@ Riferimenti: [capitolo 3](03-componenti-base.md) per pulsante, campo e card; [ca
 
 Lingue e temi toccano tutti i componenti. Per questo il meccanismo c'è dal primo giorno: la cartella di riferimento lo contiene già, e nel passo 3 le storie lo usano. In questo passo lo adatti alle tue scelte: le tue lingue, il tuo tema scuro, i tuoi marchi. Il codice è spiegato nei capitoli 10 e 14; qui c'è l'ordine dei lavori.
 
-![Tre lingue per due temi: tre celle da aprire sempre nel catalogo, le altre solo quando cambia un ruolo o un testo](images/b06-lingue-e-temi-in-storybook.svg)
+![Tre lingue per due temi: tre celle da aprire sempre nel catalogo, le altre solo quando cambia un ruolo o un testo](images/b-06-lingue-e-temi-in-storybook.svg)
 
 *Figura B.6: tre lingue per due temi; le celle da aprire sempre e quelle da aprire quando cambia un ruolo o un testo.*
 
@@ -728,7 +728,7 @@ Riferimenti: [capitolo 6](06-dai-token-al-codice.md) per i controlli sui token; 
 
 Tutto questo passo è **da aggiungere**: il `package.json` di riferimento ha `"private": true` e non dichiara che cosa esporre. La configurazione che segue è stata provata su una copia della cartella: il pacchetto si costruisce, si impacchetta e si installa in un'applicazione nuova.
 
-![Dalle sorgenti al pacchetto, e dal codice al catalogo Storybook](images/b07-pacchetto-e-catalogo.svg)
+![Dalle sorgenti al pacchetto, e dal codice al catalogo Storybook](images/b-07-pacchetto-e-catalogo.svg)
 
 *Figura B.7: dalle sorgenti al pacchetto, e dal codice al catalogo Storybook.*
 
@@ -866,7 +866,7 @@ La pubblicazione è un'azione che non si annulla del tutto: una versione pubblic
 
 Il numero di versione è una promessa a chi usa il pacchetto. Ha tre parti, e ogni modifica ne fa salire una.
 
-![Tre domande in fila decidono il numero: rompe il codice di chi lo usa, aggiunge qualcosa, oppure corregge](images/b08-quale-numero-di-versione.svg)
+![Tre domande in fila decidono il numero: rompe il codice di chi lo usa, aggiunge qualcosa, oppure corregge](images/b-08-quale-numero-di-versione.svg)
 
 *Figura B.8: tre domande in fila decidono quale parte del numero di versione sale.*
 

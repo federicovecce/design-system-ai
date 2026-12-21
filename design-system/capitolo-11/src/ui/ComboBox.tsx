@@ -225,6 +225,10 @@ export function ComboBox(props: ComboBoxProps) {
                 ]
                   .filter(Boolean)
                   .join(' ')}
+                // Il passaggio del mouse evidenzia l'opzione, come le frecce (capitolo 4)
+                onMouseMove={() => {
+                  if (i !== active) setActive(i);
+                }}
                 onClick={() => {
                   setActive(i);
                   choose(o);

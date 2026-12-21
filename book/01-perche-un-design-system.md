@@ -32,7 +32,7 @@ Ogni singola modifica sembra ragionevole. Il risultato complessivo non lo è. Il
 
 Il problema cresce con il tempo. Più codice generi, più valori sparsi trovi nel progetto, e più diventa costoso correggerli uno per uno.
 
-![Confronto tra quattro pulsanti senza regole, con colori, forme e font diversi, e quattro pulsanti coerenti che usano gli stessi token](images/01-senza-vs-con-regole.svg)
+![Confronto tra quattro pulsanti senza regole, con colori, forme e font diversi, e quattro pulsanti coerenti che usano gli stessi token](images/01-01-senza-vs-con-regole.svg)
 
 *Figura 1.1: a sinistra, pulsanti generati senza indicazioni. A destra, pulsanti che usano gli stessi token e componenti.*
 
@@ -50,7 +50,7 @@ Un design system è l'insieme di regole e componenti che definiscono come si cos
 2. **Componenti**: elementi riutilizzabili come bottoni, campi e card, con varianti e stati documentati. Li vedremo nel capitolo 3.
 3. **Regole d'uso**: cosa fare, cosa non fare e come usare token e componenti. Crescono capitolo dopo capitolo dentro `CLAUDE.md`; il capitolo 16 le riordina e spiega come scriverle in forma leggibile dall'AI.
 
-![Tre blocchi collegati: token, componenti e regole d'uso, con il capitolo in cui vengono trattati](images/02-tre-parti-design-system.svg)
+![Tre blocchi collegati: token, componenti e regole d'uso, con il capitolo in cui vengono trattati](images/01-02-tre-parti-design-system.svg)
 
 *Figura 1.2: le tre parti di un design system e i capitoli che le trattano.*
 
@@ -82,7 +82,7 @@ Riscrivere queste indicazioni a ogni richiesta, però, è scomodo e prima o poi 
 
 **Claude Code o Codex.** Gli esempi del libro usano Claude Code, l'assistente di Anthropic, che legge `CLAUDE.md`. Se lavori con Codex, l'assistente per il codice di OpenAI che si usa anche da ChatGPT, il metodo è lo stesso: cambiano solo i nomi dei file. Codex legge `AGENTS.md` dove Claude Code legge `CLAUDE.md`, con lo stesso contenuto, nella stessa posizione. Ogni volta che il libro dice `CLAUDE.md`, con Codex leggi `AGENTS.md`. La tabella completa delle corrispondenze è nel capitolo 16, nella sezione "Se usi Codex". Altri strumenti hanno file equivalenti, come le regole di progetto dell'editor: il contenuto e il ragionamento non cambiano.
 
-![Flusso in quattro passi: la richiesta, la lettura di CLAUDE.md, l'uso di token e componenti, il codice coerente con il prodotto](images/03-flusso-richiesta-ai.svg)
+![Flusso in quattro passi: la richiesta, la lettura di CLAUDE.md, l'uso di token e componenti, il codice coerente con il prodotto](images/01-03-flusso-richiesta-ai.svg)
 
 *Figura 1.3: con le regole, la richiesta passa da CLAUDE.md e dai token prima di arrivare al codice.*
 
