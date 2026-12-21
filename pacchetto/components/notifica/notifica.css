@@ -17,7 +17,7 @@
 }
 
 /* Vuota: la regione resta nella pagina, e nell'albero di accessibilità, ma non occupa spazio.
-   Non si usa display: none, che la toglierebbe anche allo screen reader. */
+   Non si usa display: none, che la toglierebbe anche al lettore di schermo. */
 .notifica--vuota {
   padding: 0;
   border: 0;

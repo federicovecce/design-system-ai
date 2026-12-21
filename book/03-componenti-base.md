@@ -21,7 +21,7 @@ Due parole che useremo spesso, e che è facile confondere:
 - una **variante** è una versione del componente scelta da chi scrive la pagina, e non cambia mentre l'utente la usa: `button--primary`, `button--danger`;
 - uno **stato** è una condizione che cambia durante l'uso: *hover*, focus, errore, disabilitato.
 
-La differenza conta anche nel codice. Una variante è una classe che scegli tu. Uno stato, dove possibile, si ottiene da un attributo o da una pseudo-classe del browser (`:focus-visible`, `disabled`, `aria-invalid`), non da una classe aggiunta a mano. Così l'aspetto non può dire una cosa diversa da quella che il browser e lo screen reader sanno.
+La differenza conta anche nel codice. Una variante è una classe che scegli tu. Uno stato, dove possibile, si ottiene da un attributo o da una pseudo-classe del browser (`:focus-visible`, `disabled`, `aria-invalid`), non da una classe aggiunta a mano. Così l'aspetto non può dire una cosa diversa da quella che il browser e il lettore di schermo sanno.
 
 ## Come si chiamano le classi
 
@@ -48,7 +48,7 @@ La prima domanda è quale elemento HTML usare.
 - Un **pulsante** (`<button>`) *fa* qualcosa nella pagina: salva, invia, apre una finestra, elimina.
 - Un **link** (`<a href>`) *porta* da un'altra parte: un'altra pagina, un'altra sezione.
 
-La differenza non è estetica. Lo screen reader annuncia "pulsante" o "link", e l'utente si aspetta comportamenti diversi: un link si apre in una nuova scheda con il tasto centrale, un pulsante no. Il tasto Spazio attiva un pulsante, ma non un link.
+La differenza non è estetica. Il lettore di schermo annuncia "pulsante" o "link", e l'utente si aspetta comportamenti diversi: un link si apre in una nuova scheda con il tasto centrale, un pulsante no. Il tasto Spazio attiva un pulsante, ma non un link.
 
 A volte un link deve avere l'aspetto di un pulsante, come "Vedi dettagli" in una card. Va bene: l'elemento resta un `<a>`, e la classe `button` cambia solo l'aspetto.
 
@@ -56,7 +56,7 @@ A volte un link deve avere l'aspetto di un pulsante, come "Vedi dettagli" in una
 <a class="button button--secondary" href="/ordini/1042">Vedi dettagli</a>
 ```
 
-Il contrario no: un `<button>` che cambia pagina con JavaScript, o peggio un `<div>` con `onclick`, dice allo screen reader una cosa falsa.
+Il contrario no: un `<button>` che cambia pagina con JavaScript, o peggio un `<div>` con `onclick`, dice al lettore di schermo una cosa falsa.
 
 ### Scrivi sempre `type`
 
@@ -71,7 +71,7 @@ La regola del sistema è semplice: ogni `<button>` ha un `type` scritto.
 
 ### Pulsanti con sola icona
 
-Un pulsante con una sola icona, come una X per chiudere, non ha un testo che lo screen reader possa leggere. Serve un nome, con `aria-label`:
+Un pulsante con una sola icona, come una X per chiudere, non ha un testo che il lettore di schermo possa leggere. Serve un nome, con `aria-label`:
 
 ```html
 <button class="button button--secondary" type="button" aria-label="Chiudi">
@@ -89,7 +89,7 @@ Il componente supporta due modi di disabilitare un pulsante, con effetti diversi
 |---|---|---|
 | Si può premere? | No, il browser lo impedisce | Sì: l'azione va bloccata nel codice |
 | Si raggiunge con Tab? | No | Sì |
-| Lo screen reader lo trova? | Spesso no, se l'utente naviga con Tab | Sì, e lo annuncia come non disponibile |
+| Il lettore di schermo lo trova? | Spesso no, se l'utente naviga con Tab | Sì, e lo annuncia come non disponibile |
 
 `aria-disabled` serve quando l'utente deve poter trovare il pulsante e capire che esiste, per esempio per leggere un messaggio che spiega perché non è disponibile. Ma l'attributo da solo non blocca nulla: senza una riga di JavaScript che ignora il clic, il pulsante funziona come prima, solo con l'aspetto spento.
 
@@ -97,7 +97,7 @@ C'è poi una domanda prima di questa: il pulsante deve davvero essere disabilita
 
 ### La dimensione dei controlli toccabili
 
-Un pulsante deve essere abbastanza grande da premerlo con un dito senza colpire quello accanto. Le WCAG 2.2 chiedono un'area di almeno 24 × 24 px, o abbastanza spazio intorno. Il nostro pulsante è alto 42 px: una riga di testo alta 24 px (carattere da 16 px con interlinea 1,5), 8 px di padding sopra e sotto, e 1 px di bordo per lato. Il requisito è rispettato senza pensarci, ed è un altro vantaggio di costruire la dimensione con i token invece che caso per caso. I 24 px sono il minimo del livello AA (criterio 2.5.8). Per il tocco il livello AAA (criterio 2.5.5) e le linee guida di iOS e Android chiedono 44 px: nel capitolo 5 il pulsante passa da 42 a 44 px, con il token `--target-min`.
+Un pulsante deve essere abbastanza grande da premerlo con un dito senza colpire quello accanto. Le WCAG 2.2 chiedono un'area di almeno 24 × 24 px, o abbastanza spazio intorno. Il nostro pulsante è alto 42 px: una riga di testo alta 24 px (carattere da 16 px con interlinea 1,5), 8 px di padding sopra e sotto, e 1 px di bordo per lato. Il requisito è rispettato senza pensarci, ed è un altro vantaggio di costruire la dimensione con i token invece che caso per caso. I 24 px sono il minimo del livello AA (criterio 2.5.8). Per il tocco il livello AAA (criterio 2.5.5) e le linee guida di Apple chiedono 44 px, quelle di Android 48 dp: nel capitolo 5 il pulsante passa da 42 a 44 px, con il token `--target-min`.
 
 ## Il componente input
 
@@ -112,7 +112,7 @@ Un campo di testo sembra semplice, ed è il componente in cui si sbagliano più 
 </div>
 ```
 
-![Anatomia di un campo di testo: etichetta sopra, campo al centro, messaggio sotto. Accanto a ogni parte una nota dice la sua funzione](images/05-anatomia-campo.svg)
+![Anatomia di un campo di testo: etichetta sopra, campo al centro, messaggio sotto. Accanto a ogni parte una nota dice la sua funzione](images/03-01-anatomia-campo.svg)
 
 *Figura 3.1: le tre parti di un campo, sempre nello stesso ordine.*
 
@@ -120,8 +120,8 @@ Il componente ha due blocchi: `field` è il contenitore che tiene insieme le par
 
 Il campo è composto da tre parti, sempre nello stesso ordine: l'etichetta, il campo e un messaggio facoltativo.
 
-- L'**etichetta** è collegata al campo con `for` e `id`. Questo collegamento fa due cose: un clic sull'etichetta porta il cursore nel campo, e uno screen reader legge il nome del campo quando l'utente ci entra.
-- Il **messaggio**, anche quello di aiuto, è collegato al campo con `aria-describedby`. Senza questo collegamento, chi usa uno screen reader passa dall'etichetta al campo e non sente mai il messaggio, che sta più in basso nella pagina.
+- L'**etichetta** è collegata al campo con `for` e `id`. Questo collegamento fa due cose: un clic sull'etichetta porta il cursore nel campo, e un lettore di schermo legge il nome del campo quando l'utente ci entra.
+- Il **messaggio**, anche quello di aiuto, è collegato al campo con `aria-describedby`. Senza questo collegamento, chi usa un lettore di schermo passa dall'etichetta al campo e non sente mai il messaggio, che sta più in basso nella pagina.
 
 ### Tipo e `autocomplete`
 
@@ -144,19 +144,19 @@ Il componente quindi richiede l'etichetta visibile. Il placeholder resta un esem
 
 ### Gli stati
 
-![Quattro stati del campo: default con bordo grigio, focus con contorno verde petrolio, errore con bordo rosso e messaggio, disabilitato con sfondo grigio](images/06-stati-campo.svg)
+![Quattro stati del campo: predefinito con bordo grigio, focus con contorno verde petrolio, errore con bordo rosso e messaggio, disabilitato con sfondo grigio](images/03-02-stati-campo.svg)
 
-*Figura 3.2: gli stati del campo. L'errore usa tre segnali insieme, non solo il colore.*
+*Figura 3.2: quattro stati del campo; la sola lettura è descritta nella tabella. L'errore usa tre segnali insieme, non solo il colore.*
 
 | Stato | Come si ottiene | Aspetto |
 |---|---|---|
-| Default | nessun attributo | bordo `border.input` |
+| Predefinito | nessun attributo | bordo `border.input` |
 | Focus | tastiera o clic, `:focus-visible` | contorno `focus`, sempre visibile |
 | Errore | `aria-invalid="true"` | bordo `border.danger`, messaggio in `text.danger` |
 | Sola lettura | `readonly` | sfondo `surface.subtle`, testo e bordo a contrasto pieno |
 | Disabilitato | `disabled` | sfondo `surface.subtle`, testo attenuato |
 
-Nota che nessuno stato si ottiene con una classe. L'errore, in particolare, è agganciato all'attributo `aria-invalid`: il bordo rosso compare solo se lo screen reader sa che il campo non è valido. Non è possibile avere l'uno senza l'altro, ed è proprio il punto.
+Nota che nessuno stato si ottiene con una classe. L'errore, in particolare, è agganciato all'attributo `aria-invalid`: il bordo rosso compare solo se il lettore di schermo sa che il campo non è valido. Non è possibile avere l'uno senza l'altro, ed è proprio il punto.
 
 ### Sola lettura o disabilitato?
 
@@ -180,9 +180,9 @@ Lo stato di errore non si limita al colore. Il bordo rosso da solo non basta: ch
 </p>
 ```
 
-`aria-invalid` dice allo screen reader che il valore non è valido. `aria-describedby` collega il messaggio al campo, così viene letto insieme. Il messaggio di testo dice che cosa correggere.
+`aria-invalid` dice al lettore di schermo che il valore non è valido. `aria-describedby` collega il messaggio al campo, così viene letto insieme. Il messaggio di testo dice che cosa correggere.
 
-Se il campo aveva già un messaggio di aiuto, l'errore non lo sostituisce per forza: `aria-describedby` accetta più `id` separati da uno spazio, e lo screen reader li legge tutti.
+Se il campo aveva già un messaggio di aiuto, l'errore non lo sostituisce per forza: `aria-describedby` accetta più `id` separati da uno spazio, e il lettore di schermo li legge tutti.
 
 ### Quando mostrare l'errore
 
@@ -192,9 +192,9 @@ Un errore mostrato troppo presto è fastidioso quanto uno mostrato troppo tardi.
 2. **controlla quando invia il form** e, se vuoi, quando lascia il campo;
 3. **togli l'errore appena il valore diventa valido**, senza aspettare un nuovo invio.
 
-Il controllo all'uscita dal campo ha un costo, che il paragrafo seguente spiega: l'errore compare quando il focus è già altrove, e lo screen reader non lo annuncia. Se lo usi, metti il messaggio anche in una regione `aria-live="polite"`, che lo fa leggere senza spostare il focus (la vediamo nel capitolo 15); altrimenti, rimanda il controllo all'invio.
+C'è un problema che si vede solo con un lettore di schermo. Il messaggio collegato con `aria-describedby` viene letto quando l'utente *entra* nel campo. Se l'errore compare mentre l'utente è altrove, nessuno glielo dice. Per questo, quando l'invio fallisce, il codice deve spostare il focus sul primo campo in errore: il lettore di schermo legge l'etichetta, lo stato "non valido" e il messaggio, tutto insieme. Con molti campi, si può mostrare anche un riepilogo degli errori in cima al form, con un link a ciascun campo.
 
-C'è poi un problema che si vede solo con uno screen reader. Il messaggio collegato con `aria-describedby` viene letto quando l'utente *entra* nel campo. Se l'errore compare mentre l'utente è altrove, nessuno glielo dice. Per questo, quando l'invio fallisce, il codice deve spostare il focus sul primo campo in errore: lo screen reader legge l'etichetta, lo stato "non valido" e il messaggio, tutto insieme. Con molti campi, si può mostrare anche un riepilogo degli errori in cima al form, con un link a ciascun campo.
+Lo stesso problema rende costoso il controllo all'uscita dal campo: l'errore compare quando il focus è già sul campo successivo, e il lettore di schermo non lo annuncia. Se lo usi, metti il messaggio anche in una regione di stato (`role="status"`, che equivale a `aria-live="polite"`), che lo fa leggere senza spostare il focus: la vediamo nel capitolo 4, con la combo box, e nel capitolo 15. Altrimenti, rimanda il controllo all'invio.
 
 ### I campi obbligatori
 
@@ -203,7 +203,7 @@ Il componente non ha uno stato "obbligatorio" visivo, ma ha una regola:
 - se quasi tutti i campi sono obbligatori, segna quelli facoltativi con "(facoltativo)" nell'etichetta;
 - se quasi tutti sono facoltativi, segna quelli obbligatori con "(obbligatorio)".
 
-Un asterisco da solo non basta: non tutti sanno che cosa significa, e lo screen reader lo legge come "asterisco". Nel codice, l'attributo `required` dice al browser e allo screen reader che il campo è obbligatorio. Se usi i messaggi del componente invece di quelli del browser, aggiungi `novalidate` al form: altrimenti il browser mostra le sue nuvolette, che non seguono il design system e spariscono dopo pochi secondi.
+Un asterisco da solo non basta: non tutti sanno che cosa significa, e il lettore di schermo lo legge come "asterisco". Nel codice, l'attributo `required` dice al browser e al lettore di schermo che il campo è obbligatorio. Se usi i messaggi del componente invece di quelli del browser, aggiungi `novalidate` al form: altrimenti il browser mostra le sue nuvolette, che non seguono il design system e spariscono dopo pochi secondi.
 
 ### Come scrivere un messaggio di errore
 
@@ -246,7 +246,7 @@ Una card raggruppa informazioni che stanno insieme: un ordine, una spedizione, u
 </article>
 ```
 
-![Confronto tra una card da evitare, con l'intero riquadro cliccabile e non raggiungibile da tastiera, e una card da fare, con un pulsante dentro raggiungibile con Tab](images/07-card-giusta-sbagliata.svg)
+![Confronto tra una card da evitare, con l'intero riquadro cliccabile e non raggiungibile da tastiera, e una card da fare, con un pulsante dentro raggiungibile con Tab](images/03-03-card-giusta-sbagliata.svg)
 
 *Figura 3.3: a sinistra, la card cliccabile da evitare. A destra, la card con l'azione dentro.*
 
@@ -254,13 +254,13 @@ Una card raggruppa informazioni che stanno insieme: un ordine, una spedizione, u
 
 La card non ha stati interattivi. Non cambia aspetto al passaggio del mouse, e non è cliccabile nel suo insieme. Questo è il punto più importante del componente.
 
-Il motivo è pratico. Se metti un `onclick` su un `div` che rappresenta una card, chi usa la tastiera non lo raggiunge con Tab, e lo screen reader non lo annuncia come azione. Un'azione va dentro la card, come pulsante o link, e ha i suoi stati.
+Il motivo è pratico. Se metti un `onclick` su un `div` che rappresenta una card, chi usa la tastiera non lo raggiunge con Tab, e il lettore di schermo non lo annuncia come azione. Un'azione va dentro la card, come pulsante o link, e ha i suoi stati.
 
-Esiste un modo accessibile di rendere cliccabile tutta la card: un link vero nel titolo, il cui pseudo-elemento `::after` si allarga a coprire la card. Funziona da tastiera e con lo screen reader, ma ha dei limiti: il testo della card non si può più selezionare, e se la card contiene anche un altro pulsante i due bersagli si sovrappongono. Il nostro sistema per ora non lo prevede. Se un giorno servirà, sarà una variante documentata, `card--link`, non un `onclick` aggiunto a una pagina: è esattamente il caso descritto più avanti in "Quando un componente non basta".
+Esiste un modo accessibile di rendere cliccabile tutta la card: un link vero nel titolo, il cui pseudo-elemento `::after` si allarga a coprire la card. Funziona da tastiera e con il lettore di schermo, ma ha dei limiti: il testo della card non si può più selezionare, e se la card contiene anche un altro pulsante i due bersagli si sovrappongono. Il nostro sistema per ora non lo prevede. Se un giorno servirà, sarà una variante documentata, `card--link`, non un `onclick` aggiunto a una pagina: è esattamente il caso descritto più avanti in "Quando un componente non basta".
 
 ### Titoli, gerarchia e azioni
 
-Il titolo è un `h2` o un `h3`, non un `div` con la classe grande. Così chi naviga con uno screen reader trova le card nell'elenco dei titoli della pagina. Quale dei due dipende dalla pagina: se le card stanno sotto un titolo `h2`, i loro titoli sono `h3`. La classe `card__title` dà l'aspetto, il tag dà la posizione nella gerarchia; le due cose sono indipendenti, ed è per questo che il componente non impone il tag.
+Il titolo è un `h2` o un `h3`, non un `div` con la classe grande. Così chi naviga con un lettore di schermo trova le card nell'elenco dei titoli della pagina. Quale dei due dipende dalla pagina: se le card stanno sotto un titolo `h2`, i loro titoli sono `h3`. La classe `card__title` dà l'aspetto, il tag dà la posizione nella gerarchia; le due cose sono indipendenti, ed è per questo che il componente non impone il tag.
 
 L'elemento esterno è `article` quando la card ha senso anche da sola, come un ordine o un articolo. Per un semplice gruppo di informazioni dentro una pagina, come "Spedizione" in un riepilogo, va bene anche un `section` o un `div`.
 
@@ -296,7 +296,7 @@ Un componente raramente sta da solo. Il caso più comune è un form: più campi 
 
 **Il pulsante in fondo.** L'azione principale sta dopo l'ultimo campo, allineata a sinistra come i campi. Un solo pulsante primario per schermata, come abbiamo scritto nel `CLAUDE.md`.
 
-**Il testo del pulsante dice l'azione.** "Invia richiesta" o "Salva", non "OK" o "Continua": chi legge il pulsante da solo, per esempio con lo screen reader, deve capire che cosa succede.
+**Il testo del pulsante dice l'azione.** "Invia richiesta" o "Salva", non "OK" o "Continua": chi legge il pulsante da solo, per esempio con il lettore di schermo, deve capire che cosa succede.
 
 **L'ordine di tabulazione segue l'ordine visivo.** Il tasto Tab porta da un campo al successivo seguendo l'ordine nel codice, non la posizione sullo schermo. Se il layout è in colonna e il codice segue la colonna, il problema non si pone. Evita di usare `tabindex` con valori positivi per cambiare l'ordine: rende la navigazione imprevedibile.
 
@@ -394,9 +394,9 @@ Ora prova a "rompere" il campo in errore in due modi diversi, e osserva che cosa
 
 **1. Togli il messaggio, lascia l'attributo.** Cancella il paragrafo `password-errore` e lascia `aria-invalid="true"` sul campo. Il bordo resta rosso, ma nessuno dice che cosa non va. È l'errore che l'AI fa più spesso quando le chiedi di "evidenziare i campi sbagliati": colore sì, spiegazione no.
 
-**2. Lascia il messaggio, togli il collegamento.** Rimetti il paragrafo e togli `aria-describedby` dal campo. A occhio sembra tutto giusto. Ma se attivi uno screen reader e porti il focus sul campo, senti "Password, non valido" e nient'altro: il messaggio è nella pagina, ma non è collegato al campo.
+**2. Lascia il messaggio, togli il collegamento.** Rimetti il paragrafo e togli `aria-describedby` dal campo. A occhio sembra tutto giusto. Ma se attivi un lettore di schermo e porti il focus sul campo, senti "Password, non valido" e nient'altro: il messaggio è nella pagina, ma non è collegato al campo.
 
-Il secondo caso è il più insidioso, perché supera il controllo visivo. È il motivo per cui il test con lo screen reader fa parte della verifica.
+Il secondo caso è il più insidioso, perché supera il controllo visivo. È il motivo per cui il test con il lettore di schermo fa parte della verifica.
 
 Alla fine ripristina il file com'era.
 
@@ -404,7 +404,7 @@ Alla fine ripristina il file com'era.
 
 **Il placeholder al posto dell'etichetta.** È l'errore più frequente, e l'AI lo fa spesso quando la richiesta dice "un campo email semplice". Il campo sembra pulito, ma chi lo riempie perde il promemoria appena scrive.
 
-**Il messaggio non collegato.** Il messaggio è sotto il campo ma manca `aria-describedby`. Chi vede lo legge, chi usa uno screen reader no.
+**Il messaggio non collegato.** Il messaggio è sotto il campo ma manca `aria-describedby`. Chi vede lo legge, chi usa un lettore di schermo no.
 
 **Il pulsante senza `type`.** Un "Annulla" dentro un form, senza `type="button"`, invia il form.
 
@@ -426,7 +426,7 @@ Alla fine ripristina il file com'era.
 
 **Perché l'hover non cambia il campo?** È una scelta del sistema, non una regola universale. Al passaggio del mouse, un pulsante segnala che premendolo succede qualcosa; un campo non ha niente di nuovo da dire, perché il bordo indica già che lì si scrive. Meno stati significa anche meno combinazioni da verificare. Molti sistemi scuriscono il bordo al passaggio del mouse, e non è un errore; se lo aggiungi, deve diventare uno stato documentato nel README.
 
-**Il messaggio di errore può stare in un tooltip?** No. Un tooltip compare solo al passaggio del mouse, e non è raggiungibile da tastiera né letto con certezza dallo screen reader. Il messaggio resta sotto il campo, sempre visibile.
+**Il messaggio di errore può stare in un tooltip?** No. Un tooltip compare solo al passaggio del mouse, e non è raggiungibile da tastiera né letto con certezza dal lettore di schermo. Il messaggio resta sotto il campo, sempre visibile.
 
 **Perché la card non ha ombra?** Il bordo basta a separarla dallo sfondo, e un'ombra richiederebbe un token nuovo, di tipo `shadow` (vedi l'Appendice A). Il sistema oggi non supporta quel tipo: per aggiungerlo andrebbero estesi il validatore, che ammette cinque tipi (capitolo 6), la build, e il tema di Tailwind, che blocca `shadow-sm` (capitolo 7). Lo faremo quando una pagina lo richiede davvero.
 

@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { creaFormatori, leggiData, leggiNumero, normalizzaPerRicerca, preferenzeDi } from './formati.ts';
+import { creaTraduttore } from './traduttore.ts';
 
 // Intl separa il simbolo della valuta con uno spazio non separabile: lo confrontiamo come spazio normale.
 const sp = (testo) => testo.replace(/\s/g, ' ');
@@ -42,6 +43,13 @@ test('data e ora in un formattatore solo: la regione decide come si uniscono', (
   assert.equal(sp(it.dataOra(d)), '13 dic 2026, 10:30');
   assert.equal(sp(us.dataOra(d)), 'Dec 13, 2026, 10:30 AM', 'con la virgola, che data() + ora() non metteva');
   assert.equal(sp(us.dataOra(d, 'esteso')), 'December 13, 2026 at 10:30 AM');
+});
+
+test('la data e ora locali restano come sono scritte, anche nel salto dell\'ora legale', () => {
+  // Il 29 marzo 2026 in Italia e l'8 marzo negli Stati Uniti le 02:30 non esistono: nel fuso del
+  // browser diventerebbero le 03:30.
+  assert.equal(sp(it.dataOraLocale('2026-03-29T02:30')), '29 mar 2026, 02:30');
+  assert.equal(sp(us.dataOraLocale('2026-03-08T02:30')), 'Mar 8, 2026, 2:30 AM');
 });
 
 test('la data per un campo si rilegge con leggiData', () => {
@@ -142,4 +150,18 @@ test('un giorno di calendario non si mostra nel fuso delle preferenze', () => {
     if (originale === undefined) delete process.env.TZ;
     else process.env.TZ = originale;
   }
+});
+
+test("l'ordine dei testi non dipende dall'ordine dei dati", () => {
+  const atteso = ['perche', 'Perche', 'perché', 'pèrche'];
+  for (const partenza of [['pèrche', 'perché', 'Perche', 'perche'], ['Perche', 'perche', 'pèrche', 'perché']]) {
+    assert.deepEqual([...partenza].sort(it.confronta), atteso);
+  }
+});
+
+test('il numero dentro un plurale segue il formato, non la lingua dei testi', () => {
+  // In italiano il separatore delle migliaia compare da 10.000: per questo il numero è 12345.
+  assert.equal(creaTraduttore('en', 'it-IT').plurale('ordini', 12345), '12.345 open orders');
+  assert.equal(creaTraduttore('en').plurale('ordini', 12345), '12,345 open orders', 'senza formato segue la lingua');
+  assert.equal(creaTraduttore('it', 'en-US').plurale('ordini', 1), '1 ordine aperto', 'la forma resta quella della lingua');
 });

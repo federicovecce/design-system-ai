@@ -4,7 +4,7 @@
 // Una regola che cita un file spostato o un comando rinominato non dà errori: l'assistente
 // la legge, cerca il file, non lo trova e sceglie da solo. Questo script lo trova prima.
 //
-// Verifica tre cose:
+// Verifica cinque cose:
 // 1. ogni percorso scritto tra apici inversi esiste: quelli che iniziano con design-system/,
 //    ai/, book/ o applicazione/ dalla radice del repository, gli altri (src/..., tokens/..., docs/...) dalla
 //    versione attiva dichiarata in CLAUDE.md;
@@ -24,9 +24,12 @@
 //    installa, così il controllo non chiede npm install. I file devono citare la versione del
 //    pacchetto installata e, se nomina una cartella design-system/capitolo-NN, quella attiva.
 //
-// 5. CLAUDE.md e applicazione/CLAUDE.md restano sotto due tetti: 200 righe (l'obiettivo della
-//    documentazione di Claude Code) e 32 KiB (il limite predefinito di Codex). Il segnale vero di
-//    un file troppo lungo è una regola ignorata (capitolo 16); il tetto ferma la crescita prima.
+// 5. CLAUDE.md e applicazione/CLAUDE.md restano sotto due tetti: 200 righe ciascuno (l'obiettivo
+//    della documentazione di Claude Code) e 32 KiB (il limite predefinito di Codex). Il limite di
+//    Codex vale per la somma dei file che unisce: avviato in applicazione/, legge il file della
+//    radice e quello della cartella, quindi il tetto in byte vale anche per i due file insieme.
+//    Il segnale vero di un file troppo lungo è una regola ignorata (capitolo 16); il tetto ferma
+//    la crescita prima.
 //
 // Uso, dalla radice del repository: node ai/controlla-regole.mjs [file]
 // Senza argomenti controlla CLAUDE.md, i file .md di ai/, il README principale,
@@ -183,15 +186,24 @@ function controllaVersioni(attiva) {
 // Tetti di lunghezza per i file di istruzioni: righe e byte.
 const TETTO_RIGHE = 200;
 const TETTO_BYTE = 32 * 1024;
+let ultimaSomma = 0;
 function controllaLunghezza() {
   const errori = [];
-  for (const f of ['CLAUDE.md', 'applicazione/CLAUDE.md'].filter((f) => existsSync(join(radice, f)))) {
+  let totale = 0;
+  const presenti = ['CLAUDE.md', 'applicazione/CLAUDE.md'].filter((f) => existsSync(join(radice, f)));
+  for (const f of presenti) {
     const testo = readFileSync(join(radice, f), 'utf8');
     const righe = testo.split('\n').length - (testo.endsWith('\n') ? 1 : 0);
     const byte = Buffer.byteLength(testo);
+    totale += byte;
     if (righe > TETTO_RIGHE) errori.push(`${f}: ${righe} righe, oltre il tetto di ${TETTO_RIGHE}: sposta il dettaglio in docs/ o nel README del componente`);
     if (byte > TETTO_BYTE) errori.push(`${f}: ${byte} byte, oltre il tetto di ${TETTO_BYTE} (il limite predefinito di Codex)`);
   }
+  // Codex unisce i file dalla radice alla cartella di partenza, e il limite vale per la somma.
+  if (presenti.length > 1 && totale > TETTO_BYTE) {
+    errori.push(`${presenti.join(' + ')}: ${totale} byte insieme, oltre il tetto di ${TETTO_BYTE}: Codex avviato in applicazione/ li unisce, e il limite vale per la somma`);
+  }
+  ultimaSomma = totale;
   return errori;
 }
 
@@ -250,5 +262,5 @@ if (erroriVersioni.length) {
 if (falliti) process.exit(1);
 if (!argomento) {
   console.log('Versione attiva: scritta per intero solo in CLAUDE.md e nelle righe del README che la indicano; hook e workflow entrano nella stessa cartella.');
-  console.log(`Lunghezza: CLAUDE.md e applicazione/CLAUDE.md sotto ${TETTO_RIGHE} righe e ${TETTO_BYTE / 1024} KiB.`);
+  console.log(`Lunghezza: CLAUDE.md e applicazione/CLAUDE.md sotto ${TETTO_RIGHE} righe e ${TETTO_BYTE / 1024} KiB, anche insieme (${ultimaSomma} byte).`);
 }

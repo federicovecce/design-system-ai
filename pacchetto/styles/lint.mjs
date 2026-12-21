@@ -94,7 +94,7 @@ for (const dir of SCAN) {
 }
 
 if (errors.length) {
-  console.error(`${errors.length} classi non ammesse:`);
+  console.error(errors.length === 1 ? '1 classe non ammessa:' : `${errors.length} classi non ammesse:`);
   for (const e of errors) console.error('  ' + e);
   process.exit(1);
 }

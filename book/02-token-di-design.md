@@ -104,7 +104,7 @@ Un livello semantico anche per le spaziature (per esempio `space.inset.button`) 
 
 Nel repository, `tokens.json` ha due parti: i primitivi, in `color`, `space`, `radius` e `typography`, e i semantici dei colori, in `semantic.color`. I semantici sono tutti riferimenti, per esempio `"{color.brand.600}"`, e ognuno ha una `$description` che dice dove si usa.
 
-![Tre blocchi collegati da frecce: primitivi, semantici e componenti. I primitivi dicono quale colore è, i semantici a cosa serve, i componenti usano i semantici per i colori](images/04-due-livelli-token.svg)
+![Tre blocchi collegati da frecce: primitivi, semantici e componenti. I primitivi dicono quale colore è, i semantici a cosa serve, i componenti usano i semantici per i colori](images/02-01-due-livelli-token.svg)
 
 *Figura 2.1: i due livelli di token e chi li usa. Le frecce seguono il percorso del valore: dal primitivo al semantico, dal semantico al componente.*
 
@@ -139,7 +139,7 @@ Le regole sono tre: i gruppi `semantic` e `typography` scompaiono, i punti diven
 Il nome è la parte più importante e la più sottovalutata. Quattro regole:
 
 1. **Nomina per ruolo o per scala, mai per aspetto.** `action.primary` (ruolo) e `brand.600` (scala) vanno bene. `blu-scuro` no: il blu può diventare verde, e il nome resterebbe sbagliato.
-2. **Usa una struttura regolare:** categoria, ruolo, eventuale stato. Per esempio `color` → `action.primary` → `Hover`, cioè `action.primaryHover`. Lo stato (*hover*, *focus*, *disabilitato*) non è una variante: la variante è una versione del componente, come `primary` o `danger`.
+2. **Usa una struttura regolare:** categoria, ruolo, eventuale stato. Per esempio la categoria `color`, il ruolo `action.primary` e lo stato *hover* danno `semantic.color.action.primaryHover`. Lo stato (*hover*, *focus*, *disabilitato*) non è una variante: la variante è una versione del componente, come `primary` o `danger`.
 3. **Usa una numerazione regolare.** I numeri 50, 100, 300, 500, 700, 900 indicano la luminosità: più il numero è alto, più il colore è scuro. Non tutti i gradini devono esistere: la numerazione lascia spazio per aggiungere un gradino in mezzo, quando serve, senza rinominare gli altri.
 4. **Tieni pochi token.** Se due token hanno lo stesso ruolo e lo stesso valore, tienine uno. Centinaia di token che nessuno usa sono peggio di venti usati da tutti.
 
@@ -208,7 +208,7 @@ Questo capitolo ha la sua versione del design system, in `design-system/capitolo
 
 Le modifiche sono queste:
 
-- `tokens/tokens.json`: i primitivi sono rimasti, ma ora ogni valore segue la specifica DTCG (colori come oggetti `colorSpace`/`components`, dimensioni come `value`/`unit`). È stata aggiunta la sezione `semantic`, con una `$description` per ogni ruolo. Il colore del focus, che nel capitolo 1 era un valore a sé, ora è il semantico `focus` e punta a `brand.700`.
+- `tokens/tokens.json`: i primitivi sono quelli del capitolo 1, già scritti secondo la specifica DTCG (colori come oggetti `colorSpace`/`components`, dimensioni come `value`/`unit`). La novità è la sezione `semantic`, con una `$description` per ogni ruolo. Il colore del focus, che nel capitolo 1 era un valore a sé, ora è il semantico `focus` e punta a `brand.700`.
 - `tokens/tokens.css`: contiene le stesse variabili, con i semantici definiti come riferimenti ai primitivi.
 - `components/button/button.css`: per i colori ora usa solo i semantici, per esempio `var(--color-action-primary)`.
 - `docs/regole-d-uso.md`: la tabella dei casi da evitare ha una riga che vieta i primitivi di colore nei componenti.

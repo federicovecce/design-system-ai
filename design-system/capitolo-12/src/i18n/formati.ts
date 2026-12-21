@@ -1,5 +1,7 @@
 // Formati dei dati: numeri, importi, percentuali, date, ore e tempo relativo.
 // La lingua (messaggi.ts) decide i testi; il formato (questo file) decide come si scrivono i dati.
+import { dateUtcDaDataOraLocale, type DataOraLocale } from '../date/iso.ts';
+
 // Questo è il solo file del design system che chiama Intl per formattare o leggere i dati:
 // `npm run check:formati` segnala ogni altro uso.
 //
@@ -56,7 +58,7 @@ export function creaFormatori(p: Preferenze) {
   const compatti = new Intl.NumberFormat(p.regione, { notation: 'compact', maximumFractionDigits: 1 });
   const percentuali = new Intl.NumberFormat(p.regione, { style: 'percent', maximumFractionDigits: 1 });
   const giorni = new Intl.RelativeTimeFormat(p.regione, { numeric: 'auto' });
-  const collatore = new Intl.Collator(p.regione, { numeric: true, sensitivity: 'base' });
+  const collatore = new Intl.Collator(p.regione, { numeric: true });
 
   const stili = { corto: 'short', medio: 'medium', esteso: 'long' } as const;
 
@@ -107,6 +109,16 @@ export function creaFormatori(p: Preferenze) {
         hourCycle: cicloOre,
       }),
   );
+  // Lo stesso formattatore in UTC, per la data e ora locali (vedi dataOraLocale).
+  const dateOreUtc = memo(
+    (stile) =>
+      new Intl.DateTimeFormat(p.regione, {
+        dateStyle: stili[stile as keyof typeof stili],
+        timeStyle: 'short',
+        hourCycle: cicloOre,
+        timeZone: 'UTC',
+      }),
+  );
 
   // Il numero con i decimali indicati. Senza decimali, Intl sceglie quelli della regione.
   function numero(n: number, decimali?: number): string {
@@ -126,7 +138,7 @@ export function creaFormatori(p: Preferenze) {
     return percentuali.format(frazione);
   }
 
-  // Le notazioni brevi per le cifre grandi: 1,2 mln in italiano, 1.2M in inglese.
+  // Le notazioni brevi per le cifre grandi: 1,2 Mln in italiano, 1.2M in inglese.
   function compatto(n: number): string {
     return compatti.format(n);
   }
@@ -145,6 +157,13 @@ export function creaFormatori(p: Preferenze) {
   // Non si concatenano data() e ora(): la regione decide come si uniscono.
   function dataOra(d: Date, stile: keyof typeof stili = 'medio'): string {
     return dateOre(stile).format(d);
+  }
+
+  // La data e ora locali (l'apertura di un negozio) come sono scritte. Il Date si costruisce in UTC e
+  // si mostra in UTC, dove l'ora legale non esiste: nel fuso del browser le 02:30 del giorno in cui
+  // l'orologio salta in avanti non esistono, e diventerebbero le 03:30.
+  function dataOraLocale(valore: DataOraLocale, stile: keyof typeof stili = 'medio'): string {
+    return dateOreUtc(stile).format(dateUtcDaDataOraLocale(valore));
   }
 
   // La data per un campo di testo: l'esempio nel testo di aiuto e nel messaggio di errore, o il
@@ -168,8 +187,9 @@ export function creaFormatori(p: Preferenze) {
     return giorni.format(differenza, 'day');
   }
 
-  // Confronto di testi per ordinare: rispetta la regione e tratta "10" dopo "9". Ignora maiuscole
-  // e accenti al primo livello, come fa un vocabolario.
+  // Confronto di testi per ordinare: rispetta la regione e tratta "10" dopo "9". Le lettere contano
+  // prima di accenti e maiuscole, come in un vocabolario: "è" sta vicino a "e", e a parità di
+  // lettere viene prima la parola senza accento.
   function confronta(a: unknown, b: unknown): number {
     if (typeof a === 'number' && typeof b === 'number') return a - b;
     if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
@@ -186,6 +206,7 @@ export function creaFormatori(p: Preferenze) {
     data,
     ora,
     dataOra,
+    dataOraLocale,
     dataPerCampo,
     intervallo,
     tempoRelativo,

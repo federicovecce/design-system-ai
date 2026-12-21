@@ -3,6 +3,8 @@
 #   git config core.hooksPath .githooks
 # Esegue gli stessi controlli che chiede CLAUDE.md prima di chiudere un lavoro.
 # Si può saltare con git commit --no-verify: per questo non sostituisce una pipeline.
+# Controlla i file come sono nella cartella, non solo le modifiche in stage: una correzione non
+# ancora aggiunta al commit lo fa passare lo stesso.
 set -e
 radice=$(git rev-parse --show-toplevel)
 cd "$radice"

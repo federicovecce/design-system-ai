@@ -71,7 +71,7 @@ export function PreferenzeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     scriviMemoria(JSON.stringify(scelta));
     document.documentElement.dataset.theme = scelta.tema;
-    // La lingua della pagina segue quella dei testi: lo screen reader sceglie la pronuncia da qui
+    // La lingua della pagina segue quella dei testi: il lettore di schermo sceglie la pronuncia da qui
     // (WCAG 3.1.1). index.html parte con lang="it", la lingua predefinita.
     document.documentElement.lang = scelta.lingua;
   }, [scelta]);

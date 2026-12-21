@@ -25,7 +25,6 @@ const preview: Preview = {
   globalTypes: {
     lingua: {
       description: 'Lingua dei testi',
-      defaultValue: 'it',
       toolbar: {
         title: 'Lingua',
         icon: 'globe',
@@ -36,7 +35,6 @@ const preview: Preview = {
     // Il fuso decide in quale orologio si mostrano le ore: è separato dalla lingua e dal formato.
     fuso: {
       description: 'Fuso orario in cui si mostrano le ore',
-      defaultValue: '',
       toolbar: {
         title: 'Fuso',
         icon: 'clock',
@@ -47,7 +45,6 @@ const preview: Preview = {
     // Il formato è separato dalla lingua: regione, ore e separatori per i numeri e le date.
     formato: {
       description: 'Formato di numeri, date e ore',
-      defaultValue: 'it-IT',
       toolbar: {
         title: 'Formato',
         icon: 'ruler',
@@ -55,6 +52,13 @@ const preview: Preview = {
         items: regioni.map((r) => ({ value: r.codice, title: r.nome })),
       },
     },
+  },
+  // I valori di partenza dei selettori. Da Storybook 11 stanno qui, non in defaultValue dentro
+  // globalTypes, che è stato rimosso.
+  initialGlobals: {
+    lingua: 'it',
+    fuso: '',
+    formato: 'it-IT',
   },
   decorators: [
     (Storia, contesto) => {

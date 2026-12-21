@@ -3,11 +3,11 @@
   <desc id="d27">Un campo con etichetta sopra, il campo con aria-invalid, il testo di aiuto e il messaggio d'errore sotto. A destra, le regole che il componente applica: id unico da useId, aria-describedby con aiuto ed errore, aria-invalid solo con errore.</desc>
   <rect width="800" height="300" fill="#ffffff"/>
   <text x="40" y="34" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Input</text>
-  <text x="40" y="66" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Password</text>
+  <text x="40" y="66" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Email</text>
   <rect x="40" y="76" width="360" height="44" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
   <text x="58" y="104" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#64748b">aria-invalid="true"</text>
-  <text x="40" y="146" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Ti scriviamo solo per l'ordine.   (id: campo-aiuto)</text>
-  <text x="40" y="172" font-family="system-ui, sans-serif" font-size="13" fill="#7f1d1d">La password deve avere almeno 8 caratteri.   (id: campo-errore)</text>
+  <text x="40" y="146" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Ti scriviamo solo per l'ordine.   (id: …-aiuto)</text>
+  <text x="40" y="172" font-family="system-ui, sans-serif" font-size="13" fill="#7f1d1d">Inserisci un indirizzo email valido.   (id: …-errore)</text>
   <rect x="440" y="30" width="330" height="240" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="460" y="58" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Il componente collega</text>
   <text x="460" y="92" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">id = useId()  (unico per campo)</text>

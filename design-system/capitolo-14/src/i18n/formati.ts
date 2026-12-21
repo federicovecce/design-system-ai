@@ -1,4 +1,4 @@
-import { differenzaGiorni } from '../date/iso.ts';
+import { dateUtcDaDataOraLocale, differenzaGiorni, type DataOraLocale } from '../date/iso.ts';
 import { giornoNelFuso } from '../date/fusi.ts';
 
 // Formati dei dati: numeri, importi, percentuali, date, ore e tempo relativo.
@@ -64,7 +64,7 @@ export function creaFormatori(p: Preferenze) {
   const compatti = new Intl.NumberFormat(p.regione, { notation: 'compact', maximumFractionDigits: 1 });
   const percentuali = new Intl.NumberFormat(p.regione, { style: 'percent', maximumFractionDigits: 1 });
   const giorni = new Intl.RelativeTimeFormat(p.regione, { numeric: 'auto' });
-  const collatore = new Intl.Collator(p.regione, { numeric: true, sensitivity: 'base' });
+  const collatore = new Intl.Collator(p.regione, { numeric: true });
 
   const stili = { corto: 'short', medio: 'medium', esteso: 'long' } as const;
 
@@ -151,7 +151,7 @@ export function creaFormatori(p: Preferenze) {
     return percentuali.format(frazione);
   }
 
-  // Le notazioni brevi per le cifre grandi: 1,2 mln in italiano, 1.2M in inglese.
+  // Le notazioni brevi per le cifre grandi: 1,2 Mln in italiano, 1.2M in inglese.
   function compatto(n: number): string {
     return compatti.format(n);
   }
@@ -173,6 +173,13 @@ export function creaFormatori(p: Preferenze) {
   // Non si concatenano data() e ora(): la regione decide come si uniscono.
   function dataOra(d: Date, stile: keyof typeof stili = 'medio', fuso: string | undefined = p.fuso): string {
     return dateOre(`${stile}|${fuso ?? ''}`).format(d);
+  }
+
+  // La data e ora locali (l'apertura di un negozio) come sono scritte, in qualunque fuso. Il Date si
+  // costruisce in UTC e si mostra in UTC, dove l'ora legale non esiste: nel fuso del browser le 02:30
+  // del giorno in cui l'orologio salta in avanti non esistono, e diventerebbero le 03:30.
+  function dataOraLocale(valore: DataOraLocale, stile: keyof typeof stili = 'medio'): string {
+    return dateOre(`${stile}|UTC`).format(dateUtcDaDataOraLocale(valore));
   }
 
   // La data per un campo di testo: l'esempio nel testo di aiuto e nel messaggio di errore, o il
@@ -211,8 +218,9 @@ export function creaFormatori(p: Preferenze) {
     return giorni.format(differenza, 'day');
   }
 
-  // Confronto di testi per ordinare: rispetta la regione e tratta "10" dopo "9". Ignora maiuscole
-  // e accenti al primo livello, come fa un vocabolario.
+  // Confronto di testi per ordinare: rispetta la regione e tratta "10" dopo "9". Le lettere contano
+  // prima di accenti e maiuscole, come in un vocabolario: "è" sta vicino a "e", e a parità di
+  // lettere viene prima la parola senza accento.
   function confronta(a: unknown, b: unknown): number {
     if (typeof a === 'number' && typeof b === 'number') return a - b;
     if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
@@ -230,6 +238,7 @@ export function creaFormatori(p: Preferenze) {
     ora,
     nomeFuso,
     dataOra,
+    dataOraLocale,
     dataPerCampo,
     intervallo,
     tempoRelativo,

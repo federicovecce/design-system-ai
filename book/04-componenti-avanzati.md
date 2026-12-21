@@ -16,7 +16,7 @@ Un componente è avanzato quando ha uno di questi tratti:
 - **un comportamento da tastiera** oltre al clic, come le frecce per scorrere un elenco;
 - **una forma che dipende dallo spazio disponibile**, come una griglia che cambia numero di colonne, o una tabella che è più larga dello schermo.
 
-Qui il rischio è più alto che nei componenti base. Una combo box scritta a metà può sembrare funzionante con il mouse e non esserlo con la tastiera, e chi usa un lettore di schermo non se ne accorge finché non prova. Una tabella senza titolo o senza `scope` sembra corretta a occhio e risulta confusa per chi la legge con lo screen reader. Per questo il capitolo non si limita a mostrare il codice: spiega il comportamento che il codice deve avere, e come verificarlo. Per pattern complessi come la combo box e la tabella, il riferimento per l'accessibilità da tastiera e per i ruoli che legge il lettore di schermo è la guida W3C WAI-ARIA Authoring Practices (APG), `https://www.w3.org/WAI/ARIA/apg/`; le specifiche sono WAI-ARIA 1.2 (`https://www.w3.org/TR/wai-aria-1.2/`) e ARIA in HTML (`https://www.w3.org/TR/html-aria/`).
+Qui il rischio è più alto che nei componenti base. Una combo box scritta a metà può sembrare funzionante con il mouse e non esserlo con la tastiera, e chi usa un lettore di schermo non se ne accorge finché non prova. Una tabella senza titolo o senza `scope` sembra corretta a occhio e risulta confusa per chi la legge con il lettore di schermo. Per questo il capitolo non si limita a mostrare il codice: spiega il comportamento che il codice deve avere, e come verificarlo. Per pattern complessi come la combo box e la tabella, il riferimento per l'accessibilità da tastiera e per i ruoli che legge il lettore di schermo è la guida W3C WAI-ARIA Authoring Practices (APG), `https://www.w3.org/WAI/ARIA/apg/`; le specifiche sono WAI-ARIA 1.2 (`https://www.w3.org/TR/wai-aria-1.2/`) e ARIA in HTML (`https://www.w3.org/TR/html-aria/`).
 
 ## La griglia
 
@@ -39,11 +39,11 @@ Una griglia dispone elementi uguali in colonne. Il caso tipico è una lista di c
 </ul>
 ```
 
-La griglia è un elenco (`ul`), e ogni card sta in un elemento dell'elenco (`li`). A occhio non cambia nulla, perché la griglia azzera gli stili dell'elenco. Per lo screen reader cambia molto: annuncia "elenco, 2 elementi", e l'utente sa subito quanti ordini ci sono e può saltare da uno all'altro. Se gli elementi non sono una serie dello stesso tipo, per esempio i riquadri eterogenei di un cruscotto, va bene anche un `div`.
+La griglia è un elenco (`ul`), e ogni card sta in un elemento dell'elenco (`li`). A occhio non cambia nulla, perché la griglia azzera gli stili dell'elenco. Per il lettore di schermo cambia molto: annuncia "elenco, 2 elementi", e l'utente sa subito quanti ordini ci sono e può saltare da uno all'altro. Se gli elementi non sono una serie dello stesso tipo, per esempio i riquadri eterogenei di un cruscotto, va bene anche un `div`.
 
 C'è un'eccezione da conoscere: Safari con VoiceOver toglie la semantica di elenco a un `ul` senza marcatori, cioè con `list-style: none`, proprio come la nostra griglia. Per non perderla si scrive il ruolo in modo esplicito, `<ul class="grid" role="list">`. La versione attiva e il pacchetto lo fanno, e il componente React del capitolo 8 lo mette da solo; l'esempio di questo capitolo resta senza, per mostrare la forma più semplice. Non l'abbiamo potuto provare su VoiceOver: il comportamento è documentato, ma la verifica richiede un Mac.
 
-![La stessa griglia di card su schermo largo, con tre colonne affiancate, e su schermo stretto, con una colonna sola](images/08-griglia-colonne.svg)
+![La stessa griglia di card su schermo largo, con tre colonne affiancate, e su schermo stretto, con una colonna sola](images/04-01-griglia-colonne.svg)
 
 *Figura 4.1: la griglia cambia numero di colonne secondo lo spazio, senza breakpoint.*
 
@@ -61,7 +61,7 @@ Il token è in `rem`, a differenza delle spaziature in `px`. È voluto: se l'ute
 
 Questo è meglio di un breakpoint fisso per due motivi. Il primo: funziona con qualunque larghezza del contenitore, non solo con quella dello schermo. Una griglia dentro una colonna laterale stretta si comporta correttamente anche se lo schermo è largo. Il secondo: la regola sta in un token, quindi cambiare la larghezza minima si fa in un punto solo.
 
-Lo spazio tra le colonne è `--space-md`, lo stesso in orizzontale e in verticale. Non c'è una gap diversa per riga e per colonna: se serve, è una variante da documentare.
+Lo spazio tra le colonne è `--space-md`, lo stesso in orizzontale e in verticale. Non c'è uno spazio diverso per riga e per colonna: se serve, è una variante da documentare.
 
 ### Quando non usarla
 
@@ -70,7 +70,7 @@ Lo spazio tra le colonne è `--space-md`, lo stesso in orizzontale e in vertical
 
 ### Regole della griglia
 
-- **L'ordine del codice è l'ordine di lettura.** La griglia è un contenitore visivo: se il CSS riordina gli elementi in modo diverso dal codice, lo screen reader legge un ordine e lo schermo ne mostra un altro. Non riordinare con `order`.
+- **L'ordine del codice è l'ordine di lettura.** La griglia è un contenitore visivo: se il CSS riordina gli elementi in modo diverso dal codice, il lettore di schermo legge un ordine e lo schermo ne mostra un altro. Non riordinare con `order`.
 - **`min-width: 0` sugli elementi.** Senza questa regola, un testo lungo che non va a capo allarga la colonna e rompe la griglia. La classe `grid__item` la include.
 - **Niente altezze fisse.** Una card alta 120 pixel taglia il testo appena il font cresce. Lascia che l'elemento si espanda con il contenuto.
 - **Un titolo per sezione.** Una griglia sta dentro una sezione con il suo titolo. Chi naviga per titoli deve trovarla.
@@ -96,23 +96,23 @@ Una combo box è un campo di testo che suggerisce valori. L'utente scrive le pri
 </div>
 ```
 
-Il campo è un `combobox`, l'elenco è un `listbox`, e ogni suggerimento è un `option`. Sono tre ruoli diversi, e ognuno ha un compito preciso per chi usa uno screen reader. Il campo ha `aria-expanded` per dire se l'elenco è aperto, e `aria-controls` per dire quale elenco controlla. L'elenco ha un nome suo, con `aria-label`, perché alcuni screen reader lo annunciano quando si apre.
+Il campo è un `combobox`, l'elenco è un `listbox`, e ogni suggerimento è un `option`. Sono tre ruoli diversi, e ognuno ha un compito preciso per chi usa un lettore di schermo. Il campo ha `aria-expanded` per dire se l'elenco è aperto, e `aria-controls` per dire quale elenco controlla. L'elenco ha un nome suo, con `aria-label`, perché alcuni lettori di schermo lo annunciano quando si apre.
 
 ### Prima di costruirla: basta un `select`?
 
-Una combo box fatta a mano è il componente più delicato del sistema. Il modello ARIA che segue è standard, ma gli screen reader lo interpretano in modi diversi: un comportamento perfetto con NVDA può essere confuso con VoiceOver. Ogni modifica va provata con almeno due screen reader.
+Una combo box fatta a mano è il componente più delicato del sistema. Il modello ARIA che segue è standard, ma i lettori di schermo lo interpretano in modi diversi: un comportamento perfetto con NVDA può essere confuso con VoiceOver. Ogni modifica va provata con almeno due lettori di schermo.
 
-Per questo la prima domanda è sempre se serve davvero. Per una scelta tra poche opzioni, fino a sette o otto, il `select` nativo è la soluzione migliore: funziona ovunque, con la tastiera e con ogni screen reader, senza una riga di JavaScript. Il sistema lo documenta nel README dell'input, come `<select class="input">`: è la "forma minima" di cui parlava il capitolo 3. La combo box serve quando le opzioni sono tante da dover essere filtrate scrivendo.
+Per questo la prima domanda è sempre se serve davvero. Per una scelta tra poche opzioni, fino a sette o otto, il `select` nativo è la soluzione migliore: funziona ovunque, con la tastiera e con ogni lettore di schermo, senza una riga di JavaScript. Il sistema lo documenta nel README dell'input, come `<select class="input">`: è la "forma minima" di cui parlava il capitolo 3. La combo box serve quando le opzioni sono tante da dover essere filtrate scrivendo.
 
-![Una combo box con il campo scritto "I" e tre suggerimenti filtrati, con Italia evidenziata. A destra i tasti: freccia giù, Invio ed Esc](images/09-combo-box-tastiera.svg)
+![Una combo box con il campo scritto "I" e tre suggerimenti filtrati, con Italia evidenziata. A destra i tasti: freccia giù, Invio ed Esc](images/04-02-combo-box-tastiera.svg)
 
 *Figura 4.2: la combo box con il focus sul campo e l'opzione evidenziata con le frecce.*
 
 ### Il focus resta sul campo
 
-Il punto più importante della combo box è questo: quando l'utente sposta l'evidenziazione con le frecce, il focus non si sposta. Resta sul campo, dove l'utente scrive. L'opzione evidenziata viene comunicata con `aria-activedescendant`, che indica allo screen reader quale opzione è attiva.
+Il punto più importante della combo box è questo: quando l'utente sposta l'evidenziazione con le frecce, il focus non si sposta. Resta sul campo, dove l'utente scrive. L'opzione evidenziata viene comunicata con `aria-activedescendant`, che indica al lettore di schermo quale opzione è attiva.
 
-La ragione è pratica. Se il focus andasse sull'opzione, l'utente non potrebbe più scrivere per restringere l'elenco, e il campo perderebbe il suo testo a ogni freccia. Il modello con il focus sul campo è quello che gli screen reader si aspettano per i combobox.
+La ragione è pratica. Se il focus andasse sull'opzione, l'utente non potrebbe più scrivere per restringere l'elenco, e il campo perderebbe il suo testo a ogni freccia. Il modello con il focus sul campo è quello che i lettori di schermo si aspettano per i combobox.
 
 ### La tastiera
 
@@ -122,14 +122,14 @@ La ragione è pratica. Se il focus andasse sull'opzione, l'utente non potrebbe p
 | Freccia su | apre l'elenco se è chiuso, evidenziando l'ultima opzione; poi sposta l'evidenziazione in alto |
 | Invio | sceglie l'opzione evidenziata (o la toglie, nella selezione multipla). Senza evidenziazione non fa nulla, e in un form lascia il normale invio |
 | Esc | chiude l'elenco senza scegliere; il testo scritto resta nel campo |
-| Backspace | a campo vuoto, nella selezione multipla, toglie l'ultima scelta |
+| Backspace | a campo vuoto, nella selezione multipla, toglie l'ultimo chip |
 | Tab | esce dal campo e chiude l'elenco, senza scegliere |
 
-Il comportamento sta in `combo-box.js`: circa 250 righe, commenti compresi, senza dipendenze. Il file segue le regole della tabella, e una in più che le riassume: nessun tasto cambia il valore senza una scelta esplicita.
+Il comportamento sta in `combo-box.js`: circa 260 righe, commenti compresi, senza dipendenze. Il file segue le regole della tabella, e una in più che le riassume: nessun tasto cambia il valore senza una scelta esplicita.
 
 Il modello di riferimento ARIA prevede anche tasti facoltativi che il componente non gestisce: Home e Fine per andare alla prima e all'ultima opzione, Alt + freccia giù per aprire l'elenco senza muovere l'evidenziazione. Sono elencati in testa allo script come limiti noti: se un giorno serviranno, si aggiungono lì, non in una pagina.
 
-Il mouse ha un comportamento a parte. Il clic su un'opzione usa `mousedown` e non `click`: così il campo non perde il focus prima che la scelta venga registrata, e l'elenco non si chiude a metà del gesto.
+Il mouse ha un comportamento a parte. Il passaggio su un'opzione la evidenzia, come le frecce. Il clic usa `mousedown` e non `click`: così il campo non perde il focus prima che la scelta venga registrata, e l'elenco non si chiude a metà del gesto.
 
 ### Gli stati
 
@@ -148,7 +148,7 @@ L'evidenziazione merita una nota. Lo sfondo `surface.subtle` sul bianco ha un co
 
 Una combo box può mostrare due messaggi, e confonderli è un errore comune.
 
-**Nessun risultato** significa che l'elenco non contiene quello che l'utente cerca. Non dice che il valore è sbagliato, dice che la ricerca non trova nulla. Il messaggio è un paragrafo con `role="status"`, così lo screen reader lo annuncia mentre l'utente scrive, senza spostare il focus:
+**Nessun risultato** significa che l'elenco non contiene quello che l'utente cerca. Non dice che il valore è sbagliato, dice che la ricerca non trova nulla. Il messaggio è un paragrafo con `role="status"`, così il lettore di schermo lo annuncia mentre l'utente scrive, senza spostare il focus:
 
 ```html
 <p class="combo-box__empty" role="status"
@@ -157,7 +157,7 @@ Una combo box può mostrare due messaggi, e confonderli è un errore comune.
 
 Il paragrafo è sempre nella pagina, ma vuoto. Il testo sta in `data-message`: lo script lo inserisce quando l'elenco è aperto e nessuna opzione corrisponde, e lo toglie quando torna almeno un suggerimento. Vuoto, il paragrafo non occupa spazio.
 
-Perché non nasconderlo con `hidden` e mostrarlo quando serve, come sembrerebbe naturale? Perché una regione `role="status"` funziona così: lo screen reader la tiene d'occhio, e annuncia i *cambiamenti del suo testo*. Se la regione stessa compare all'improvviso, molti screen reader non la stavano osservando e restano in silenzio. La regola generale: una regione di stato deve esistere prima del messaggio che annuncia.
+Perché non nasconderlo con `hidden` e mostrarlo quando serve, come sembrerebbe naturale? Perché una regione `role="status"` funziona così: il lettore di schermo la tiene d'occhio, e annuncia i *cambiamenti del suo testo*. Se la regione stessa compare all'improvviso, molti lettori di schermo non la stavano osservando e restano in silenzio. La regola generale: una regione di stato deve esistere prima del messaggio che annuncia.
 
 **Errore** significa che il valore inviato non è valido. Qui serve il modello del capitolo 3: `aria-invalid="true"` sul campo, un messaggio di testo che dice che cosa fare, e `aria-describedby` che collega i due:
 
@@ -197,18 +197,18 @@ Alcune combo box devono accettare più valori: le lingue parlate, i reparti a cu
 </div>
 ```
 
-![Selezione multipla: un campo con due chip, Italiano e Inglese, ciascuno con una X per toglierlo, e un elenco con le due scelte segnate da una spunta](images/10-selezione-multipla.svg)
+![Selezione multipla: un campo con due chip, Italiano e Inglese, ciascuno con una X per toglierlo, e un elenco con le due scelte segnate da una spunta](images/04-03-selezione-multipla.svg)
 
 *Figura 4.3: nella modalità multipla le scelte sono chip sotto il campo, e l'elenco resta aperto.*
 
 Le differenze rispetto alla modalità singola sono quattro:
 
 - **L'elenco resta aperto dopo Invio.** Chi sceglie più valori non deve riaprire l'elenco a ogni voce. Invio aggiunge la scelta o la toglie se era già presente, e l'evidenziazione resta sulla voce: un secondo Invio annulla la scelta appena fatta.
-- **L'elenco dichiara `aria-multiselectable="true"`.** Lo screen reader annuncia che è possibile scegliere più voci, e ogni opzione scelta ha `aria-selected="true"`.
+- **L'elenco dichiara `aria-multiselectable="true"`.** Il lettore di schermo annuncia che è possibile scegliere più voci, e ogni opzione scelta ha `aria-selected="true"`.
 - **Le scelte compaiono come chip.** Ogni chip è un elemento della lista `.combo-box__chips`, con il nome della scelta e un pulsante per toglierla.
 - **Le scelte vengono inviate con il form.** Il campo di testo serve solo a filtrare, e il suo contenuto non è una scelta. Per questo lo script sposta il `name` del campo su un campo nascosto per ogni chip: un form con tre lingue scelte invia `lingue=Italiano`, `lingue=Inglese`, `lingue=Francese`. Senza questo passaggio, il server riceverebbe solo il testo del filtro, di solito vuoto.
 
-### Il pulsante per toglierla
+### Il pulsante per togliere una scelta
 
 Il pulsante di rimozione di un chip è un vero `button` con un nome:
 
@@ -216,7 +216,7 @@ Il pulsante di rimozione di un chip è un vero `button` con un nome:
 <button class="combo-box__chip-remove" type="button" aria-label="Rimuovi Italiano">×</button>
 ```
 
-Il `×` non si legge, perché il nome è in `aria-label`. Senza il nome, lo screen reader annuncia "pulsante, ×", e l'utente non sa quale scelta toglierà. Il pulsante è raggiungibile con Tab, e dopo il clic il focus torna sul campo, così l'utente può continuare a scrivere.
+Il `×` non si legge, perché il nome è in `aria-label`. Senza il nome, il lettore di schermo annuncia "pulsante, ×", e l'utente non sa quale scelta toglierà. Il pulsante è raggiungibile con Tab, e dopo il clic il focus torna sul campo, così l'utente può continuare a scrivere.
 
 Il simbolo è piccolo, ma il pulsante no: misura almeno 24 × 24 px, la dimensione dei controlli toccabili vista nel capitolo 3. Il CSS lo ottiene con `min-width` e `min-height` uguali a `--space-lg`, senza ingrandire la X.
 
@@ -230,15 +230,15 @@ Le scelte sono sempre visibili, anche quando l'elenco si chiude. Non nasconderle
 
 **Le scelte multiple che non arrivano al server.** I chip sono testo, non campi. Senza un campo nascosto per ogni scelta, il form invia solo il testo del filtro.
 
-**Il focus che salta sull'opzione.** È la scelta più sbagliata: l'utente non può più scrivere, e lo screen reader cambia contesto a ogni freccia. Usa `aria-activedescendant`.
+**Il focus che salta sull'opzione.** È la scelta più sbagliata: l'utente non può più scrivere, e il lettore di schermo cambia contesto a ogni freccia. Usa `aria-activedescendant`.
 
 **Il clic senza tastiera.** Una combo box che funziona solo con il mouse non è accessibile. Verifica sempre con le frecce, con Invio e con Esc.
 
-**Un elenco senza `role="listbox"`.** Un `ul` di `li` cliccabili è un elenco per lo screen reader, non un elenco di scelta. I ruoli vanno dichiarati.
+**Un elenco senza `role="listbox"`.** Un `ul` di `li` cliccabili è un elenco per il lettore di schermo, non un elenco di scelta. I ruoli vanno dichiarati.
 
-**Un `div` al posto del campo.** Un `div` contenteditable non è un campo di testo per lo screen reader né per i moduli. Usa un `input`.
+**Un `div` al posto del campo.** Un `div` contenteditable non è un campo di testo per il lettore di schermo né per i moduli. Usa un `input`.
 
-**Messaggi di nessun risultato o di errore senza ruolo.** Un paragrafo che compare sotto il campo, senza `role="status"` o senza `aria-describedby`, non viene annunciato. Chi usa lo screen reader non sa che la ricerca è vuota. E una regione di stato nascosta con `hidden` e poi mostrata spesso non viene annunciata comunque: deve esserci già, vuota.
+**Messaggi di nessun risultato o di errore senza ruolo.** Un paragrafo che compare sotto il campo, senza `role="status"` o senza `aria-describedby`, non viene annunciato. Chi usa il lettore di schermo non sa che la ricerca è vuota. E una regione di stato nascosta con `hidden` e poi mostrata spesso non viene annunciata comunque: deve esserci già, vuota.
 
 **Chip senza pulsante con nome.** Un chip con una X che non ha `aria-label` è un pulsante senza nome.
 
@@ -270,15 +270,15 @@ Una tabella serve a confrontare valori dello stesso tipo, riga per riga: ordini,
 </div>
 ```
 
-![Anatomia di una tabella: titolo sopra, intestazioni con freccia di ordinamento, colonna Totale allineata a destra](images/11-tabella-dati.svg)
+![Anatomia di una tabella: titolo sopra, intestazioni con freccia di ordinamento, colonna Totale allineata a destra](images/04-04-tabella-dati.svg)
 
 *Figura 4.4: le parti di una tabella di dati, dal titolo alla colonna numerica.*
 
 ### Le parti
 
-1. **Contenitore** (`.table-wrap`): fa scorrere la tabella in orizzontale su schermi stretti, invece di spingere fuori tutto il layout. È focusabile (`tabindex="0"`) e ha un nome (`aria-labelledby`), così la tastiera può scorrerlo e lo screen reader lo annuncia con il suo titolo.
-2. **Titolo** (`caption`): dice che cosa contiene la tabella. Va sempre presente: chi usa lo screen reader lo trova nell'elenco delle tabelle e sa di che cosa parla.
-3. **Intestazioni di colonna** (`th scope="col"`): una per colonna. Lo `scope` dice allo screen reader a quale colonna appartiene ogni cella, anche quando l'utente si sposta da una cella all'altra.
+1. **Contenitore** (`.table-wrap`): fa scorrere la tabella in orizzontale su schermi stretti, invece di spingere fuori tutto il layout. È focusabile (`tabindex="0"`) e ha un nome (`aria-labelledby`), così la tastiera può scorrerlo e il lettore di schermo lo annuncia con il suo titolo.
+2. **Titolo** (`caption`): dice che cosa contiene la tabella. Va sempre presente: chi usa il lettore di schermo lo trova nell'elenco delle tabelle e sa di che cosa parla.
+3. **Intestazioni di colonna** (`th scope="col"`): una per colonna. Lo `scope` dice al lettore di schermo a quale colonna appartiene ogni cella, anche quando l'utente si sposta da una cella all'altra.
 4. **Intestazione di riga** (`th scope="row"`): solo sulla prima colonna, quando identifica la riga, come il numero d'ordine.
 5. **Colonna numerica** (`.table__cell--num`): allineata a destra, con cifre a larghezza uguale (`tabular-nums`), così le cifre si confrontano a colpo d'occhio.
 
@@ -296,12 +296,13 @@ Una sola colonna è ordinata alla volta: quando l'utente ne sceglie un'altra, `a
 
 Il componente non contiene la logica di ordinamento: quella è codice della pagina, perché dipende dai dati. Ordinare testi, numeri in formato italiano come "1.120,00 €" o date richiede regole diverse, e con molti dati l'ordinamento lo fa il server. In `table.html` trovi un esempio di questo codice, una quarantina di righe dentro la pagina: ordina le righe, aggiorna `aria-sort` e il simbolo. È un esempio da adattare, non una parte del componente.
 
-Non ordinare solo cambiando l'aspetto, senza `aria-sort`: lo screen reader non saprebbe come sono ordinate le righe, e l'utente non avrebbe modo di saperlo.
+Non ordinare solo cambiando l'aspetto, senza `aria-sort`: il lettore di schermo non saprebbe come sono ordinate le righe, e l'utente non avrebbe modo di saperlo.
 
 ### Quando non usarla
 
 - **Per disporre card o riquadri.** Quelli sono elementi con una struttura propria: per quelli serve la griglia.
-- **Per impaginare una pagina.** Una tabella serve a leggere dati. Usarla per allineare elementi di layout confonde lo screen reader, che la annuncia come una tabella di dati.
+- **Per impaginare una pagina.** Una tabella serve a leggere dati. Usarla per allineare elementi di layout confonde il lettore di schermo, che la annuncia come una tabella di dati.
+- **Per un form.** Un form con etichette e campi non è una tabella, anche se a occhio ci somiglia.
 
 ### Quando la tabella non basta
 
@@ -309,29 +310,28 @@ La tabella di questo capitolo serve a leggere e ordinare. I bisogni che la super
 
 - **selezione delle righe**, con una casella per riga e una per tutte: capitolo 15;
 - **intestazione fissa** mentre si scorre: un `position: sticky` sulle intestazioni, che il componente non ha;
-- **densità**, cioè righe più basse per vedere più dati: il capitolo 14 spiega perché il sistema non la ha ancora;
+- **densità**, cioè righe più basse per vedere più dati: il capitolo 14 spiega perché il sistema non l'ha ancora;
 - **paginazione**: capitolo 15 e appendice C; con migliaia di righe caricate un po' alla volta (virtualizzazione), la tabella dichiara il totale con `aria-rowcount` e la posizione di ogni riga con `aria-rowindex`;
 - **navigazione con le frecce** da una cella all'altra: richiede un altro ruolo, come spiegato sotto;
 - **stati vuoto e caricamento**: capitolo 15 e appendice C.
 
 Il criterio per scegliere: `table` per leggere dati, anche con un pulsante o una casella in qualche cella. Il ruolo `grid` (da non confondere con la nostra griglia di card) serve solo quando le celle sono interattive e ci si muove tra loro con le frecce, come in un foglio di calcolo. Allora è un componente nuovo, con la sua tastiera e il suo README: si propone, non si ottiene aggiungendo un attributo alla tabella.
-- **Per un form.** Un form con etichette e campi non è una tabella, anche se a occhio ci somiglia.
 
 ### Regole della tabella
 
 - **Ogni tabella ha un titolo** (`caption`), e il contenitore ha un nome.
-- **Le intestazioni sono `th`**, con `scope`. Un `td` in grassetto non è un'intestazione per lo screen reader.
+- **Le intestazioni sono `th`**, con `scope`. Un `td` in grassetto non è un'intestazione per il lettore di schermo.
 - **I numeri sono allineati a destra** con `.table__cell--num`, e nella stessa unità: non mescolare euro e percentuali nella stessa colonna.
-- **Niente celle unite** (`colspan`, `rowspan`) nelle tabelle di dati. Rendono difficile seguire una colonna con lo screen reader. Se servono, la tabella probabilmente va divisa.
+- **Niente celle unite** (`colspan`, `rowspan`) nelle tabelle di dati. Rendono difficile seguire una colonna con il lettore di schermo. Se servono, la tabella probabilmente va divisa.
 - **Le righe non cambiano colore al passaggio del mouse.** È una scelta del sistema, come l'assenza di hover sul campo nel capitolo 3: meno stati, meno combinazioni da verificare. In tabelle molto larghe l'evidenziazione della riga aiuta a seguirla con lo sguardo; se serve, diventa una variante documentata, non una regola aggiunta in una pagina.
 
 ### Errori tipici
 
-**La tabella senza titolo.** Una tabella con solo colonne e valori sembra chiara, ma lo screen reader non sa di che cosa parla. Aggiungi sempre la `caption`.
+**La tabella senza titolo.** Una tabella con solo colonne e valori sembra chiara, ma il lettore di schermo non sa di che cosa parla. Aggiungi sempre la `caption`.
 
-**Le intestazioni che sono `td`.** A occhio il risultato è identico, ma lo screen reader non associa i valori alle colonne.
+**Le intestazioni che sono `td`.** A occhio il risultato è identico, ma il lettore di schermo non associa i valori alle colonne.
 
-**La freccia come unico segnale di ordinamento.** Un simbolo senza `aria-sort` dice a chi vede che cosa è ordinato, ma non a chi usa lo screen reader.
+**La freccia come unico segnale di ordinamento.** Un simbolo senza `aria-sort` dice a chi vede che cosa è ordinato, ma non a chi usa il lettore di schermo.
 
 **La tabella che spinge fuori la pagina.** Senza `.table-wrap` con scorrimento, una tabella larga allarga tutta la pagina su telefono.
 
@@ -387,12 +387,12 @@ Ora sei nel campo "Lingue parlate", che è in modalità multipla. Italiano è gi
 
 10. Premi freccia giù due volte, fino a "Inglese", poi Invio: la voce si aggiunge come chip, l'elenco resta aperto e "Inglese" resta evidenziata.
 11. Premi Invio di nuovo: il chip "Inglese" sparisce.
-12. Con il campo vuoto, premi Backspace: si toglie l'ultima scelta, Italiano.
-13. Aggiungi due lingue e premi Tab: il focus passa ai pulsanti × dei chip. Su ognuno lo screen reader dice "Rimuovi" e il nome della lingua.
+12. Con il campo vuoto, premi Backspace: si toglie l'ultimo chip, Italiano.
+13. Aggiungi due lingue e premi Tab: il focus passa ai pulsanti × dei chip. Su ognuno il lettore di schermo dice "Rimuovi" e il nome della lingua.
 
 Se un passo non funziona, controlla che `combo-box.js` sia caricato (l'ultima riga di `combo-box.html`) e che l'elenco abbia `role="listbox"`.
 
-Per la tabella, apri `table.html` e premi Tab: il contenitore riceve il focus, e con le frecce lo puoi scorrere se è più largo dello schermo. Premi ancora Tab fino al pulsante "Totale" e premi Invio: le righe si ordinano per totale crescente, il simbolo ▲ passa sulla colonna Totale e `aria-sort` si sposta con lui. Un secondo Invio inverte l'ordine. Con uno screen reader, entrando nell'intestazione senti "ordinato in modo crescente" o "decrescente".
+Per la tabella, apri `table.html` e premi Tab: il contenitore riceve il focus, e con le frecce lo puoi scorrere se è più largo dello schermo. Premi ancora Tab fino al pulsante "Totale" e premi Invio: le righe si ordinano per totale crescente, il simbolo ▲ passa sulla colonna Totale e `aria-sort` si sposta con lui. Un secondo Invio inverte l'ordine. Con un lettore di schermo, entrando nell'intestazione senti "ordinato in modo crescente" o "decrescente".
 
 ## Errori tipici
 
@@ -404,7 +404,7 @@ Gli errori di ciascun componente sono elencati nella sua sezione: la combo box e
 
 **Un componente riscritto nella pagina.** Una combo box "semplificata" scritta nella pagina perde la tastiera, i messaggi e la validazione. Si usa quella del sistema, con il suo script, o un `select` se le opzioni sono poche.
 
-**L'ordine visivo diverso da quello del codice.** `order` o `grid-row` spostano un elemento sullo schermo ma non nella lettura: lo screen reader e il Tab seguono il codice.
+**L'ordine visivo diverso da quello del codice.** `order` o `grid-row` spostano un elemento sullo schermo ma non nella lettura: il lettore di schermo e il Tab seguono il codice.
 
 **Un'altezza fissa per allineare le card.** Le card della stessa riga sembrano più ordinate, finché il font cresce o una traduzione è più lunga: allora il testo viene tagliato. Le regole della griglia lo vietano.
 
@@ -412,7 +412,7 @@ Gli errori di ciascun componente sono elencati nella sua sezione: la combo box e
 
 **La griglia non dovrebbe usare i breakpoint, come si fa di solito?** I breakpoint funzionano, ma richiedono di sapere in anticipo dove cambia il layout, e spesso ogni pagina ne definisce di propri. Con `auto-fit` la griglia reagisce alla larghezza del suo contenitore, che è quello che conta davvero.
 
-**Perché la combo box non usa l'elemento `select` nativo?** Il `select` va benissimo per poche opzioni, ed è quello che il sistema raccomanda in quel caso, come `<select class="input">`. Per liste lunghe il `select` nativo non permette di scrivere per filtrare: l'utente deve scorrere duecento paesi. La combo box serve lì, e il prezzo è un componente da verificare con più screen reader.
+**Perché la combo box non usa l'elemento `select` nativo?** Il `select` va benissimo per poche opzioni, ed è quello che il sistema raccomanda in quel caso, come `<select class="input">`. Per liste lunghe il `select` nativo non permette di scrivere per filtrare: l'utente deve scorrere duecento paesi. La combo box serve lì, e il prezzo è un componente da verificare con più lettori di schermo.
 
 **Una combo box a selezione multipla è un altro componente?** No: è la stessa combo box con `data-multiple`. Cambiano il comportamento di Invio, la chiusura dell'elenco e la presenza dei chip, ma il campo, il filtro e la tastiera restano gli stessi. Per due sole opzioni, invece, servono caselle di spunta, che il sistema non ha ancora.
 
@@ -420,7 +420,7 @@ Gli errori di ciascun componente sono elencati nella sua sezione: la combo box e
 
 **Perché la combo box ha la validazione nello script, e la tabella no?** Perché la regola della combo box non dipende dai dati: un valore è valido se è uno di quelli nell'elenco, sempre. È la stessa regola in ogni pagina, quindi sta nel componente. L'ordinamento della tabella cambia da una pagina all'altra, quindi sta nella pagina.
 
-**Un messaggio di errore può stare in un tooltip?** No, per le stesse ragioni del capitolo 3: il tooltip non è raggiungibile da tastiera e non è letto con certezza dallo screen reader.
+**Un messaggio di errore può stare in un tooltip?** No, per le stesse ragioni del capitolo 3: il tooltip non è raggiungibile da tastiera e non è letto con certezza dal lettore di schermo.
 
 ## Verifica
 

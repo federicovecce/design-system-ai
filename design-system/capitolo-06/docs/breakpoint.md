@@ -1,6 +1,6 @@
 # Soglie di pagina
 
-Questo file è l'unico posto dove stanno le soglie di pagina del sistema. I valori sono nei token `layout.breakpoint.*` di `tokens/tokens.json` e nella copia `--layout-breakpoint-*` di `tokens/tokens.css`.
+Questo file è l'unico riferimento per chi scrive una media query. La fonte dei valori sono i token `layout.breakpoint.*` di `tokens/tokens.json`, copiati in `--layout-breakpoint-*` di `tokens/tokens.css`; la tabella qui sotto li riporta, e nelle media query il valore si copia a mano.
 
 ## Le soglie
 

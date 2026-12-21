@@ -57,6 +57,10 @@
   --spacing-target-min: 2.75rem;
 }
 
+:root {
+  color-scheme: light;
+}
+
 [data-brand="marchio-2"] {
   --color-action-primary: #6b3fa0;
   --color-action-primary-hover: #553284;

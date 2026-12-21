@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="t11 d11">
   <title id="t11">Selezione multipla nella combo box: le scelte compaiono come chip con un pulsante per toglierle</title>
-  <desc id="d11">Un campo "Lingue parlate" con due chip sotto, Italiano e Inglese, ciascuno con una piccola X per toglierlo. Sotto il campo un elenco con Italiano e Inglese segnati con un segno di spunta e Francese senza. A destra, i tasti: Invio aggiunge o toglie, Backspace a campo vuoto toglie l'ultima scelta.</desc>
+  <desc id="d11">Un campo "Lingue parlate" con due chip sotto, Italiano e Inglese, ciascuno con una piccola X per toglierlo. Sotto il campo un elenco con Italiano e Inglese segnati con un segno di spunta e Francese senza. A destra, i tasti: Invio aggiunge o toglie, Backspace a campo vuoto toglie l'ultimo chip.</desc>
   <rect width="800" height="360" fill="#ffffff"/>
 
   <text x="40" y="32" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Lingue parlate</text>
@@ -24,7 +24,7 @@
   <text x="488" y="118" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">Invio: aggiunge o toglie</text>
   <rect x="470" y="148" width="290" height="50" rx="8" fill="#f1f5f9"/>
   <text x="488" y="178" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">Backspace a campo vuoto:</text>
-  <text x="488" y="192" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">toglie l'ultima scelta</text>
+  <text x="488" y="192" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">toglie l'ultimo chip</text>
 
   <text x="40" y="330" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Le scelte restano visibili come chip anche quando l'elenco si chiude.</text>
 </svg>

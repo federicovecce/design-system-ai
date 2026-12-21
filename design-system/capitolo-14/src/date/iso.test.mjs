@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   aggiungiGiorni, aggiungiGiorniLavorativi, aggiungiMesi, anniCompiuti, comeDataIso, dataIsoDaDate,
-  dateDaDataIso, dateDaDataOraLocale, differenzaGiorni, fineMese, giorniLavorativi, inizioMese,
+  dateDaDataIso, dateDaDataOraLocale, dateUtcDaDataOraLocale, differenzaGiorni, fineMese, giorniLavorativi, inizioMese,
   inizioSettimana, nelIntervallo, oggi, parseDataIso, parseDataOraLocale, parseIstanteIso, settimanaIso,
 } from './iso.ts';
 
@@ -112,6 +112,10 @@ test('data e ora locali: senza fuso, e con un\'ora che esiste', () => {
   const d = dateDaDataOraLocale('2026-12-14T09:00');
   assert.equal(d.getHours(), 9);
   assert.equal(dataIsoDaDate(d), '2026-12-14');
+  // In UTC le cifre restano quelle scritte, anche per un'ora che in Italia non esiste.
+  const salto = dateUtcDaDataOraLocale('2026-03-29T02:30');
+  assert.deepEqual([salto.getUTCDate(), salto.getUTCHours(), salto.getUTCMinutes()], [29, 2, 30]);
+  assert.equal(dateUtcDaDataOraLocale('0050-06-15T09:00').getUTCFullYear(), 50);
 });
 
 test('oggi usa l\'orologio che riceve', () => {
@@ -150,7 +154,8 @@ const fusi = ['Europe/Rome', 'America/Los_Angeles', 'Pacific/Kiritimati', 'Asia/
 test('andata e ritorno tra DataIso e Date restano sullo stesso giorno in ogni fuso', () => {
   for (const fuso of fusi) {
     conFuso(fuso, () => {
-      for (const dato of ['2026-01-01', '2026-03-29', '2026-10-25', '2026-12-31', '2028-02-29']) {
+      // Il 4 novembre 2018 a San Paolo l'ora cambiava a mezzanotte: quel giorno cominciava all'una.
+      for (const dato of ['2026-01-01', '2026-03-29', '2026-10-25', '2026-12-31', '2028-02-29', '2018-11-04']) {
         assert.equal(dataIsoDaDate(dateDaDataIso(dato)), dato, `${fuso} ${dato}`);
       }
       assert.equal(aggiungiGiorni('2026-03-28', 1), '2026-03-29', fuso);

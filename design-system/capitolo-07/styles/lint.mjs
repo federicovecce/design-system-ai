@@ -6,7 +6,7 @@
 // 4. ogni classe deve esistere: o è una utility generata in dist/app.css, o è una classe
 //    di un componente. Così cadono bg-blue-500, shadow-sm e i refusi, che Tailwind
 //    ignora in silenzio.
-// La regola 3 legge dist/app.css: lo script npm run lint:css esegue prima build:css.
+// La regola 4 legge dist/app.css: lo script npm run lint:css esegue prima build:css.
 // Uso: node styles/lint.mjs
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -87,7 +87,7 @@ for (const dir of SCAN) {
 }
 
 if (errors.length) {
-  console.error(`${errors.length} classi non ammesse:`);
+  console.error(errors.length === 1 ? '1 classe non ammessa:' : `${errors.length} classi non ammesse:`);
   for (const e of errors) console.error('  ' + e);
   process.exit(1);
 }

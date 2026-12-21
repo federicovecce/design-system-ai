@@ -89,7 +89,7 @@ Il controllo è `npm run lint:css`.
 - Un colore di testo deve passare 4,5 a 1 nel tema in cui appare. Su `surface.default` del tema scuro, il rosso di `danger 600` non passa come testo: per il testo d'errore si usa `text.danger`, che nel tema scuro vale `danger 400`.
 - Un marchio sostituisce solo `action.primary`, `action.primaryHover` e `focus`: spaziature, font, raggi e comportamento restano quelli del design system. Nel tema scuro il focus resta quello del tema, perché il tema vince sul marchio, anche quando `data-brand` sta su un elemento dentro quello con `data-theme`.
 - L'attributo cambia le variabili, non dipinge lo sfondo: il contenitore che riceve `data-theme` deve usare `surface.default` come sfondo e `text.default` come colore del testo.
-- Non esiste un blocco per il tema chiaro: dentro un contenitore scuro non si può tornare al chiaro.
+- Il tema chiaro è il valore di partenza: `:root` dichiara solo `color-scheme: light`, e non esiste un blocco `[data-theme="light"]` che rimetta i suoi valori. Dentro un contenitore scuro non si può tornare al chiaro.
 - Nel tema scuro `surface.subtle` è `neutral.800`, un gradino sotto `border.default` (`neutral.700`): così un bordo sopra una superficie attenuata si vede, e il bordo del campo in sola lettura dà 3,07 a 1. Due ruoli che si sovrappongono non prendono lo stesso primitivo.
 - Limiti noti del tema scuro: la forma dei pulsanti primario e di pericolo contro il fondo è vicina o sotto i 3 a 1, e si regge sul testo. La correzione chiede un primitivo nuovo: è una proposta aperta, non un valore da cambiare al volo.
 - Con Tailwind non si usa la variante `dark:`: il controllo `npm run lint:css` la segnala.

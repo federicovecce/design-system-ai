@@ -2,11 +2,13 @@
 
 Le regole riducono gli errori, non li eliminano. Un assistente che ha letto `CLAUDE.md` scrive ancora, ogni tanto, un colore fisso o un testo nel codice. Molti controlli sono già arrivati con i capitoli: i token, le classi, le traduzioni, i formati, le date, i fusi orari, i tipi. Questo capitolo li mette in ordine, dice con precisione che cosa controllano davvero, aggiunge i due controlli che si potevano scrivere senza dipendenze nuove, e dice che cosa resta da guardare con gli occhi.
 
-Il codice di questo capitolo sta nella versione attiva, `design-system/capitolo-15/`: due script in `tokens/`, uno per i colori scritti a mano e uno per il contrasto. In più c'è un file nella radice del repository, `.githooks/pre-commit`. Non esiste una cartella `design-system/capitolo-17/`: i due script entrano nella versione che si usa, e `design-system/README.md` lo dichiara.
+Il codice di questo capitolo sta nella versione attiva, `design-system/capitolo-15/`: due script in `tokens/`, uno per i colori scritti a mano e uno per il contrasto. Altri file stanno nella radice del repository: i due controlli di Git, `.githooks/pre-commit` e `.githooks/commit-msg`, lo script `ai/controlla-controlli.mjs` che il secondo esegue, e la pipeline, `.github/workflows/check.yml`. Non esiste una cartella `design-system/capitolo-17/`: i due script entrano nella versione che si usa, e `design-system/README.md` lo dichiara.
 
 Una regola di metodo vale per tutto il capitolo: ogni controllo che descriviamo è un comando che hai eseguito tu. Dove un controllo manca, il testo lo dice. Un test visivo che non esiste nel repository è un test visivo *da fare*, non un test che c'è.
 
-![Dieci passi in fila dentro un riquadro etichettato npm run check: token, debiti, traduzioni, formati, date, fusi, classi, tipi, applicazione, catalogo; il passo dei token comprende anche i colori scritti a mano e il contrasto, e quello dei debiti controlla scadenze e tetti dei debiti dichiarati. Sotto, un riquadro tratteggiato elenca ciò che il comando non guarda o guarda solo in parte: funzioni play, accessibilità, test visivi, dimensioni fisse nel CSS (contate da check:debiti ma non tokenizzate), e i rimandi di CLAUDE.md, che hanno un controllo a parte](images/58-passi-di-npm-run-check.svg)
+![Dieci passi in fila dentro un riquadro etichettato npm run check: token, debiti, traduzioni, formati, date, fusi, classi, tipi, applicazione, catalogo; il passo dei token comprende anche i colori scritti a mano e il contrasto, e quello dei debiti controlla scadenze e tetti dei debiti dichiarati. Sotto, un riquadro tratteggiato elenca ciò che il comando non guarda o guarda solo in parte: funzioni play, accessibilità, test visivi, dimensioni fisse nel CSS (contate da check:debiti ma non tokenizzate), e i rimandi di CLAUDE.md, che hanno un controllo a parte](images/17-01-passi-di-npm-run-check.svg)
+
+*Figura 17.1: i dieci passi di `npm run check`, nell'ordine in cui girano, e sotto ciò che il comando non controlla o controlla solo in parte.*
 
 ## Promesse da mantenere
 
@@ -23,7 +25,7 @@ Altri capitoli hanno rimandato a questo. La tabella dice che cosa è stato conse
 | Test visivi per tema e marchio | Capitolo 14 | Non esistono |
 | Pipeline di integrazione continua | Appendice B | Fatto: `.github/workflows/check.yml`, su ogni pull request e su ogni push a `main`. Per bloccare davvero l'unione serve una regola sul ramo, da impostare su GitHub |
 
-Le voci "non esiste" non sono dimenticanze del capitolo, e non hanno tutte lo stesso motivo. I test visivi e quelli di interazione richiedono una dipendenza nuova, e il repository non ne aggiunge senza conferma. Le dimensioni fisse richiedono una decisione di progetto. Le decisioni sono raccolte in una tabella, alla fine del capitolo; quella sulla pipeline è stata presa, e la sezione "Quando si eseguono i controlli" racconta come.
+Le voci "non esiste" non sono dimenticanze del capitolo, e non hanno tutte lo stesso motivo. I test visivi e quelli di interazione richiedono una dipendenza nuova, e il repository non ne aggiunge senza conferma. Le dimensioni fisse richiedono una decisione di progetto. Le decisioni aperte sono raccolte in una tabella, alla fine del capitolo. La pipeline invece c'è, e la sezione "Quando si eseguono i controlli" la descrive.
 
 ## Che cosa controlla già il sistema
 
@@ -51,6 +53,7 @@ Nella prova di questo capitolo, `npm run check` è passato. Hanno risposto:
 - `Componenti: tutte le variabili CSS usate sono token`;
 - `Colori: nessun colore scritto a mano nei componenti e nelle pagine`;
 - `Contrasto: 76 coppie in 4 combinazioni di tema e marchio, nessuna sotto la soglia fuori dai limiti noti`, preceduto dall'elenco dei cinque limiti noti;
+- `Debiti: 3 dichiarati in docs/debiti.md; px: 24 su un tetto di 24.`, preceduto da tre avvisi, uno per ogni debito senza data;
 - `Traduzioni: 60 chiavi, 3 lingue, nessun problema`;
 - `Formati: nessun uso di Intl o di codici di lingua fuori dal modulo dei formati`;
 - `Date: nessun uso diretto che sposta il giorno e nessuno scostamento scritto a mano`;
@@ -58,7 +61,7 @@ Nella prova di questo capitolo, `npm run check` è passato. Hanno risposto:
 
 I test hanno dato 16 su 16 per i formati, 20 su 20 per le date e 25 su 25 per i fusi. Il catalogo è stato costruito senza errori.
 
-La tabella dice quale controllo trova quale errore. Le ultime sei righe sono quelle che nessun comando di `check` copre.
+La tabella dice quale controllo trova quale errore. Le ultime sette righe sono quelle che `check` non copre, o copre solo in parte.
 
 | Errore | Controllo che lo trova | Capitolo |
 |---|---|---|
@@ -76,7 +79,7 @@ La tabella dice quale controllo trova quale errore. Le ultime sei righe sono que
 | `getTimezoneOffset()`, `'+01:00'` scritto a mano, `86_400_000` | `check:date` | 13 |
 | Un cambio d'ora gestito male in `fusi.ts` | `check:fusi`, i test | 13 |
 | Una storia che passa una proprietà che il componente non accetta | `typecheck` e `build:storybook` | 8 e 9 |
-| Una dimensione fissa nel CSS di un componente, come `2px` | nessuno in questo capitolo: decisione aperta; dal capitolo 18 `check:debiti` conta i `px` contro un tetto | 17 e 18 |
+| Una dimensione fissa nel CSS di un componente, come `2px` | in parte: `check:debiti` conta i `px` contro un tetto (capitolo 18), ma non dice se ognuno dovrebbe essere un token | 17 e 18 |
 | Una violazione di accessibilità in una storia | nessuno in `check`: il pannello vede solo la storia aperta | 9 |
 | Una sequenza di tastiera che non funziona più | nessuno in `check`: la funzione `play` gira solo nel catalogo | 9 |
 | Un pulsante spostato di due pixel | nessuno | — |
@@ -119,12 +122,12 @@ L'assistente ha scritto, in un esempio, un pulsante con la classe `bg-blue-500`.
 
 ```text
 Done in 88ms
-1 classi non ammesse:
+1 classe non ammessa:
   examples/bottone-tailwind.html:15: "bg-blue-500" — classe che non esiste nel tema né nei componenti
 ```
 
 - `Done in 88ms` è Tailwind: la compilazione del CSS è andata bene. L'errore non è nel CSS compilato, ma nel file che lo usa.
-- `1 classi non ammesse` è il conto. Con dieci errori, si correggono tutti prima di rieseguire.
+- `1 classe non ammessa` è il conto. Con dieci errori, si correggono tutti prima di rieseguire.
 - `examples/bottone-tailwind.html:15` è il file e la riga, relativi alla cartella della versione.
 - `"bg-blue-500"` è il valore trovato.
 - `classe che non esiste nel tema né nei componenti` è il motivo. Non dice quale classe usare: la si cerca nel tema (`styles/app.css`, `@theme`) partendo dal ruolo, qui `action.primary`, quindi `bg-action-primary`.
@@ -158,7 +161,7 @@ Il controllo dei colori è `tokens/fixed-colors.mjs`. Cerca tre forme:
 
 Le dimensioni sono un'altra storia. Nel CSS dei componenti ci sono 24 valori in `px`, in sei file, e sono quasi tutti spessori:
 
-- 8 sono bordi da `1px`: campi, card, tabelle, combo box e pulsanti;
+- 8 sono bordi da `1px`: campi, card, tabelle, combo box, pulsanti e il riquadro della casella di spunta;
 - 10 sono il contorno del focus e la sua distanza dall'elemento, `2px` e `2px`, in cinque componenti;
 - 1 è la barra di `3px` dell'opzione attiva del `ComboBox`;
 - 5 sono nella casella di spunta: il segno di spunta, disegnato con due bordi da `2px`, la lineetta dello stato indeterminato, alta `2px`, e il campo nascosto per i lettori di schermo, largo e alto `1px`.
@@ -173,7 +176,7 @@ Il contrasto del capitolo 2 è una proprietà di una coppia di colori, e il capi
 - **Ripete il calcolo per ogni tema e marchio.** Le combinazioni sono quattro: chiaro e scuro, marchio predefinito e marchio 2. Se tema e marchio sostituiscono lo stesso ruolo, vince il tema, come nella build.
 - **Dichiara i limiti noti invece di nasconderli.** La forma dei pulsanti primario e di pericolo sul fondo scuro sta sotto i 3 a 1 in cinque casi, e si regge sul testo: lo dice la regola 15 di `CLAUDE.md`. I cinque casi sono un elenco esatto, `LIMITI_NOTI`: per ognuno tema, marchio, le due tinte della coppia, il motivo e un minimo, il rapporto di oggi. Lo script li stampa a ogni esecuzione e fallisce in tre casi: una coppia sotto la soglia che non è nell'elenco; una coppia dell'elenco che scende sotto il suo minimo, con un margine di 0,01 per l'arrotondamento; una voce che non serve più, perché la coppia è tornata sopra la soglia, e allora il messaggio dice di togliere la voce. L'elenco ha un pavimento: un limite può solo migliorare, e quando migliora del tutto esce.
 
-I numeri coincidono con quelli scritti a mano nel capitolo 14: 2,28 a 1 per il primario al passaggio del mouse, 2,76 per il pericolo al passaggio del mouse, 2,42 per il viola del marchio 2. Se un token cambia, la tabella del capitolo 14 può invecchiare; lo script no.
+I numeri coincidono, arrotondati, con quelli calcolati a mano nel capitolo 14: 2,28 a 1 per il primario al passaggio del mouse, 2,76 per il pericolo al passaggio del mouse, 2,42 per il viola del marchio 2. Se un token cambia, la tabella del capitolo 14 può invecchiare; lo script no.
 
 La lista delle coppie è la parte da tenere aggiornata: un componente che accosta due ruoli nuovi aggiunge una coppia. L'appendice B ha una versione dello stesso script per chi costruisce un design system da zero, con meno coppie e senza le forme dei pulsanti. Questa è la versione del repository.
 
@@ -181,7 +184,7 @@ La lista delle coppie è la parte da tenere aggiornata: un componente che accost
 
 Una funzione `play` è una sequenza di azioni, come un utente che apre la lista con la tastiera, seguita da controlli. Il capitolo 9 ha mostrato come si legge il pannello Interactions. Il passo successivo è eseguire tutte le funzioni `play` con un comando solo, in un browser di prova. Per farlo serve un runner, come l'addon per Vitest, che il repository oggi non ha.
 
-Il capitolo 9 aveva lasciato aperto un problema: nella storia della combo box la digitazione simulata non arrivava a React, e la storia usava il setter nativo del campo come ripiego. Nella revisione del libro il problema non si è ripresentato, con le stesse versioni di Storybook e React, e le versioni 14 e 15 sono tornate a `userEvent.type`, senza dipendenze nuove. Resta il problema di fondo: la storia passa quando qualcuno la apre nel catalogo, e nessun comando la esegue da solo.
+Il capitolo 9 ha mostrato un limite di questo modo di provare: la storia della combo box usa `userEvent.type`, e la digitazione simulata arriva a React solo se la pagina dell'anteprima ha il focus. Resta il problema di fondo: la storia passa quando qualcuno la apre nel catalogo, e nessun comando la esegue da solo.
 
 ## I test visivi
 
@@ -200,7 +203,7 @@ Il pannello Accessibility di Storybook usa axe, attraverso l'addon `@storybook/a
 
 La regola 11 di `CLAUDE.md` dice che il pannello deve restare senza violazioni. Per questo capitolo lo abbiamo verificato una volta, con uno script provvisorio che non è nel repository: apre le 61 storie del catalogo costruito in un browser di prova e ci esegue axe 4.14.1, la versione che l'addon ha già installato. Il risultato è stato 61 storie e nessuna violazione. È una fotografia, non un controllo: per diventarlo serve un browser di prova nel repository, cioè una dipendenza nuova, la stessa del runner per le funzioni `play`. Le due decisioni conviene prenderle insieme.
 
-Axe vede le regole: un campo senza etichetta, un contrasto insufficiente sul testo, un'icona senza nome accessibile. Non vede il resto. Non sa se il testo di un pulsante è chiaro, se l'ordine con Tab ha senso, se l'annuncio per lo screen reader dice la cosa giusta. Per questo ci sono tre prove a mano, da fare su ogni schermata nuova:
+Axe vede le regole: un campo senza etichetta, un contrasto insufficiente sul testo, un'icona senza nome accessibile. Non vede il resto. Non sa se il testo di un pulsante è chiaro, se l'ordine con Tab ha senso, se l'annuncio per il lettore di schermo dice la cosa giusta. Per questo ci sono tre prove a mano, da fare su ogni schermata nuova:
 
 - **Tastiera.** Usa solo Tab, Maiusc+Tab, Invio, Spazio e le frecce. Ogni elemento interattivo deve ricevere il focus, il focus deve essere visibile e l'ordine deve seguire la lettura.
 - **Lettore di schermo.** Ascolta il nome di ogni pulsante e campo. Un pulsante con sola icona deve dire la sua azione.
@@ -247,14 +250,14 @@ Non serve rileggere tutto con la stessa attenzione. Comincia da dove l'assistent
    grep -rnE "[0-9.]+(px|rem)\b" components src example-app --include=*.css --include=*.tsx
    ```
 
-   Oggi stampa solo le righe dei 24 spessori della sezione "Valori fuori dai token". Una riga in più è da guardare.
+   Oggi stampa solo 23 righe, con i 24 spessori della sezione "Valori fuori dai token" (una riga della casella di spunta ne ha due). Una riga in più è da guardare.
 2. **I testi.** `check:i18n` non vede le stringhe scritte nei componenti. Questo comando cerca il testo tra due tag e negli attributi che si leggono:
 
    ```bash
    grep -rnE ">[^<>{}]*[A-Za-zÀ-ù]{3,}[^<>{}]*<|(placeholder|title|aria-label|alt)=\"[^\"]+\"" src/ui example-app --include=*.tsx | grep -v "\.stories\.tsx"
    ```
 
-   Oggi trova `example-app/main.tsx`, che la regola 12 elenca tra i file non ancora convertiti, ed `example-app/esempi-errori.tsx`, che contiene errori voluti per il compilatore. Un altro file nell'elenco è un testo da spostare in `messaggi.ts`.
+   Oggi trova `example-app/main.tsx`, che è tra i file non ancora convertiti del debito `testi` di `docs/debiti.md` (regola 12), ed `example-app/esempi-errori.tsx`, che contiene errori voluti per il compilatore. Un altro file nell'elenco è un testo da spostare in `messaggi.ts`.
 3. **Il componente.** Un `div` con `onClick` al posto di un `button` passa i tipi, la build e lo stile: si riconosce solo leggendo. Un aiuto è elencare i gestori di clic, `grep -rn "onClick" src/ui example-app --include=*.tsx`, e guardare l'elemento che porta ciascuno. Non basta cercare `<div` sulla stessa riga: un elemento scritto su più righe sfugge. Non tutti sono errori: nel `ComboBox` un `li` con `role="option"` e `onClick` segue il modello della lista di opzioni, e la tastiera la gestisce il campo.
 4. **Le storie.** Una variante nuova senza storia non è finita, e il controllo non lo dice.
 
@@ -270,7 +273,7 @@ I controlli si eseguono in tre momenti, e ognuno ha un compito diverso.
 
 - **Mentre si lavora.** Si esegue il controllo che riguarda il file toccato: `check:tokens` dopo un token, `check:i18n` dopo un testo, `lint:css` dopo una classe. Serve per non accumulare errori.
 - **Prima del commit.** `npm run check` completo, compresa la build del catalogo, e il controllo dei rimandi di `CLAUDE.md`. Lo fa da solo il file `.githooks/pre-commit`, descritto qui sotto.
-- **Nella pipeline.** `.github/workflows/check.yml` esegue i controlli su GitHub, su ogni pull request e su ogni push a `main`, con cinque lavori in parallelo: il controllo dei rimandi di `CLAUDE.md`; `npm ci` e `npm run check` nella versione attiva, nel pacchetto (appendice B) e nell'applicazione (appendice C); e, sulle pull request, il controllo dei commit che toccano i controlli, descritto qui sotto. È la decisione che la prima versione di questo capitolo lasciava aperta: il file è piccolo, non chiede dipendenze, e gira su un computer che nessuno può saltare. Da solo, però, non blocca niente: segna la pull request come fallita. Per impedire l'unione serve una regola sul ramo `main` (un *ruleset* o la *branch protection* di GitHub) che richieda i lavori di `check.yml`, e la imposta a mano chi possiede il repository, nelle impostazioni.
+- **Nella pipeline.** `.github/workflows/check.yml` esegue i controlli su GitHub, su ogni pull request e su ogni push a `main`, con sei lavori in parallelo: il controllo dei rimandi di `CLAUDE.md`; `npm ci` e `npm run check` nella versione attiva, nel pacchetto (appendice B), di nuovo nel pacchetto ma su Windows, dove npm e la shell si comportano diversamente, e nell'applicazione (appendice C); e, sulle pull request, il controllo dei commit che toccano i controlli, descritto qui sotto. Il file è piccolo, non chiede dipendenze, e gira su un computer che nessuno può saltare. I lavori usano Node 22, la versione minima dichiarata nel `package.json`: così la pipeline prova il caso più stretto. Da solo, però, non blocca niente: segna la pull request come fallita. Per impedire l'unione serve una regola sul ramo `main` (un *ruleset* o la *branch protection* di GitHub) che richieda i lavori di `check.yml`, e la imposta a mano chi possiede il repository, nelle impostazioni.
 
 ### Quanto costano
 
@@ -279,6 +282,7 @@ Nella prova del capitolo abbiamo misurato ogni passo, una volta, su un computer 
 | Passo | Tempo |
 |---|---|
 | `check:tokens` (cinque comandi) | 0,3 s |
+| `check:debiti` | 0,2 s |
 | `check:i18n` | 0,2 s |
 | `check:formati` | 0,4 s |
 | `check:date` | 0,3 s |
@@ -288,7 +292,7 @@ Nella prova del capitolo abbiamo misurato ogni passo, una volta, su un computer 
 | `build:app` | 0,6 s |
 | `build:storybook` | 2,1 s |
 
-Tutto `npm run check`, con il controllo dei rimandi (0,2 s), ha richiesto 5,5 secondi. I numeri cambiano da un computer all'altro, ma il rapporto resta: il catalogo è il passo più lento, circa due quinti del totale. Oggi non c'è nessun motivo per saltare un passo. Quando il catalogo crescerà, la tentazione arriverà, e la risposta resta la stessa: i controlli lenti rimangono in `check`. Se li si toglie per velocità, il primo a saltarli è chi ha fretta, cioè chi ha più bisogno di loro.
+Tutto `npm run check`, con il controllo dei rimandi (0,2 s), ha richiesto circa 5,7 secondi. I numeri cambiano da un computer all'altro, ma il rapporto resta: il catalogo è il passo più lento, circa due quinti del totale. Oggi non c'è nessun motivo per saltare un passo. Quando il catalogo crescerà, la tentazione arriverà, e la risposta resta la stessa: i controlli lenti rimangono in `check`. Se li si toglie per velocità, il primo a saltarli è chi ha fretta, cioè chi ha più bisogno di loro.
 
 ### Il controllo prima del commit
 
@@ -310,17 +314,17 @@ Il file è nel repository, ma Git non lo usa finché non glielo si dice. Si atti
 git config core.hooksPath .githooks
 ```
 
-Due limiti vanno detti. Il primo: chi non esegue il comando di attivazione non ha il controllo. Il secondo: `git commit --no-verify` lo salta. Per questo il controllo prima del commit aiuta chi lavora, ma non sostituisce la pipeline, che gira su un computer che nessuno può saltare.
+Tre limiti vanno detti. Il primo: chi non esegue il comando di attivazione non ha il controllo. Il secondo: `git commit --no-verify` lo salta. Il terzo: il controllo legge i file come sono nella cartella, non solo le modifiche aggiunte al commit, quindi una correzione rimasta fuori dal commit lo fa passare lo stesso. Per questo il controllo prima del commit aiuta chi lavora, ma non sostituisce la pipeline, che verifica proprio i commit inviati.
 
 ### Chi tocca i controlli
 
-Un controllo indebolito è il guasto più difficile da vedere: `npm run check` resta verde, e nessuno si accorge che guarda meno di prima. `CLAUDE.md` dice di non modificare uno script di controllo, una soglia o un elenco di eccezioni senza chiedere, ma è una regola, non un vincolo. Per renderla visibile, la stessa cartella `.githooks/` ha un secondo file, `commit-msg`, che Git esegue dopo che il messaggio è stato scritto. Lancia `ai/controlla-controlli.mjs`: se il commit tocca uno degli script dell'elenco di `CLAUDE.md` (gli script di `tokens/`, i controlli dei testi, dei formati, delle date e dei debiti, i test, gli hook e il workflow dei controlli), il messaggio deve avere una riga come questa:
+Un controllo indebolito è il guasto più difficile da vedere: `npm run check` resta verde, e nessuno si accorge che guarda meno di prima. `CLAUDE.md` dice di non modificare uno script di controllo, una soglia o un elenco di eccezioni senza chiedere, ma è una regola, non un vincolo. Per renderla visibile, la stessa cartella `.githooks/` ha un secondo file, `commit-msg`, che Git esegue dopo che il messaggio è stato scritto. Lancia `ai/controlla-controlli.mjs`: se il commit tocca uno degli script dell'elenco di `CLAUDE.md` (gli script di `tokens/`, `styles/lint.mjs`, i controlli dei testi, dei formati, delle date e dei debiti, i test, gli script `controlla-*.mjs` di `ai/` e quelli del pacchetto e dell'applicazione, gli hook e il workflow dei controlli), il messaggio deve avere una riga come questa:
 
 ```text
 Controllo-modificato: il limite noto di action.primary migliora a 2,61, si alza il minimo
 ```
 
-Senza la riga il commit si ferma. Lo stesso script gira nella pipeline, sui commit di ogni pull request, così anche chi ha saltato l'hook viene visto. La riga non impedisce niente: la può scrivere anche un assistente. Rende la modifica visibile a chi rivede, che è il punto: la decisione resta a una persona, e il capitolo 18 dice quale, con `CODEOWNERS`.
+Senza la riga il commit si ferma. Lo stesso script gira nella pipeline, sui commit di ogni pull request, così anche chi ha saltato l'hook viene visto. La riga non impedisce niente: la può scrivere anche un assistente. E una pull request può modificare lo script stesso o il workflow che lo esegue: per questo i file dei controlli vanno affidati a un responsabile che approva. Rende la modifica visibile a chi rivede, che è il punto: la decisione resta a una persona, e il capitolo 18 dice quale, con `CODEOWNERS`.
 
 **L'assistente esegue i controlli da solo, prima di dire che ha finito.** Riporta l'esito, anche se è verde. Questa è la regola da aggiungere a `CLAUDE.md`, ed è nella sezione "Regole per l'AI" più sotto. L'assistente non usa `--no-verify`: saltare un controllo è come spegnerlo.
 
@@ -360,7 +364,7 @@ Quanti errori trova ogni controllo, nel tempo? Il comando scrive l'esito a scher
 
 Le due righe sono un esempio di formato, non errori registrati. Le richieste di `ai/richieste-di-prova.md`, del capitolo 16, sono un buon punto di partenza: sono dieci, sempre uguali, e si possono ripetere dopo ogni cambio di regole o di controlli. Valgono le condizioni scritte nel file: almeno cinque ripetizioni per richiesta, modello e versione annotati, criteri decisi prima, e una soglia oltre la quale un peggioramento è una regressione.
 
-Utile da misurare sono due cose. La prima: quali errori arrivano fino alla rilettura, cioè le righe con "rilettura" nella quarta colonna. Un errore che sfugge a `check` e che una persona trova è la prova che manca una regola o un controllo, e la quinta colonna dice quale. La seconda: quali controlli non scattano mai. Un controllo che non trova nulla per mesi può essere ben fatto, o può non guardare il posto giusto. La tabella "Rompi e guarda" serve a distinguere i due casi.
+Due cose conviene misurare. La prima: quali errori arrivano fino alla rilettura, cioè le righe con "rilettura" nella quarta colonna. Un errore che sfugge a `check` e che una persona trova è la prova che manca una regola o un controllo, e la quinta colonna dice quale. La seconda: quali controlli non scattano mai. Un controllo che non trova nulla per mesi può essere ben fatto, o può non guardare il posto giusto. La tabella "Rompi e guarda" serve a distinguere i due casi.
 
 ## Le decisioni aperte
 
@@ -372,7 +376,7 @@ Tre cose mancano perché aspettano una decisione, non perché nessuno le ha scri
 | Runner per le funzioni `play` e per axe su tutte le storie | le tre storie del `ComboBox` e l'accessibilità di tutte le storie entrano in `check` | un browser di prova da installare; `check` più lento | sì, per esempio l'addon per Vitest con il suo browser | aprire le storie a mano, come oggi |
 | Test visivi | le modifiche involontarie di aspetto diventano visibili | ambiente fisso, immagini di riferimento da approvare, manutenzione | sì: uno strumento di confronto o un servizio esterno | la checklist e il catalogo aperto a mano |
 
-La pipeline di integrazione continua non è più in tabella: era una decisione aperta, ed è stata presa. `.github/workflows/check.yml` esegue i controlli su ogni pull request, come racconta la sezione "Quando si eseguono i controlli". Resta una sola azione, che non è nel repository: la regola sul ramo `main` che rende i lavori obbligatori, da impostare su GitHub.
+La pipeline di integrazione continua non è in tabella perché esiste: `.github/workflows/check.yml` esegue i controlli su ogni pull request, come descrive la sezione "Quando si eseguono i controlli". Resta una sola azione, che non è nel repository: la regola sul ramo `main` che rende i lavori obbligatori, da impostare su GitHub.
 
 ## Regole per l'AI
 
@@ -389,7 +393,7 @@ Tre modifiche ai file per l'assistente.
 Cambiano questi file:
 
 - `design-system/capitolo-15/tokens/fixed-colors.mjs` e `tokens/contrast.mjs`, nuovi;
-- `design-system/capitolo-15/package.json`: `check:tokens` esegue i due script dopo `usage.mjs`. In questo capitolo i passi di `check` restano nove: il decimo, `check:debiti`, arriva con il capitolo 18;
+- `design-system/capitolo-15/package.json`: `check:tokens` esegue i due script dopo `usage.mjs` (il passo `check:debiti`, che completa i dieci passi di `check`, è del capitolo 18);
 - `.githooks/pre-commit` e `.githooks/commit-msg`, nuovi, nella radice, con `ai/controlla-controlli.mjs`;
 - `.github/workflows/check.yml`, nuovo: i controlli su ogni pull request e su `main`;
 - `CLAUDE.md`: la voce sull'esecuzione di `check` e su `--no-verify`, e il nome del controllo nelle regole 1 e 15;
@@ -405,7 +409,7 @@ Dalla cartella `design-system/capitolo-15/`, esegui `npm run check`. L'esito att
 - `tokens.json`: `52 token validi`, con i file generati aggiornati;
 - `Colori: nessun colore scritto a mano nei componenti e nelle pagine`;
 - i cinque limiti noti del contrasto, tutti nel tema scuro, e poi `Contrasto: 76 coppie in 4 combinazioni di tema e marchio, nessuna sotto la soglia fuori dai limiti noti`;
-- `check:debiti` non fallisce e stampa tre avvisi, uno per i debiti `testi`, `contrasto` e `px`: `avviso: testi: senza data in "Entro": la decide chi possiede il sistema`, e lo stesso per gli altri due. Nessuno dei tre ha ancora una data; il capitolo 18 spiega perché l'avviso è previsto;
+- `check:debiti` non fallisce e stampa tre avvisi, uno per i debiti `testi`, `contrasto` e `px`: `avviso: testi: senza data in "Entro": la decide chi possiede il sistema`, e lo stesso per gli altri due, e poi `Debiti: 3 dichiarati in docs/debiti.md; px: 24 su un tetto di 24.`. Nessuno dei tre ha ancora una data; il capitolo 18 spiega perché l'avviso è previsto;
 - `Traduzioni: 60 chiavi, 3 lingue, nessun problema`;
 - `Formati: nessun uso di Intl o di codici di lingua fuori dal modulo dei formati`, e i test dei formati con `fail 0`;
 - `Date: nessun uso diretto che sposta il giorno e nessuno scostamento scritto a mano`, e i test delle date e dei fusi con `fail 0`;
@@ -431,7 +435,7 @@ Dalla radice del repository, esegui `node ai/controlla-regole.mjs`: deve dire ch
 - **Il catalogo non si costruisce, ma l'applicazione sì.** Una storia passa una proprietà che il componente non accetta. Correggi la storia, non il componente.
 - **Un test di interazione segna FAIL solo nel catalogo.** La funzione `play` non gira in `check`. Il problema è nella storia o nel componente, non nel comando.
 - **Il commit passa senza controlli.** Il controllo prima del commit non è attivo in questa copia del repository. Esegui `git config core.hooksPath .githooks`.
-- **Il commit si ferma con "manca la riga Controllo-modificato".** Il commit tocca uno script di controllo. Se la modifica è stata chiesta, aggiungi al messaggio la riga con il motivo; se non lo è stata, toglila dal commit e chiedi.
+- **Il commit si ferma con "il commit modifica 1 file di controllo".** Il commit tocca uno script di controllo, e il messaggio non ha la riga `Controllo-modificato:`. Se la modifica è stata chiesta, aggiungi al messaggio la riga con il motivo; se non lo è stata, toglila dal commit e chiedi.
 - **La pull request è rossa ma si può unire lo stesso.** Manca la regola sul ramo `main` che richiede i lavori di `check.yml`: si imposta nelle impostazioni del repository su GitHub.
 - **Il controllo dice che tutto va bene, ma un pulsante è sbagliato.** Il controllo non vede l'aspetto. Serve la checklist.
 
@@ -441,7 +445,7 @@ Dalla radice del repository, esegui `node ai/controlla-regole.mjs`: deve dire ch
 No. `check` non vede l'accessibilità a runtime, le funzioni `play`, l'aspetto e i testi scritti dentro i componenti; delle dimensioni fisse conta i `px` contro un tetto (capitolo 18), ma non verifica che ognuno passi da un token. Passa, e la checklist resta necessaria.
 
 **Perché il contrasto passa se cinque coppie sono sotto la soglia?**
-Perché quelle cinque sono limiti dichiarati: la forma del pulsante sul fondo scuro, che si regge sul testo bianco. Lo script li stampa a ogni esecuzione, perché nessuno li dimentichi, e fallisce se uno peggiora sotto il suo minimo o se non serve più. Correggerli vuol dire scegliere un verde più chiaro per il tema scuro: un primitivo nuovo, da proporre.
+Perché quelle cinque sono limiti dichiarati: la forma del pulsante sul fondo scuro, che si regge sul testo bianco. Lo script li stampa a ogni esecuzione, perché nessuno li dimentichi, e fallisce se uno peggiora sotto il suo minimo o se non serve più. Correggerli vuol dire scegliere colori più chiari per il tema scuro: un verde per il primario, un rosso per il pericolo e un viola per il marchio 2. Sono primitivi nuovi, da proporre.
 
 **Perché non si aggiunge subito il test visivo?**
 Perché richiede una dipendenza nuova, e nel repository non se ne aggiungono senza conferma. Richiede anche un ambiente fisso e una decisione su quante combinazioni fotografare.
@@ -469,4 +473,4 @@ Scegli una schermata della versione attiva, per esempio la schermata di elenco d
 
 ## Riepilogo
 
-La verifica ha tre livelli. Il primo sono i controlli automatici di `npm run check`: token, colori scritti a mano, contrasto per tema e marchio, traduzioni, formati, date, fusi, classi, tipi e build, in circa cinque secondi. Il controllo prima del commit li esegue da solo, ma si può saltare; la pipeline su GitHub li ripete su ogni pull request, e quella non si salta. Il secondo sono gli strumenti che esistono ma non entrano in `check`, come il pannello di accessibilità, le funzioni `play` e il controllo dei rimandi di `CLAUDE.md`. Il terzo è la persona che legge con la checklist, aiutata da due comandi di ricerca. Un controllo si prova rompendolo, e i suoi messaggi si leggono per intero. Quello che manca, cioè le dimensioni fisse, i test visivi e l'esecuzione automatica delle funzioni `play` e di axe, è dichiarato come lavoro aperto, con la decisione che aspetta.
+La verifica ha tre livelli. Il primo sono i controlli automatici di `npm run check`: token, colori scritti a mano, contrasto per tema e marchio, debiti dichiarati, traduzioni, formati, date, fusi, classi, tipi e build, in circa cinque secondi. Il controllo prima del commit li esegue da solo, ma si può saltare; la pipeline su GitHub li ripete su ogni pull request, e quella non si salta. Il secondo sono gli strumenti che esistono ma non entrano in `check`, come il pannello di accessibilità, le funzioni `play` e il controllo dei rimandi di `CLAUDE.md`. Il terzo è la persona che legge con la checklist, aiutata da due comandi di ricerca. Un controllo si prova rompendolo, e i suoi messaggi si leggono per intero. Quello che manca, cioè le dimensioni fisse, i test visivi e l'esecuzione automatica delle funzioni `play` e di axe, è dichiarato come lavoro aperto, con la decisione che aspetta.

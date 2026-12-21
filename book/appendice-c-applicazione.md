@@ -12,7 +12,9 @@ Ogni passo ha la stessa forma:
 - **Verifica**: come si controlla che il passo sia finito.
 - **Perché così**: le scelte del passo, e i limiti che restano.
 
-![I diciassette passi, raggruppati in cinque fasi: fondamenta, dati e struttura, schermate, AI e verifica, rilascio](images/c01-percorso-passi.svg)
+![I diciassette passi, raggruppati in cinque fasi: fondamenta, dati e struttura, schermate, AI e verifica, rilascio](images/c-01-percorso-passi.svg)
+
+*Figura C.1: i diciassette passi, raggruppati in cinque fasi.*
 
 ## Prima di iniziare
 
@@ -58,7 +60,9 @@ Tutto il resto parte da questa distinzione. Quando l'assistente ha un dubbio, la
 | Formati di numeri, date e fusi (`useFormati`, `Data`) | Dati, server finto, confine con il server |
 | Modelli di schermata (`docs/schermate-enterprise.md`) | Marchio e logo di Acme, preferenze salvate nel browser |
 
-![I livelli dell'applicazione: le pagine usano il pacchetto per l'aspetto e il livello dei dati per i contenuti; non parlano mai con il server](images/c03-livelli-applicazione.svg)
+![I livelli dell'applicazione: le pagine usano il pacchetto per l'aspetto e il livello dei dati per i contenuti; non parlano mai con il server](images/c-02-livelli-applicazione.svg)
+
+*Figura C.2: i livelli dell'applicazione; le pagine non parlano mai con il server.*
 
 ### Come si lavora con l'assistente
 
@@ -78,7 +82,9 @@ A ogni passo il ciclo è lo stesso.
 5. **La revisione è di una persona.** I controlli trovano i colori scritti a mano e le chiavi mancanti. Il focus che si perde, o una selezione che resta su righe nascoste, li trova chi prova la schermata.
 6. **Un commit per passo.** Si fa solo quando chi lavora lo chiede.
 
-![Il ciclo di ogni passo: richiesta, lettura delle istruzioni, codice, controlli, revisione, commit; le conferme fermano il ciclo finché l'utente non risponde](images/c02-ciclo-richiesta.svg)
+![Il ciclo di ogni passo: richiesta, lettura delle istruzioni, codice, controlli, revisione, commit; le conferme fermano il ciclo finché l'utente non risponde](images/c-03-ciclo-richiesta.svg)
+
+*Figura C.3: il ciclo di ogni passo, dalla richiesta al commit.*
 
 ### Le decisioni prese prima di scrivere codice
 
@@ -88,7 +94,7 @@ A ogni passo il ciclo è lo stesso.
 | Versione | `1.0.0` alla partenza, `1.1.0` con i componenti che mancano (passo C4) | Il numero della cartella `capitolo-15` (0.15.0) non è il numero del pacchetto |
 | Come arriva il pacchetto | Un file `.tgz` nel repository, installato con `file:` | Un libro non deve configurare un registro. Con un registro cambia il comando di installazione, il resto no |
 | Router | `react-router` | Pagine con indirizzo, pagine protette, blocco dell'uscita da un form con modifiche |
-| Server | Un server finto scritto a mano, in `src/dati/server.ts` | Nessuna dipendenza per tre scenari (normale, lento, errore) |
+| Server | Un server finto scritto a mano, in `src/dati/server.ts` | Nessuna dipendenza per quattro scenari (normale, lento, errore, errore delle sole azioni) |
 | Validazione | `zod` | Uno schema solo, per il form e per le prove |
 | Accesso | Simulato: un nome, ricordato nel browser | Mostra testata e pagine protette senza un server di autenticazione |
 | Pubblicazione | GitHub Pages, con GitHub Actions | Il repository è già su GitHub |
@@ -151,7 +157,7 @@ body {
 - **Lo sfondo del documento.** Senza, nel tema scuro il testo chiaro cadrebbe sul bianco del browser.
 - **La gerarchia dei titoli.** Senza, il titolo della pagina sarebbe alto quanto il testo.
 
-Le regole stanno nel livello `base` di Tailwind, così i titoli dei componenti, come quello della `Card`, mantengono la loro classe.
+Le regole dei titoli stanno nel livello `base` di Tailwind, così i titoli dei componenti, come quello della `Card`, mantengono la loro classe.
 
 ### C2. Il `CLAUDE.md` dell'applicazione
 
@@ -232,7 +238,7 @@ Lo script `check` in `package.json`:
 "check": "npm run typecheck && npm run lint:css && npm run check:i18n && npm run test && npm run build"
 ```
 
-**Verifica.** Il comando è verde. Una classe inesistente lo fa fallire, e compare tra le "classi non ammesse" con file e riga.
+**Verifica.** Il comando è verde. Una classe inesistente lo fa fallire: il controllo stampa "1 classe non ammessa:" (o "N classi non ammesse:"), con file e riga.
 
 **Perché così.** Tailwind ignora in silenzio una classe che non conosce: con il tema del pacchetto, `bg-blue-500` non produce niente e non dà errore. L'unico modo di accorgersene è confrontare ogni classe usata con il CSS compilato. Per una dimensione presa da un token si scrive la forma con la variabile: `size-(--space-xl)`, `max-w-(--container-md)`.
 
@@ -273,7 +279,7 @@ pacchetto, poi build:lib, npm pack, e installa la 1.1.0 nell'applicazione.
 | `BarraLaterale` | Navigazione principale, con `aria-current="page"` | Ogni pagina |
 | `BarraSuperiore` | Testata: marchio e sessione (avatar, nome, Esci o Accedi) | Ogni pagina |
 
-La `Notifica` è la stessa che l'appendice B costruisce al passo 3, con lo stesso contratto. Chi ha seguito l'appendice B ce l'ha già, e in questo passo la verifica invece di costruirla: i due toni, il testo facoltativo, la storia vuota. Il testo è facoltativo perché la regione deve esistere prima dell'esito: una regione di stato che nasce insieme al testo spesso non viene letta (passo C11).
+La `Notifica` è la stessa che l'appendice B costruisce al passo 3, con lo stesso contratto. Chi ha seguito l'appendice B ce l'ha già, e in questo passo la verifica invece di costruirla: i due toni, il testo facoltativo, la storia vuota e quella nel tema scuro. Il testo è facoltativo perché la regione deve esistere prima dell'esito: una regione di stato che nasce insieme al testo spesso non viene letta (passo C11).
 
 Ogni componente nuovo ha il suo `README.md` in `pacchetto/components/`: `notifica/`, `caricamento/`, `paginazione/`, oltre a quelli delle barre.
 
@@ -330,7 +336,7 @@ Il registro delle modifiche ha una voce per versione, e dice sempre che cosa far
 Due accorgimenti per il rilascio:
 
 - `npm run build:lib` va eseguito prima di `npm pack`, così il pacchetto contiene i tipi nuovi.
-- Nell'applicazione si disinstalla il pacchetto, si pulisce la cache di npm e lo si reinstalla dal file. Il file ha lo stesso percorso di prima, e npm altrimenti riuserebbe la copia che ha già.
+- Nell'applicazione si installa il file nuovo: `npm install ../pacchetto/federicovecce-design-system-1.1.0.tgz`. Il nome del file cambia con la versione, e il comando aggiorna `package.json` e `package-lock.json`, con l'integrità del file nuovo. Se l'archivio si rifà con lo stesso numero di versione, si ripete lo stesso comando, così il lockfile registra l'integrità del file nuovo.
 
 ### C5. I testi dell'applicazione
 
@@ -401,8 +407,10 @@ Nello stesso passo arriva il controllo dei formati, `scripts/controlla-formati.m
 
 ```text
 Scrivi un server finto in src/dati/server.ts, senza librerie, con dodici ordini di prova
-(così la paginazione ha più pagine). Tre scenari scelti dall'indirizzo:
-?scenario=normale, lento, errore. Le pagine non chiamano il server direttamente.
+(così la paginazione ha più pagine). Quattro scenari scelti dall'indirizzo:
+?scenario=normale, lento, errore (falliscono lettura e azioni), errore-azioni
+(la lettura riesce, salvare, segnare e eliminare falliscono).
+Le pagine non chiamano il server direttamente.
 Scrivi lo stato della richiesta come riduttore puro, senza React, così si prova in Node:
 in corso, riuscita, fallita. Un nuovo caricamento non mostra i dati vecchi come nuovi.
 Un hook useRichiesta lo usa, con riprova() per il nuovo tentativo, e ignora
@@ -557,6 +565,15 @@ Le rotte dicono la struttura: la testata c'è sempre, la barra laterale solo dop
 </Routes>
 ```
 
+Le rotte stanno dentro un router con dati, che serve a `useBlocker` del passo C10. In `src/main.tsx` una sola rotta le raccoglie tutte:
+
+```tsx
+// src/main.tsx
+const router = createBrowserRouter([{ path: '*', element: <App /> }], { basename: import.meta.env.BASE_URL });
+```
+
+La base è `/` in sviluppo e quella di GitHub Pages nella build del passo C15.
+
 La testata riceve il marchio come contenuto, e lascia all'applicazione accesso e uscita:
 
 ```tsx
@@ -599,7 +616,9 @@ Il logo è una "A" a forma di vetta in un quadrato con gli angoli arrotondati. I
 
 ## Fase 3: le schermate
 
-![Gli stati della schermata di elenco e il componente del pacchetto che li mostra: caricamento, errore con nuovo tentativo, vuoto con e senza filtri, elenco](images/c05-stati-elenco.svg)
+![Gli stati della schermata di elenco e il componente del pacchetto che li mostra: caricamento, errore con nuovo tentativo, vuoto con e senza filtri, elenco](images/c-04-stati-elenco.svg)
+
+*Figura C.4: gli stati della schermata di elenco e il componente che li mostra.*
 
 ### C9. Elenco e dettaglio
 
@@ -726,7 +745,7 @@ L'uscita con modifiche usa `useBlocker` del router. È il motivo per cui il rout
 **Verifica.**
 
 - Inviare il form vuoto porta il focus al riepilogo, e ogni voce del riepilogo porta al suo campo.
-- Con `?scenario=errore` il salvataggio fallisce, il form resta aperto con i dati scritti e mostra l'errore.
+- Con `?scenario=errore-azioni` il salvataggio fallisce, il form resta aperto con i dati scritti e mostra l'errore.
 - Uscire dopo aver scritto qualcosa chiede conferma.
 
 La conferma di uscita usa la stessa `Card` con `tono="pericolo"` del passo C11, con l'`id` del testo preso da `useId`.
@@ -748,8 +767,8 @@ che dice che cosa elimina.
 - Se la selezione si svuota, la conferma si chiude.
 - Dopo la conferma, l'esito si mostra con Notifica: riuscito o errore.
 - Un'eliminazione fallita non cancella nulla e lascia la selezione com'è.
-- Dopo un'eliminazione riuscita il focus va al titolo della pagina, perché il pulsante
-  di partenza si disabilita.
+- Dopo l'eliminazione, riuscita o no, il focus va al titolo della pagina: il pulsante
+  di partenza si disabilita e la lista si ricarica.
 Aggiungi le prove dell'eliminazione.
 ```
 
@@ -781,34 +800,38 @@ async function eliminaSelezionati() {
     await eliminaOrdini(selezionati);
     setEsito({ tono: 'informativo', testo: plurale('elenco.eliminati', n) });
     setSelezionati([]);
-    titoloRef.current?.focus();
   } catch {
     setEsito({ tono: 'errore', testo: t('elenco.errore.eliminazione') });
   } finally {
     setInAggiornamento(false);
+    titoloRef.current?.focus();
     riprova();
   }
 }
 ```
 
-Le due notifiche dell'esito esistono sempre nella pagina, vuote finché non c'è un esito. Ognuna riceve solo il testo del suo tono:
+Le due notifiche dell'esito esistono sempre nella pagina, vuote finché non c'è un esito. Ognuna riceve solo il testo del suo tono, e quella d'errore porta anche l'errore di caricamento:
 
 ```tsx
 <Notifica tono="informativo">{esito?.tono === 'informativo' ? esito.testo : null}</Notifica>
-<Notifica tono="errore">{esito?.tono === 'errore' ? esito.testo : null}</Notifica>
+<Notifica tono="errore">
+  {stato.stato === 'fallita' ? t('errore.caricamento') : esito?.tono === 'errore' ? esito.testo : null}
+</Notifica>
 ```
 
-Scrivere `{esito && <Notifica tono={esito.tono}>…</Notifica>}` sembra uguale, e non lo è: la regione nascerebbe insieme al testo, e una regione di stato che nasce con il testo spesso non viene letta. Per lo stesso motivo le regioni sono due e non una che cambia tono: cambiare il tono cambia il ruolo (`status` o `alert`), e l'annuncio non è garantito. È la regola del README di `Notifica`, e il motivo per cui il suo testo è facoltativo (passo C4).
+Scrivere `{esito && <Notifica tono={esito.tono}>…</Notifica>}` sembra uguale, e non lo è: la regione nascerebbe insieme al testo, e una regione di stato che nasce con il testo spesso non viene letta. Per lo stesso motivo le regioni sono due e non una che cambia tono: cambiare il tono cambia il ruolo (`status` o `alert`), e l'annuncio non è garantito. È la regola del README di `Notifica`, e il motivo per cui il suo testo è facoltativo (passo C4). Il dettaglio e la modifica la seguono allo stesso modo: una regione d'errore sempre presente, che riceve l'errore di caricamento o l'ordine non trovato.
 
-![La conferma con la Card di tono pericolo: nella pagina, con il focus sulla conferma e il ritorno al pulsante di partenza](images/c04-conferma-card-pericolo.svg)
+![La conferma con la Card di tono pericolo: nella pagina, con il focus sulla conferma e il ritorno al pulsante di partenza](images/c-05-conferma-card-pericolo.svg)
+
+*Figura C.5: la conferma con la `Card` di tono pericolo, nella pagina.*
 
 **Verifica.**
 
 - Annullare non cambia i dati.
 - Confermare mostra "2 ordini eliminati.", che il lettore di schermo annuncia.
-- Con `?scenario=errore` nulla viene cancellato e la selezione resta.
+- Con `?scenario=errore-azioni` i dati si caricano, l'eliminazione fallisce, nulla viene cancellato e la selezione resta.
 
-**Perché così.** Ogni azione che fa sparire o disabilita il proprio pulsante dice dove va il focus: è una regola del modello di schermata. Senza la riga `titoloRef.current?.focus()` il focus cadrebbe sul corpo della pagina. La conferma di uscita dal form del passo C10 usa lo stesso modello.
+**Perché così.** Ogni azione che fa sparire o disabilita il proprio pulsante dice dove va il focus: è una regola del modello di schermata. Senza la riga `titoloRef.current?.focus()` il focus cadrebbe sul corpo della pagina. «Segna come spediti» segue la stessa regola. La conferma di uscita dal form del passo C10 usa lo stesso modello.
 
 ### C12. Lingue, preferenze e temi
 
@@ -834,7 +857,7 @@ Prove per la lettura delle scelte.
 useEffect(() => {
   scriviMemoria(JSON.stringify(scelta));
   document.documentElement.dataset.theme = scelta.tema;
-  // La lingua della pagina segue quella dei testi: lo screen reader sceglie la pronuncia da qui.
+  // La lingua della pagina segue quella dei testi: il lettore di schermo sceglie la pronuncia da qui.
   document.documentElement.lang = scelta.lingua;
 }, [scelta]);
 
@@ -1098,16 +1121,16 @@ La prova dice due cose:
 - Le tre lingue hanno le stesse chiavi e variabili, e nessun testo è scritto nel codice, né tra i tag né in `aria-label`, `title`, `alt` e `placeholder`. Il controllo cerca riga per riga: un testo nel JSX spezzato su più righe, o costruito in un template, gli sfugge, e si trova rileggendo.
 - Importi, date e ore seguono le preferenze dell'utente.
 - Un assistente che parte da zero produce la schermata di elenco dal prompt, e passa i controlli.
+- L'appendice ha la spunta nel `README.md` della radice.
 
 Due file e due controlli hanno lo stesso nome nel repository e fanno cose diverse. `CLAUDE.md` della radice parla a chi modifica il design system; `applicazione/CLAUDE.md` a chi lavora sull'applicazione, e rimanda al primo. `check:i18n` del design system controlla il dizionario del pacchetto (`src/i18n/controlla.mjs`); quello dell'applicazione, `scripts/controlla-testi.mjs`, controlla i dizionari JSON dell'applicazione e il suo codice.
-- L'appendice ha la spunta nel `README.md` della radice.
 
 ## Che cosa resta aperto
 
 Un'applicazione finita non è un'applicazione senza limiti. Questi sono noti e scritti:
 
 - **Il lettore di schermo** non è stato provato su nessuna schermata.
-- **Dopo un'eliminazione fallita** la conferma si chiude e non si riapre. La selezione resta, ma bisogna premere di nuovo "Elimina selezionati".
+- **Dopo un'eliminazione fallita** la conferma si chiude e non si riapre: il focus va al titolo, la selezione resta, ma bisogna premere di nuovo "Elimina selezionati".
 - **Dopo "Resta"** nella conferma di uscita dal form, il focus va al corpo della pagina invece che al campo da cui si era partiti.
 - **Filtri, paginazione e ordinamento** lavorano sui dati già caricati. Con un server vero vanno nella richiesta.
 - **I plurali** passano da due traduttori: quello del pacchetto, e la coppia `.one`/`.other` di quello dell'applicazione.
@@ -1144,13 +1167,13 @@ Sono modifiche al livello dei dati e alla sessione, non ai componenti del pacche
 
 Rimandi:
 
-- capitolo 8: il tipo come contratto;
-- capitolo 10: traduzioni;
-- capitolo 11: formati;
-- capitoli 12 e 13: date e fusi;
-- capitolo 14: temi;
-- capitolo 15: schermate enterprise;
-- capitolo 16: regole per l'AI;
-- capitolo 17: verifica;
-- capitolo 18: evoluzione;
-- appendice B: il pacchetto.
+- [capitolo 8](08-componenti-react.md): il tipo come contratto;
+- [capitolo 10](10-traduzioni.md): traduzioni;
+- [capitolo 11](11-formati-preferenze-utente.md): formati;
+- [capitoli 12](12-date-formato-iso.md) e [13](13-fusi-orari.md): date e fusi;
+- [capitolo 14](14-temi-multi-brand.md): temi;
+- [capitolo 15](15-schermate-enterprise.md): schermate enterprise;
+- [capitolo 16](16-regole-per-ai.md): regole per l'AI;
+- [capitolo 17](17-verifica.md): verifica;
+- [capitolo 18](18-evoluzione.md): evoluzione;
+- [appendice B](appendice-b-design-system-da-zero.md): il pacchetto.

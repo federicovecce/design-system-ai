@@ -4,7 +4,9 @@ Il capitolo 10 ha legato tutto alla lingua: scelto l'italiano, anche date, numer
 
 Versione del design system: `design-system/capitolo-11/`.
 
-![Due scelte separate, lingua e formato, che entrano nella stessa schermata: la lingua decide i testi, il formato decide numeri, date e ore](images/51-lingua-e-formato-due-scelte.svg)
+![Due scelte separate, lingua e formato, che entrano nella stessa schermata: la lingua decide i testi, il formato decide numeri, date e ore](images/11-01-lingua-e-formato-due-scelte.svg)
+
+*Figura 11.1: la lingua decide i testi, il formato decide numeri, date e ore; il dato resta in forma neutra.*
 
 ## Lingua e formato sono due scelte
 
@@ -94,9 +96,9 @@ function Importo({ valore }: { valore: number }) {
 
 I formattatori disponibili sono `numero`, `importo`, `percentuale`, `compatto`, `data`, `ora`, `intervallo`, `tempoRelativo` e `confronta`. Sono creati una volta per cambio di preferenze, con `useMemo`, e non a ogni riga di una tabella: un `Intl.NumberFormat` creato per ogni cella di mille righe è una spesa inutile. I formattatori che dipendono da un argomento, come `importo` con la sua valuta o `numero` con i suoi decimali, si creano al primo uso e si tengono in memoria dentro `creaFormatori`: una tabella con mille importi in dollari crea un solo formattatore per il dollaro.
 
-La regola è che nessun componente, storia o pagina chiama `Intl` direttamente. Il capitolo 10 aveva già casi così: `Formati.stories.tsx`, `Table.stories.tsx`, `example-app/main.tsx`, con `new Intl.NumberFormat('it-IT', …)` sparsi. Il problema non è il risultato, che era corretto per l'italiano, ma che il codice fissava il formato in più punti: cambiare regione voleva dire trovarli tutti. Il controllo `npm run check:formati` cerca ora tre cose: l'uso di `Intl.` fuori dal modulo dei formati, i metodi `toLocaleString`, `toLocaleDateString` e `toLocaleTimeString`, che usano Intl di nascosto, e i codici di lingua scritti a mano come `'it-IT'`. Il modulo dei formati, il traduttore (`src/i18n/traduttore.ts`, per il plurale) e il modulo dei fusi sono le uniche eccezioni, e sono elencate nel controllo.
+La regola è che nessun componente, storia o pagina chiama `Intl` direttamente. Il capitolo 10 aveva già casi così: `Formati.stories.tsx`, `Table.stories.tsx`, `example-app/main.tsx`, con `new Intl.NumberFormat('it-IT', …)` sparsi. Il problema non è il risultato, che era corretto per l'italiano, ma che il codice fissava il formato in più punti: cambiare regione voleva dire trovarli tutti. Il controllo `npm run check:formati` cerca ora quattro cose: l'uso di `Intl.` fuori dal modulo dei formati, i metodi `toLocaleString`, `toLocaleDateString` e `toLocaleTimeString`, che usano Intl di nascosto, i codici di lingua scritti a mano come `'it-IT'`, e `localeCompare`, che ordina i testi fuori dal confronto della regione. Il modulo dei formati e il traduttore (`src/i18n/traduttore.ts`, per il plurale) sono le uniche eccezioni, e sono elencate nel controllo; il capitolo 13 aggiungerà il modulo dei fusi.
 
-Il plurale del traduttore merita una riga. "12.345 ordini trovati" ha un testo, che segue la lingua, e un numero, che segue il formato. Dentro un `FormatoProvider`, `useTraduttore()` legge anche la regione, e `plurale` scrive il numero con quella: testi in inglese con il formato italiano danno "12.345 orders found.". Senza un `FormatoProvider`, come nel capitolo 10, il numero segue la lingua.
+Il plurale del traduttore merita una riga. "12.345 ordini aperti" ha un testo, che segue la lingua, e un numero, che segue il formato. Per questo il traduttore esce da `index.tsx` e va in un file suo, `src/i18n/traduttore.ts`, che riceve la lingua e, se c'è, la regione. Dentro un `FormatoProvider`, `useTraduttore()` legge anche la regione, e `plurale` scrive il numero con quella: testi in inglese con il formato italiano danno "12.345 open orders". Senza un `FormatoProvider`, come nel capitolo 10, il numero segue la lingua. Un test in `formati.test.mjs` fissa i tre casi.
 
 Il design system fornisce le funzioni, l'applicazione sceglie le preferenze. Il componente `Table` non sa se l'utente vuole le date americane: riceve un valore `Date` e il formattatore dal contesto. Questo è il confine: il design system dice come si formatta, l'applicazione dice cosa vuole l'utente.
 
@@ -201,7 +203,9 @@ Un numero digitato e un numero incollato non sono la stessa cosa. Chi copia da u
 
 Non tutte le regioni scrivono le cifre come noi. In arabo egiziano `1234,5` si scrive `١٬٢٣٤٫٥`, con cifre e separatori diversi. Il repository non supporta regioni con cifre non latine, e `leggiNumero` le rifiuterebbe. Se il prodotto le aggiunge, la lettura deve convertire le cifre prima del controllo della forma; per la scrittura, Intl le gestisce già, e un codice come `ar-EG-u-nu-latn` chiede le cifre latine a chi le preferisce. Il capitolo 10 ha trattato le lingue da destra a sinistra; le cifre sono un problema diverso, e un'applicazione può avere l'uno senza l'altro.
 
-![Lo stesso testo letto secondo la regione: 1.234,5 in italiano è 1234,5; 1,234.5 in inglese è lo stesso numero; 1,234.5 in italiano è rifiutato con un messaggio](images/52-leggere-numero-due-regioni.svg)
+![Lo stesso testo letto secondo la regione: 1.234,5 in italiano è 1234,5; 1,234.5 in inglese è lo stesso numero; 1,234.5 in italiano è rifiutato con un messaggio](images/11-02-leggere-numero-due-regioni.svg)
+
+*Figura 11.2: lo stesso testo letto secondo la regione dell'utente: un numero valido, lo stesso numero, oppure un errore.*
 
 Le date digitate seguono la stessa regola. `leggiData(testo, regione)` accetta `gg/mm/aaaa` con punto, barra, trattino o spazio, e ricava l'ordine di giorno e mese da Intl: `03/04/2026` è il 3 aprile in `it-IT` e il 4 marzo in `en-US`. Una data che non esiste, come `31/02/2026`, restituisce `null`: non diventa il 3 marzo, come farebbe `new Date()` con un testo sbagliato.
 
@@ -213,7 +217,7 @@ Il formato accettato è volutamente stretto. Il repository non legge l'anno a du
 
 Il campo `<input type="number">` sembra la soluzione, ma non lo è per questo problema. Il formato che accetta dipende dal browser e dalla lingua del browser, non dalle preferenze dell'applicazione: uno accetta la virgola, un altro solo il punto, nessuno accetta i separatori delle migliaia. Un utente italiano che scrive `1.234,5` può vedere il campo rifiutare il testo, e il valore letto dal codice è vuoto, senza un messaggio. Il campo numerico ha anche altri difetti per gli importi: la rotella del mouse cambia il valore, e le frecce aumentano di uno. L'attributo `inputmode="decimal"` apre la tastiera numerica sul telefono, ma non cambia il formato accettato.
 
-Per questo il campo di un importo è un campo di testo, con `inputmode="decimal"` e con la lettura del testo al momento giusto. Quando? Mentre l'utente scrive, il valore non va riformattato: cambierebbe il cursore sotto le sue dita. Quando esce dal campo, il testo si normalizza con il formattatore dei numeri, senza valuta: `12345,5` diventa `12.345,50` e il valore neutro, `12345.5`, va nello stato dell'applicazione. Se l'utente torna nel campo, il testo con i separatori si rilegge senza errori. La valuta non sta nel campo: è un'etichetta accanto, scritta con il formattatore, o nel testo di aiuto, come fa il modulo dell'ordine nell'appendice C ("Importo in euro"). Così il giro "esci, rientra, rileggi" lavora solo sul numero, e non dipende da come ogni regione scrive il simbolo o il codice della valuta. `leggiNumero` accetta comunque il simbolo, ma per il testo incollato, non per il giro del campo. Se il testo non si legge, il campo mostra l'errore e non cancella ciò che l'utente ha scritto. L'errore, come ogni testo, viene dai dizionari, e contiene un esempio scritto con il formattatore, non a mano: "Scrivi l'importo così: 1234,50", che in italiano, come si è visto, non ha il punto delle migliaia.
+Per questo il campo di un importo è un campo di testo, con `inputmode="decimal"` e con la lettura del testo al momento giusto. Quando? Mentre l'utente scrive, il valore non va riformattato: cambierebbe il cursore sotto le sue dita. Quando esce dal campo, il testo si normalizza con il formattatore dei numeri, con i decimali della valuta del campo (due per l'euro) e senza simbolo: `12345,5` diventa `12.345,50` e il valore neutro, `12345.5`, va nello stato dell'applicazione. Se l'utente torna nel campo, il testo con i separatori si rilegge senza errori. La valuta non sta nel campo: è un'etichetta accanto, scritta con il formattatore, o nel testo di aiuto, come fa il modulo dell'ordine nell'appendice C ("Importo in euro"). Così il giro "esci, rientra, rileggi" lavora solo sul numero, e non dipende da come ogni regione scrive il simbolo o il codice della valuta. `leggiNumero` accetta comunque il simbolo, ma per il testo incollato, non per il giro del campo. Se il testo non si legge, il campo mostra l'errore e non cancella ciò che l'utente ha scritto. L'errore, come ogni testo, viene dai dizionari, e contiene un esempio scritto con il formattatore, non a mano: "Scrivi l'importo così: 1234,50", che in italiano, come si è visto, non ha il punto delle migliaia.
 
 Il design system non ha ancora un campo numerico né un campo importo. Il capitolo ne segna la necessità: un componente che gestisce questo ciclo (scrittura, uscita, errore, valore neutro) è più sicuro di dieci pagine che lo reinventano. Ma crearlo senza chiederlo viola la regola 10, e il repository lo lascia da proporre.
 
@@ -301,9 +305,7 @@ Il controllo non è perfetto. Cerca un testo, non un significato: una stringa `'
 
 ## Regole per l'AI
 
-Un assistente AI che scrive un'interfaccia tende a scrivere `toFixed(2)` per un importo, `new Date(testo)` per una data digitata, e `'it-IT'` per la regione. Sono tre abitudini diverse, e tutte e tre rompono il sistema. Il `CLAUDE.md` del repository ha ora una regola per i formati, la numero 17:
-
-> Numeri, importi, percentuali, date e ore si formattano e si leggono solo con le funzioni di `src/i18n/formati.ts` (`useFormati()`), mai con `Intl` né con codici di lingua scritti a mano (`'it-IT'`). La lingua dei testi e il formato dell'utente sono due scelte separate: non si deduce uno dall'altro. Un numero o una data digitati dall'utente si leggono con `leggiNumero` o `leggiData`, non con `parseFloat` o `new Date(testo)`.
+Un assistente AI che scrive un'interfaccia tende a scrivere `toFixed(2)` per un importo, `new Date(testo)` per una data digitata, e `'it-IT'` per la regione. Sono tre abitudini diverse, e tutte e tre rompono il sistema. Il `CLAUDE.md` del repository ha ora una regola per i formati, la numero 17. In sintesi dice tre cose. Numeri, importi, percentuali, date e ore si formattano e si leggono solo con le funzioni di `src/i18n/formati.ts` (`useFormati()`), mai con `Intl`, con `toLocaleString` o con codici di lingua scritti a mano (`'it-IT'`), e i testi si ordinano con `confronta`. La lingua dei testi e il formato dell'utente sono due scelte separate: non si deduce uno dall'altro. Un numero o una data digitati dall'utente si leggono con `leggiNumero` o `leggiData`, non con `parseFloat` o `new Date(testo)`, e si salvano in forma neutra.
 
 Ogni parte della regola risponde a un errore visto nel capitolo. Il divieto di `Intl` diretto evita i formati fissi sparsi nel codice. La separazione tra lingua e formato evita di dedurre le date dall'inglese. La lettura con `leggiNumero` evita che `1.234,5` diventi `1.234`, cioè il numero sbagliato di un fattore mille.
 
@@ -317,14 +319,14 @@ Il repository ha una nuova versione, `design-system/capitolo-11/`, copia della v
 
 Restano fuori, e il capitolo li segnala come proposte: il campo importo, il calendario, la schermata delle preferenze, gli elenchi, le unità e i nomi con `Intl.DisplayNames`, la traslitterazione per la ricerca in tedesco, le celle vuote in fondo all'ordinamento.
 
-Il modulo nuovo è `src/i18n/formati.ts`. I provider e gli hook stanno in `src/i18n/index.tsx`, e il controllo in `src/i18n/controlla-formati.mjs`. Le figure del capitolo sono in `book/images/51-…` e `52-…`.
+Il modulo nuovo è `src/i18n/formati.ts`. Il traduttore passa in `src/i18n/traduttore.ts`, perché il numero dentro il plurale segue la regione; i provider e gli hook restano in `src/i18n/index.tsx`, e il controllo sta in `src/i18n/controlla-formati.mjs`. Le figure del capitolo sono in `book/images/`, con i nomi che cominciano per `11-`.
 
 ## Prova
 
 Dalla cartella `design-system/capitolo-11/`:
 
 ```
-npm install
+npm ci
 npm run check:formati
 npm run storybook
 ```
@@ -356,7 +358,7 @@ Nel catalogo apri `Traduzioni/Formati`. Con il selettore Lingua su inglese e For
 
 **Se `1.234` è valido in due regioni, come si evita l'errore?** Non con la lettura, che non può sapere cosa intendeva l'utente, ma con l'interfaccia: il campo riscrive il valore letto nel formato dell'utente, e le operazioni importanti mostrano un riepilogo prima della conferma.
 
-**Serve una libreria per le date?** Non in questo capitolo. `Intl` copre la formattazione, la lettura con le regole della regione e il tempo relativo. Una libreria di date diventa utile per i calcoli, come i fusi orari e le ricorrenze, che sono il tema del capitolo 13.
+**Serve una libreria per le date?** Non in questo capitolo. `Intl` copre la formattazione, la lettura con le regole della regione e il tempo relativo. I calcoli (giorni lavorativi, fusi orari, ricorrenze) sono il tema dei capitoli 12 e 13, che scelgono poche funzioni proprie al posto di una libreria, e dicono quando la scelta va rifatta.
 
 ## Verifica
 
@@ -371,7 +373,7 @@ Nel catalogo apri `Traduzioni/Formati`. Con il selettore Lingua su inglese e For
 
 ## Esercizio
 
-Aggiungi una colonna "Consegna" alla tabella degli ordini, con una data per riga. Mostrala in formato `medio`, e quando la data è entro sei giorni mostrala come tempo relativo. Ordina la colonna per data, non per testo, e verifica che la tabella funzioni con `Lingua` su tedesco e `Formato` su `en-US`. Poi aggiungi un test in `formati.test.mjs` per la data che attraversa l'anno (28 dicembre - 3 gennaio): che cosa stampa `intervallo`?
+Aggiungi una colonna "Consegna" alla tabella degli ordini, con una data per riga. Mostrala in formato `medio`, e quando la data è entro sei giorni mostrala come tempo relativo. Ordina la colonna per data, non per testo, e verifica che la tabella funzioni con `Lingua` su tedesco e `Formato` su `en-US`. Poi aggiungi un test in `formati.test.mjs` per la data che attraversa l'anno (28 dicembre – 3 gennaio): che cosa stampa `intervallo`?
 
 ## Riepilogo
 

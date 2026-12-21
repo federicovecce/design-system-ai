@@ -8,7 +8,9 @@ Il codice è in `design-system/capitolo-06/`. Rispetto al capitolo 5 non cambian
 
 ## Il limite della copia a mano
 
-![Prima e dopo: tokens.json e tokens.css copiati a mano, con ogni modifica da fare due volte; dopo, tokens.json come unica fonte e i due file generati con npm run build:tokens](images/22-copia-a-mano-contro-generata.svg)
+![Prima e dopo: tokens.json e tokens.css copiati a mano, con ogni modifica da fare due volte; dopo, tokens.json come unica fonte e i due file generati con npm run build:tokens](images/06-01-copia-a-mano-contro-generata.svg)
+
+*Figura 6.1: prima, due file allineati a mano; dopo, una sola fonte scritta a mano e i file generati da `npm run build:tokens`.*
 
 Nei capitoli 2 e 5 abbiamo tenuto allineati due file: `tokens.json` e `tokens.css`. Ogni modifica andava fatta in entrambi, e la disciplina era l'unico controllo. Il capitolo 5 ne è un esempio: abbiamo cambiato quattro valori di font, aggiunto tre soglie e un token di altezza, e ogni cambiamento era un'altra occasione per sbagliare.
 
@@ -50,7 +52,9 @@ design-system/capitolo-06/
 
 ## Generare invece di copiare
 
-![Catena di generazione: tokens.json passa per validate e build; build scrive tokens.css e tokens.ts; usage controlla i componenti, typecheck controlla i tipi](images/23-pipeline-generazione-token.svg)
+![Catena di generazione: tokens.json passa per validate e build; build scrive tokens.css e tokens.ts; usage controlla i componenti, typecheck controlla i tipi](images/06-02-pipeline-generazione-token.svg)
+
+*Figura 6.2: la catena di generazione, da `tokens.json` ai file generati e ai controlli.*
 
 La catena è semplice. Il file `tokens.json` in formato DTCG, lo standard visto nell'appendice A, passa per uno script di build. Lo script produce i file che il codice usa.
 
@@ -76,7 +80,7 @@ Un colore si scrive come esadecimale, calcolato da `components`. Nello standard 
 
 Un riferimento come `{color.brand.700}` diventa `var(--color-brand-700)`. Il CSS resta leggibile: chi guarda la variabile vede che è un ruolo che punta a un primitivo, e cambiare il primitivo cambia tutti i ruoli che lo usano.
 
-Il file generato ha gli stessi nomi e gli stessi valori del `tokens.css` scritto a mano nel capitolo 5: 48 variabili in tutto, nessuna mancante, nessuna diversa. Cambia solo l'ordine delle righe, perché la versione generata segue l'ordine di `tokens.json` e non quello con cui la scrivevamo a mano. Puoi controllarlo tu, con un confronto riga per riga dopo averle ordinate (lo facciamo nella prova).
+Il file generato ha gli stessi nomi e gli stessi valori del `tokens.css` scritto a mano nel capitolo 5: 48 variabili in tutto, nessuna mancante, nessuna diversa. Cambia solo l'ordine delle righe, perché la versione generata segue l'ordine di `tokens.json` e non quello con cui la scrivevamo a mano. Puoi controllarlo tu: ordina le righe dei due file e confrontale (lo facciamo nella prova).
 
 Tra le 48 ci sono le tre soglie del capitolo 5, `--layout-breakpoint-sm`, `-md` e `-lg`. Come variabili CSS restano inutilizzabili dentro `@media`, per il limite del linguaggio visto nel capitolo 5: il file `docs/breakpoint.md` resta il riferimento per le media query. Nel `tokens.ts`, invece, le soglie diventano utili: il codice JavaScript le può passare a `matchMedia`.
 
@@ -101,7 +105,9 @@ In questo capitolo nessuna pagina importa `tokens.ts`: il browser non legge Type
 
 ### Come si risolvono i riferimenti
 
-![Lo stesso token in due output: tokens.css conserva il riferimento var(--color-brand-600), tokens.ts contiene il valore esadecimale già risolto](images/24-riferimenti-css-contro-ts.svg)
+![Lo stesso token in due output: tokens.css conserva il riferimento var(--color-brand-600), tokens.ts contiene il valore esadecimale già risolto](images/06-03-riferimenti-css-contro-ts.svg)
+
+*Figura 6.3: lo stesso token in `tokens.css`, dove il riferimento resta, e in `tokens.ts`, dove è già risolto.*
 
 Un riferimento può puntare a un token che a sua volta punta a un altro. Lo script segue la catena fino al valore finale, e si ferma con un errore in due casi: il riferimento non esiste, oppure la catena torna su sé stessa.
 
@@ -144,7 +150,9 @@ Su Windows c'è un dettaglio. Git può riscrivere i file con le fini riga di Win
 
 La copia a mano dei capitoli 2 e 5 scompare. Non scompare il bisogno di controllare, che si sposta su `tokens.json` e sulla build.
 
-![I quattro controlli di npm run check: validate su tokens.json, check:tokens sui file generati, usage sui componenti, typecheck sui tipi](images/25-quattro-controlli.svg)
+![I quattro controlli di npm run check: validate su tokens.json, check:tokens sui file generati, usage sui componenti, typecheck sui tipi](images/06-04-quattro-controlli.svg)
+
+*Figura 6.4: i quattro controlli che `npm run check` esegue, in locale e nella pipeline.*
 
 Prima di generare i file, `validate.mjs` legge `tokens.json` e controlla:
 
@@ -155,7 +163,7 @@ Prima di generare i file, `validate.mjs` legge `tokens.json` e controlla:
 - ogni ruolo semantico ha una `$description`;
 - due token diversi non producono lo stesso nome CSS.
 
-La versione attiva (dal capitolo 15) controlla anche la forma del file: un nome con `.`, `{` o `}` è un errore, perché romperebbe i riferimenti; una chiave con `$` che lo standard non prevede è una "proprietà sconosciuta"; un token che ha anche dei figli è un errore. L'appendice A dice quali chiavi dello standard il repository rifiuta perché la build non le supporta.
+Dal capitolo 15 il validatore controlla anche la forma del file (in questo capitolo non lo fa ancora): un nome con `.`, `{` o `}` è un errore, perché romperebbe i riferimenti; una chiave con `$` che lo standard non prevede è una "proprietà sconosciuta"; un token che ha anche dei figli è un errore. L'appendice A dice quali chiavi dello standard il repository rifiuta perché la build non le supporta.
 
 Lo script elenca tutti i problemi, con il percorso di ciascun token. Il messaggio è quello che serve per correggere: `color.brand.600: hex #1f6f79 non corrisponde a components`.
 
@@ -210,6 +218,7 @@ design-system/capitolo-06/
 ├── package.json       # nuovo, con typescript come unica dipendenza di sviluppo
 ├── tsconfig.json      # nuovo
 ├── .gitattributes     # nuovo
+├── .gitignore         # nuovo: esclude node_modules/
 ├── tokens/
 │   ├── tokens.json    # invariato nei valori rispetto al capitolo 5
 │   ├── lib.mjs        # nuovo
@@ -298,7 +307,7 @@ Un ruolo nuovo con lo stesso valore di un altro non è un doppione se i due serv
 - Lo script di build non ha dipendenze: legge il DTCG, risolve i riferimenti e scrive il CSS e il TypeScript. L'unica dipendenza, di sviluppo, è il compilatore TypeScript.
 - Il validatore controlla il JSON prima della build, e `check:tokens` fallisce se i file generati non sono aggiornati o se un componente usa una variabile che non esiste.
 - Il `tokens.css` generato ha le stesse 48 variabili del capitolo 5, con gli stessi valori.
-- Con `npm run typecheck`, il TypeScript rende impossibile usare un nome di token che non esiste. Node da solo esegue i tipi senza controllarli.
+- Con `npm run typecheck`, il TypeScript rende impossibile usare un nome di token che non esiste. Node da solo esegue il file togliendo i tipi, senza controllarli.
 - Le regole per l'AI entrano in `CLAUDE.md`: modificare `tokens.json`, rigenerare, non toccare i file generati.
 
 Nel prossimo capitolo i token diventano il tema di Tailwind, generato dallo stesso `tokens.json`. I componenti tipizzati arrivano nel capitolo 8, con React.

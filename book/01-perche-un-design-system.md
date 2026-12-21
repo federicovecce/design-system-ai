@@ -32,7 +32,7 @@ Ogni singola modifica sembra ragionevole. Il risultato complessivo non lo è. Il
 
 Il problema cresce con il tempo. Più codice generi, più valori sparsi trovi nel progetto, e più diventa costoso correggerli uno per uno.
 
-![Confronto tra quattro pulsanti senza regole, con colori, forme e font diversi, e quattro pulsanti coerenti che usano gli stessi token](images/01-senza-vs-con-regole.svg)
+![Confronto tra quattro pulsanti senza regole, con colori, forme e font diversi, e quattro pulsanti coerenti che usano gli stessi token](images/01-01-senza-vs-con-regole.svg)
 
 *Figura 1.1: a sinistra, pulsanti generati senza indicazioni. A destra, pulsanti che usano gli stessi token e componenti.*
 
@@ -50,7 +50,7 @@ Un design system è l'insieme di regole e componenti che definiscono come si cos
 2. **Componenti**: elementi riutilizzabili come bottoni, campi e card, con varianti e stati documentati. Li vedremo nel capitolo 3.
 3. **Regole d'uso**: cosa fare, cosa non fare e come usare token e componenti. Crescono capitolo dopo capitolo dentro `CLAUDE.md`; il capitolo 16 le riordina e spiega come scriverle in forma leggibile dall'AI.
 
-![Tre blocchi collegati: token, componenti e regole d'uso, con il capitolo in cui vengono trattati](images/02-tre-parti-design-system.svg)
+![Tre blocchi collegati: token, componenti e regole d'uso, con il capitolo in cui vengono trattati](images/01-02-tre-parti-design-system.svg)
 
 *Figura 1.2: le tre parti di un design system e i capitoli che le trattano.*
 
@@ -82,7 +82,7 @@ Riscrivere queste indicazioni a ogni richiesta, però, è scomodo e prima o poi 
 
 **Claude Code o Codex.** Gli esempi del libro usano Claude Code, l'assistente di Anthropic, che legge `CLAUDE.md`. Se lavori con Codex, l'assistente per il codice di OpenAI che si usa anche da ChatGPT, il metodo è lo stesso: cambiano solo i nomi dei file. Codex legge `AGENTS.md` dove Claude Code legge `CLAUDE.md`, con lo stesso contenuto, nella stessa posizione. Ogni volta che il libro dice `CLAUDE.md`, con Codex leggi `AGENTS.md`. La tabella completa delle corrispondenze è nel capitolo 16, nella sezione "Se usi Codex". Altri strumenti hanno file equivalenti, come le regole di progetto dell'editor: il contenuto e il ragionamento non cambiano.
 
-![Flusso in quattro passi: la richiesta, la lettura di CLAUDE.md, l'uso di token e componenti, il codice coerente con il prodotto](images/03-flusso-richiesta-ai.svg)
+![Flusso in quattro passi: la richiesta, la lettura di CLAUDE.md, l'uso di token e componenti, il codice coerente con il prodotto](images/01-03-flusso-richiesta-ai.svg)
 
 *Figura 1.3: con le regole, la richiesta passa da CLAUDE.md e dai token prima di arrivare al codice.*
 
@@ -104,7 +104,7 @@ Dopo, con il componente e i token:
 <button class="button button--primary" type="button" onclick="salva()">Salva</button>
 ```
 
-Nel secondo esempio non c'è nessun colore, font o spaziatura scritta a mano: quei valori arrivano dal componente, che a sua volta usa i token. Anche il focus visibile è definito nel componente, una volta per tutte, e nessuna schermata può dimenticarlo. Il design system non è solo estetica: porta con sé anche l'accessibilità di base. In Europa l'accessibilità non è solo una buona pratica: la direttiva (UE) 2019/882, l'European Accessibility Act, si applica dal 28 giugno 2025, con alcune scadenze più lunghe, ai prodotti e ai servizi elencati nel suo allegato; per i contenuti digitali la conformità si misura di norma sulle WCAG 2.1 livello AA, richiamate dalla norma armonizzata EN 301 549.
+Nel secondo esempio non c'è nessun colore, font o spaziatura scritta a mano: quei valori arrivano dal componente, che a sua volta usa i token. Anche il focus visibile è definito nel componente, una volta per tutte, e nessuna schermata può dimenticarlo. Il design system non è solo estetica: porta con sé anche l'accessibilità di base. In Europa l'accessibilità non è solo una buona pratica: la direttiva (UE) 2019/882, l'European Accessibility Act, si applica dal 28 giugno 2025, con alcune scadenze più lunghe, ai prodotti e ai servizi elencati nel suo allegato. Per i contenuti digitali il riferimento tecnico è la norma europea EN 301 549. La versione citata in Gazzetta ufficiale, e quindi il riferimento legale, è la V3.2.1, che richiama le WCAG 2.1 livello AA ed è armonizzata per la direttiva (UE) 2016/2102 sui siti e le applicazioni del settore pubblico. ETSI ha pubblicato il 2 settembre 2026 la V4.1.1, allineata alle WCAG 2.2, ma la sua citazione in Gazzetta ufficiale è ancora attesa (verificato a dicembre 2026; gli indirizzi sono nell'appendice D). Prima di contarci, controlla quale versione è in vigore.
 
 ## Il costo dell'incoerenza
 
@@ -162,6 +162,10 @@ Chi lavora con un assistente AI per la prima volta tende a ripetere alcuni error
 
 Il libro e il design system stanno nello stesso repository, `design-system-ai`. Non serve un repository separato: il design system è una cartella del progetto, e l'applicazione di esempio la usa.
 
+> **Il repository è quello di fine libro.** Quando lo scarichi, il repository contiene già tutti i capitoli, tutte le versioni del design system (da `capitolo-01/` a `capitolo-15/`), il pacchetto e l'applicazione dell'appendice C. Anche `CLAUDE.md` è quello finale: indica come versione attiva `design-system/capitolo-15/` e contiene regole che il libro spiega più avanti. Quando un capitolo dice che `CLAUDE.md` "ora indica" la sua versione, o mostra com'è fatto il repository "dopo questo capitolo", descrive lo stato a quel punto del libro. Per vedere quello stato, apri la cartella `design-system/capitolo-NN/` del capitolo: le versioni precedenti restano com'erano.
+
+Qui sotto c'è la parte del repository che serve a questo capitolo:
+
 ```
 design-system-ai/
 ├── README.md
@@ -184,7 +188,7 @@ design-system-ai/
     └── prompt-di-esempio.md  # prompt di esempio per l'assistente
 ```
 
-Il repository cresce con il libro: per ora contiene il primo capitolo, il primo componente e una traccia dell'applicazione di esempio. Le altre parti arrivano con i capitoli che le trattano.
+L'albero mostra solo ciò che serve ora: il primo capitolo, la versione del design system con il primo componente e il rimando all'applicazione di esempio. Le altre cartelle del repository (le versioni successive del design system, `pacchetto/`, `applicazione/` e le altre) le presentano i capitoli che le usano.
 
 Ogni cartella ha un ruolo preciso:
 

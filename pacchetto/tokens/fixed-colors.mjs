@@ -52,7 +52,7 @@ for (const cartella of CARTELLE) {
 }
 
 if (errori.length) {
-  console.error(`${errori.length} colori scritti a mano:`);
+  console.error(errori.length === 1 ? '1 colore scritto a mano:' : `${errori.length} colori scritti a mano:`);
   for (const e of errori) console.error('  ' + e);
   process.exit(1);
 }

@@ -1,4 +1,4 @@
-import { differenzaGiorni } from '../date/iso.ts';
+import { dateUtcDaDataOraLocale, differenzaGiorni, type DataOraLocale } from '../date/iso.ts';
 import { giornoNelFuso } from '../date/fusi.ts';
 
 // Formati dei dati: numeri, importi, percentuali, date, ore e tempo relativo.
@@ -178,6 +178,13 @@ export function creaFormatori(p: Preferenze) {
     return dateOre(`${stile}|${fuso ?? ''}`).format(d);
   }
 
+  // La data e ora locali (l'apertura di un negozio) come sono scritte, in qualunque fuso. Il Date si
+  // costruisce in UTC e si mostra in UTC, dove l'ora legale non esiste: nel fuso del browser le 02:30
+  // del giorno in cui l'orologio salta in avanti non esistono, e diventerebbero le 03:30.
+  function dataOraLocale(valore: DataOraLocale, stile: keyof typeof stili = 'medio'): string {
+    return dateOre(`${stile}|UTC`).format(dateUtcDaDataOraLocale(valore));
+  }
+
   // La data per un campo di testo: l'esempio nel testo di aiuto e nel messaggio di errore, o il
   // valore iniziale del campo. È la forma che leggiData rilegge; lo stile corto no, perché ha
   // l'anno a due cifre. Resta nel fuso del browser, come leggiData.
@@ -234,6 +241,7 @@ export function creaFormatori(p: Preferenze) {
     ora,
     nomeFuso,
     dataOra,
+    dataOraLocale,
     dataPerCampo,
     intervallo,
     tempoRelativo,

@@ -38,7 +38,7 @@ for (const file of files(COMPONENTS)) {
 }
 
 if (errors.length) {
-  console.error(`${errors.length} variabili CSS che non esistono:`);
+  console.error(errors.length === 1 ? '1 variabile CSS che non esiste:' : `${errors.length} variabili CSS che non esistono:`);
   for (const e of errors) console.error('  ' + e);
   process.exit(1);
 }

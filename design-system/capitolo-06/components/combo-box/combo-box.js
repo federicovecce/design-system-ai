@@ -13,7 +13,9 @@
  *   Invio             sceglie (o toglie) l'opzione evidenziata
  *   Esc               chiude l'elenco senza scegliere
  *   Tab               esce dal campo e chiude l'elenco, senza scegliere
- *   Backspace         a campo vuoto, nella modalità multipla, toglie l'ultima scelta
+ *   Backspace         a campo vuoto, nella modalità multipla, toglie l'ultimo chip
+ *
+ * Mouse: il passaggio su un'opzione la evidenzia, come le frecce; il clic la sceglie.
  *
  * Validazione all'invio del form: il valore deve corrispondere a un'opzione
  * (modalità singola) o esserci almeno una scelta (multipla, se il campo ha
@@ -74,7 +76,7 @@
       if (empty.textContent !== text) empty.textContent = text;
     }
 
-    function setActive(index) {
+    function setActive(index, fromMouse) {
       var visible = visibleOptions();
       active = index;
       options.forEach(function (o) {
@@ -82,7 +84,8 @@
       });
       if (index >= 0 && visible[index]) {
         input.setAttribute('aria-activedescendant', visible[index].id);
-        visible[index].scrollIntoView({ block: 'nearest' });
+        // Con il mouse l'opzione è già sotto il puntatore: niente scorrimento
+        if (!fromMouse) visible[index].scrollIntoView({ block: 'nearest' });
       } else {
         input.removeAttribute('aria-activedescendant');
       }
@@ -216,6 +219,14 @@
         e.preventDefault();
         choose(option);
       }
+    });
+
+    // Il passaggio del mouse evidenzia l'opzione, come le frecce
+    list.addEventListener('mousemove', function (e) {
+      var option = e.target.closest('[role="option"]');
+      if (!option) return;
+      var index = visibleOptions().indexOf(option);
+      if (index >= 0 && index !== active) setActive(index, true);
     });
 
     // Quando il focus lascia la combo box (Tab, clic altrove), l'elenco si chiude

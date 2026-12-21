@@ -22,7 +22,7 @@ export const it = {
   // Pulsante di pericolo: cancella in modo definitivo l'elemento selezionato.
   'azione.elimina': 'Elimina',
   // Pulsante con sola icona: chiude un pannello o una finestra, non un ordine.
-  // Il testo diventa aria-label: lo legge lo screen reader. Massimo 12 caratteri.
+  // Il testo diventa aria-label: lo legge il lettore di schermo. Massimo 12 caratteri.
   'azione.chiudi': 'Chiudi',
   // Testo di prova per il layout: il pulsante più lungo che il prodotto può avere.
   'azione.testoLungo': 'Invia la richiesta di rimborso al servizio clienti',
@@ -87,12 +87,14 @@ export const it = {
   'elenco.confermaTesto.other': "Verranno eliminati {n} ordini selezionati. L'azione non si può annullare.",
   'elenco.confermaElimina.one': 'Elimina {n} ordine',
   'elenco.confermaElimina.other': 'Elimina {n} ordini',
-  // Messaggi di esito, letti dallo screen reader nella regione di stato. Una frase con il punto.
+  // Messaggi di esito, letti dal lettore di schermo nella regione di stato. Una frase con il punto.
   'elenco.spediti.one': '{n} ordine segnato come spedito.',
   'elenco.spediti.other': '{n} ordini segnati come spediti.',
   'elenco.eliminati.one': '{n} ordine eliminato.',
   'elenco.eliminati.other': '{n} ordini eliminati.',
-  // Esito di un filtro, letto dallo screen reader nella regione di stato: quanti ordini restano.
+  // Messaggio di errore nella notifica dell'elenco: dice che cosa non è successo e che cosa fare.
+  'elenco.eliminazioneFallita': "L'eliminazione non è riuscita. Controlla la connessione e riprova.",
+  // Esito di un filtro, letto dal lettore di schermo nella regione di stato: quanti ordini restano.
   'elenco.risultati.one': '{n} ordine trovato.',
   'elenco.risultati.other': '{n} ordini trovati.',
   // Stato vuoto: i filtri non trovano ordini. Titolo della card, spiegazione, pulsante per uscirne.
@@ -108,7 +110,7 @@ export const it = {
   'dettaglio.totale': 'Totale: {totale}',
   'dettaglio.chiudi': 'Chiudi dettaglio',
   'dettaglio.vuoto': 'Scegli un cliente dalla tabella per vederne il dettaglio.',
-  // Navigazione tra le pagine di un elenco. Il nome del blocco è letto dallo screen reader.
+  // Navigazione tra le pagine di un elenco. Il nome del blocco è letto dal lettore di schermo.
   'paginazione.navigazione': 'Paginazione',
   // Pulsante che porta alla pagina precedente. Una parola.
   'paginazione.precedente': 'Precedente',
@@ -116,11 +118,11 @@ export const it = {
   'paginazione.successiva': 'Successiva',
   // Stato accanto ai pulsanti: {n} è la pagina attuale, {totale} il numero di pagine.
   'paginazione.stato': 'Pagina {n} di {totale}',
-  // Segnaposto mentre una schermata carica i dati. Letto dallo screen reader. Una frase breve.
+  // Segnaposto mentre una schermata carica i dati. Letto dal lettore di schermo. Una frase breve.
   'caricamento.testo': 'Caricamento in corso…',
-  // Nome della navigazione principale dell'applicazione (barra laterale). Letto dallo screen reader.
+  // Nome della navigazione principale dell'applicazione (barra laterale). Letto dal lettore di schermo.
   'navigazione.principale': 'Navigazione principale',
-  // Nome dell'area della sessione nella barra superiore (avatar, nome, Accedi o Esci). Letto dallo screen reader.
+  // Nome dell'area della sessione nella barra superiore (avatar, nome, Accedi o Esci). Letto dal lettore di schermo.
   'sessione.area': 'Account',
   // Pulsante della barra superiore per entrare nell'applicazione. Un verbo.
   'sessione.accedi': 'Accedi',
@@ -193,6 +195,7 @@ export const en: Dizionario = {
   'elenco.spediti.other': '{n} orders marked as shipped.',
   'elenco.eliminati.one': '{n} order deleted.',
   'elenco.eliminati.other': '{n} orders deleted.',
+  'elenco.eliminazioneFallita': 'The deletion failed. Check your connection and try again.',
   'elenco.risultati.one': '{n} order found.',
   'elenco.risultati.other': '{n} orders found.',
   'elenco.vuotoTitolo': 'No orders match the filters',
@@ -271,6 +274,7 @@ export const de: Dizionario = {
   'elenco.spediti.other': '{n} Bestellungen als versandt markiert.',
   'elenco.eliminati.one': '{n} Bestellung gelöscht.',
   'elenco.eliminati.other': '{n} Bestellungen gelöscht.',
+  'elenco.eliminazioneFallita': 'Das Löschen ist fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
   'elenco.risultati.one': '{n} Bestellung gefunden.',
   'elenco.risultati.other': '{n} Bestellungen gefunden.',
   'elenco.vuotoTitolo': 'Keine Bestellung entspricht den Filtern',

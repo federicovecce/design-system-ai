@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 
 const radici = ['src', 'example-app', '.storybook'];
 // I soli file che possono chiamare Intl: il modulo dei formati e il plurale del traduttore.
-const consentiti = new Set(['src/i18n/formati.ts', 'src/i18n/index.tsx']);
+const consentiti = new Set(['src/i18n/formati.ts', 'src/i18n/traduttore.ts']);
 // Un codice di lingua fisso è ammesso solo come valore predefinito del contesto e della barra di
 // Storybook, o come scelta di una storia (la riga con `globals:`): non come formato di un dato.
 const predefiniti = new Set(['src/i18n/formati.ts', 'src/i18n/index.tsx', '.storybook/preview.tsx']);
@@ -15,6 +15,8 @@ const regole = [
   { nome: 'Intl fuori dal modulo dei formati', cerca: /\bIntl\./, eccetto: consentiti },
   { nome: 'codice di lingua fisso (per esempio "it-IT")', cerca: /['"`](it|en|de)-[A-Z]{2}['"`]/, eccetto: predefiniti, riga: /globals:/ },
   { nome: 'localeCompare fuori dal modulo dei formati', cerca: /\.localeCompare\(/, eccetto: new Set(['src/i18n/formati.ts']) },
+  // toLocaleString e simili, senza argomenti, usano la lingua del browser: è Intl sotto un altro nome.
+  { nome: 'toLocaleString, toLocaleDateString o toLocaleTimeString fuori dal modulo dei formati', cerca: /\.toLocale(Date|Time)?String\(/, eccetto: consentiti },
 ];
 
 function file(dir) {

@@ -106,11 +106,11 @@ for (const tema of temi) {
 }
 
 if (limiti.length) {
-  console.log(`${limiti.length} limiti noti, sotto la soglia ma dichiarati:`);
+  console.log(limiti.length === 1 ? "1 limite noto, sotto la soglia ma dichiarato:" : `${limiti.length} limiti noti, sotto la soglia ma dichiarati:`);
   for (const l of limiti) console.log('  ' + l);
 }
 if (errori.length) {
-  console.error(`${errori.length} problemi di contrasto:`);
+  console.error(`${errori.length} ${errori.length === 1 ? "problema" : "problemi"} di contrasto:`);
   for (const e of errori) console.error('  ' + e);
   console.error('\nUn ruolo che non passa si corregge nel tema o nel marchio, non nel componente (regola 15).');
   console.error('I limiti noti non si aggiungono né si allargano senza chiedere.');

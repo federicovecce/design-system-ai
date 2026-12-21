@@ -17,7 +17,6 @@ const preview: Preview = {
   globalTypes: {
     lingua: {
       description: 'Lingua dei testi',
-      defaultValue: 'it',
       toolbar: {
         title: 'Lingua',
         icon: 'globe',
@@ -28,7 +27,6 @@ const preview: Preview = {
     // Il formato è separato dalla lingua: regione, ore e separatori per i numeri e le date.
     formato: {
       description: 'Formato di numeri, date e ore',
-      defaultValue: 'it-IT',
       toolbar: {
         title: 'Formato',
         icon: 'ruler',
@@ -36,6 +34,12 @@ const preview: Preview = {
         items: regioni.map((r) => ({ value: r.codice, title: r.nome })),
       },
     },
+  },
+  // I valori di partenza dei selettori. Da Storybook 11 stanno qui, non in defaultValue dentro
+  // globalTypes, che è stato rimosso.
+  initialGlobals: {
+    lingua: 'it',
+    formato: 'it-IT',
   },
   decorators: [
     (Storia, contesto) => {

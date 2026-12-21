@@ -1,33 +1,48 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Notifica } from './Notifica';
-import { useTraduttore, type Chiave } from '../i18n';
+import { Notifica, type NotificaProps } from './Notifica';
+import { useTraduttore } from '../i18n';
 
-// Il messaggio arriva come chiave e viene tradotto nella storia, come per Button.
-const chiaviEsito: Chiave[] = ['azione.salva', 'azione.elimina'];
+type Argomenti = {
+  tono: NotificaProps['tono'];
+  // Quanti ordini ha toccato l'azione. Con zero la regione resta vuota.
+  n: number;
+};
 
-function NotificaTradotta({ tono, chiave }: { tono: 'informativo' | 'errore'; chiave: Chiave }) {
-  const { t } = useTraduttore();
-  return <Notifica tono={tono}>{t(chiave)}</Notifica>;
+// Wrapper di storia: sceglie la chiave dal tono e passa il testo al componente Notifica, che non cambia.
+function NotificaTradotta({ tono, n }: Argomenti) {
+  const { t, plurale } = useTraduttore();
+  if (n === 0) return <Notifica tono={tono} />;
+  return <Notifica tono={tono}>{tono === 'errore' ? t('elenco.eliminazioneFallita') : plurale('elenco.eliminati', n)}</Notifica>;
 }
 
 const meta = {
   title: 'Componenti/Notifica',
   component: NotificaTradotta,
-  args: { tono: 'informativo', chiave: 'azione.salva' },
+  args: { tono: 'informativo', n: 3 },
   argTypes: {
     tono: { control: 'inline-radio', options: ['informativo', 'errore'] },
-    chiave: { control: 'select', options: chiaviEsito },
+    n: { control: 'number' },
   },
 } satisfies Meta<typeof NotificaTradotta>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// Esito positivo: letto quando lo screen reader ha tempo.
 export const Informativo: Story = {};
-// Esito negativo: letto subito, con il testo e il bordo che lo distinguono.
-export const Errore: Story = { args: { tono: 'errore', chiave: 'azione.elimina' } };
 
-// Vuota: la regione esiste prima dell'esito, così lo screen reader legge il testo quando arriva.
-// Non si vede, ma resta nella pagina con il suo ruolo.
-export const Vuota: Story = { render: () => <Notifica tono="informativo" /> };
+// Il testo dell'errore è il più lungo: va a capo dentro il riquadro, in ogni lingua.
+export const Errore: Story = { args: { tono: 'errore' } };
+
+// Senza testo la regione esiste ma non si vede.
+export const Vuota: Story = { args: { n: 0 } };
+
+// Tema scuro: i due toni insieme. Il rosso del testo viene dal tema.
+export const TemaScuro: Story = {
+  parameters: { tema: 'scuro' },
+  render: (args) => (
+    <div className="flex flex-col gap-sm">
+      <NotificaTradotta tono="informativo" n={args.n} />
+      <NotificaTradotta tono="errore" n={args.n} />
+    </div>
+  ),
+};

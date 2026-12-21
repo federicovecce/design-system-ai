@@ -21,6 +21,6 @@
   <rect x="440" y="158" width="158" height="50" rx="10" fill="none" stroke="#1f6f78" stroke-width="3"/>
   <text x="444" y="240" font-family="system-ui, sans-serif" font-size="15" fill="#15803d">Il pulsante è raggiungibile con Tab</text>
 
-  <text x="40" y="310" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Il titolo è un h2: lo screen reader lo trova nell'elenco dei titoli.</text>
+  <text x="40" y="310" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Il titolo è un h2: il lettore di schermo lo trova nell'elenco dei titoli.</text>
   <text x="40" y="336" font-family="system-ui, sans-serif" font-size="16" fill="#334155">La card non cambia aspetto al passaggio del mouse: non è un elemento da premere.</text>
 </svg>

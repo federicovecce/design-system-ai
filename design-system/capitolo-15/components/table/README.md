@@ -36,7 +36,7 @@ Quando l'utente attiva il pulsante, il codice della pagina ordina le righe e agg
 
 ### Colonne non ordinabili
 
-Una colonna con `sortable: false` non ha il pulsante di ordinamento e non ha `aria-sort`: la sua intestazione mostra `header` così com'è. Serve per una casella "seleziona tutti" nell'intestazione di una colonna di selezione, o per una colonna che non ha senso ordinare. L'intestazione può essere un controllo solo in questo caso: un controllo dentro il pulsante di ordinamento sarebbe un controllo annidato, non valido.
+Il componente React `Table` segue lo stesso contratto: `aria-sort` sta solo sulla colonna ordinata, e le altre intestazioni non hanno l'attributo. Una colonna con `sortable: false` non ha il pulsante di ordinamento e non ha `aria-sort`: la sua intestazione mostra `header` così com'è. Serve per una casella "seleziona tutti" nell'intestazione di una colonna di selezione, o per una colonna che non ha senso ordinare. L'intestazione può essere un controllo solo in questo caso: un controllo dentro il pulsante di ordinamento sarebbe un controllo annidato, non valido.
 
 Nella colonna di selezione ogni riga ha la sua casella (`Checkbox`) nel `render`, con il numero come etichetta. Lo stato "seleziona tutti" è indeterminato quando solo alcune righe sono scelte: la pagina lo calcola e lo passa alla casella.
 

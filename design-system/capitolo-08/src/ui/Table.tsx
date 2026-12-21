@@ -53,13 +53,14 @@ export function Table<T extends object>({ caption, columns, rows, getRowKey }: T
         <thead>
           <tr>
             {columns.map((col) => {
+              // aria-sort solo sulla colonna ordinata: ARIA lo chiede su una intestazione alla volta.
               const active = sort?.key === col.key ? sort.direction : undefined;
               return (
                 <th
                   key={col.key}
                   scope="col"
                   className={col.align === 'end' ? 'table__cell--num' : undefined}
-                  aria-sort={active ?? 'none'}
+                  aria-sort={active}
                 >
                   <button className="table__sort" type="button" onClick={() => toggle(col.key)}>
                     {col.header}{' '}

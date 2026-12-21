@@ -128,10 +128,12 @@ const deprecati = [];
     }
     walk(child, where);
   }
-  if (isToken && '$deprecated' in node) deprecati.push({ path, value: node.$value, deprecated: node.$deprecated });
+  if ('$deprecated' in node) deprecati.push({ path, isToken, value: node.$value, deprecated: node.$deprecated });
 })(root, '');
 
-// $deprecated: true, oppure una stringa che dice che cosa usare. Se la stringa nomina un token
+// $deprecated: true, false (non deprecato: annulla il valore di un gruppo, come dice lo standard),
+// oppure una stringa che dice che cosa usare. Su un gruppo se ne controlla solo la forma: gli
+// avvisi di usage.mjs e le regole qui sotto leggono il campo sui token. Se la stringa nomina un token
 // (un percorso con i punti, come semantic.color.action.primary), quel token deve esistere.
 // Durante la migrazione, ogni tema e ogni marchio che sostituisce il nome nuovo sostituisce anche
 // il vecchio (capitolo 18): altrimenti il vecchio nome perde il colore del tema o del marchio.
@@ -142,10 +144,11 @@ for (const d of deprecati) {
     fail(d.path, '$deprecated si scrive sul token di base, non nella sostituzione di un tema o di un marchio');
     continue;
   }
-  if (d.deprecated !== true && (typeof d.deprecated !== 'string' || d.deprecated.trim() === '')) {
-    fail(d.path, '$deprecated vale true oppure una stringa che dice che cosa usare');
+  if (typeof d.deprecated !== 'boolean' && (typeof d.deprecated !== 'string' || d.deprecated.trim() === '')) {
+    fail(d.path, '$deprecated vale true, false oppure una stringa che dice che cosa usare');
     continue;
   }
+  if (d.deprecated === false || !d.isToken) continue;
   const nominati = typeof d.deprecated === 'string'
     ? [...d.deprecated.matchAll(/\b[A-Za-z][\w-]*(?:\.[\w-]+)+/g)].map((m) => m[0]).filter((p) => gruppiDiPrimoLivello.has(p.split('.')[0]))
     : [];
@@ -202,7 +205,7 @@ for (const token of tokens) {
 }
 
 if (errors.length) {
-  console.error(`${file}: ${errors.length} problemi`);
+  console.error(`${file}: ${errors.length} ${errors.length === 1 ? 'problema' : 'problemi'}`);
   for (const e of errors) console.error('  ' + e);
   process.exit(1);
 }

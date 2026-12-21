@@ -31,8 +31,8 @@ function ComboMultiplo(args: CampoArgs) {
   );
 }
 
-// Il componente della storia è ComboSingolo, non ComboBox: il pannello Controls mostra
-// le proprietà del componente di appoggio (etichetta, suggerimento, errore, obbligatorio).
+// Il componente della storia è ComboSingolo, non ComboBox: argTypes dichiara le sue proprietà
+// (etichetta, suggerimento, errore, obbligatorio), le sole che ha senso cambiare dal pannello Controls.
 const meta = {
   title: 'Componenti/ComboBox',
   component: ComboSingolo,
@@ -82,11 +82,8 @@ export const SceltaDaTastiera: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const campo = canvas.getByRole('combobox', { name: 'Paese' });
-    await userEvent.click(campo);
-    // Il setter nativo scrive il valore come il browser: React lo riceve come una digitazione
-    const setValore = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
-    setValore?.call(campo, 'fr');
-    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    // type fa clic sul campo e scrive lettera per lettera, come una persona
+    await userEvent.type(campo, 'fr');
     await waitFor(() => expect(campo).toHaveAttribute('aria-expanded', 'true'));
     await userEvent.keyboard('{Enter}');
     await waitFor(() => expect(campo).toHaveValue('Francia'));

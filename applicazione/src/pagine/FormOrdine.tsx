@@ -62,25 +62,21 @@ export function ModificaOrdine() {
   );
   const { stato, riprova } = useRichiesta(richiedi);
 
-  if (stato.stato === 'in_corso') return <><Titolo chiave="form.titoloModifica" /><Caricamento /></>;
-  if (stato.stato === 'fallita') {
-    return (
-      <>
-        <Titolo chiave="form.titoloModifica" />
-        <Notifica tono="errore">{t('errore.caricamento')}</Notifica>
-        <Button variant="primary" onClick={riprova}>{t('azione.riprova')}</Button>
-      </>
-    );
+  if (stato.stato === 'riuscita' && stato.dati !== null) {
+    return <FormOrdine key={id} id={id ?? null} iniziale={bozzaDa(stato.dati, numero)} />;
   }
-  if (stato.dati === null) {
-    return (
-      <>
-        <Titolo chiave="form.titoloModifica" />
-        <Notifica tono="errore">{t('dettaglio.nonTrovato')}</Notifica>
-      </>
-    );
-  }
-  return <FormOrdine key={id} id={id ?? null} iniziale={bozzaDa(stato.dati, numero)} />;
+  // Caricamento, errore e ordine inesistente hanno la stessa struttura: la regione d'errore
+  // esiste sempre, vuota finché serve, così il suo testo viene letto (README di Notifica).
+  const errore =
+    stato.stato === 'fallita' ? t('errore.caricamento') : stato.stato === 'riuscita' ? t('dettaglio.nonTrovato') : null;
+  return (
+    <>
+      <Titolo chiave="form.titoloModifica" />
+      <Notifica tono="errore">{errore}</Notifica>
+      {stato.stato === 'in_corso' && <Caricamento />}
+      {stato.stato === 'fallita' && <Button variant="secondary" onClick={riprova}>{t('azione.riprova')}</Button>}
+    </>
+  );
 }
 
 function FormOrdine({ id, iniziale }: { id: string | null; iniziale: Bozza }) {
@@ -105,7 +101,7 @@ function FormOrdine({ id, iniziale }: { id: string | null; iniziale: Bozza }) {
     sporcoRef.current && !salvatoRef.current && currentLocation.pathname !== nextLocation.pathname,
   );
 
-  // Con errori, il focus va al riepilogo in cima, così chi usa uno screen reader li sente.
+  // Con errori, il focus va al riepilogo in cima, così chi usa un lettore di schermo li sente.
   useEffect(() => {
     if (Object.keys(errori).length > 0) riepilogoRef.current?.focus();
   }, [errori]);
@@ -236,8 +232,8 @@ function FormOrdine({ id, iniziale }: { id: string | null; iniziale: Bozza }) {
             {t('azione.annulla')}
           </Button>
         </div>
-        {salvataggio === 'in_corso' && <p role="status">{t('form.salvataggioInCorso')}</p>}
-        {salvataggio === 'fallito' && <Notifica tono="errore">{t('form.errore.salvataggio')}</Notifica>}
+        <p role="status">{salvataggio === 'in_corso' ? t('form.salvataggioInCorso') : null}</p>
+        <Notifica tono="errore">{salvataggio === 'fallito' ? t('form.errore.salvataggio') : null}</Notifica>
       </form>
 
       {blocco.state === 'blocked' && (

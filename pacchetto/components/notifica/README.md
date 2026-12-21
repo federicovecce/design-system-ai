@@ -1,44 +1,35 @@
 # Notifica
 
-Messaggio che comunica l'esito di un'azione: "3 ordini eliminati", "Il salvataggio non è riuscito".
+Messaggio che resta nella pagina e dice che cosa è successo. Il lettore di schermo lo annuncia quando il testo cambia.
 
 ## Quando usarla
 
-- Per l'esito di un'azione che l'utente ha appena fatto, nella stessa schermata.
-- Per un errore che riguarda la schermata intera, per esempio dati che non si caricano.
+- Per l'esito di un'azione: "3 ordini eliminati."
+- Per un errore che riguarda la pagina, non un campo: "L'eliminazione non è riuscita."
 
-Non usarla per l'errore di un campo: quello sta sotto il campo, con `Input`. Non usarla come notifica temporanea che sparisce da sola (toast): il sistema non la ha.
+Non usarla per chiedere una decisione: la conferma è una `Card` nella pagina, come nel capitolo 15. Non usarla per l'errore di un campo: lo mostra `Input`. Non è una notifica temporanea (toast): non sparisce da sola.
 
-## Anatomia
+## Toni
 
-1. **Contenitore** (`.notifica`): un `div` con il ruolo che dice allo screen reader quando leggerla.
-2. **Testo**: il messaggio, già tradotto. È facoltativo: senza testo la notifica è vuota.
-
-## Varianti
-
-- **`tono="informativo"`**: `role="status"`. Lo screen reader legge il testo quando ha finito quello che stava leggendo.
-- **`tono="errore"`**: `role="alert"`. Lo screen reader lo legge subito. Il bordo usa `border.danger` e il testo `text.danger`, ma il messaggio dice da solo che è un errore: il colore non basta.
+| Tono | Aspetto | Ruolo |
+|---|---|---|
+| `informativo` | bordo e testo normali | `role="status"`: annunciata senza interrompere |
+| `errore` | bordo e testo di pericolo | `role="alert"`: annunciata subito |
 
 ## Stati
 
 - **Con testo**: il messaggio visibile.
-- **Vuota** (`notifica--vuota`): la regione resta nella pagina e nell'albero di accessibilità, ma non occupa spazio. Serve a far leggere il testo quando arriva: una regione che nasce insieme al testo spesso non viene letta.
+- **Vuota** (`notifica--vuota`): la regione resta nella pagina e non occupa spazio.
 
 ## Regole
 
-- **La notifica esiste prima dell'esito.** La pagina la mette vuota al caricamento e le dà il testo quando l'azione finisce. Non scrivere `{esito && <Notifica …>}`.
-- **Il testo dice che cosa è successo**, con il numero se c'è: "3 ordini eliminati", non "Operazione completata".
-- **Un errore dice che cosa fare**, se si può: "Riprova", "Controlla la connessione".
-- **Non spostare il focus sulla notifica.** È la regione a farsi leggere: il focus resta dove l'utente lavorava.
-
-## Esempio
-
-```tsx
-const [esito, setEsito] = useState('');
-
-<Notifica tono="informativo">{esito}</Notifica>
-```
+- **La regione esiste sempre**, anche vuota: mettila nella pagina dall'inizio e cambia solo il testo. Non scrivere `{esito && <Notifica …>}`.
+- **Una regione per tono.** Non cambiare `tono` a una regione che ha già un testo: cambia anche il ruolo, e l'annuncio non è garantito.
+- **Il testo arriva già tradotto**, con il plurale giusto. Il componente non ha testi suoi.
+- **Un errore dice che cosa non è successo e che cosa fare.**
+- **Non spostare il focus sulla notifica**: è la regione a farsi leggere.
+- **Limite noto.** Due testi uguali di seguito non vengono riannunciati.
 
 ## Storie
 
-Il componente React `Notifica` ha le sue storie in `src/ui/Notifica.stories.tsx`: `Informativo`, `Errore` e `Vuota`. Si aprono con `npm run storybook`, nel gruppo `Componenti/Notifica`.
+`src/ui/Notifica.stories.tsx`: informativo, errore, vuota, tema scuro. I testi sono chiavi di `src/i18n/messaggi.ts`.

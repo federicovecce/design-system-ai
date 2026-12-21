@@ -1,7 +1,7 @@
 // Il logo di Acme s.r.l.: una "A" stilizzata, una vetta, in un quadrato con gli angoli arrotondati.
 // È un marchio inventato per l'esempio. I colori sono ruoli del tema (fill-action-primary,
 // fill-text-on-action), così il logo segue il tema chiaro e quello scuro senza condizioni nel codice.
-// È decorativo: il nome dell'azienda è scritto accanto, ed è quello che lo screen reader legge.
+// È decorativo: il nome dell'azienda è scritto accanto, ed è quello che il lettore di schermo legge.
 export function Logo() {
   return (
     <svg className="size-(--space-xl) shrink-0" viewBox="0 0 32 32" aria-hidden="true" focusable="false">

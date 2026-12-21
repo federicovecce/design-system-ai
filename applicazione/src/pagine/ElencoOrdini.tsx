@@ -45,8 +45,8 @@ export function ElencoOrdini() {
   const [esito, setEsito] = useState<{ tono: 'informativo' | 'errore'; testo: string } | null>(null);
   const [confermaAperta, setConfermaAperta] = useState(false);
   const [inAggiornamento, setInAggiornamento] = useState(false);
-  // Dopo un'eliminazione riuscita il focus cadeva nel corpo della pagina (il pulsante
-  // di eliminazione si disabilita). Lo riportiamo sul titolo, e l'esito si legge dalla notifica.
+  // Un'azione di gruppo disabilita i suoi pulsanti, e alla fine la lista si ricarica: senza una
+  // destinazione il focus cadrebbe nel corpo della pagina. Va sul titolo, e l'esito si legge dalla notifica.
   const titoloRef = useRef<HTMLHeadingElement>(null);
   const azioniRef = useRef<HTMLDivElement>(null);
   const n = selezionati.length;
@@ -66,7 +66,11 @@ export function ElencoOrdini() {
 
   // Ogni cambio di filtro o di pagina svuota la selezione: non resta selezionato un ordine nascosto.
   function cambia(nuovi: Partial<Filtri>, sostituisci = true) {
-    setParams(scriviFiltri({ ...filtri, ...nuovi }), { replace: sostituisci });
+    const indirizzo = scriviFiltri({ ...filtri, ...nuovi });
+    // Lo scenario del server finto resta nell'indirizzo, così una pagina ricaricata lo conserva.
+    const scenario = params.get('scenario');
+    if (scenario) indirizzo.set('scenario', scenario);
+    setParams(indirizzo, { replace: sostituisci });
     setSelezionati([]);
     setEsito(null);
   }
@@ -82,6 +86,7 @@ export function ElencoOrdini() {
       setEsito({ tono: 'errore', testo: t('elenco.errore.segnaSpediti') });
     } finally {
       setInAggiornamento(false);
+      titoloRef.current?.focus();
       riprova();
     }
   }
@@ -95,11 +100,11 @@ export function ElencoOrdini() {
       await eliminaOrdini(selezionati);
       setEsito({ tono: 'informativo', testo: plurale('elenco.eliminati', n) });
       setSelezionati([]);
-      titoloRef.current?.focus();
     } catch {
       setEsito({ tono: 'errore', testo: t('elenco.errore.eliminazione') });
     } finally {
       setInAggiornamento(false);
+      titoloRef.current?.focus();
       riprova();
     }
   }
@@ -143,17 +148,17 @@ export function ElencoOrdini() {
       </section>
 
       {/* Le due notifiche esistono sempre, vuote finché non c'è un esito: una regione di stato
-          viene letta solo se c'è già quando il testo cambia (README di Notifica). */}
+          viene letta solo se c'è già quando il testo cambia (README di Notifica). Quella d'errore
+          porta anche l'errore di caricamento. */}
       <Notifica tono="informativo">{esito?.tono === 'informativo' ? esito.testo : null}</Notifica>
-      <Notifica tono="errore">{esito?.tono === 'errore' ? esito.testo : null}</Notifica>
+      <Notifica tono="errore">
+        {stato.stato === 'fallita' ? t('errore.caricamento') : esito?.tono === 'errore' ? esito.testo : null}
+      </Notifica>
 
       {stato.stato === 'in_corso' && <Caricamento />}
 
       {stato.stato === 'fallita' && (
-        <>
-          <Notifica tono="errore">{t('errore.caricamento')}</Notifica>
-          <Button variant="secondary" onClick={riprova}>{t('azione.riprova')}</Button>
-        </>
+        <Button variant="secondary" onClick={riprova}>{t('azione.riprova')}</Button>
       )}
 
       {stato.stato === 'riuscita' && (
@@ -220,9 +225,9 @@ function ListaRiuscita({
   const pagina = paginaDi(visibili, filtri.pagina);
 
   // Il conteggio è una regione di stato. Mentre si scrive nella ricerca cambierebbe a ogni tasto e
-  // interromperebbe lo screen reader: si aggiorna dopo mezzo secondo senza cambiamenti.
+  // interromperebbe il lettore di schermo: si aggiorna dopo mezzo secondo senza cambiamenti.
   // Con zero risultati la stessa regione dice che nessun ordine corrisponde ai filtri: resta lo
-  // stesso elemento, nella stessa posizione, così lo screen reader legge anche questo cambio.
+  // stesso elemento, nella stessa posizione, così il lettore di schermo legge anche questo cambio.
   const testoRisultati = visibili.length === 0 ? t('elenco.vuotoTitolo') : plurale('elenco.risultati', visibili.length);
   const [annuncio, setAnnuncio] = useState(testoRisultati);
   useEffect(() => {

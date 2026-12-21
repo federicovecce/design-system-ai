@@ -24,7 +24,7 @@
 
     <rect x="20" y="256" width="420" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
     <text x="36" y="278" font-size="12" font-weight="600" fill="#0f172a">Server finto</text>
-    <text x="36" y="296" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">src/dati/server.ts — ?scenario=normale | lento | errore</text>
+    <text x="36" y="296" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">src/dati/server.ts — quattro scenari, scelti con ?scenario</text>
 
     <path d="M200 92 V110 M200 164 V182 M200 236 V254" stroke="#64748b" stroke-width="1.5" marker-end="url(#fc03)"/>
     <path d="M260 254 V238 M260 182 V166 M260 110 V94" stroke="#185a62" stroke-width="1.5" marker-end="url(#fc03)"/>

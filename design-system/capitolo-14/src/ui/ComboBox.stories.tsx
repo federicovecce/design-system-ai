@@ -31,8 +31,8 @@ function ComboMultiplo(args: CampoArgs) {
   );
 }
 
-// Il componente della storia è ComboSingolo, non ComboBox: il pannello Controls mostra
-// le proprietà del componente di appoggio (etichetta, suggerimento, errore, obbligatorio).
+// Il componente della storia è ComboSingolo, non ComboBox: argTypes dichiara le sue proprietà
+// (etichetta, suggerimento, errore, obbligatorio), le sole che ha senso cambiare dal pannello Controls.
 const meta = {
   title: 'Componenti/ComboBox',
   component: ComboSingolo,

@@ -71,8 +71,8 @@ for (const [idCella, debito, dove, chi, entro, tetto] of righe) {
 
 for (const a of avvisi) console.log(`  avviso: ${a}`);
 if (errori.length) {
-  console.error(`${errori.length} problemi nei debiti dichiarati:`);
+  console.error(errori.length === 1 ? '1 problema nei debiti dichiarati:' : `${errori.length} problemi nei debiti dichiarati:`);
   for (const e of errori) console.error(`  ${e}`);
   process.exit(1);
 }
-console.log(`Debiti: ${righe.length} dichiarati in docs/debiti.md${riepilogo.length ? `; ${riepilogo.join('; ')}` : ''}.`);
+console.log(`Debiti: ${righe.length} ${righe.length === 1 ? 'dichiarato' : 'dichiarati'} in docs/debiti.md${riepilogo.length ? `; ${riepilogo.join('; ')}` : ''}.`);

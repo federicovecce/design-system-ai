@@ -144,7 +144,7 @@ for (const token of tokens) {
 }
 
 if (errors.length) {
-  console.error(`${file}: ${errors.length} problemi`);
+  console.error(`${file}: ${errors.length} ${errors.length === 1 ? 'problema' : 'problemi'}`);
   for (const e of errors) console.error('  ' + e);
   process.exit(1);
 }

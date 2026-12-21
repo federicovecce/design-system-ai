@@ -27,32 +27,28 @@ export function DettaglioOrdine() {
   );
   const { stato, riprova } = useRichiesta(richiedi);
 
+  // L'errore ha una sola regione, sempre presente e vuota finché serve: una regione che nasce
+  // insieme al testo spesso non viene letta (README di Notifica).
+  const errore =
+    stato.stato === 'fallita'
+      ? t('errore.caricamento')
+      : stato.stato === 'riuscita' && stato.dati === null
+        ? t('dettaglio.nonTrovato')
+        : null;
+
   return (
     <main className="flex max-w-(--container-md) flex-col gap-lg">
       <Link to="/ordini" className="text-sm text-text-secondary">
         {t('dettaglio.tornaElenco')}
       </Link>
 
-      {stato.stato === 'in_corso' && (
-        <>
-          <Titolo chiave="dettaglio.titolo" />
-          <Caricamento />
-        </>
-      )}
+      {(stato.stato !== 'riuscita' || stato.dati === null) && <Titolo chiave="dettaglio.titolo" />}
+      <Notifica tono="errore">{errore}</Notifica>
+      {stato.stato === 'in_corso' && <Caricamento />}
       {stato.stato === 'fallita' && (
-        <>
-          <Titolo chiave="dettaglio.titolo" />
-          <Notifica tono="errore">{t('errore.caricamento')}</Notifica>
-          <div>
-            <Button variant="secondary" onClick={riprova}>{t('azione.riprova')}</Button>
-          </div>
-        </>
-      )}
-      {stato.stato === 'riuscita' && stato.dati === null && (
-        <>
-          <Titolo chiave="dettaglio.titolo" />
-          <Notifica tono="errore">{t('dettaglio.nonTrovato')}</Notifica>
-        </>
+        <div>
+          <Button variant="secondary" onClick={riprova}>{t('azione.riprova')}</Button>
+        </div>
       )}
       {stato.stato === 'riuscita' && stato.dati !== null && <Scheda ordine={stato.dati} />}
     </main>

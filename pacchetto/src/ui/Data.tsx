@@ -1,7 +1,6 @@
 import { useFormati } from '../i18n';
 import {
   dateDaDataIso,
-  dateDaDataOraLocale,
   type DataIso,
   type DataOraLocale,
   type IstanteIso,
@@ -25,14 +24,15 @@ export function Data(props: DataProps) {
   const formati = useFormati();
   const stile = props.stile ?? 'medio';
 
-  // Il giorno e la data e ora locali non hanno fuso: dateDaDataIso e dateDaDataOraLocale costruiscono
-  // l'ora nel fuso del browser, e lì si rileggono. Il fuso delle preferenze vale solo per gli istanti.
+  // Il giorno e la data e ora locali non hanno fuso. dateDaDataIso costruisce la mezzanotte nel fuso
+  // del browser, e lì si rilegge; dataOraLocale lavora in UTC, così un'ora del salto dell'ora legale
+  // resta com'è scritta. Il fuso delle preferenze vale solo per gli istanti.
   if (props.tipo === 'giorno') {
     return <time dateTime={props.valore}>{formati.data(dateDaDataIso(props.valore), stile, fusoDelBrowser())}</time>;
   }
 
   if (props.tipo === 'locale') {
-    return <time dateTime={props.valore}>{formati.dataOra(dateDaDataOraLocale(props.valore), stile, fusoDelBrowser())}</time>;
+    return <time dateTime={props.valore}>{formati.dataOraLocale(props.valore, stile)}</time>;
   }
 
   // L'istante: la data e l'ora nel fuso indicato, o in quello dell'utente. Data e ora vengono da un

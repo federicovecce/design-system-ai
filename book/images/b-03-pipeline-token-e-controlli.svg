@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 330" role="img" aria-labelledby="tb03 db03">
   <title id="tb03">Dal file dei token ai controlli di npm run check</title>
-  <desc id="db03">Riga in alto: tokens.json passa per validate, poi per la build che scrive i file generati. Riga in basso: check:tokens verifica che i file siano aggiornati, che le variabili esistano, che non ci siano colori scritti a mano e che le coppie di ruoli passino il contrasto; check unisce questi controlli con quelli dei dizionari, dei formati, delle date e dei fusi, lint CSS, tsc, build dell'app e build di Storybook.</desc>
+  <desc id="db03">Riga in alto: tokens.json passa per validate, poi per la build che scrive i file generati. Riga in basso: check:tokens verifica che i file siano aggiornati, che le variabili esistano, che non ci siano colori scritti a mano e che le coppie di ruoli passino il contrasto; check unisce questi controlli con quelli dei debiti, dei dizionari, dei formati, delle date e dei fusi, lint CSS, tsc, build dell'app e build di Storybook.</desc>
   <rect width="800" height="330" fill="#ffffff"/>
   <text x="30" y="34" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#475569">Generazione dei token</text>
 
@@ -33,7 +33,7 @@
 
   <rect x="270" y="180" width="500" height="72" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
   <text x="520" y="206" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">check</text>
-  <text x="520" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">i cinque check (token, testi, formati, date, fusi) + lint:css + typecheck + le due build</text>
+  <text x="520" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">i sei check (token, debiti, testi, formati, date, fusi) + lint:css + typecheck + le due build</text>
   <text x="520" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">il controllo completo da eseguire prima di ogni modifica</text>
 
   <line x1="230" y1="216" x2="268" y2="216" stroke="#64748b" stroke-width="1.5"/>

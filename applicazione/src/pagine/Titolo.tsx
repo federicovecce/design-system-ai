@@ -3,7 +3,7 @@ import { useLocation } from 'react-router';
 import { useTraduttoreApp, type Chiave } from '../i18n/traduttore';
 
 // Il focus va al titolo a ogni cambio di pagina, così chi usa la tastiera o uno
-// screen reader sa che la pagina è cambiata. Il ref esterno permette a una pagina
+// lettore di schermo sa che la pagina è cambiata. Il ref esterno permette a una pagina
 // di riportare il focus sul titolo dopo un'azione (per esempio dopo un'eliminazione).
 export function Titolo({
   chiave,

@@ -13,12 +13,14 @@ Un tema è un insieme di valori diversi per gli stessi token semantici. Il tema 
 Tre assi indipendenti decidono l'aspetto di una schermata:
 
 - il **tema**, chiaro o scuro, che cambia colori e superfici;
-- il **marchio**, che cambia il colore dell'azione principale e del focus e, in un caso più ampio, font e raggi;
+- il **marchio**, che cambia il colore dell'azione principale e del focus e, se il marchio lo chiede, anche font e raggi;
 - la **densità**, comoda o compatta, che cambia le spaziature.
 
 Ognuno si può combinare con gli altri: un marchio nel tema scuro e in densità compatta è una combinazione valida. Il componente non deve sapere quale combinazione sta usando.
 
-![Tre riquadri, uno per asse (tema, marchio, densità), con frecce che scendono verso un solo componente: il pulsante, la casella di testo e la tabella restano gli stessi](images/44-tre-assi-tema-marchio-densita.svg)
+![Tre riquadri, uno per asse (tema, marchio, densità), con frecce che scendono verso un solo componente: il pulsante, la casella di testo e la tabella restano gli stessi](images/14-01-tre-assi-tema-marchio-densita.svg)
+
+*Figura 14.1: tre assi indipendenti, tema, marchio e densità. Il componente è lo stesso in ogni combinazione: cambiano i token che legge.*
 
 La densità è il terzo asse solo a parole in questo capitolo. Il repository non la implementa: la sezione dedicata spiega perché servirebbe un token nuovo, e perché non lo abbiamo aggiunto senza chiederlo.
 
@@ -66,7 +68,9 @@ Nessun ruolo nuovo è servito. I quindici ruoli già esistenti bastano anche per
 
 Il componente `Input` mostra la differenza in modo chiaro: il codice è lo stesso, cambiano i valori che legge.
 
-![Due pannelli affiancati con lo stesso pulsante primario e lo stesso campo di testo: a sinistra il tema chiaro, a destra il tema scuro. Sotto, tre ruoli con i loro valori nei due temi: superficie, testo principale e focus](images/45-stesso-componente-due-temi.svg)
+![Due pannelli affiancati con lo stesso pulsante primario e lo stesso campo di testo: a sinistra il tema chiaro, a destra il tema scuro. Sotto, tre ruoli con i loro valori nei due temi: superficie, testo principale e focus](images/14-02-stesso-componente-due-temi.svg)
+
+*Figura 14.2: lo stesso pulsante e lo stesso campo nei due temi. Il codice non cambia; cambiano i valori di superficie, testo e focus.*
 
 ### Il contrasto si controlla per tema
 
@@ -74,7 +78,9 @@ Il contrasto del capitolo 2 è una proprietà di una coppia di colori, non di un
 
 Il caso più istruttivo è il testo di errore. Il rosso `danger 600`, usato per il bordo, sul fondo scuro dà 3,7 a 1: sufficiente per un bordo, che deve raggiungere 3 a 1, ma non per un testo, che deve arrivare a 4,5 a 1. Il rosso `danger 400`, più chiaro, dà 6,5 a 1. Per questo testo e bordo dell'errore sono due ruoli distinti, `text.danger` e `border.danger`: nel tema scuro il primo prende `danger 400`, il secondo resta `danger 600`.
 
-![Tabella di sette coppie nel tema scuro, ciascuna con il rapporto di contrasto e la soglia WCAG: il testo principale passa a 17,1 a 1, il rosso del bordo non passa come testo a 3,7 a 1, il rosso più chiaro passa a 6,5 a 1](images/47-contrasto-tema-scuro.svg)
+![Tabella di sette coppie nel tema scuro, ciascuna con il rapporto di contrasto e la soglia WCAG: il testo principale passa a 17,1 a 1, il rosso del bordo non passa come testo a 3,7 a 1, il rosso più chiaro passa a 6,5 a 1](images/14-03-contrasto-tema-scuro.svg)
+
+*Figura 14.3: sette coppie del tema scuro con il loro contrasto. Il rosso del bordo non basta per il testo: per questo testo e bordo dell'errore sono due ruoli.*
 
 La regola pratica è una frase: un ruolo che non passa si corregge nel tema, non nel componente. Se `text.danger` non passa sul fondo scuro, si cambia il valore di `text.danger` nel tema scuro, e il componente `Input` resta com'è.
 
@@ -129,7 +135,7 @@ Il selettore è un attributo, non `:root`. Un tema si applica quindi a tutta la 
 
 Le storie usano la seconda possibilità: ognuna sta in un contenitore con il suo tema.
 
-L'attributo ha due limiti. Il primo: cambia le variabili, non dipinge niente. Il contenitore che lo riceve deve usare `surface.default` come sfondo e `text.default` come colore del testo, come il `<body>` dell'esempio; senza, i componenti diventano scuri su una pagina rimasta bianca. Il secondo: non esiste un blocco per il tema chiaro, che è il valore di partenza. Dentro un contenitore scuro non si può tornare al chiaro. Non è una dimenticanza. Un'isola chiara dentro un contenitore scuro romperebbe il blocco di combinazione tra tema e marchio che vediamo più avanti, `[data-theme="dark"] [data-brand]`: quel blocco vale per ogni marchio dentro il contenitore scuro, anche dentro l'isola, e lì metterebbe il focus quasi bianco su un fondo bianco. Se un prodotto chiede un'isola chiara, la strada è un blocco chiaro esplicito e una regola per cui vince il tema dell'elemento più vicino, con `@scope`: una modifica alla build, da proporre.
+L'attributo ha due limiti. Il primo: cambia le variabili, non dipinge niente. Il contenitore che lo riceve deve usare `surface.default` come sfondo e `text.default` come colore del testo, come il `<body>` dell'esempio; senza, i componenti diventano scuri su una pagina rimasta bianca. Il secondo: il tema chiaro è il valore di partenza, e non ha un blocco che rimetta i suoi valori; `:root` dichiara soltanto `color-scheme: light`, come vediamo più avanti. Dentro un contenitore scuro non si può tornare al chiaro. Non è una dimenticanza. Un'isola chiara dentro un contenitore scuro romperebbe il blocco di combinazione tra tema e marchio che vediamo più avanti, `[data-theme="dark"] [data-brand]`: quel blocco vale per ogni marchio dentro il contenitore scuro, anche dentro l'isola, e lì metterebbe il focus quasi bianco su un fondo bianco. Se un prodotto chiede un'isola chiara, la strada è un blocco chiaro esplicito e una regola per cui vince il tema dell'elemento più vicino, con `@scope`: una modifica alla build, da proporre.
 
 Il terzo limite riguarda i contenuti che si mostrano sopra la pagina. Un portale di React (`createPortal`) monta il contenuto in fondo a `<body>`, fuori dal contenitore che porta `data-theme`: una finestra aperta da una sezione scura comparirebbe chiara. Per questo l'applicazione mette il tema su `<html>`, che contiene tutto. Un `<dialog>` aperto con `showModal()`, o un elemento con l'attributo `popover`, si mostra sopra la pagina senza spostarsi nel DOM: il browser lo disegna nel *top layer* come se fosse fratello della radice del documento, ma l'elemento resta dov'è, e le variabili del tema le eredita ancora dal suo contenitore (verificato a dicembre 2026 sulla specifica CSS Positioned Layout 4 e su Chromium). Se un portale serve davvero, va montato dentro il contenitore del tema, o deve copiarne gli attributi.
 
@@ -146,7 +152,9 @@ Un tema che scrive `#0f172a` al posto di `{color.neutral.900}` non passa la vali
 
 Nemmeno un tema che punta a un altro ruolo passa, per esempio `surface.default` con il valore `{semantic.color.text.default}`. Il riferimento esiste e ha il tipo giusto, ma il ruolo a cui punta può cambiare a sua volta con il tema o con il marchio, e il valore finale dipenderebbe dall'ordine dei blocchi. Un tema sceglie primitivi, che non cambiano mai.
 
-![Quattro passi da sinistra a destra: i primitivi con i valori fissi, i ruoli semantici, il blocco del tema che sostituisce solo i ruoli che cambiano, e il componente che legge il ruolo senza conoscere il tema attivo](images/46-cascata-primitivi-ruoli-tema.svg)
+![Quattro passi da sinistra a destra: i primitivi con i valori fissi, i ruoli semantici, il blocco del tema che sostituisce solo i ruoli che cambiano, e il componente che legge il ruolo senza conoscere il tema attivo](images/14-04-cascata-primitivi-ruoli-tema.svg)
+
+*Figura 14.4: dal primitivo al componente. Il blocco del tema sostituisce solo i ruoli che cambiano; il componente legge il ruolo e non sa quale tema è attivo.*
 
 ## I temi nel CSS
 
@@ -173,6 +181,8 @@ Il valore non è il nome del tema. `color-scheme` accetta solo `light` e `dark`,
 
 La build copia quel valore nel blocco CSS, e la validazione rifiuta un tema che non lo dichiara. Senza questa regola un tema `alto-contrasto` produrrebbe `color-scheme: alto-contrasto`, una riga che il browser ignora senza dire niente.
 
+Anche il tema di partenza dichiara il suo: la build scrive `color-scheme: light` in `:root`, prima dei blocchi dei temi, che lo sostituiscono perché vengono dopo nel file. La riga serve quando la pagina dice al browser di supportare due temi, come nello script della sezione seguente. Senza, con il sistema operativo scuro e la scelta "chiaro" salvata, la pagina avrebbe i colori chiari del design system e le barre di scorrimento e i controlli nativi scuri.
+
 Il nome della chiave segue una raccomandazione dello standard DTCG: le chiavi di `$extensions` dovrebbero usare la notazione a dominio rovesciato, come i nomi dei pacchetti Java, per non scontrarsi con quelle di altri strumenti. Un sistema aziendale userebbe il suo dominio, per esempio `com.azienda.color-scheme`; questo progetto, che non ne ha uno, usa il suo nome come prefisso.
 
 ### La scelta dell'utente
@@ -198,7 +208,7 @@ Il rischio è un lampo: la pagina appare chiara per una frazione di secondo e po
 </script>
 ```
 
-Ogni riga ha un motivo. Il `meta` dice al browser, prima ancora del CSS, che la pagina ha due temi: lo sfondo iniziale e le barre di scorrimento prendono quello giusto. La funzione che si esegue subito non lascia nomi globali. `localStorage` può lanciare un errore, e senza `try` lo script si fermerebbe lasciando la pagina chiara. L'elenco dei valori ammessi scarta un valore vecchio o scritto a mano. E la preferenza del sistema è il ripiego quando non c'è una scelta salvata. L'applicazione dell'appendice C usa questo schema, con la chiave e il JSON delle sue preferenze (passo C12).
+Ogni riga ha un motivo. Il `meta` dice al browser, prima ancora del CSS, che la pagina ha due temi: lo sfondo iniziale segue il sistema invece di restare bianco. Appena l'attributo e il CSS ci sono, decide la riga `color-scheme` del tema scelto, compresa quella del tema chiaro in `:root`: così barre di scorrimento e controlli nativi seguono la scelta dell'utente, non quella del sistema. La funzione che si esegue subito non lascia nomi globali. `localStorage` può lanciare un errore, e senza `try` lo script si fermerebbe lasciando la pagina chiara. L'elenco dei valori ammessi scarta un valore vecchio o scritto a mano. E la preferenza del sistema è il ripiego quando non c'è una scelta salvata. L'applicazione dell'appendice C usa questo schema, con la chiave e il JSON delle sue preferenze (passo C12).
 
 Tre casi restano fuori da questo schema. Con più schede aperte, una scelta fatta in una non arriva alle altre finché non si ricaricano: le raggiunge l'evento `storage`. Con il rendering sul server il tema si legge da un cookie, e il server scrive l'attributo direttamente nell'HTML. Con una Content Security Policy rigida, uno script in linea non parte senza un `nonce` o il suo hash nella politica.
 
@@ -250,7 +260,9 @@ Il repository mostra la forma più semplice: un marchio, `marchio-2`, che sostit
 
 La build scrive il marchio come blocco `[data-brand="marchio-2"]`. Il selettore è un attributo, come per il tema: un contenitore può avere un marchio diverso dal resto della pagina.
 
-![Due file di pulsanti: nel marchio predefinito il pulsante principale è verde petrolio, nel marchio 2 è viola; il secondario e il pericolo restano uguali. A destra, i tre ruoli sostituiti dal marchio e l'elenco di ciò che non cambia](images/48-marchio-due-azione-e-focus.svg)
+![Due file di pulsanti: nel marchio predefinito il pulsante principale è verde petrolio, nel marchio 2 è viola; il secondario e il pericolo restano uguali. A destra, i tre ruoli sostituiti dal marchio e l'elenco di ciò che non cambia](images/14-05-marchio-due-azione-e-focus.svg)
+
+*Figura 14.5: il marchio 2 sostituisce tre ruoli, azione principale, il suo passaggio del mouse e focus. Spaziature, font, raggi e le altre varianti restano quelli del sistema.*
 
 Il focus fa parte del marchio perché nel tema chiaro è un colore di marca: senza la sostituzione, il prodotto viola avrebbe il contorno verde del primo marchio.
 
@@ -270,7 +282,7 @@ L'ordine nel file però non basta. In un'applicazione il caso più comune è un 
 
 Il selettore dice "un elemento con un marchio, dentro un tema scuro": ridefinisce `focus` proprio sull'elemento del marchio, e ha due attributi contro uno, quindi vince. Così "vince il tema" è vero nei tre casi: stesso elemento, marchio dentro il tema, tema dentro il marchio. Il blocco è generato: se domani un marchio sostituisce un altro ruolo che anche il tema tocca, compare da solo.
 
-Il limite del meccanismo è che un marchio non può avere valori diversi per tema. Il viola è lo stesso nel chiaro e nello scuro, e sul fondo scuro la forma del pulsante dà 2,4 a 1: si regge sul testo, come il verde. Queste coppie sotto la soglia non sono nascoste: sono l'elenco dei limiti noti di `tokens/contrast.mjs` (capitolo 17), ognuna con il suo minimo, e un debito dichiarato del sistema (capitolo 18). Un marchio con colori scuri suoi chiede una voce per ogni coppia marchio e tema. Con molti marchi è il punto in cui conviene il Resolver.
+Il limite del meccanismo è che un marchio non può avere valori diversi per tema. Il viola è lo stesso nel chiaro e nello scuro, e sul fondo scuro la forma del pulsante dà 2,4 a 1, e 1,85 a 1 al passaggio del mouse: si regge sul testo, come il verde. Queste coppie sotto la soglia non sono nascoste: sono l'elenco dei limiti noti di `tokens/contrast.mjs` (capitolo 17), ognuna con il suo minimo, e un debito dichiarato del sistema (capitolo 18). Un marchio con colori scuri suoi chiede una voce per ogni coppia marchio e tema. Con molti marchi è il punto in cui conviene il Resolver.
 
 ### Quando un marchio chiede un'eccezione
 
@@ -340,7 +352,7 @@ Ogni componente ha almeno una storia nel tema scuro:
 - `Button/PrimarioMarchioDue` e `Button/VariantiMarchioDueTemaScuro`: il secondo marchio, da solo e insieme al tema scuro;
 - `Input/StatiTemaChiaro` e `Input/StatiTemaScuro`: predefinito, con suggerimento, in errore, disabilitato e sola lettura;
 - `Card/TemaScuro`, `Grid/TemaScuro` e `Table/TemaScuro`;
-- `ComboBox/ListaApertaTemaScuro`, `ComboBox/SingoloErroreTemaScuro` e `ComboBox/MultiploTemaScuro`: la lista aperta è lo stato più a rischio, perché l'elenco sta sopra il fondo e ha un'opzione attiva.
+- `ComboBox/ListaApertaTemaScuro`, `ComboBox/SingoloErroreTemaScuro` e `ComboBox/MultiploTemaScuro`: la lista aperta è lo stato più a rischio, perché l'elenco sta sopra il fondo e ha un'opzione attiva;
 - `Data/IstanteTemaScuro`: `Data` non ha colori propri ed eredita il testo del contenitore. La storia verifica proprio questo: la data e il nome del fuso sono chiari sul fondo scuro senza una riga di CSS.
 
 Nessuno dei sette componenti è stato modificato per queste storie. Tutte le storie del catalogo, vecchie e nuove, passano il controllo di accessibilità senza violazioni.
@@ -364,7 +376,7 @@ Il test visivo, che confronta l'aspetto nel tempo, resta al capitolo 17.
 - **Regola 14, temi e marchi nei token.** Un tema o un marchio sostituisce solo ruoli già presenti in `semantic`, con riferimenti a primitivi, e un tema dichiara se è chiaro o scuro. Un marchio nuovo è una voce in `brands`, non una copia dei componenti. Se tema e marchio sostituiscono lo stesso ruolo, vince il tema, anche quando sono su elementi diversi.
 - **Regola 15, contrasto per tema.** Un colore cambiato nel tema scuro si verifica sul fondo scuro: 4,5 a 1 per il testo, 3 a 1 per bordi dei campi e focus. Un ruolo che non passa si corregge nel tema. La regola chiede anche di calcolare le coppie che il pannello non vede, come un bordo sopra `surface.subtle`.
 
-Le prime due hanno un controllo automatico: `lint:css` rifiuta `dark:`, e `validate.mjs` rifiuta un tema con un valore fisso, con un riferimento a un altro ruolo, con un ruolo che non esiste o senza `color-scheme` dichiarato. La terza no: il contrasto dei temi oggi si calcola a mano, ed è un controllo da automatizzare nel capitolo 17.
+Le prime due hanno un controllo automatico: `lint:css` rifiuta `dark:`, e `validate.mjs` rifiuta un tema con un valore fisso, con un riferimento a un altro ruolo, con un ruolo che non esiste o senza `color-scheme` dichiarato. La terza, in questo capitolo, no: il contrasto dei temi si calcola a mano. Il capitolo 17 lo automatizza con `tokens/contrast.mjs`, e la regola 15 del `CLAUDE.md` di fine libro nomina quel controllo.
 
 Un prompt di esempio per aggiungere un marchio è in `ai/prompt-di-esempio.md`. Chiede all'assistente di aggiungere i primitivi, la voce in `brands`, e di non toccare un componente. Chiede anche tre contrasti: il bianco sul colore del pulsante, il focus sul bianco, e il colore del pulsante sul fondo scuro, che per il marchio 2 è il punto debole. La regola di non inventare token resta quella di sempre: il prompt chiede di proporre i primitivi prima di scriverli.
 
@@ -376,7 +388,7 @@ Rispetto al capitolo 13 cambiano:
 
 - `tokens/tokens.json`: quattro primitivi nuovi (`color.danger.400`, `color.neutral.800`, `color.brand2.600` e `color.brand2.700`), i gruppi `themes` e `brands`, la `$description` che li spiega e il `color-scheme` dichiarato dal tema;
 - `tokens/lib.mjs`, `tokens/build.mjs`, `tokens/validate.mjs`: la lettura, la generazione e la validazione dei temi e dei marchi;
-- `tokens/tokens.css` e `tokens/theme.css`: i blocchi `[data-brand="marchio-2"]`, `[data-theme="dark"]` e `[data-theme="dark"] [data-brand]`, in quest'ordine, generati e non modificati a mano; anche `tokens/tokens.ts` è rigenerato, con i primitivi nuovi;
+- `tokens/tokens.css` e `tokens/theme.css`: `color-scheme: light` in `:root` per il tema di partenza, poi i blocchi `[data-brand="marchio-2"]`, `[data-theme="dark"]` e `[data-theme="dark"] [data-brand]`, in quest'ordine, generati e non modificati a mano; anche `tokens/tokens.ts` è rigenerato, con i primitivi nuovi;
 - `.storybook/preview.tsx`: i selettori Tema e Marchio nella barra, accanto a Lingua, Formato e Fuso, e il decoratore che applica gli attributi;
 - `styles/app.css`: legge anche `.storybook/`, perché le classi del contenitore siano generate;
 - `styles/lint.mjs`: la regola che rifiuta la variante `dark:`;
@@ -441,7 +453,7 @@ La cartella `design-system/capitolo-13/` non cambia: resta la versione storica.
 - **La build dice "il valore deve essere un riferimento".** Un tema ha scritto un colore fisso al posto di un primitivo. Scrivi `{color.neutral.900}`, non `#0f172a`.
 - **La validazione dice "riferimento a un altro ruolo".** Un tema ha puntato a un ruolo di `semantic` invece che a un primitivo. Scegli il primitivo che quel ruolo usa nel tema che stai scrivendo.
 - **La validazione dice che manca `$extensions`.** Un tema nuovo non ha dichiarato se è chiaro o scuro. Aggiungi `"$extensions": { "design-system-ai.color-scheme": "dark" }`, o `"light"`.
-- **Nel tema scuro un bordo sparisce sopra una superficie attenuata.** Due ruoli hanno preso lo stesso primitivo, come `border.default` e `surface.subtle` nella prima versione di questo tema. Non correggerlo nel componente: cambia il valore di uno dei due ruoli nel tema, e se nessun primitivo va bene proponine uno nuovo.
+- **Nel tema scuro un bordo sparisce sopra una superficie attenuata.** Due ruoli hanno preso lo stesso primitivo, come succederebbe a `border.default` e `surface.subtle` se tutti e due usassero `neutral.700`. Non correggerlo nel componente: cambia il valore di uno dei due ruoli nel tema, e se nessun primitivo va bene proponine uno nuovo.
 
 ## Domande frequenti
 
@@ -455,7 +467,7 @@ Va scritto a mano: un tema decide quali ruoli cambiano e con quali primitivi, e 
 Per la stessa ragione per cui il componente non conosce il tema: un attributo su un contenitore vale per tutto ciò che c'è dentro, e lo stesso selettore funziona per la pagina intera e per una storia.
 
 **Posso usare `prefers-color-scheme` insieme ai temi?**
-Sì, ed è il comportamento consigliato: la preferenza del sistema è il valore di partenza, e la scelta dell'utente la sovrascrive. Serve uno script che legga l'una e l'altra e scriva `data-theme`, come quello della sezione "La scelta dell'utente". Il repository non lo include.
+Sì, ed è il comportamento consigliato: la preferenza del sistema è il valore di partenza, e la scelta dell'utente la sovrascrive. Serve uno script che legga l'una e l'altra e scriva `data-theme`, come quello della sezione "La scelta dell'utente". Il design system non lo include; l'applicazione dell'appendice C sì.
 
 **Serve un tema ad alto contrasto?**
 È un tema come gli altri: un insieme di sostituzioni dei ruoli. Dichiara in `$extensions` se parte dal chiaro o dallo scuro, e va verificato come il tema scuro, con il contrasto più alto richiesto dal caso d'uso. Non è incluso in questo capitolo.
@@ -466,7 +478,7 @@ Il capitolo è completo quando:
 
 - `npm run check:tokens` termina senza errori, con i file generati aggiornati;
 - `tokens/tokens.json` contiene `themes.dark` e `brands.marchio-2`, e ogni sostituzione punta a un primitivo;
-- `tokens/tokens.css` contiene il blocco `[data-brand="marchio-2"]` e, dopo, i blocchi `[data-theme="dark"]` e `[data-theme="dark"] [data-brand]`;
+- `tokens/tokens.css` dichiara `color-scheme: light` in `:root`, e contiene il blocco `[data-brand="marchio-2"]` e, dopo, i blocchi `[data-theme="dark"]` e `[data-theme="dark"] [data-brand]`;
 - il selettore Tema e il selettore Marchio compaiono nella barra di Storybook;
 - ognuno dei sette componenti ha almeno una storia nel tema scuro, e nessun file CSS in `components/` e nessun componente in `src/ui/*.tsx` (storie escluse) è cambiato rispetto al capitolo 13;
 - tutte le storie mostrano zero violazioni nel pannello Accessibility;
