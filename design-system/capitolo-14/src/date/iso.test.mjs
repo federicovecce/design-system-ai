@@ -150,7 +150,8 @@ const fusi = ['Europe/Rome', 'America/Los_Angeles', 'Pacific/Kiritimati', 'Asia/
 test('andata e ritorno tra DataIso e Date restano sullo stesso giorno in ogni fuso', () => {
   for (const fuso of fusi) {
     conFuso(fuso, () => {
-      for (const dato of ['2026-01-01', '2026-03-29', '2026-10-25', '2026-12-31', '2028-02-29']) {
+      // Il 4 novembre 2018 a San Paolo l'ora cambiava a mezzanotte: quel giorno cominciava all'una.
+      for (const dato of ['2026-01-01', '2026-03-29', '2026-10-25', '2026-12-31', '2028-02-29', '2018-11-04']) {
         assert.equal(dataIsoDaDate(dateDaDataIso(dato)), dato, `${fuso} ${dato}`);
       }
       assert.equal(aggiungiGiorni('2026-03-28', 1), '2026-03-29', fuso);

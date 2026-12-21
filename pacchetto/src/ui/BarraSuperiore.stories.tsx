@@ -35,3 +35,5 @@ export const Collegato: Story = {};
 export const NonCollegato: Story = { args: { nomeIniziale: null } };
 // Nome lungo: l'area della sessione va a capo, i pulsanti restano interi.
 export const NomeLungo: Story = { args: { nomeIniziale: 'Maria Antonietta Bianchi Castelnuovo' } };
+// Tema scuro: marchio, avatar e pulsante Esci sul fondo scuro.
+export const TemaScuro: Story = { parameters: { tema: 'scuro' } };

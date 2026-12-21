@@ -9,7 +9,7 @@ export type Column<T> = {
   align?: 'start' | 'end';
   render?: (row: T) => ReactNode;
   // Predefinito true: l'intestazione diventa un pulsante di ordinamento. Con false l'intestazione
-  // mostra header così com'è, senza pulsante e senza aria-sort.
+  // mostra header così com'è, senza pulsante.
   sortable?: boolean;
 };
 
@@ -54,13 +54,15 @@ export function Table<T extends object>({ caption, columns, rows, getRowKey }: T
           <tr>
             {columns.map((col) => {
               const sortable = col.sortable !== false;
+              // aria-sort solo sulla colonna ordinata: ARIA lo chiede su una intestazione alla volta.
+              // Le altre, ordinabili o no, non hanno l'attributo.
               const active = sortable && sort?.key === col.key ? sort.direction : undefined;
               return (
                 <th
                   key={col.key}
                   scope="col"
                   className={col.align === 'end' ? 'table__cell--num' : undefined}
-                  aria-sort={sortable ? (active ?? 'none') : undefined}
+                  aria-sort={active}
                 >
                   {sortable ? (
                     <button className="table__sort" type="button" onClick={() => toggle(col.key)}>

@@ -31,9 +31,11 @@ Le due strade non si escludono, e il capitolo le confronta alla fine. Qui il pun
 
 ## Come funziona Tailwind
 
-Tailwind non è una libreria di stili pronti da includere. È un compilatore: legge i tuoi file, trova le classi che usi, e scrive un CSS che contiene solo quelle. Il meccanismo ha quattro passaggi.
+Tailwind non è una libreria di stili pronti da includere. È un compilatore: legge i tuoi file, trova le classi che usi, e scrive un CSS che contiene solo quelle. Per capirlo servono quattro aspetti: la scansione, la generazione, il tema come variabili e i layer.
 
 ![Quattro passi in fila: pagine e componenti, scansione, generazione e dist/app.css. Sotto la generazione arriva theme.css, generato dai token](images/12-pipeline-tailwind.svg)
+
+*Figura 7.1: dalle classi scritte nel markup a `dist/app.css`, con il tema generato dai token.*
 
 ### 1. La scansione
 
@@ -53,7 +55,7 @@ const coloreTesto = {
 <span className={coloreTesto[stato]}>…</span>
 ```
 
-Tailwind ha anche la direttiva `@source inline()`, che elenca nel CSS classi da generare comunque: con la mappa non serve, perché le classi sono già scritte nel codice.
+Tailwind ha anche la direttiva `@source inline()`, che elenca nel CSS classi da generare comunque: con la mappa non serve, perché le classi sono già scritte nel codice. Il controllo delle classi che vediamo più avanti, però, legge solo gli attributi `class` e `className`: i valori di una mappa li verifica la revisione, non lo script.
 
 ### 2. La generazione
 
@@ -88,8 +90,11 @@ Il valore non è copiato dentro la regola: la regola punta alla variabile. È il
 Tailwind 4 dichiara l'ordine dei layer all'inizio del CSS compilato:
 
 ```css
+@layer properties;
 @layer theme, base, components, utilities;
 ```
+
+Il layer `properties` contiene solo valori di riserva per alcune variabili interne di Tailwind, e qui non ci riguarda. Gli altri quattro sono quelli che contano:
 
 - `theme` contiene le variabili;
 - `base` contiene il reset (preflight): azzera margini e padding, imposta `box-sizing: border-box`, ed è la ragione per cui un `<h1>` non ha più il margine predefinito;
@@ -97,6 +102,8 @@ Tailwind 4 dichiara l'ordine dei layer all'inizio del CSS compilato:
 - `utilities` contiene le classi come `.p-md`.
 
 ![Cinque fasce di priorità: in cima il CSS senza layer, come tokens.css e button.css, che batte tutti i layer; sotto utilities, components, base e theme](images/14-layer-cascata.svg)
+
+*Figura 7.2: le fasce di priorità della cascata, dal CSS senza layer, che vince su tutti, al layer `theme`.*
 
 Quando due regole competono sullo stesso elemento, vince quella del layer più in fondo nell'ordine. Per questo `utilities` batte `base`: `p-md` vince sul reset.
 
@@ -131,11 +138,11 @@ Un prefisso come `hover:` o `md:` non cambia la classe: cambia la regola che Tai
 
 La variante `hover:` è avvolta in `@media (hover: hover)`: su un telefono, dove non c'è un puntatore, l'effetto non si applica, e non resta "bloccato" dopo un tocco. Il componente `button` del capitolo 3 non lo fa; è una differenza da conoscere.
 
-Le varianti sono quindi di tre tipi: uno stato (`hover:`, `focus-visible:`, `disabled:`), una condizione di aspetto (`aria-invalid:`, che legge l'attributo `aria-invalid="true"`), o una soglia (`md:` per la finestra, `@md:` per il contenitore). Tailwind le combina, e il loro ordine nel CSS è fisso: un `hover:` vince su una utility base.
+Le varianti sono quindi di tre tipi: uno stato (`hover:`, `focus-visible:`, `disabled:`), un attributo ARIA (`aria-invalid:`, che legge l'attributo `aria-invalid="true"`), o una soglia (`md:` per la finestra, `@md:` per il contenitore). Tailwind le combina, e il loro ordine nel CSS è fisso: un `hover:` vince su una utility base.
 
 ### L'ordine nel markup non conta
 
-Se un elemento ha due classi che impostano lo stesso valore, come `p-md p-lg`, vince quella che Tailwind scrive più avanti nel CSS. Non vince quella scritta per ultima nell'attributo `class`. L'ordine nel CSS dipende dalla proprietà e dal valore, non dal markup. È un errore comune: chi scrive `p-lg p-md` pensa che valga `p-md`, e in realtà il risultato dipende dal CSS compilato. La regola è semplice: non mettere due utility sulla stessa proprietà. Se servono, usa una sola classe con la variante giusta.
+Se un elemento ha due classi che impostano la stessa proprietà, come `p-md p-lg`, vince quella che Tailwind scrive più avanti nel CSS. Non vince quella scritta per ultima nell'attributo `class`. L'ordine nel CSS dipende dalla proprietà e dal valore, non dal markup. È un errore comune: chi scrive `p-lg p-md` pensa che valga `p-md`, e in realtà il risultato dipende dal CSS compilato. La regola è semplice: non mettere due utility sulla stessa proprietà. Se servono, usa una sola classe con la variante giusta.
 
 ## Installazione
 
@@ -208,6 +215,8 @@ Il file `tokens/theme.css` è un terzo output della build del capitolo 6, accant
 
 ![Tre esempi di corrispondenza: il token semantic.color.action.primary diventa la variabile --color-action-primary e la utility bg-action-primary; space.md diventa --spacing-md e p-md; layout.breakpoint.md diventa --breakpoint-md e --container-md, usate da md: e @md:](images/13-token-tema-utility.svg)
 
+*Figura 7.3: dal token alla variabile del tema e alla utility, in tre esempi.*
+
 Due scelte della tabella meritano una spiegazione.
 
 **Solo i semantici.** Il tema contiene `color.action.primary` (il semantico), non `color.brand.600` (il primitivo). Lo script esclude i primitivi: un'utility `bg-brand-600` non esiste, perché il nome del primitivo non è nel tema. È la regola del capitolo 2, ora imposta dalla build.
@@ -235,19 +244,19 @@ Tailwind arriva con un tema completo: colori, spaziature, raggi, ombre, larghezz
 
 La prima riga svuota tutto il tema predefinito, la seconda parte lo riempie solo con i token.
 
-Svuotare un namespace alla volta (`--color-*: initial`, `--font-*: initial` e così via) sembra equivalente, ma non lo è. Lo abbiamo provato: con nove namespace svuotati, `font-bold`, `tracking-wide`, `drop-shadow-md`, `blur-sm` e `animate-spin` compilavano ancora. `--font-*` non copre `--font-weight-*`, e le ombre interne, le sfocature, le animazioni hanno namespace propri. L'elenco è lungo e cambia da una versione all'altra di Tailwind: `--*: initial` non dipende dall'elenco.
+Svuotare un namespace alla volta (`--color-*: initial`, `--font-*: initial` e così via) sembra equivalente, ma non lo è: con nove namespace svuotati, `font-bold`, `tracking-wide`, `drop-shadow-md`, `blur-sm` e `animate-spin` compilavano ancora. `--font-*` non copre `--font-weight-*`, e le ombre interne, le sfocature, le animazioni hanno namespace propri. L'elenco è lungo e cambia da una versione all'altra di Tailwind: `--*: initial` non dipende dall'elenco.
 
 Il risultato si verifica nel CSS compilato: non ci sono colori in formato `oklch`, che è il formato della palette predefinita di Tailwind 4, e `shadow-sm` o `font-bold` non generano nulla. (Una volta compare `oklab`: è il colore dei placeholder nel reset, non la palette.)
 
 Restano le utility che non leggono il tema: `flex`, `items-center`, `rounded-full`, `cursor-pointer`, `outline-offset-2`. Non hanno valori da scegliere, quindi non possono portare fuori dal sistema.
 
-Un dettaglio sulle soglie. Il valore predefinito di `sm` è 40rem; il nostro è 30rem. `md` e `lg` coincidono con i predefiniti (48rem e 64rem). Li scriviamo lo stesso, perché il sistema deve dire da sé quali soglie usa, senza affidarsi a un default.
+Un dettaglio sulle soglie. Il valore predefinito di `sm` è 40rem; il nostro è 30rem. `md` e `lg` coincidono con i predefiniti (48rem e 64rem). Li scriviamo lo stesso, perché il sistema deve dichiarare da sé tutte le sue soglie.
 
 ### Il tema non contiene riferimenti
 
 `tokens.css` usa `var(--color-brand-600)` per i riferimenti, perché il browser li risolve. Il tema potrebbe fare lo stesso, perché `@theme` accetta `var()`. Ma i primitivi non sono nel tema: `var(--color-brand-600)` funzionerebbe solo nelle pagine che caricano anche `tokens.css`, e altrove il colore sparirebbe. Per questo `theme.css` contiene valori finali, come `#1f6f78`, calcolati dalla stessa funzione di lettura di `tokens.ts`. Le versioni non possono divergere, perché `npm run check:tokens` confronta `tokens.css`, `tokens.ts` e `theme.css` con `tokens.json`.
 
-Una conseguenza da sapere. Una pagina che carica sia il CSS di Tailwind sia `tokens.css`, come la pagina di login, ha due definizioni di `--color-action-primary`: quella del tema, nel layer `theme`, e quella di `tokens.css`, fuori dai layer. Vince la seconda, per la regola dei layer vista sopra. Le due danno sempre lo stesso colore, nel tema chiaro e in quello scuro: la build le scrive dallo stesso `tokens.json`, e `npm run check:tokens` fallisce se divergono. È un'altra ragione per non modificarne una a mano.
+Una conseguenza da sapere. Una pagina che carica sia il CSS di Tailwind sia `tokens.css`, come la pagina di login, ha due definizioni di `--color-action-primary`: quella del tema, nel layer `theme`, e quella di `tokens.css`, fuori dai layer. Vince la seconda, per la regola dei layer vista sopra. Le due danno sempre lo stesso colore: la build le scrive dallo stesso `tokens.json`, e `npm run check:tokens` fallisce se divergono. È un'altra ragione per non modificarne una a mano.
 
 ### Due nomi per lo stesso token
 
@@ -310,7 +319,9 @@ Ecco il pulsante del capitolo 3, con Tailwind. Lo stesso aspetto, con le utility
 
 ![Pulsante prima e dopo: a sinistra due classi di componente, a destra venticinque utility elencate su dodici righe, con lo stesso pulsante Salva](images/15-pulsante-prima-dopo.svg)
 
-Sono venticinque classi, contro le due del componente. È facile scriverne meno e credere di avere lo stesso pulsante. Con diciotto classi sembra uguale, ma solo nello stato normale: mancano il font e l'interlinea, il cursore (il reset di Tailwind lo riporta a quello predefinito), lo spazio tra il contorno di focus e il bordo, e lo stato disabilitato. E la scorciatoia più comune per il disabilitato, `disabled:opacity-50`, non è quella del componente: rende semitrasparente il bianco sul verde petrolio, invece di usare i tre colori del sistema. Ogni dettaglio che il componente ha già deciso, con le utility va ridetto, e dimenticarne uno non dà errori.
+*Figura 7.4: lo stesso pulsante con due classi di componente e con venticinque utility.*
+
+Sono venticinque classi, contro le due del componente. È facile scriverne meno e credere di avere lo stesso pulsante. Con diciassette classi sembra uguale, ma solo nello stato normale: mancano il font e l'interlinea, il cursore (il reset di Tailwind lo riporta a quello predefinito), lo spazio tra il contorno di focus e il bordo, e lo stato disabilitato. E la scorciatoia più comune per il disabilitato, `disabled:opacity-50`, non è quella del componente: rende semitrasparente il bianco sul verde petrolio, invece di usare i tre colori del sistema. Ogni dettaglio che il componente ha già deciso, con le utility va ridetto, e dimenticarne uno non dà errori.
 
 Il file `examples/bottone-tailwind.html` mostra il pulsante normale e quello disabilitato. Per un pulsante unico è accettabile. Per un sistema con centinaia di pulsanti, il componente vince: è un solo punto da cambiare, e nessun dettaglio da ricordare.
 
@@ -355,6 +366,8 @@ examples/pagina-login.html:16: "shadow-sm" — classe che non esiste nel tema n�
 `shadow-sm` è l'errore più facile da non vedere: compare in quasi ogni esempio di Tailwind, quindi un assistente lo scrive spesso, e nella pagina non dà nessun segnale. Un controllo che guardasse solo parentesi quadre e numeri lo lascerebbe passare.
 
 ![Controllo delle utility: a sinistra tre classi bocciate, bg-[#1f6f78], p-4 e gap-2; a destra le equivalenti ammesse, bg-action-primary, p-md e gap-sm](images/16-lint-utility.svg)
+
+*Figura 7.5: tre classi che il controllo rifiuta e le equivalenti con i nomi dei token.*
 
 Il controllo non sostituisce la revisione. Non sa se una classe è giusta nel contesto: `p-md` passa, ma può essere la spaziatura sbagliata per quella riga. Garantisce solo che la classe appartenga al sistema.
 
@@ -405,7 +418,7 @@ Apri un terminale nella cartella `design-system/capitolo-07/`.
 
 1. Esegui `npm install`, poi `npm run build:css`. Deve comparire `dist/app.css`.
 2. Cerca `.bg-action-primary` in `dist/app.css`. La regola deve usare `var(--color-action-primary)`.
-3. Cerca `oklch`: non deve comparire. Se compare, la palette predefinita è ancora nel tema. Cerca anche `@layer`: devi trovare la riga `@layer theme, base, components, utilities;` in testa al file.
+3. Cerca `oklch`: non deve comparire. Se compare, la palette predefinita è ancora nel tema. Cerca anche `@layer`: tra le prime righe del file devi trovare `@layer theme, base, components, utilities;`.
 4. Esegui `npm run lint:css`. Deve dire che tutte le classi esistono.
 5. In `examples/pagina-login.html`, sostituisci `p-lg` con `p-4` e rilancia `npm run lint:css`. Deve segnalare la riga.
 6. Ora sostituisci `p-4` con `shadow-sm p-lg`. Il controllo segnala `shadow-sm`: non è un valore arbitrario né un numero, ma non esiste nel tema.

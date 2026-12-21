@@ -57,9 +57,14 @@
   color: inherit;
 }
 
+/* Focus da tastiera: il contenitore che scorre e il pulsante di ordinamento */
+.ds-table-wrap:focus-visible,
 .ds-table__sort:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+.ds-table__sort:focus-visible {
   border-radius: var(--radius-sm);
 }
 

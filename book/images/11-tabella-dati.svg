@@ -25,6 +25,6 @@
   <text x="600" y="168" font-family="system-ui, sans-serif" font-size="14" fill="#334155">di ordinamento.</text>
 
   <text x="40" y="240" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Le cifre della colonna Totale stanno a destra, così si confrontano a colpo d'occhio.</text>
-  <text x="40" y="270" font-family="system-ui, sans-serif" font-size="16" fill="#334155">La freccia ▲ è decorativa: lo screen reader legge lo stato da aria-sort.</text>
+  <text x="40" y="270" font-family="system-ui, sans-serif" font-size="16" fill="#334155">La freccia ▲ è decorativa: il lettore di schermo legge lo stato da aria-sort.</text>
   <text x="40" y="300" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Su schermi stretti la tabella scorre in orizzontale dentro il suo contenitore.</text>
 </svg>

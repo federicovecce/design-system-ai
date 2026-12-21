@@ -4,9 +4,11 @@ I capitoli costruiscono il design system un pezzo alla volta, spiegando ogni sce
 
 Niente spiegazioni lunghe. Per ogni passo ci sono tre cose: che cosa fare, come verificare che sia fatto, e il rimando al capitolo che lo motiva.
 
-Riferimento: `design-system/capitolo-15/`, la versione attiva dopo il capitolo 15: ha già tre lingue, i formati dell'utente, le date ISO e i fusi orari, il tema scuro, un secondo marchio e una schermata di esempio. Questa appendice non introduce una versione nuova del design system. I file e i comandi di quella cartella sono citati con il loro nome. Tutto ciò che in quella cartella non esiste, e che scrivi tu, è segnato con la dicitura **da aggiungere**: il codice è riportato per intero ed è stato provato su una copia della cartella, ma non è nel repository del libro.
+Riferimento: `design-system/capitolo-15/`, la versione attiva dopo il capitolo 15: ha già tre lingue, i formati dell'utente, le date ISO e i fusi orari, il tema scuro, un secondo marchio e una schermata di esempio. Questa appendice non introduce una versione nuova del design system. I file e i comandi di quella cartella sono citati con il loro nome. Tutto ciò che in quella cartella non esiste, e che scrivi tu, è segnato con la dicitura **da aggiungere**: il codice è riportato per intero ed è stato provato su una copia della cartella, ma in quella cartella non c'è. La notifica e la configurazione di pubblicazione si trovano già pronte nel pacchetto del repository, nella cartella `pacchetto/`.
 
 ![I sette passi, dalla cartella vuota al design system, con la manutenzione in fondo](images/b01-sette-passi.svg)
+
+*Figura B.1: i sette passi, dalla cartella vuota al design system, con la manutenzione in fondo.*
 
 ## Prima di iniziare
 
@@ -44,7 +46,7 @@ I comandi dei blocchi sono gli stessi in ogni terminale: PowerShell su Windows, 
 
 ### Che cosa c'è già e che cosa aggiungi
 
-La cartella di riferimento copre i primi quattro passi, tranne due componenti. Il resto si aggiunge, e questa appendice dice come.
+La cartella di riferimento copre i primi quattro passi, tranne la notifica. Il resto si aggiunge, e questa appendice dice come.
 
 | Che cosa | In `design-system/capitolo-15/` | In questa appendice |
 | --- | --- | --- |
@@ -90,11 +92,13 @@ npm init -y
 
 ### Installa le dipendenze
 
-Sono le stesse del `package.json` di riferimento, tutte di sviluppo:
+Sono le stesse del `package.json` di riferimento, tutte di sviluppo, con le versioni con cui il libro è stato provato:
 
 ```bash
-npm install --save-dev typescript vite react react-dom @types/react @types/react-dom @vitejs/plugin-react tailwindcss @tailwindcss/cli @tailwindcss/vite storybook @storybook/react-vite @storybook/addon-a11y
+npm install --save-dev typescript@7.0.2 vite@8.4.2 react@19.3.1 react-dom@19.3.1 @types/react@19.3.3 @types/react-dom@19.3.0 @vitejs/plugin-react@6.3.1 tailwindcss@4.3.5 @tailwindcss/cli@4.3.5 @tailwindcss/vite@4.3.5 storybook@11.0.5 @storybook/react-vite@11.0.5 @storybook/addon-a11y@11.0.5
 ```
+
+npm le scrive in `package.json` con il simbolo `^`, come nel riferimento: sono ammesse le versioni compatibili successive, e `package-lock.json` registra quelle installate. Senza i numeri, il comando installerebbe le ultime versioni del giorno, che possono avere un numero principale diverso da quello provato nel libro.
 
 ### Completa `package.json`
 
@@ -128,22 +132,24 @@ Apri `package.json`. Metti il nome deciso in apertura, aggiungi `"type": "module
 }
 ```
 
-La cartella di riferimento dichiara la versione di Node in `engines`, che vale anche per chi installa il pacchetto: npm avvisa ogni applicazione con un Node più vecchio. `devEngines` vale solo per chi sviluppa il sistema, cioè chi esegue `npm install` in questa cartella: con `"onFail": "error"` l'installazione si ferma (`EBADDEVENGINES`) invece di proseguire con un avviso. È la forma che usa il pacchetto del repository, nella cartella `pacchetto/`.
+`devEngines` vale solo per chi sviluppa il sistema, cioè chi esegue `npm install` in questa cartella: con `"onFail": "error"` l'installazione si ferma (`EBADDEVENGINES`) invece di proseguire con un avviso. La cartella di riferimento usa invece `engines`, che vale anche per chi installa il pacchetto: npm avvisa ogni applicazione con un Node più vecchio. Il pacchetto del repository, nella cartella `pacchetto/`, dichiara solo `devEngines`: i componenti girano nel browser, e la versione di Node dell'applicazione riguarda i suoi strumenti di build. Se vuoi avvisare anche le applicazioni, aggiungi `engines` accanto a `devEngines`.
 
 ### Crea la struttura
 
 ![Le cartelle del repository di riferimento: CLAUDE.md, tokens, components, src con ui, i18n e date, docs, example-app, styles e .storybook](images/b02-struttura-repository.svg)
 
+*Figura B.2: le cartelle del repository di riferimento.*
+
 | Cartella o file | Contenuto | Da dove parte |
 | --- | --- | --- |
-| `tokens/` | `tokens.json` e gli script `lib.mjs`, `validate.mjs`, `build.mjs`, `usage.mjs`, `fixed-colors.mjs`, `contrast.mjs` | gli script si copiano; `tokens.json` si scrive nel passo 2 |
+| `tokens/` | `tokens.json`, gli script `lib.mjs`, `validate.mjs`, `build.mjs`, `usage.mjs`, `fixed-colors.mjs`, `contrast.mjs`, ed `esempio.ts`, la prova dei tipi di `tokens.ts` | gli script ed `esempio.ts` si copiano; `tokens.json` si scrive nel passo 2 |
 | `components/` | per ogni componente: `README.md`, CSS, HTML di esempio | vuota, si riempie nel passo 3 |
 | `src/ui/` | i componenti React e le storie | vuota, si riempie nel passo 3 |
-| `src/i18n/` | `index.tsx` (traduttore, contesti della lingua e del formato), `controlla.mjs`, `messaggi.ts`, `glossario.md`; `formati.ts` con `controlla-formati.mjs` e `formati.test.mjs` | il codice e i controlli si copiano; dizionari e glossario partono da quelli di riferimento e si completano nei passi 3 e 4 |
+| `src/i18n/` | `index.tsx` (contesti della lingua e del formato), `traduttore.ts` (il traduttore e il tipo `Lingua`), `controlla.mjs`, `messaggi.ts`, `glossario.md`; `formati.ts` con `controlla-formati.mjs`, `formati.test.mjs` e la storia `Formati.stories.tsx` | il codice e i controlli si copiano; dizionari e glossario partono da quelli di riferimento e si completano nei passi 3 e 4 |
 | `src/date/` | `iso.ts` (date ISO) e `fusi.ts` (istanti e fusi), con `controlla-date.mjs`, `iso.test.mjs` e `fusi.test.mjs` | si copiano |
 | `src/index.ts` | il solo punto da cui le applicazioni importano | si scrive nel passo 3 |
 | `docs/` | `regole-d-uso.md`, `breakpoint.md`, `schermate-enterprise.md`; `debiti.md` con il suo controllo, `controlla-debiti.mjs` (capitolo 18) | si copiano e si adattano; in `debiti.md` restano i debiti che copi insieme al codice |
-| `example-app/` | due pagine di prova: `index.html` con `main.tsx`, ed `enterprise.html` con `enterprise.tsx` | si scrivono nel passo 3 |
+| `example-app/` | due pagine di prova: `index.html` con `main.tsx`, ed `enterprise.html` con `enterprise.tsx`; `esempi-errori.tsx`, le righe che il compilatore deve rifiutare | le pagine si scrivono nel passo 3; `esempi-errori.tsx` si copia |
 | `styles/` | `app.css` (ingresso di Tailwind) e `lint.mjs` (controllo delle classi) | si copiano |
 | `.storybook/` | `main.ts` e `preview.tsx`, con i selettori Lingua, Fuso, Formato, Tema e Marchio | si copiano |
 | `tsconfig.json`, `vite.config.ts` | TypeScript e Vite; `vite.config.ts` elenca le pagine da compilare | si copiano |
@@ -257,6 +263,8 @@ Il terzo comando, `npm run check:tokens`, verifica anche che i file generati sia
 
 ![La catena dei token: il file validato, costruito e controllato; sotto, i controlli che girano dentro npm run check](images/b03-pipeline-token-e-controlli.svg)
 
+*Figura B.3: la catena dei token e i controlli che girano dentro `npm run check`.*
+
 I file generati non si modificano a mano. Se un controllo fallisce, correggi `tokens.json` o il componente.
 
 ### Controlla il contrasto
@@ -292,6 +300,8 @@ Riferimenti: [capitolo 2](02-token-di-design.md) per primitivi, ruoli, nomi e co
 Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultimi. I primi sette sono nella cartella di riferimento: per ciascuno copia il file in `src/ui/`, le sue storie e la sua cartella in `components/`, poi adattalo ai tuoi token. L'ultimo lo scrivi con il codice di questa appendice.
 
 ![Gli otto componenti in ordine. Verdi: presenti nella cartella di riferimento, con il capitolo che li spiega. Tratteggiata: la notifica, con il codice in questa appendice](images/b04-ordine-componenti.svg)
+
+*Figura B.4: gli otto componenti in ordine; tratteggiata la notifica, da aggiungere.*
 
 | Componente | Nome React | Dove si spiega |
 | --- | --- | --- |
@@ -329,17 +339,19 @@ Se il valore è un colore, è quasi sempre un ruolo nuovo in `semantic`, che pun
 
 ### La notifica (da aggiungere)
 
-La notifica dice che cosa è successo e non chiede nulla. Resta nella pagina: non è un riquadro che compare e sparisce dopo qualche secondo. Un messaggio a tempo non è accessibile da solo, perché chi usa uno screen reader può non arrivarci in tempo.
+La notifica dice che cosa è successo e non chiede nulla. Resta nella pagina: non è un riquadro che compare e sparisce dopo qualche secondo. Un messaggio a tempo non è accessibile da solo, perché chi usa un lettore di schermo può non arrivarci in tempo.
 
-È la regione di stato del capitolo 15, `<p role="status">`, diventata componente: stesso comportamento, con un aspetto e un tono per gli errori. Lo screen reader la annuncia quando il testo cambia. Per questo esiste sempre nella pagina, anche vuota: una regione creata insieme al testo spesso non viene annunciata.
+È la regione di stato del capitolo 15, `<p role="status">`, diventata componente: stesso comportamento, con un aspetto e un tono per gli errori. Il lettore di schermo la annuncia quando il testo cambia. Per questo esiste sempre nella pagina, anche vuota: una regione creata insieme al testo spesso non viene annunciata.
 
 Ne eredita anche il limite. Due esiti uguali di seguito producono lo stesso testo, e il secondo non viene letto. Non è la notifica temporanea (toast) che il capitolo 15 elenca tra i componenti mancanti, e non la sostituisce.
 
 La notifica non chiede decisioni. La conferma di un'azione distruttiva resta quella del capitolo 15: una `Card` dentro la pagina, con il pulsante `danger` e "Annulla". La notifica arriva dopo, per dire com'è andata.
 
-Il codice qui sotto ha lo stesso contratto della `Notifica` che il pacchetto del repository, nella cartella `pacchetto/`, esporta dalla versione 1.1.0: stesso nome, stessi toni, stesse classi. Chi segue questa appendice e poi l'appendice C ce l'ha già, e al passo C4 la verifica invece di costruirla.
+Il codice qui sotto ha lo stesso contratto della `Notifica` che il pacchetto del repository, nella cartella `pacchetto/`, esporta dalla versione 1.1.0: stesso nome, stessi toni, stesse classi, e le stesse storie e lo stesso README. Chi segue questa appendice e poi l'appendice C ce l'ha già, e al passo C4 la verifica invece di costruirla.
 
-![La notifica nei due toni, informativo e di errore, e vuota: resta nella pagina e viene annunciata dallo screen reader](images/b05-notifica.svg)
+![La notifica nei due toni, informativo e di errore, e vuota: resta nella pagina e viene annunciata dal lettore di schermo](images/b05-notifica.svg)
+
+*Figura B.5: la notifica nei due toni e vuota.*
 
 `components/notifica/notifica.css`:
 
@@ -363,7 +375,7 @@ Il codice qui sotto ha lo stesso contratto della `Notifica` che il pacchetto del
 }
 
 /* Vuota: la regione resta nella pagina, e nell'albero di accessibilità, ma non occupa spazio.
-   Non si usa display: none, che la toglierebbe anche allo screen reader. */
+   Non si usa display: none, che la toglierebbe anche al lettore di schermo. */
 .notifica--vuota {
   padding: 0;
   border: 0;
@@ -402,21 +414,21 @@ Lo stato vuoto è una classe, `notifica--vuota`, decisa dal valore che arriva al
 
 Il bordo da `1px` è una dimensione fissa, come quelle degli altri componenti, e `npm run check:debiti` se ne accorge: i valori in pixel passano da 24 a 25, oltre il tetto di `docs/debiti.md`, e il controllo si ferma. Un token per lo spessore dei bordi non c'è: la scelta è tra proporlo o accettare il debito con gli altri bordi. Nella copia di prova lo abbiamo accettato, e il tetto è passato a 25 nello stesso commit. È la regola dei debiti: un debito può crescere, ma solo per una decisione scritta.
 
-I testi delle storie sono chiavi. L'esito riuscito esiste già in `src/i18n/messaggi.ts`: è la chiave `elenco.eliminati` della schermata del capitolo 15, con il plurale per il conteggio. Ne serve una sola nuova, per il messaggio di errore. In italiano, con il commento che dà il contesto:
+I testi delle storie sono chiavi. L'esito riuscito esiste già in `src/i18n/messaggi.ts`: è la chiave `elenco.eliminati` della schermata del capitolo 15, con il plurale per il conteggio. Ne serve una sola nuova, per il messaggio di errore. Il nome è diverso da `elenco.errore.eliminazione`, la chiave che l'applicazione dell'appendice C tiene nel proprio dizionario: il controllo dei testi dell'applicazione rifiuta una chiave che esiste anche nel pacchetto. In italiano, con il commento che dà il contesto:
 
 ```ts
   // Messaggio di errore nella notifica dell'elenco: dice che cosa non è successo e che cosa fare.
-  'elenco.errore.eliminazione': "L'eliminazione non è riuscita. Controlla la connessione e riprova.",
+  'elenco.eliminazioneFallita': "L'eliminazione non è riuscita. Controlla la connessione e riprova.",
 ```
 
-In inglese e in tedesco, con la forma di cortesia che chiede il glossario:
+In inglese e in tedesco; il tedesco usa la forma di cortesia (*Sie*) che chiede il glossario:
 
 ```ts
-  'elenco.errore.eliminazione': 'The deletion failed. Check your connection and try again.',
+  'elenco.eliminazioneFallita': 'The deletion failed. Check your connection and try again.',
 ```
 
 ```ts
-  'elenco.errore.eliminazione': 'Das Löschen ist fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
+  'elenco.eliminazioneFallita': 'Das Löschen ist fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
 ```
 
 Le due traduzioni passano `npm run check:i18n`, ma non le ha riviste una persona madrelingua: è il passo che il capitolo 10 lascia a chi parla la lingua.
@@ -438,7 +450,7 @@ type Argomenti = {
 function NotificaTradotta({ tono, n }: Argomenti) {
   const { t, plurale } = useTraduttore();
   if (n === 0) return <Notifica tono={tono} />;
-  return <Notifica tono={tono}>{tono === 'errore' ? t('elenco.errore.eliminazione') : plurale('elenco.eliminati', n)}</Notifica>;
+  return <Notifica tono={tono}>{tono === 'errore' ? t('elenco.eliminazioneFallita') : plurale('elenco.eliminati', n)}</Notifica>;
 }
 
 const meta = {
@@ -479,7 +491,7 @@ Il file `components/notifica/README.md`, per intero:
 ```markdown
 # Notifica
 
-Messaggio che resta nella pagina e dice che cosa è successo. Lo screen reader lo annuncia quando il testo cambia.
+Messaggio che resta nella pagina e dice che cosa è successo. Il lettore di schermo lo annuncia quando il testo cambia.
 
 ## Quando usarla
 
@@ -536,7 +548,7 @@ L'insieme minimo dipende dalla prima applicazione:
 
 Paginazione, segnaposto di caricamento e messaggio di errore con un'azione per riprovare non sono in questa appendice né nella cartella di riferimento. Servono appena i dati arrivano da un server. Si aggiungono con la stessa procedura: proposta, token, le quattro parti, storie. Fino ad allora la regola 16 di `CLAUDE.md` chiede che ogni schermata dichiari quali stati non gestisce.
 
-Ogni componente in più è codice da mantenere in ogni lingua e in ogni tema. Aggiungine uno quando due schermate ne hanno bisogno, non prima.
+Ogni componente in più è codice da mantenere in ogni lingua e in ogni tema. Aggiungine uno quando compare in tre schermate con lo stesso comportamento, come chiede `CLAUDE.md`, non prima.
 
 ### L'applicazione di prova
 
@@ -562,7 +574,7 @@ Sulla copia di prova, con la notifica aggiunta:
 
 - `npm run check` passa, con 52 token e 61 chiavi in tre lingue, e con il tetto dei `px` a 25;
 - le quattro storie nuove non hanno violazioni nel pannello Accessibility, compresa quella nel tema scuro;
-- la regione vuota è nella pagina e non occupa spazio; quando riceve il testo, lo screen reader lo annuncia: subito per il tono `errore`, senza interrompere per quello informativo.
+- la regione vuota è nella pagina e non occupa spazio; quando riceve il testo, il lettore di schermo lo annuncia: subito per il tono `errore`, senza interrompere per quello informativo.
 
 Riferimenti: [capitolo 3](03-componenti-base.md) per pulsante, campo e card; [capitolo 4](04-componenti-avanzati.md) per griglia, combo box e tabella; [capitolo 8](08-componenti-react.md) per i tipi e l'applicazione di esempio; [capitolo 9](09-storybook.md) per le storie; [capitolo 10](10-traduzioni.md) per le chiavi e il wrapper delle storie; [capitolo 14](14-temi-multi-brand.md) per le storie nel tema scuro; [capitolo 15](15-schermate-enterprise.md) per la casella di spunta, il modello di conferma, la regione di stato e i componenti mancanti.
 
@@ -572,6 +584,8 @@ Lingue e temi toccano tutti i componenti. Per questo il meccanismo c'è dal prim
 
 ![Tre lingue per due temi: tre celle da aprire sempre nel catalogo, le altre solo quando cambia un ruolo o un testo](images/b06-lingue-e-temi-in-storybook.svg)
 
+*Figura B.6: tre lingue per due temi; le celle da aprire sempre e quelle da aprire quando cambia un ruolo o un testo.*
+
 ### Le lingue
 
 1. **Scegli la lingua di partenza.** È l'unica che una persona scrive a mano. Nel riferimento è l'italiano: il dizionario `it` di `src/i18n/messaggi.ts`. Le altre lingue hanno le stesse chiavi, e il tipo `Dizionario` non compila se ne manca una.
@@ -580,7 +594,7 @@ Lingue e temi toccano tutti i componenti. Per questo il meccanismo c'è dal prim
 4. **Dai un contesto a ogni chiave.** Il commento sopra la chiave, nel dizionario di partenza, dice dove compare il testo, chi lo legge e quanto può essere lungo. Il nome della chiave dice il ruolo (`azione.salva`), non il contenuto.
 5. **Traduci con l'AI, rivedi a mano.** Scrivi solo la lingua di partenza; `npm run check:i18n` elenca le chiavi che mancano nelle altre; l'assistente le traduce con il glossario e i commenti; una persona rivede i testi legali, gli errori critici e il tono. Il prompt è nel capitolo 10.
 6. **Non concatenare.** Una frase con un numero è una chiave con una variabile, e il plurale passa da `plurale()`. Date, numeri e valute si formattano con `useFormati()`, mai con `Intl` nella pagina (regola 17). Uno stato nei dati è un codice (`'spedito'`), e il testo viene da una chiave (`stato.spedito`): così filtri e azioni non dipendono dalla lingua.
-7. **Cerca i testi rimasti nel codice.** I componenti che ricevono il testo come proprietà sono a posto: `Button`, `Input`, e la notifica di questa appendice. Nel riferimento restano in italiano i testi interni di `ComboBox` ("Nessun risultato." e le etichette dei chip), le storie di `Card`, `Grid`, `Table` e `ComboBox`, ed `example-app/main.tsx`. La schermata `example-app/enterprise.tsx` è già convertita: è il modello da seguire. La regola 12 di `CLAUDE.md` li elenca come non ancora convertiti. In un sistema che nasce ora conviene chiuderli prima della seconda lingua. Per `ComboBox` servono proprietà nuove: è la segnalazione dell'esercizio del capitolo 10.
+7. **Cerca i testi rimasti nel codice.** I componenti che ricevono il testo come proprietà sono a posto: `Button`, `Input`, e la notifica di questa appendice. Nel riferimento restano in italiano i testi interni di `ComboBox` ("Nessun risultato." e le etichette dei chip), le storie di `Card`, `Grid`, `Table` e `ComboBox`, ed `example-app/main.tsx`. La schermata `example-app/enterprise.tsx` è già convertita: è il modello da seguire. Sono il debito `testi` di `docs/debiti.md`, a cui rimanda la regola 12 di `CLAUDE.md`. In un sistema che nasce ora conviene chiuderli prima della seconda lingua. Per `ComboBox` servono proprietà nuove: è la segnalazione dell'esercizio del capitolo 10.
 
 Con una sola lingua tieni comunque le chiavi, e lascia un solo dizionario. La seconda lingua sarà un file in più, non una ricerca in ogni schermata.
 
@@ -654,7 +668,7 @@ Il file del passo 1 cresce insieme al sistema: ogni capitolo del libro chiude co
 Quattro criteri per scriverlo:
 
 - **Ogni regola ha un controllo o un esempio.** "Usa solo token" è verificata da `check:tokens`; "testi chiari" ha l'esempio "Salva", non "OK". Una regola senza l'uno né l'altro viene ignorata. Nel riferimento la regola 15, sul contrasto per tema, ha il suo controllo dal capitolo 17: lo script del passo 2. Le regole responsive invece non ne hanno, e lo dicono.
-- **Dice anche quello che non è finito.** La regola 12 elenca i file con i testi ancora in italiano: così l'assistente non li prende per un modello da copiare. La regola 16 nomina i componenti che mancano, e chiede di segnalarli invece di crearli.
+- **Dice anche quello che non è finito.** La regola 12 rimanda al debito `testi` di `docs/debiti.md`, che elenca i file con i testi ancora in italiano: così l'assistente non li prende per un modello da copiare. La regola 16 nomina i componenti che mancano, e chiede di segnalarli invece di crearli.
 - **I percorsi sono veri.** Se il file dice `src/ui/`, la cartella esiste. Un percorso sbagliato fa perdere fiducia in tutto il resto.
 - **Corto.** Il dettaglio sta in `docs/regole-d-uso.md` e nei README dei componenti; `CLAUDE.md` li indica.
 
@@ -708,13 +722,15 @@ Con un altro servizio cambia il file, non i comandi: `npm ci` in un ambiente pul
 
 Finché la pipeline non c'è, il controllo prima del commit del capitolo 17 copre il lavoro di ogni giorno: copia `.githooks/pre-commit`, adatta la cartella in cui esegue `npm run check`, e attivalo con `git config core.hooksPath .githooks`. Si può saltare con `--no-verify`, e per questo non sostituisce la pipeline.
 
-Riferimenti: [capitolo 6](06-dai-token-al-codice.md) per i controlli sui token; [capitolo 7](07-tailwind-css.md) per `lint:css`; [capitolo 9](09-storybook.md) per i quattro livelli di test; [capitolo 10](10-traduzioni.md) per `check:i18n`; [capitolo 14](14-temi-multi-brand.md) per le regole 13, 14 e 15; [capitolo 15](15-schermate-enterprise.md) per la regola 16; capitolo 16 per le regole; capitolo 17 per test visivi e lista di verifica.
+Riferimenti: [capitolo 6](06-dai-token-al-codice.md) per i controlli sui token; [capitolo 7](07-tailwind-css.md) per `lint:css`; [capitolo 9](09-storybook.md) per i quattro livelli di test; [capitolo 10](10-traduzioni.md) per `check:i18n`; [capitolo 14](14-temi-multi-brand.md) per le regole 13, 14 e 15; [capitolo 15](15-schermate-enterprise.md) per la regola 16; [capitolo 16](16-regole-per-ai.md) per le regole; [capitolo 17](17-verifica.md) per test visivi e lista di verifica.
 
 ## Passo 6: pubblicare
 
 Tutto questo passo è **da aggiungere**: il `package.json` di riferimento ha `"private": true` e non dichiara che cosa esporre. La configurazione che segue è stata provata su una copia della cartella: il pacchetto si costruisce, si impacchetta e si installa in un'applicazione nuova.
 
 ![Dalle sorgenti al pacchetto, e dal codice al catalogo Storybook](images/b07-pacchetto-e-catalogo.svg)
+
+*Figura B.7: dalle sorgenti al pacchetto, e dal codice al catalogo Storybook.*
 
 ### Che cosa entra nel pacchetto
 
@@ -726,10 +742,10 @@ Tutto questo passo è **da aggiungere**: il `package.json` di riferimento ha `"p
 | Variabili dei token, con i blocchi di temi e marchi | `tokens/tokens.css` | ai componenti |
 | Tema di Tailwind, con gli stessi blocchi | `tokens/theme.css` | alle utility dell'applicazione |
 | Token sorgente | `tokens/tokens.json` | all'AI, che ci legge le descrizioni |
-| Regole, modello di schermata e istruzioni per le applicazioni | `docs/` | alle persone e all'AI |
+| Regole d'uso, soglie di pagina e modello di schermata | `docs/regole-d-uso.md`, `docs/breakpoint.md`, `docs/schermate-enterprise.md` | alle persone e all'AI |
 | Glossario | `src/i18n/glossario.md` | a chi traduce i testi dell'applicazione |
 
-Restano fuori le storie, l'applicazione di prova e gli script.
+Restano fuori le storie, l'applicazione di prova e gli script, compresi quelli di `docs/`: per questo `files` elenca i documenti uno per uno, invece della cartella.
 
 I dizionari entrano nel pacchetto perché `src/index.ts` esporta `LinguaProvider` e `useTraduttore`. È il meccanismo del capitolo 10, con un limite che qui si vede: il dizionario è uno solo, dentro il design system. I testi di prodotto di un'applicazione vivono nell'applicazione, con le stesse regole. Il `t()` del pacchetto però accetta solo le chiavi del design system: un'applicazione non può aggiungerne. Le serve un dizionario suo, con un traduttore suo. Le strade sono due: copiare `src/i18n/index.tsx` e `controlla.mjs` nell'applicazione, con un file `messaggi.ts` dei testi di prodotto, oppure una libreria. Il capitolo 10 elenca i segnali che dicono quando conviene la seconda.
 
@@ -783,7 +799,7 @@ Togli `"private": true` e aggiungi questi campi. Il nome è quello deciso in ape
 {
   "name": "@federicovecce/design-system",
   "version": "1.0.0",
-  "files": ["dist-lib", "tokens/tokens.css", "tokens/theme.css", "tokens/tokens.json", "docs", "src/i18n/glossario.md"],
+  "files": ["dist-lib", "tokens/tokens.css", "tokens/theme.css", "tokens/tokens.json", "docs/regole-d-uso.md", "docs/breakpoint.md", "docs/schermate-enterprise.md", "src/i18n/glossario.md"],
   "types": "./dist-lib/types/index.d.ts",
   "exports": {
     ".": { "types": "./dist-lib/types/index.d.ts", "import": "./dist-lib/index.js", "default": "./dist-lib/index.js" },
@@ -835,7 +851,7 @@ npm run build:lib
 npm pack --dry-run
 ```
 
-Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono 25 file, 28 kB compressi: i componenti, i tipi (anche quelli dei moduli di formati, date e fusi), i tre file dei token, i documenti di `docs/`, il glossario e `package.json`. Se nell'elenco compaiono le storie o `example-app/`, correggi `files`.
+Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono 26 file, 28 kB compressi: i componenti, i tipi (anche quelli dei moduli di formati, date e fusi), i tre file dei token, i documenti di `docs/`, il glossario e `package.json`. Se nell'elenco compaiono le storie, `example-app/` o uno script, correggi `files`.
 
 Leggere l'elenco a occhio trova i file in più, ma non quelli che mancano. Il pacchetto del repository ha un controllo per questo, `scripts/controlla-pacchetto.mjs`, dentro il suo `npm run check` (`check:pacchetto`): esegue la build, chiede a `npm pack --dry-run --json` l'elenco dei file, e verifica che ogni file promesso da `types` ed `exports` ci sia. Un file uscito da `files`, o rinominato dalla build, non dà errori a chi sviluppa il pacchetto: rompe l'import nell'applicazione. Copia lo script nella cartella `scripts/` e aggiungilo a `check`. Lo script funziona anche su Windows, dove `npm` è un file `.cmd`: nella pipeline del repository il pacchetto ha per questo un lavoro anche su Windows. Per controlli più ampi esistono `publint`, che legge il `package.json`, e `@arethetypeswrong/cli`, che prova i tipi nei vari modi di risolvere i moduli: sono dipendenze nuove, da decidere. La prova d'installazione vera resta un'applicazione: nel repository del libro è il lavoro della pipeline che installa il pacchetto nell'applicazione dell'appendice C ed esegue il suo `npm run check`.
 
@@ -851,6 +867,8 @@ La pubblicazione è un'azione che non si annulla del tutto: una versione pubblic
 Il numero di versione è una promessa a chi usa il pacchetto. Ha tre parti, e ogni modifica ne fa salire una.
 
 ![Tre domande in fila decidono il numero: rompe il codice di chi lo usa, aggiunge qualcosa, oppure corregge](images/b08-quale-numero-di-versione.svg)
+
+*Figura B.8: tre domande in fila decidono quale parte del numero di versione sale.*
 
 | Modifica | Esempio | Sale |
 | --- | --- | --- |
@@ -891,7 +909,7 @@ npm run build:storybook
 
 Il risultato è la cartella `storybook-static/`: un sito statico, da pubblicare su qualunque servizio che ospita file. Pubblicalo a ogni versione, allo stesso indirizzo: è il posto dove designer, sviluppatori e chi fa i test guardano i componenti senza installare nulla. Chi ha l'indirizzo vede il catalogo: se i componenti sono riservati, serve un servizio con accesso controllato.
 
-Riferimenti: [capitolo 9](09-storybook.md) per il catalogo; [capitolo 10](10-traduzioni.md) per il confine tra i testi del design system e quelli dell'applicazione; capitolo 18 per l'evoluzione del sistema.
+Riferimenti: [capitolo 9](09-storybook.md) per il catalogo; [capitolo 10](10-traduzioni.md) per il confine tra i testi del design system e quelli dell'applicazione; [capitolo 18](18-evoluzione.md) per l'evoluzione del sistema.
 
 ## Passo 7: installarlo in una nuova applicazione
 
@@ -907,7 +925,7 @@ Nell'applicazione, con React, Vite e Tailwind già installati:
 npm install @federicovecce/design-system
 ```
 
-Il comando funziona se il pacchetto è su un registro. Il repository del libro tiene invece il file prodotto da `npm pack`, nella cartella `pacchetto/`, e l'appendice C lo installa da lì (`npm install ../pacchetto/federicovecce-design-system-1.1.0.tgz`): serve al libro, che deve funzionare senza un registro. Con più applicazioni il pacchetto si pubblica su un registro, privato (npm con un'organizzazione, GitHub Packages) o pubblico, e lo pubblica la pipeline, non una persona dal suo computer: `npm publish --provenance` aggiunge al pacchetto la prova di quale workflow e quale commit l'hanno costruito.
+Il comando funziona se il pacchetto è su un registro. Il repository del libro tiene invece il file prodotto da `npm pack`, nella cartella `pacchetto/`, e l'appendice C lo installa da lì (`npm install ../pacchetto/federicovecce-design-system-1.1.0.tgz`): serve al libro, che deve funzionare senza un registro. Con più applicazioni il pacchetto si pubblica su un registro, privato (npm con un'organizzazione, GitHub Packages) o pubblico, e lo pubblica la pipeline, non una persona dal suo computer. Sul registro pubblico di npm, da un repository pubblico e da GitHub Actions o GitLab, il pacchetto può portare anche la prova di quale workflow e quale commit l'hanno costruito (*provenance*): la aggiunge `npm publish --provenance`, oppure la pubblicazione attendibile (*trusted publishing*), che non chiede di salvare un token nella pipeline. Con un registro privato, o da un repository privato, questa prova non c'è.
 
 ### Importa il tema e gli stili
 
@@ -956,7 +974,7 @@ createRoot(document.getElementById('root')!).render(
 );
 ```
 
-Il passo è finito quando il pulsante appare con il colore dell'azione principale del tema, e non con lo stile predefinito del browser. Se `npm run build` segnala un'utility sconosciuta, manca `theme.css` in `app.css`.
+Il passo è finito quando il pulsante appare con il colore dell'azione principale del tema, e non con lo stile predefinito del browser, e lo spazio intorno corrisponde a `p-lg`. Se il pulsante ha lo stile giusto ma lo spazio manca, manca `theme.css` in `app.css`. La build non lo segnala: Tailwind ignora in silenzio le classi che non conosce. Per accorgersene serve un controllo delle classi, come `lint:css` del design system, che l'appendice C porta nell'applicazione (passo C3).
 
 ### Che cosa resta fuori
 
@@ -1001,7 +1019,7 @@ Un'eccezione, cioè una schermata che per una buona ragione non segue il sistema
 
 L'ultimo è il più serio, ed è l'unico che nessuno script trova.
 
-Riferimenti: capitolo 18 per l'evoluzione del sistema senza rompere ciò che esiste.
+Riferimenti: [capitolo 18](18-evoluzione.md) per l'evoluzione del sistema senza rompere ciò che esiste.
 
 ## Lista di controllo finale
 

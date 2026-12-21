@@ -56,7 +56,7 @@ export function creaFormatori(p: Preferenze) {
   const compatti = new Intl.NumberFormat(p.regione, { notation: 'compact', maximumFractionDigits: 1 });
   const percentuali = new Intl.NumberFormat(p.regione, { style: 'percent', maximumFractionDigits: 1 });
   const giorni = new Intl.RelativeTimeFormat(p.regione, { numeric: 'auto' });
-  const collatore = new Intl.Collator(p.regione, { numeric: true, sensitivity: 'base' });
+  const collatore = new Intl.Collator(p.regione, { numeric: true });
 
   const stili = { corto: 'short', medio: 'medium', esteso: 'long' } as const;
 
@@ -114,7 +114,7 @@ export function creaFormatori(p: Preferenze) {
     return percentuali.format(frazione);
   }
 
-  // Le notazioni brevi per le cifre grandi: 1,2 mln in italiano, 1.2M in inglese.
+  // Le notazioni brevi per le cifre grandi: 1,2 Mln in italiano, 1.2M in inglese.
   function compatto(n: number): string {
     return compatti.format(n);
   }
@@ -143,8 +143,9 @@ export function creaFormatori(p: Preferenze) {
     return giorni.format(differenza, 'day');
   }
 
-  // Confronto di testi per ordinare: rispetta la regione e tratta "10" dopo "9". Ignora maiuscole
-  // e accenti al primo livello, come fa un vocabolario.
+  // Confronto di testi per ordinare: rispetta la regione e tratta "10" dopo "9". Le lettere contano
+  // prima di accenti e maiuscole, come in un vocabolario: "è" sta vicino a "e", e a parità di
+  // lettere viene prima la parola senza accento.
   function confronta(a: unknown, b: unknown): number {
     if (typeof a === 'number' && typeof b === 'number') return a - b;
     if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();

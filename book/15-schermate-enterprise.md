@@ -10,6 +10,8 @@ La versione parte da quella del capitolo 14: ha già le traduzioni del capitolo 
 
 ![Anatomia della schermata Ordini: titolo, filtri, azioni di gruppo sopra la tabella, pannello di dettaglio a destra e regione di stato](images/50-anatomia-schermata-enterprise.svg)
 
+*Figura 15.1: le parti della schermata Ordini, dall'alto: titolo, filtri, regione di stato, azioni di gruppo e tabella, con il pannello di dettaglio a destra.*
+
 ## Dai componenti ai modelli di schermata
 
 Un componente è un pezzo: un pulsante, un campo, una tabella. Un modello di schermata (in inglese *pattern*) è una soluzione che ritorna in più schermate, fatta di più componenti messi in un certo ordine. "Elenco con filtri e pannello di dettaglio" è un modello. "Form lungo a sezioni" è un altro.
@@ -38,6 +40,8 @@ Il filtro è una scelta della pagina, non della tabella. La pagina tiene lo stat
 
 ![Dalla ricerca alla tabella ordinata: i filtri nella pagina scelgono le righe, la tabella riceve solo quelle e mostra l'ordinamento con aria-sort](images/41-filtri-ordinamento-flusso.svg)
 
+*Figura 15.2: la pagina filtra, la tabella ordina. Solo la colonna ordinata dichiara `aria-sort`; il segno ▲ è decorativo.*
+
 Nel codice:
 
 ```tsx
@@ -61,7 +65,7 @@ Tre scelte in questo codice meritano una spiegazione.
 
 **Stato vuoto del filtro.** Con nessuna scelta negli stati, il filtro non filtra. Lo dice il testo sotto il campo: "Nessuna scelta: mostra tutti gli stati." Un filtro che nasconde tutto senza dirlo è il primo errore di chi scrive queste schermate.
 
-**Il filtro dice che cosa ha fatto.** Chi vede la tabella si accorge che le righe sono cambiate. Chi usa lo screen reader sta scrivendo nel campo di ricerca, e non sa niente dell'elenco. Per questo il filtro è una funzione a sé, `filtra()`: la usa l'elenco, e la usa la pagina per contare le righe e scrivere l'esito nella regione di stato, "2 ordini trovati." oppure "Nessun ordine corrisponde ai filtri". La regione è descritta più avanti, nella sezione sulle notifiche. Mentre si scrive nella ricerca, però, un annuncio a ogni tasto interromperebbe lo screen reader a ogni lettera: l'esito arriva dopo una pausa nella digitazione, circa mezzo secondo, con un `setTimeout` che il tasto successivo annulla. La scelta di uno stato nel `ComboBox` è un gesto solo, e si annuncia subito.
+**Il filtro dice che cosa ha fatto.** Chi vede la tabella si accorge che le righe sono cambiate. Chi usa il lettore di schermo sta scrivendo nel campo di ricerca, e non sa niente dell'elenco. Per questo il filtro è una funzione a sé, `filtra()`: la usa l'elenco, e la usa la pagina per contare le righe e scrivere l'esito nella regione di stato, "2 ordini trovati." oppure "Nessun ordine corrisponde ai filtri". La regione è descritta più avanti, nella sezione sulle notifiche. Mentre si scrive nella ricerca, però, un annuncio a ogni tasto interromperebbe il lettore di schermo a ogni lettera: l'esito arriva dopo una pausa nella digitazione, circa mezzo secondo, con un `setTimeout` che il tasto successivo annulla. La scelta di uno stato nel `ComboBox` è un gesto solo, e si annuncia subito.
 
 Il campo di ricerca è un `Input` di tipo `search`, con etichetta e testo di aiuto. Lo stato è un `ComboBox` in modalità multipla, con il valore come lista: così una scelta vuota è una lista vuota, e non serve un pulsante "Azzera" per cancellarla.
 
@@ -71,11 +75,11 @@ La tabella dell'esempio ha cinque colonne. La prima colonna ha nell'intestazione
 
 Le altre colonne seguono le regole di `components/table/README.md`: intestazioni `th`, importi allineati a destra con `align: 'end'`. La data dell'ordine è un giorno di calendario, quindi nei dati è un `DataIso` (capitolo 12), e la cella la mostra con il componente `Data` nel formato dell'utente. La tabella ordina il valore dei dati, non il testo mostrato: nella forma `AAAA-MM-GG` l'ordine alfabetico è anche cronologico, in qualunque formato l'utente legga la data.
 
-Il resto dei punti dell'elenco degli argomenti non è in questo esempio, e conviene dirlo chiaramente:
+Tre aspetti delle tabelle con molti dati non sono in questo esempio, e conviene dirlo chiaramente:
 
 - **Paginazione.** Non c'è un componente di paginazione. Con l'elenco completo in pagina, la tabella scorre da sola. Con migliaia di righe, la paginazione va proposta come componente nuovo.
 - **Colonne fisse e scelta delle colonne.** La tabella scorre in orizzontale dentro `.table-wrap`, come dice il suo README. Le colonne fisse e il menu per nasconderle richiedono un componente nuovo, e non sono nel sistema.
-- **Virtualizzazione.** Mostrare solo le righe visibili rende la tabella veloce con migliaia di righe, ma l'elenco si legge male con lo screen reader se le righe escono dal DOM. Va scelta con cura, e va verificata con uno screen reader vero.
+- **Virtualizzazione.** Mostrare solo le righe visibili rende la tabella veloce con migliaia di righe, ma l'elenco si legge male con il lettore di schermo se le righe escono dal DOM. Va scelta con cura, e va verificata con un lettore di schermo vero.
 
 ### Quando i dati non stanno in memoria
 
@@ -86,7 +90,7 @@ L'esempio ha otto ordini in memoria. Con migliaia di righe, il lavoro passa al s
 - **"Seleziona tutti" chiede una scelta esplicita**: tutte le righe della pagina, o tutti i risultati dei filtri. Nel secondo caso l'azione manda al server i filtri, non un elenco di identificativi che la pagina non ha;
 - **filtri, ordinamento e pagina stanno nell'indirizzo**, così una lista si condivide e il tasto indietro funziona.
 
-Le alternative alla paginazione sono la densità compatta, che mostra più righe per schermata (capitolo 14), e la virtualizzazione, con i limiti detti sopra. L'appendice C applica questa forma all'applicazione di esempio, con i dati in memoria ma con filtri e pagina nell'indirizzo.
+Le alternative alla paginazione sono la densità compatta, che mostrerebbe più righe per schermata ma nel capitolo 14 resta una proposta, e la virtualizzazione, con i limiti detti sopra. L'appendice C applica questa forma all'applicazione di esempio, con i dati in memoria ma con filtri e pagina nell'indirizzo.
 
 ## Selezione e azioni di gruppo
 
@@ -96,9 +100,11 @@ Nell'esempio la selezione vale solo per le righe visibili. Quando cambi filtro, 
 
 Il "seleziona tutti" sta nell'intestazione della colonna di selezione. `Table` lo permette con la colonna `sortable: false`, che toglie il pulsante di ordinamento e lascia l'intestazione com'è. La casella è indeterminata quando solo alcune righe sono scelte. Il costo è che la colonna dei numeri d'ordine non si ordina: una colonna di selezione e una di ordinamento richiederebbero due colonne con chiavi diverse.
 
-Un'azione che elimina più dati chiede sempre conferma. Nell'esempio la conferma è una card che compare sotto i pulsanti, con il conteggio dei selezionati e la scritta "L'azione non si può annullare". Il focus va sul pulsante di conferma, e il pulsante "Annulla" riporta la schermata com'era. Il pulsante di conferma ha `aria-describedby` sul testo della card: con il focus sul pulsante lo screen reader legge "Elimina 3 ordini" e poi l'avviso, che altrimenti resterebbe un paragrafo mai letto.
+Un'azione che elimina più dati chiede sempre conferma. Nell'esempio la conferma è una card che compare sotto i pulsanti, con il conteggio dei selezionati e la scritta "L'azione non si può annullare". Il focus va sul pulsante di conferma, e il pulsante "Annulla" riporta la schermata com'era. Il pulsante di conferma ha `aria-describedby` sul testo della card: con il focus sul pulsante il lettore di schermo legge "Elimina 3 ordini" e poi l'avviso, che altrimenti resterebbe un paragrafo mai letto.
 
 ![Eliminazione di gruppo con conferma: il pulsante apre una card che riceve il focus, la conferma riporta il conteggio, Annulla non cambia nulla](images/42-azioni-massive-conferma.svg)
+
+*Figura 15.3: l'eliminazione di gruppo in tre passi. La conferma riceve il focus e scrive il conteggio; Annulla non cambia nulla e riporta il focus al pulsante di partenza.*
 
 ```tsx
 {confermaAperta && (
@@ -130,7 +136,7 @@ Tre casi della schermata mostrano perché le chiavi non bastano da sole.
 
 - **I conteggi sono plurali.** "1 ordine eliminato." e "3 ordini eliminati." sono due chiavi, `elenco.eliminati.one` e `elenco.eliminati.other`, e le sceglie `plurale()` con le regole della lingua. Una frase costruita con `n + ' ordini'` sarebbe sbagliata con 1 in italiano, e in altre lingue anche con altri numeri.
 - **Lo stato è un codice nei dati.** Nei dati l'ordine ha `stato: 'spedito'`, non il testo "Spedito". Il testo viene da `stato.spedito`. Così il filtro e l'azione "Segna come spediti" confrontano codici, e non smettono di funzionare quando cambia la lingua. Il limite è l'ordinamento: `Table` ordina per il valore dei dati, cioè per codice, e in italiano l'ordine coincide con quello dei testi solo per caso. Dal capitolo 11 la `Table` confronta i testi con la lingua e la regione correnti, ma qui riceve codici, non testi: il confronto è corretto, solo che riguarda la cosa sbagliata. Ordinare per il testo mostrato è una modifica del componente, da proporre.
-- **I dati non si traducono, ma si formattano.** "Rossi Srl" e "1042" sono dati, non testi dell'interfaccia: non hanno chiavi. Importi e date restano valori neutri nei dati (un numero, un `DataIso`) e li scrivono `useFormati().importo` e il componente `Data`, nel formato scelto dall'utente. Il formato non dipende dalla lingua, come chiede la regola 17: la schermata si può leggere in inglese con le date e gli importi tedeschi. Nella prima versione di questo capitolo la pagina chiamava `Intl` con il codice della lingua, e `npm run check:formati` l'ha fermata.
+- **I dati non si traducono, ma si formattano.** "Rossi Srl" e "1042" sono dati, non testi dell'interfaccia: non hanno chiavi. Importi e date restano valori neutri nei dati (un numero, un `DataIso`) e li scrivono `useFormati().importo` e il componente `Data`, nel formato scelto dall'utente. Il formato non dipende dalla lingua, come chiede la regola 17: la schermata si può leggere in inglese con le date e gli importi tedeschi. Una pagina che chiamasse `Intl` con il codice della lingua non passerebbe `npm run check:formati`.
 
 Per i temi i componenti non chiedono niente: usano solo ruoli semantici, quindi cambiano con `data-theme`. La pagina però deve fare la sua parte, quella che il capitolo 14 chiama "l'attributo non dipinge niente". Il `<body>` di `enterprise.html` ha le classi `bg-surface-default text-text-default`. Senza, nel tema scuro la pagina prende lo sfondo scuro predefinito del browser, per effetto di `color-scheme`: sembra funzionare, ma il fondo non è `surface.default`, e le card risultano di un colore diverso dalla pagina che le contiene.
 
@@ -142,11 +148,11 @@ La casella nuova va però verificata sul fondo scuro, come chiede la regola 15. 
 
 Il dettaglio è un `Card` a destra dell'elenco. Mostra l'ordine scelto dalla tabella, oppure una frase che dice come sceglierlo. Il pulsante "Chiudi dettaglio" riporta il pannello allo stato vuoto.
 
-Aprire il dettaglio sposta il focus sul pannello. Le ragioni sono due. Su uno schermo stretto il pannello sta sotto l'elenco, a più di una schermata di distanza: senza il focus, si tocca il nome del cliente e non succede niente di visibile. E chi usa lo screen reader, a qualsiasi larghezza, non saprebbe che il pannello è cambiato. Con il focus il browser porta il pannello in vista e lo screen reader ne legge il nome. Alla chiusura il focus torna al pulsante del cliente da cui si era partiti, così si riprende l'elenco dallo stesso punto.
+Aprire il dettaglio sposta il focus sul pannello. Le ragioni sono due. Su uno schermo stretto il pannello sta sotto l'elenco, a più di una schermata di distanza: senza il focus, si tocca il nome del cliente e non succede niente di visibile. E chi usa il lettore di schermo, a qualsiasi larghezza, non saprebbe che il pannello è cambiato. Con il focus il browser porta il pannello in vista e il lettore di schermo ne legge il nome. Alla chiusura il focus torna al pulsante del cliente da cui si era partiti, così si riprende l'elenco dallo stesso punto.
 
 Il dettaglio segue l'ordine solo se esiste ancora: la pagina non tiene una copia dell'ordine, cerca il numero scelto nella lista attuale. Se un'azione di gruppo elimina quell'ordine, il pannello torna vuoto da solo, senza un errore.
 
-Il pannello è una `aside` con un nome, dato da `aria-label`, e con `tabIndex={-1}`, che lo rende raggiungibile dal codice senza metterlo nel giro del tasto Tab. Il nome serve due volte: lo screen reader lo legge quando il pannello riceve il focus, e lo elenca tra i punti di riferimento della pagina. `aria-labelledby` qui non si può usare: il titolo sta dentro `Card`, che non espone un `id`.
+Il pannello è una `aside` con un nome, dato da `aria-label`, e con `tabIndex={-1}`, che lo rende raggiungibile dal codice senza metterlo nel giro del tasto Tab. Il nome serve due volte: il lettore di schermo lo legge quando il pannello riceve il focus, e lo elenca tra i punti di riferimento della pagina. `aria-labelledby` qui non si può usare: il titolo sta dentro `Card`, che non espone un `id`.
 
 ## Gli stati di una schermata
 
@@ -154,16 +160,18 @@ Una schermata ha quattro stati che l'utente può vedere, e ognuno va pensato.
 
 ![Gli stati della schermata: pieno e nessun risultato sono nell'esempio, caricamento ed errore non hanno un componente, l'accesso negato è una decisione di prodotto](images/43-stati-schermata.svg)
 
+*Figura 15.4: quattro stati della schermata. Due sono nell'esempio, due chiedono un componente che il sistema non ha, l'accesso negato è una decisione di prodotto.*
+
 - **Pieno.** La tabella con le righe, il dettaglio, le azioni.
 - **Nessun risultato.** Quando i filtri non trovano nulla, la pagina mostra una card con il motivo e il pulsante "Rimuovi i filtri", al posto della tabella. La tabella vuota, con solo le intestazioni, non dice nulla: lo mostra la storia `SenzaDati` di `Table`, e la sua segnalazione è nel capitolo 9.
 - **Caricamento.** Il sistema non ha né un segnaposto (skeleton) né un indicatore di attesa. Nell'esempio i dati sono già in memoria, quindi lo stato non compare. Appena i dati arriveranno dal server, serviranno entrambi, e va proposto un componente.
 - **Errore.** Stessa cosa: non c'è un messaggio di errore con un'azione per riprovare. Oggi la pagina non può dire all'utente che cosa è successo, e va segnalato.
 
-C'è un quinto caso, l'accesso negato, che non è un problema di componente. Se un'azione non è permessa, le strade sono tre. Nasconderla, e dire da qualche parte che esiste e chi può farla. Mostrarla disabilitata, con il motivo visibile accanto: il `disabled` nativo toglie il pulsante dal giro di Tab, e chi usa la tastiera non lo trova, quindi il motivo non può stare solo nel pulsante. Oppure `aria-disabled="true"` con `aria-describedby` sul motivo: il pulsante resta raggiungibile e spiega perché non funziona, ma `Button` non lo supporta, e per la regola 10 va proposto, non aggiunto nella pagina. In tutti i casi il permesso si controlla anche sul server: un pulsante nascosto non protegge niente. E i permessi possono valere per riga e per azione: un ordine spedito non si elimina, anche se l'utente può eliminare gli altri.
+C'è un quinto caso, l'accesso negato, che non è un problema di componente. Se un'azione non è permessa, le strade sono tre. Nasconderla, e dire da qualche parte che esiste e chi può farla. Mostrarla disabilitata, con il motivo visibile accanto: il `disabled` nativo toglie il pulsante dal giro di Tab, e chi usa la tastiera non lo trova, quindi il motivo non può stare solo nel pulsante. Oppure `aria-disabled="true"` con `aria-describedby` sul motivo: il pulsante resta raggiungibile e spiega perché non funziona. `Button` accetta l'attributo e lo mostra spento, come dice il suo README, ma non blocca il clic: la pagina deve ignorarlo nel suo `onClick`. In tutti i casi il permesso si controlla anche sul server: un pulsante nascosto non protegge niente. E i permessi possono valere per riga e per azione: un ordine spedito non si elimina, anche se l'utente può eliminare gli altri.
 
 Tutti gli stati, in una tabella:
 
-| Stato | Quando | Che cosa mostra la pagina | Che cosa annuncia lo screen reader |
+| Stato | Quando | Che cosa mostra la pagina | Che cosa annuncia il lettore di schermo |
 | --- | --- | --- | --- |
 | Pieno | i dati ci sono | tabella, azioni, conteggio | il conteggio, in una regione di stato |
 | Vuoto iniziale | non c'è ancora nessun dato | una frase e l'azione per creare il primo | niente: la frase si legge con la pagina |
@@ -181,11 +189,11 @@ Ogni stato che il sistema supporta ha la sua storia in Storybook. Lo stato "Ness
 
 ## Conferme e notifiche
 
-Il sistema ha la card di conferma, già vista nella sezione sulle azioni di gruppo. Non ha la finestra di dialogo (dialog) né la notifica temporanea (toast). Per questo la schermata usa una regione di stato, un `<p role="status">`, che annuncia il testo che cambia: "3 ordini segnati come spediti." Lo screen reader lo legge senza spostare il focus. La stessa regione annuncia l'esito dei filtri: "2 ordini trovati."
+Il sistema ha la card di conferma, già vista nella sezione sulle azioni di gruppo. Non ha la finestra di dialogo (dialog) né la notifica temporanea (toast). Per questo la schermata usa una regione di stato, un `<p role="status">`, che annuncia il testo che cambia: "3 ordini segnati come spediti." Il lettore di schermo lo legge senza spostare il focus. La stessa regione annuncia l'esito dei filtri: "2 ordini trovati."
 
 Ha un limite: annuncia un testo solo quando cambia. Due azioni uguali di seguito, per esempio due volte "1 ordine segnato come spedito.", producono lo stesso testo, e la seconda non viene letta. In questa schermata succede di rado; dove succede spesso serve un componente di notifica vero, che è tra quelli mancanti.
 
-La regola per le notifiche è questa: se un messaggio conferma un'azione, va nella regione di stato. Se un messaggio chiede una decisione, sta in una card con i pulsanti, e il focus va al primo pulsante. Un toast che sparisce dopo cinque secondi non è accessibile da solo: chi usa lo screen reader può non arrivarci in tempo.
+La regola per le notifiche è questa: se un messaggio conferma un'azione, va nella regione di stato. Se un messaggio chiede una decisione, sta in una card con i pulsanti, e il focus va al primo pulsante. Un toast che sparisce dopo cinque secondi non è accessibile da solo: chi usa il lettore di schermo può non arrivarci in tempo.
 
 ## Chiedere una schermata intera all'AI
 
@@ -210,7 +218,7 @@ Il file `ai/prompt-di-esempio.md` ha il prompt completo per la schermata di elen
 
 ## Regole per l'AI
 
-`CLAUDE.md` ha ora una regola per le schermate: la regola 16. Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, o dichiara quali di questi stati non gestisce e perché. Le schermate usano i modelli documentati in `docs/schermate-enterprise.md`. La regola 12, sui testi, ora dice che `example-app/enterprise.tsx` è già convertita alle chiavi, mentre `main.tsx` resta in italiano. Le regole raccolte finora sono in `CLAUDE.md`; il capitolo 16 le riordinerà.
+`CLAUDE.md` ha ora una regola per le schermate: la regola 16. Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, o dichiara quali di questi stati non gestisce e perché. Le schermate usano i modelli documentati in `docs/schermate-enterprise.md`. La regola 12, sui testi, ora dice che `example-app/enterprise.tsx` è già convertita alle chiavi, mentre `main.tsx` resta in italiano. Le regole raccolte finora sono in `CLAUDE.md`; il capitolo 16 le raggrupperà per argomento, senza cambiare i numeri.
 
 ## Il repository dopo questo capitolo
 
@@ -224,7 +232,7 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
 - `ai/prompt-di-esempio.md`: il prompt per una schermata di elenco.
 - `README.md` e `design-system/README.md`: indici aggiornati.
 
-`src/ui/Checkbox.tsx` è il componente nuovo di questo capitolo, con le sue storie e il suo README in `components/checkbox/`, aggiunto dopo conferma; `src/index.ts` lo esporta. `src/ui/Table.tsx` cambia in un punto solo: una colonna può avere un'intestazione diversa dal testo e può essere non ordinabile (`sortable: false`). Serve per la casella "seleziona tutti", e ha la storia `ConSelezione`; `components/table/README.md` è aggiornato. Gli altri componenti non cambiano. La cartella `design-system/capitolo-14/` non cambia: resta la versione storica.
+`src/ui/Checkbox.tsx` è il componente nuovo di questo capitolo, con le sue storie e il suo README in `components/checkbox/`, aggiunto dopo conferma; `src/index.ts` lo esporta. `src/ui/Table.tsx` cambia in due punti. Una colonna può avere un'intestazione diversa dal testo e può essere non ordinabile (`sortable: false`): serve per la casella "seleziona tutti", e ha la storia `ConSelezione`. E `aria-sort` compare solo sulla colonna ordinata, come chiede ARIA e come già fa l'esempio HTML di `components/table/`; `components/table/README.md` è aggiornato. Gli altri componenti non cambiano in questo capitolo; le correzioni arrivate dopo nella versione attiva, come `role="list"` di `Grid` e i colori forzati della combo box, sono descritte nei capitoli 3 e 4. La cartella `design-system/capitolo-14/` non cambia: resta la versione storica.
 
 ## Prova
 
@@ -270,8 +278,8 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
 - **Il pulsante di gruppo è grigio e non si preme.** Non è un errore: le azioni di gruppo sono disabilitate finché nessuna riga è selezionata, e "Segna come spediti" anche quando le righe selezionate sono già spedite. Il numero nel pulsante dice quanti ordini tocca l'azione.
 - **La selezione resta su righe che non si vedono.** Non deve succedere: la pagina deseleziona le righe nascoste quando il filtro cambia. Se la tua versione non lo fa, un'azione potrebbe toccare ordini invisibili.
 - **Il dettaglio resta aperto su un ordine eliminato.** Il pannello deve cercare l'ordine nella lista attuale, non tenere una copia. Se tieni una copia, la schermata mostra dati che non esistono più.
-- **La tabella ordina, ma lo screen reader non lo dice.** Controlla che l'intestazione abbia `aria-sort`: `Table` lo imposta da solo quando l'utente usa il pulsante dell'intestazione. Se la pagina cambia l'ordine per conto suo, lo stato va aggiornato a mano.
-- **Lo screen reader ripete il conteggio a ogni lettera.** La regione di stato si aggiorna a ogni tasto. L'annuncio della ricerca parte dopo una pausa nella digitazione, con un timer che il tasto successivo annulla.
+- **La tabella ordina, ma il lettore di schermo non lo dice.** Controlla che l'intestazione abbia `aria-sort`: `Table` lo imposta da solo quando l'utente usa il pulsante dell'intestazione. Se la pagina cambia l'ordine per conto suo, lo stato va aggiornato a mano.
+- **Il lettore di schermo ripete il conteggio a ogni lettera.** La regione di stato si aggiorna a ogni tasto. L'annuncio della ricerca parte dopo una pausa nella digitazione, con un timer che il tasto successivo annulla.
 - **Il filtro nasconde tutto e l'utente non capisce perché.** Manca lo stato "Nessun risultato", o il testo di aiuto che spiega il filtro vuoto.
 - **Il focus si perde dopo la conferma.** Quando la card di conferma sparisce, il focus torna al `body`. Nell'esempio, dopo l'eliminazione il focus va al titolo "Elenco", e "Annulla" riporta il focus al pulsante che ha aperto la conferma. Lo stesso vale per ogni azione che fa sparire o disabilita il suo pulsante: "Rimuovi i filtri" sparisce con la card vuota, "Chiudi dettaglio" con il contenuto del pannello, e "Segna come spediti" si disabilita appena ha finito. Un pulsante che si disabilita mentre ha il focus lo perde come uno che sparisce.
 - **Su telefono clicco un cliente e non succede niente.** Il dettaglio si è aperto sotto l'elenco, fuori dallo schermo. Sposta il focus sul pannello quando si apre.
@@ -279,7 +287,7 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
 - **La card di conferma dice "Elimina 0 ordini".** La selezione è cambiata mentre la card era aperta. Chiudi la card quando la selezione si svuota.
 - **`check:i18n` segnala una chiave mancante.** Una chiave nuova va scritta in tutte e tre le lingue, con le stesse variabili. Se manca in tedesco, il compilatore lo dice prima ancora del controllo.
 - **"1 ordini eliminati."** La frase è costruita con una sola chiave. I conteggi hanno due chiavi, `.one` e `.other`, e si scrivono con `plurale()`.
-- **La build fallisce con più pagine.** La voce in `rollupOptions.input` deve elencare ogni pagina HTML. Una pagina nuova senza voce non viene compilata, e in sviluppo funziona: l'errore compare solo nella build.
+- **Una pagina manca nella build.** La voce in `rollupOptions.input` deve elencare ogni pagina HTML. Una pagina nuova senza voce funziona in sviluppo, ma la build non la genera e non dà errori: te ne accorgi solo cercandola in `dist-app/`.
 
 ## Domande frequenti
 
@@ -304,7 +312,7 @@ Il capitolo è completo quando:
 
 - `npm run dev` apre `enterprise.html` senza errori in console;
 - il filtro per testo e per stato combinati mostra le righe giuste, e la card "Nessun ordine corrisponde ai filtri" compare quando non ce ne sono;
-- l'intestazione ordinata ha `aria-sort="ascending"` o `"descending"`, le altre ordinabili `"none"`, e la colonna di selezione non ha l'attributo;
+- l'intestazione ordinata ha `aria-sort="ascending"` o `"descending"`, e le altre intestazioni, compresa la colonna di selezione, non hanno l'attributo;
 - "Seleziona tutti" è indeterminato con alcune righe scelte, e i pulsanti di gruppo mostrano il conteggio giusto;
 - la conferma riceve il focus, e "Annulla" lascia i dati com'erano;
 - dopo ogni azione il focus è su un elemento della pagina, mai sul `body`: prova "Rimuovi i filtri", "Chiudi dettaglio" e "Segna come spediti";

@@ -35,5 +35,5 @@
   <text x="395" y="310" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">codice in questa appendice</text>
   <text x="395" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">da aggiungere</text>
   <text x="30" y="384" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Verde: componente e storie presenti in design-system/capitolo-15/. Tratteggiato: da aggiungere con lo stesso schema:</text>
-  <text x="30" y="402" font-family="system-ui, sans-serif" font-size="11" fill="#475569">tipi, stati, README, CSS, HTML di esempio e storie. Le varianti si concordano prima (regole 3 e 10 di CLAUDE.md).</text>
+  <text x="30" y="402" font-family="system-ui, sans-serif" font-size="11" fill="#475569">tipi, stati, README, CSS, storie e, dove basta, HTML di esempio. Varianti da concordare (regole 3 e 10).</text>
 </svg>

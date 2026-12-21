@@ -8,11 +8,13 @@ Versione del design system: `design-system/capitolo-12/`. Parte dalla versione d
 
 ## Due forme della stessa data
 
-Una data ha due vite. Quella nei dati serve al programma: si confronta, si ordina, si salva in un database, si manda a un'API. Quella sullo schermo serve a una persona: deve essere leggibile nella sua lingua e nel suo modo di scrivere le date.
+La forma nei dati serve al programma: si confronta, si ordina, si salva in un database, si manda a un'API. Quella sullo schermo serve a una persona: deve essere leggibile nella sua lingua e nel suo modo di scrivere le date.
 
 La prima forma si sceglie una volta. La seconda cambia con l'utente. Un ordine creato il 13 dicembre 2026 è lo stesso giorno per un utente italiano, che lo legge "13/12/2026", e per un utente americano, che lo legge "12/13/2026". Nel database è una sola data.
 
 ![Due colonne a confronto: nei dati la data è 2026-12-13, una sola forma; sullo schermo la stessa data diventa 13 dicembre 2026 o 13/12/26 secondo la regione](images/53-due-forme-della-data.svg)
+
+*Figura 12.1: nei dati la data ha una sola forma, ISO; sullo schermo prende il formato dell'utente, e si rifà sempre dal dato.*
 
 La regola del repository sta in una frase: nei dati e negli scambi una sola forma, sullo schermo quella dell'utente. Il testo si ricava sempre dal dato. Il percorso inverso, dal testo al dato, esiste solo in un punto: quando l'utente digita una data, e lì passa da una funzione di lettura che può rifiutare il testo.
 
@@ -80,7 +82,7 @@ La funzione che riconosce una data, `parseDataIso`, rifiuta tutte queste forme e
 - **L'istante.** Il momento in cui è stato creato un ordine. È un punto nel tempo, e il giorno in cui cade dipende dal fuso di chi guarda. Si scrive `2026-12-13T09:30:00Z`.
 - **La data e ora locali.** L'apertura di un negozio alle 9:00. Non ha fuso, perché le 9:00 sono quelle del luogo, anche per chi lo guarda da Tokyo. Si scrive `2026-12-13T09:00`, senza `Z`.
 
-La differenza non è teorica. Una scadenza, che è un giorno di calendario, salvata come istante a mezzanotte UTC appare il giorno prima a chi sta a ovest di Greenwich. Un istante salvato come giorno perde l'ora: due ordini creati la stessa sera, uno prima e uno dopo mezzanotte, finiscono in giorni diversi per chi sta a Roma e nello stesso giorno per chi sta a Londra. Un'apertura alle 9:00 salvata come istante cambia ora quando cambia l'ora legale.
+La differenza non è teorica. Una scadenza, che è un giorno di calendario, salvata come istante a mezzanotte UTC appare il giorno prima a chi sta a ovest di Greenwich. Un istante salvato come giorno perde l'ora, e il giorno salvato dipende dal fuso di chi lo calcola: due ordini creati alle 23:30 e alle 00:30 di Roma finiscono in due giorni diversi se il giorno lo calcola un computer a Roma, e nello stesso giorno se lo calcola un server a Londra, dove sono le 22:30 e le 23:30. Un'apertura alle 9:00 salvata come istante cambia ora quando cambia l'ora legale.
 
 Il tipo va scritto nel codice. Il repository usa tre tipi distinti in TypeScript:
 
@@ -144,7 +146,7 @@ Il repository sceglie la seconda strada, in `design-system/capitolo-12/src/date/
 
 Tre scelte meritano una spiegazione. Le festività non sono nel codice: cambiano per paese, per regione e per azienda, e un elenco fisso diventerebbe sbagliato in pochi mesi. Chi usa la funzione le passa come lista. `aggiungiMesi` tronca al giorno che esiste: il 31 gennaio più un mese dà il 28 febbraio, non il 3 marzo. L'aritmetica dei mesi non può inventare un giorno. E il file non usa mai `Date.UTC(anno, …)` da solo, per la trappola degli anni da 0 a 99: costruisce le date con `setUTCFullYear`, che prende l'anno com'è.
 
-La decisione ha un costo. Le funzioni coprono il caso del repository e nient'altro: niente fusi, niente ore legali, niente calendari diversi da quello gregoriano. Quando il progetto ne ha bisogno, la strada è la libreria o `Temporal`, lo standard previsto in ES2027, e la scelta va fatta con l'utente.
+La decisione ha un costo. Le funzioni coprono il caso del repository e nient'altro: niente fusi, niente ore legali, niente calendari diversi da quello gregoriano. Quando il progetto ne ha bisogno, la strada è la libreria o `Temporal`, e la scelta va fatta con l'utente.
 
 ## Dal dato alla visualizzazione
 
@@ -153,6 +155,8 @@ Il dato entra nel sistema come ISO e ne esce come ISO. Quando serve mostrarlo, p
 Il percorso va in una sola direzione:
 
 ![Schema a due percorsi: dal testo digitato al dato, con leggiData e dataIsoDaDate; dal dato alla visualizzazione, con dateDaDataIso, il formattatore della regione e l'elemento time](images/54-conversioni-iso-testo.svg)
+
+*Figura 12.2: le due direzioni della conversione, dal testo digitato al dato e dal dato alla visualizzazione, con una funzione per passo.*
 
 Dal dato al testo: la data ISO diventa un `Date` a mezzanotte locale con `dateDaDataIso`, poi il formattatore della regione la scrive. Il formattatore `data` del capitolo 11 ha tre stili: `corto` (13/12/26), `medio` (13 dic 2026) ed `esteso` (13 dicembre 2026). La scelta dello stile è della schermata, non del dato.
 
@@ -194,7 +198,7 @@ import { Data, comeDataIso, parseIstanteIso, parseDataOraLocale } from '../src';
 <Data tipo="locale" valore={negozio.apertura} />
 ```
 
-Per il giorno, `valore` è un `DataIso`. Per l'istante è un `IstanteIso`, e il componente lo mostra con data e ora nel fuso e nel formato di chi guarda; con `conOra={false}` mostra solo la data. Per la data e ora locali è un `DataOraLocale`, mostrato così com'è, senza conversioni di fuso. Il componente non accetta un `Date`: la conversione passa da `dataIsoDaDate` in un punto solo, all'ingresso.
+Per il giorno, `valore` è un `DataIso`. Per l'istante è un `IstanteIso`, e il componente lo mostra con data e ora nel fuso e nel formato di chi guarda; con `conOra={false}` mostra solo la data. Per la data e ora locali è un `DataOraLocale`, mostrato così com'è, senza conversioni di fuso. Un limite va detto: il componente la ricostruisce nel fuso del browser, quindi un'ora che lì non esiste (le 02:30 del 29 marzo per chi è in Italia) viene mostrata come 03:30. Il componente non accetta un `Date`: la conversione passa da `dataIsoDaDate` in un punto solo, all'ingresso.
 
 Il componente non ha testi fissi. Il testo viene dai formattatori, e la sola scelta della pagina è lo stile. Per questo non ha chiavi nei dizionari.
 
@@ -251,7 +255,7 @@ L'esempio viene dal formattatore della regione: l'utente americano legge `12/13/
 
 Lo stile `corto` non va bene per l'esempio, perché in italiano scrive l'anno a due cifre, `13/12/26`: il messaggio chiederebbe quattro cifre mostrandone due, e `leggiData` rifiuterebbe proprio l'esempio. Per questo `formati.ts` ha un formattatore apposta, `dataPerCampo`, che scrive la data nella forma che `leggiData` rilegge: giorno e mese a due cifre, anno a quattro, nell'ordine e con il separatore della regione. Un test controlla l'andata e il ritorno: il testo di `dataPerCampo`, passato a `leggiData`, restituisce la stessa data. Lo stesso formattatore serve per il valore iniziale di un campo di testo che modifica una data già salvata.
 
-Il tedesco usa la forma di cortesia, come chiede il glossario: "Geben Sie", non "Gib". In una chiave nuova è l'errore più facile, perché il "du" è più corto e un traduttore automatico lo sceglie spesso; il controllo `check:i18n` non lo vede, il glossario sì.
+Il tedesco usa la forma di cortesia, come chiede il glossario: "Geben Sie", non "Gib". In una chiave nuova è l'errore più facile, perché il "du" è più corto e un traduttore automatico lo sceglie spesso; il controllo `check:i18n` non lo vede, e lo ferma solo chi rilegge con il glossario.
 
 Lo stesso esempio serve prima dell'errore: come testo di aiuto sotto il campo ("Per esempio 13/12/2026"), così l'utente sa che forma usare prima di sbagliarla.
 
@@ -274,7 +278,7 @@ Il campo nativo va usato quando basta: una data di nascita, una scadenza. Quando
 
 ### Accessibilità di un calendario
 
-Un calendario visivo è difficile con il mouse e molto più difficile con la tastiera. Un calendario accessibile deve permettere di muoversi tra i giorni con le frecce, tra i mesi con `PagSu` e `PagGiù`, di selezionare con `Invio` o `Spazio`, e di chiudere con `Esc`. Il giorno attivo ha il focus visibile. Ogni giorno ha un'etichetta completa per lo screen reader, non solo il numero, e il cambio di mese viene annunciato. Il campo di testo resta sempre disponibile: chi conosce la data la scrive più in fretta di quanto la trovi in una griglia.
+Un calendario visivo è difficile con il mouse e molto più difficile con la tastiera. Un calendario accessibile deve permettere di muoversi tra i giorni con le frecce, tra i mesi con `PagSu` e `PagGiù`, di selezionare con `Invio` o `Spazio`, e di chiudere con `Esc`. Il giorno attivo ha il focus visibile. Ogni giorno ha un'etichetta completa per il lettore di schermo, non solo il numero, e il cambio di mese viene annunciato. Il campo di testo resta sempre disponibile: chi conosce la data la scrive più in fretta di quanto la trovi in una griglia.
 
 È un componente piccolo ma non banale, e il capitolo non lo costruisce: prima serve la decisione di come si comporta.
 
@@ -294,7 +298,7 @@ Il tipo distingue le stringhe in arrivo. Un'API che restituisce `"2026-12-13"` p
 
 Validare ciò che arriva è il passo che manca più spesso. Un'API che restituisce `"2026-02-30"` non va accettata senza controllo: `parseDataIso` lo rifiuta, e la schermata mostra un errore invece di una data sbagliata.
 
-Per gli istanti la validazione ha una trappola in più. La prima versione di `parseIstanteIso` controllava la forma con un'espressione regolare e poi chiedeva a `Date.parse` se il valore era valido. Sembra prudente, ma `Date.parse` di V8 accetta `2026-02-30T10:00:00Z`, che diventa il 2 marzo, e `2026-12-13T24:00:00Z`, che diventa il giorno dopo. La versione del repository controlla ogni parte: la data con `parseDataIso`, l'ora da 00 a 23, i minuti e i secondi da 00 a 59, lo scostamento fino a 23:59. I test coprono questi casi, perché una validazione che non rifiuta niente è peggio di nessuna: dà sicurezza senza darla.
+Per gli istanti la validazione ha una trappola in più. La soluzione che viene in mente per prima è controllare la forma con un'espressione regolare e poi chiedere a `Date.parse` se il valore è valido. Sembra prudente, ma `Date.parse` di V8 accetta `2026-02-30T10:00:00Z`, che diventa il 2 marzo, e `2026-12-13T24:00:00Z`, che diventa il giorno dopo. La versione del repository controlla ogni parte: la data con `parseDataIso`, l'ora da 00 a 23, i minuti e i secondi da 00 a 59, lo scostamento fino a 23:59. I test coprono questi casi, perché una validazione che non rifiuta niente è peggio di nessuna: dà sicurezza senza darla.
 
 ### JSON e i `Date`
 
@@ -323,7 +327,7 @@ Nelle esportazioni (capitolo 11) le date escono in ISO quando il file è per un 
 
 "Oggi" sembra il valore più semplice, e ha due problemi.
 
-Il primo è che dipende dal fuso. Alle 23:30 di Roma del 13 dicembre, a Tokyo è già il 14 e a New York è ancora il 13 pomeriggio. "Oggi" è il giorno di calendario di chi guarda, e `oggi()` lo calcola con il giorno locale del computer. Il capitolo 13 spiega quando il fuso giusto non è quello del computer, per esempio quando una scadenza è "entro oggi, ora di Milano".
+Il primo è che dipende dal fuso. Alle 23:30 di Roma del 13 dicembre, a Tokyo è già il 14 e a New York è ancora il pomeriggio del 13. "Oggi" è il giorno di calendario di chi guarda, e `oggi()` lo calcola con il giorno locale del computer. Il capitolo 13 spiega quando il fuso giusto non è quello del computer, per esempio quando una scadenza è "entro oggi, ora di Milano".
 
 Il secondo è che cambia. Un test che confronta una data con `new Date()` passa oggi e fallisce domani; una storia che mostra "tra 3 giorni" cambia ogni giorno. Per questo `oggi` riceve l'orologio come parametro:
 
@@ -336,7 +340,7 @@ oggi(() => new Date(2026, 11, 13, 23, 59));     // nei test e nelle storie: semp
 
 ## Calcoli con le date
 
-I calcoli sembrano semplici e sbagliano facilmente. Il repository li fa con le funzioni del capitolo, sul giorno di calendario e in UTC.
+I calcoli sembrano semplici e sbagliano facilmente. Il repository li fa con le funzioni del capitolo, sul giorno di calendario e in UTC. Negli esempi le date sono scritte come testo per brevità: in TypeScript si passano da `comeDataIso('2026-12-31')`, perché il tipo `DataIso` non accetta una stringa qualsiasi.
 
 Aggiungere giorni è semplice: `aggiungiGiorni('2026-12-31', 1)` dà `2027-01-01`, senza spostarsi di un'ora quando passa l'ora legale. Aggiungere mesi è più delicato: `aggiungiMesi('2026-01-31', 1)` dà `2026-02-28`. Se il mese di arrivo è più corto, si usa l'ultimo giorno che esiste. La conseguenza va saputa: `aggiungiMesi` non si annulla da solo. Il 31 gennaio più un mese è il 28 febbraio, e il 28 febbraio meno un mese è il 28 gennaio.
 
@@ -365,11 +369,11 @@ settimanaIso('2027-01-01'); // { anno: 2026, settimana: 53 }
 settimanaIso('2029-12-31'); // { anno: 2030, settimana: 1 }
 ```
 
-Un report "settimana 1 del 2030" che usa l'anno della data mette il 31 dicembre 2029 nella settimana 1 del 2029, cioè un anno prima. Per questo `settimanaIso` restituisce sempre l'anno insieme al numero. Gli Stati Uniti usano spesso un'altra numerazione, con la settimana che inizia la domenica e la settimana 1 che contiene il 1 gennaio: se un prodotto la mostra, la numerazione è una preferenza da decidere, non un dettaglio.
+Un report "settimana 1 del 2030" che usa l'anno della data mette il 31 dicembre 2029 nella settimana 1 del 2029, cioè un anno prima. Per questo `settimanaIso` restituisce sempre l'anno insieme al numero. Gli Stati Uniti usano spesso un'altra numerazione, con la settimana che inizia la domenica e la settimana 1 che contiene il 1° gennaio: se un prodotto la mostra, la numerazione è una preferenza da decidere, non un dettaglio.
 
 ### L'età
 
-L'età a una data si calcola con `anniCompiuti(nascita, al)`, non dividendo i giorni per 365,25: la divisione sbaglia il giorno del compleanno. Il caso particolare è chi è nato il 29 febbraio. La funzione considera compiuti gli anni il 1 marzo negli anni non bisestili. Alcuni ordinamenti usano il 28 febbraio: quando l'età ha un effetto legale (un'età minima per un servizio), la regola va decisa con chi conosce le norme del paese, e scritta in un test.
+L'età a una data si calcola con `anniCompiuti(nascita, al)`, non dividendo i giorni per 365,25: la divisione sbaglia il giorno del compleanno. Il caso particolare è chi è nato il 29 febbraio. La funzione considera compiuti gli anni il 1° marzo negli anni non bisestili. Alcuni ordinamenti usano il 28 febbraio: quando l'età ha un effetto legale (un'età minima per un servizio), la regola va decisa con chi conosce le norme del paese, e scritta in un test.
 
 ## Date parziali
 
@@ -383,9 +387,9 @@ Una tabella di ordini mostra le date, le ordina e le filtra. Ognuno di questi pa
 
 Per ordinare si usa il valore ISO, non il testo visualizzato. Se si ordinasse il testo `01/02/2026` e `01/12/2026`, dicembre finirebbe dopo febbraio solo per caso, e `01/01/2027` finirebbe prima di entrambi. La colonna mostra il formato dell'utente, ma l'ordinamento lavora sul dato.
 
-Per filtrare per intervallo bisogna decidere se gli estremi sono inclusi. Un filtro "dal 1 al 31 dicembre" di solito include il 31: l'utente cerca gli ordini di quel giorno. `nelIntervallo` ha il valore predefinito inclusivo, e il caso esclusivo va scritto esplicitamente, come in "prima del 15".
+Per filtrare per intervallo bisogna decidere se gli estremi sono inclusi. Un filtro "dal 1° al 31 dicembre" di solito include il 31: l'utente cerca gli ordini di quel giorno. `nelIntervallo` ha il valore predefinito inclusivo, e il caso esclusivo va scritto esplicitamente, come in "prima del 15".
 
-Con gli istanti il filtro ha una trappola. Il filtro "fino al 31 dicembre" applicato agli istanti come `creatoIl <= '2026-12-31T00:00'` esclude tutto il 31, tranne la mezzanotte. La forma corretta è "prima dell'inizio del giorno dopo": `creatoIl < inizio del 1 gennaio`, con l'inizio calcolato nel fuso dell'utente (capitolo 13). Il filtro sui giorni si scrive con i giorni; quello sugli istanti con un estremo escluso.
+Con gli istanti il filtro ha una trappola. Il filtro "fino al 31 dicembre" applicato agli istanti come `creatoIl <= '2026-12-31T00:00'` esclude tutto il 31, tranne la mezzanotte. La forma corretta è "prima dell'inizio del giorno dopo": `creatoIl < inizio del 1° gennaio`, con l'inizio calcolato nel fuso dell'utente (capitolo 13). Il filtro sui giorni si scrive con i giorni; quello sugli istanti con un estremo escluso.
 
 Una schermata che mostra una colonna di date usa `dateDaDataIso` e il formattatore, o direttamente il componente `Data`, e ordina con il confronto ISO.
 
@@ -400,13 +404,13 @@ Le date sono testo, e valgono le regole del capitolo 11 sui formati: si leggono 
 
 ## Nel catalogo e nei test
 
-Il catalogo di Storybook mostra il componente `Data` con date fisse. Nessuna storia usa "oggi": una storia così cambia ogni giorno, e un test visivo fallisce senza che il codice sia cambiato. Il componente ha cinque storie: il giorno, il giorno esteso, l'istante, la data e ora locali e San Silvestro, il 31 dicembre, il caso in cui uno spostamento di un giorno cambia anche l'anno.
+Il catalogo di Storybook mostra il componente `Data` con date fisse. Nessuna storia usa "oggi": una storia così cambia ogni giorno, e un test visivo fallisce senza che il codice sia cambiato. Il componente ha cinque storie: il giorno, il giorno esteso, l'istante, la data e ora locali, e San Silvestro (il 31 dicembre: il caso in cui uno spostamento di un giorno cambia anche l'anno).
 
 Una data fissa non basta a rendere stabile una storia. La storia `Istante` mostra le 9:30 UTC nel fuso di chi apre il catalogo: le 10:30 a Roma, le 1:30 a Los Angeles. È il comportamento voluto del componente, ma un test visivo che la confronta con un'immagine salvata deve girare sempre nello stesso fuso. Il capitolo 13 aggiunge il fuso alle preferenze, e da lì la storia potrà fissarlo.
 
 I test sulle conversioni vanno scritti in entrambe le direzioni. Dal testo al dato: `parseDataIso` riconosce le forme giuste e rifiuta le sbagliate, `leggiData` legge `13/12/2026` in italiano e `12/13/2026` in inglese. Dal dato al testo: `dataIsoDaDate` e `dateDaDataIso` restano sullo stesso giorno, e il formattatore scrive il formato della regione. Un test di sola andata non basta: una conversione che funziona in un verso e sbaglia nell'altro passa inosservata.
 
-Vanno scritti anche in più fusi. Molti errori sulle date non si vedono dall'Italia: la mezzanotte UTC di `new Date('2026-12-13')` a Roma è l'una di notte dello stesso giorno, e il giorno sembra giusto. Lo stesso codice a Los Angeles mostra il 12. `iso.test.mjs` ripete le conversioni con cinque fusi: Roma, Los Angeles, Kiritimati (quattordici ore avanti rispetto a UTC), Calcutta (con la mezz'ora) e San Paolo. In Node basta assegnare `process.env.TZ` perché `Date` cambi fuso; una piccola funzione del test, `conFuso`, lo cambia e lo ripristina. Le date scelte sono quelle in cui gli errori si vedono: il 1 gennaio, il 31 dicembre, il 29 febbraio, i giorni del cambio dell'ora.
+Vanno scritti anche in più fusi. Molti errori sulle date non si vedono dall'Italia: la mezzanotte UTC di `new Date('2026-12-13')` a Roma è l'una di notte dello stesso giorno, e il giorno sembra giusto. Lo stesso codice a Los Angeles mostra il 12. `iso.test.mjs` ripete le conversioni con cinque fusi: Roma, Los Angeles, Kiritimati (quattordici ore avanti rispetto a UTC), Calcutta (con la mezz'ora) e San Paolo. In Node basta assegnare `process.env.TZ` perché `Date` cambi fuso; una piccola funzione del test, `conFuso`, lo cambia e lo ripristina. Le date scelte sono quelle in cui gli errori si vedono: il 1° gennaio, il 31 dicembre, il 29 febbraio, i giorni del cambio dell'ora, e il 4 novembre 2018, quando a San Paolo l'ora cambiava a mezzanotte e il giorno cominciava all'una.
 
 `npm run check:date` esegue due controlli: `controlla-date.mjs` e i test di `iso.test.mjs`. Il primo cerca nel codice le forme riconoscibili degli errori tipici: `new Date` o `Date.parse` con una data ISO scritta a mano, `toISOString()` tagliato per ricavare il giorno, `valueAsDate`. Il controllo ha un limite, ed è giusto dirlo: cerca testo, e non vede `new Date(variabile)` né un `Date` passato a `JSON.stringify` dentro un oggetto. Quei casi li fermano i tipi, perché un `DataIso` non è un `Date`, e la revisione. Un controllo che passa dice che le forme più comuni non ci sono, non che il codice è corretto.
 
@@ -423,7 +427,7 @@ Le regole da aggiungere sono queste:
 - La visualizzazione passa dai formattatori (`data`, `ora`, `dataOra`) e dal componente `Data`. Non si compongono data e ora concatenando testi. In un campo di testo la data si scrive con `dataPerCampo`, la forma che `leggiData` rilegge.
 - "Oggi" si ottiene con `oggi()`, e nei test con un orologio fisso.
 
-Le regole entrano in `CLAUDE.md` come sezione a parte, "Date", e da qui valgono per ogni versione attiva: tutte le versioni successive, fino alla 15, contengono `src/date/iso.ts` e il controllo `check:date`.
+Le regole entrano in `CLAUDE.md` come sezione a parte, "Date (capitolo 12)", e da qui valgono per ogni versione attiva: tutte le versioni successive, fino alla 15, contengono `src/date/iso.ts` e il controllo `check:date`.
 
 Il prompt di esempio per il form con una data di scadenza sta in `ai/prompt-di-esempio.md`. Dice esplicitamente che il form non esiste e va creato in un file nuovo: un prompt che rimanda a un file inesistente porta l'assistente a inventarlo o a modificare quello sbagliato. Il prompt chiede un campo che produce un `DataIso`, rifiuta le date che non si leggono con la chiave `campo.dataErrore`, calcola il limite con `aggiungiGiorniLavorativi` e `oggi()`, e non tocca altri file.
 

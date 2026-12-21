@@ -33,3 +33,5 @@ type Story = StoryObj<typeof meta>;
 export const PrimaVoceCorrente: Story = {};
 // Nessuna voce corrente: per esempio la pagina non trovata.
 export const NessunaVoceCorrente: Story = { args: { correnteIniziale: '' } };
+// Tema scuro: la voce corrente si riconosce anche dal peso del testo, non solo dal colore.
+export const TemaScuro: Story = { parameters: { tema: 'scuro' } };

@@ -1,5 +1,8 @@
 // Server finto: dati di prova degli ordini dietro un solo punto di accesso.
-// Lo scenario si sceglie con ?scenario=normale | lento | errore nell'indirizzo (per le prove).
+// Lo scenario si sceglie con ?scenario=normale | lento | errore | errore-azioni nell'indirizzo
+// (per le prove), e vale fino al prossimo caricamento della pagina:
+// - errore: falliscono la lettura e le azioni;
+// - errore-azioni: la lettura riesce, le azioni (salvare, segnare come spediti, eliminare) falliscono.
 // Il server finto non è un server vero. Parla il formato di scambio: le date arrivano
 // come testo ISO (AAAA-MM-GG per il giorno, RFC 3339 per l'istante). La conversione
 // ai tipi dell'applicazione avviene solo in src/dati/confine.ts.
@@ -30,14 +33,15 @@ const ORDINI: OrdineDalServer[] = [
   { id: 'O-1012', cliente: 'Esposito', stato: 'in_preparazione', totale: 133, scadenza: '2027-01-15', creato: '2026-12-15T09:00:00Z' },
 ];
 
-export type Scenario = 'normale' | 'lento' | 'errore';
+export type Scenario = 'normale' | 'lento' | 'errore' | 'errore-azioni';
 
 function scenarioIniziale(): Scenario {
   const valore = new URLSearchParams(globalThis.location?.search ?? '').get('scenario');
-  return valore === 'lento' || valore === 'errore' ? valore : 'normale';
+  return valore === 'lento' || valore === 'errore' || valore === 'errore-azioni' ? valore : 'normale';
 }
 
 const scenario: Scenario = scenarioIniziale();
+const azioniFalliscono = scenario === 'errore' || scenario === 'errore-azioni';
 
 export function richiediOrdini(signal?: AbortSignal): Promise<OrdineDalServer[]> {
   return new Promise((resolve, reject) => {
@@ -54,23 +58,28 @@ export function richiediOrdini(signal?: AbortSignal): Promise<OrdineDalServer[]>
 }
 
 // Segna come spediti gli ordini indicati. Modifica i dati finti in memoria.
+// Negli scenari d'errore l'azione fallisce e nessuno stato cambia.
 export function segnaSpediti(ids: string[]): Promise<void> {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     setTimeout(() => {
+      if (azioniFalliscono) {
+        reject(new Error('Server finto: aggiornamento fallito'));
+        return;
+      }
       for (const o of ORDINI) if (ids.includes(o.id)) o.stato = 'spedito';
       resolve();
     }, 300);
   });
 }
 
-// Salva un ordine: crea (id null) o aggiorna. Con lo scenario errore il salvataggio fallisce,
+// Salva un ordine: crea (id null) o aggiorna. Negli scenari d'errore il salvataggio fallisce,
 // così si prova che il form resta aperto con i dati inseriti.
 export type DatiOrdine = Omit<OrdineDalServer, 'id' | 'creato'>;
 
 export function salvaOrdine(id: string | null, dati: DatiOrdine): Promise<OrdineDalServer> {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      if (scenario === 'errore') {
+      if (azioniFalliscono) {
         reject(new Error('Server finto: salvataggio fallito'));
         return;
       }
@@ -92,11 +101,11 @@ export function salvaOrdine(id: string | null, dati: DatiOrdine): Promise<Ordine
   });
 }
 
-// Elimina gli ordini indicati. Con lo scenario errore l'eliminazione fallisce e nulla viene cancellato.
+// Elimina gli ordini indicati. Negli scenari d'errore l'eliminazione fallisce e nulla viene cancellato.
 export function eliminaOrdini(ids: string[]): Promise<void> {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      if (scenario === 'errore') {
+      if (azioniFalliscono) {
         reject(new Error('Server finto: eliminazione fallita'));
         return;
       }

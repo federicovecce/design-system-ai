@@ -160,7 +160,8 @@ export function anniCompiuti(nascita: DataIso, al: DataIso): number {
 
 // I giorni di fine settimana, come in Date.getDay() (0 = domenica, 6 = sabato). Sabato e domenica
 // valgono per le regioni del repository; in Egitto o in Arabia Saudita sono venerdì e sabato.
-// Per una regione li dà la proprietà weekInfo.weekend del Locale di Intl, in formati.ts (con 7 = domenica).
+// Per una regione li dà il Locale di Intl (getWeekInfo().weekend, o weekInfo.weekend in Node 22, con 7 = domenica):
+// il repository non li legge ancora, e chi li aggiunge passa da formati.ts.
 export type FineSettimana = readonly number[];
 const sabatoEDomenica: FineSettimana = [6, 0];
 
@@ -233,6 +234,9 @@ function oraValida(testo: string): boolean {
 // Vero se il testo è un istante RFC 3339 con la `Z` o con lo scostamento (`+01:00`), e se ogni parte
 // esiste. Non basta Date.parse: V8 accetta `2026-02-30T10:00:00Z` e lo sposta al 2 marzo, e accetta
 // `T24:00`. Un istante senza fuso non lo accettiamo: è una data e ora locali, con il suo tipo.
+// Tre differenze da RFC 3339, volute: accetta i minuti senza secondi (`T09:00Z`); rifiuta il secondo
+// intercalare `:60`, che Date non rappresenta; accetta `-00:00` ma lo tratta come UTC, e perde il
+// significato di "fuso del luogo sconosciuto".
 const formaIstante = /^(\d{4}-\d{2}-\d{2})[Tt]([^Zz+-]+)([Zz]|[+-](\d{2}):(\d{2}))$/;
 export function parseIstanteIso(testo: string): IstanteIso | null {
   const m = formaIstante.exec(testo);

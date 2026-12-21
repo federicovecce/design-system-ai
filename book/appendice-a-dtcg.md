@@ -38,6 +38,8 @@ Il percorso del token è la catena dei nomi: `color.brand.600`. Il percorso è a
 
 ![Il file come albero: color e brand sono gruppi senza valore, 600 è un token con $value e $type; a destra il percorso color.brand.600 e le due regole su $value e figli](images/33-albero-token-dtcg.svg)
 
+*Figura A.1: il file come albero. I gruppi non hanno valore; il token ha `$value` e `$type`, e il suo percorso è il nome usato nei riferimenti.*
+
 ### Regole sui nomi
 
 - Un nome non può iniziare con `$`: le chiavi con `$` sono riservate alla specifica.
@@ -68,13 +70,13 @@ Un gruppo può anche ereditare i token di un altro gruppo con `$extends`, e poi 
 | `$value` | token | Il valore. Obbligatorio. |
 | `$type` | token o gruppo | Il tipo del valore. Su un gruppo vale per tutti i figli che non lo sovrascrivono. |
 | `$description` | token o gruppo | Testo leggibile su che cosa è e a che cosa serve. |
-| `$deprecated` | token o gruppo | Segnala un token da non usare più: `true`, oppure una stringa che spiega cosa usare al suo posto. Il valore resta, così i riferimenti non si rompono. |
+| `$deprecated` | token o gruppo | Segnala un token da non usare più: `true`, oppure una stringa che spiega cosa usare al suo posto. `false` dice che non è deprecato, e su un token annulla il valore ereditato dal gruppo. Il valore resta, così i riferimenti non si rompono. |
 | `$extensions` | token o gruppo | Dati specifici di uno strumento. Chi non li conosce li ignora. |
 | `$root` | dentro un gruppo | Il token base del gruppo. |
 | `$extends` | gruppo | Eredita i token da un altro gruppo. |
-| `$ref` | al posto di un valore | Riferimento in formato JSON Pointer (vedi "I riferimenti"). |
+| `$ref` | al posto di `$value`, o di una parte del valore | Riferimento in formato JSON Pointer (vedi "I riferimenti"). |
 
-Nel repository usiamo `$value`, `$type` e `$description`, e dal capitolo 14 `$extensions` per dichiarare se un tema è chiaro o scuro. `$deprecated` è ammesso e, dal capitolo 18, letto da due controlli: `tokens/validate.mjs` verifica che valga `true` o una stringa, che il sostituto nominato esista, e che durante la migrazione ogni tema e ogni marchio sostituiscano anche il vecchio nome; `tokens/usage.mjs` avvisa quando un componente lo usa. Oggi nessun token è deprecato. `$root`, `$extends` e `$ref` sono dello standard, ma la build del repository non li gestisce: `validate.mjs` li rifiuta con un messaggio che lo dice, invece di saltarli in silenzio.
+Nel repository usiamo `$value`, `$type` e `$description`, e dal capitolo 14 `$extensions` per dichiarare se un tema è chiaro o scuro. `$deprecated` è ammesso e, dal capitolo 18, letto da due controlli: `tokens/validate.mjs` verifica che valga `true`, `false` o una stringa, che il sostituto nominato esista, e che durante la migrazione ogni tema e ogni marchio sostituiscano anche il vecchio nome; `tokens/usage.mjs` avvisa quando un componente lo usa. Oggi nessun token è deprecato. `$root`, `$extends` e `$ref` sono dello standard, ma la build del repository non li gestisce: `validate.mjs` li rifiuta con un messaggio che lo dice, invece di saltarli in silenzio.
 
 ### Come si stabilisce il tipo
 
@@ -87,6 +89,8 @@ Il tipo di un token si stabilisce in quest'ordine:
 La specifica vieta agli strumenti di indovinare il tipo guardando il valore: `{ "value": 16, "unit": "px" }` senza `$type` non diventa una dimensione per deduzione.
 
 ![Il tipo di un token in tre passi: se il valore è un riferimento, il tipo è quello del token puntato; altrimenti il $type del token o del gruppo; altrimenti il token non è valido. Sotto, una dimensione senza $type che non diventa una dimensione](images/34-tipo-del-token.svg)
+
+*Figura A.2: come si stabilisce il tipo di un token, in tre passi. Il tipo non si deduce mai dal valore.*
 
 ## I riferimenti
 
@@ -112,18 +116,29 @@ Le graffe hanno due limiti:
 - **Puntano solo a token interi.** `{color.brand.600}` dà tutto il colore; con le graffe non c'è modo di prendere solo una delle sue componenti.
 - **Occupano tutto il valore.** `"{color.brand.600}"` è valido. La specifica non prevede stringhe che mescolano un riferimento con altro testo, come `"rgba({color.brand.600}, 0.5)"` o `"{space.md} + 4px"`: non sono riferimenti, e gli strumenti non sono tenuti a risolverle.
 
-Per puntare a una parte di un valore la specifica usa un secondo formato, `$ref`, con un percorso JSON Pointer:
+Per puntare a una parte di un valore la specifica usa un secondo formato, `$ref`, con un percorso JSON Pointer. Qui un colore prende il canale rosso e quello verde da `color.brand.600`, e cambia solo il blu:
 
 ```json
-"brand-red": {
-  "$type": "number",
-  "$value": { "$ref": "#/color/brand/600/$value/components/0" }
+"brand-variant": {
+  "$type": "color",
+  "$value": {
+    "colorSpace": "srgb",
+    "components": [
+      { "$ref": "#/color/brand/600/$value/components/0" },
+      { "$ref": "#/color/brand/600/$value/components/1" },
+      0.7
+    ]
+  }
 }
 ```
+
+Lo stesso formato può sostituire anche un token intero: `"$ref": "#/color/brand/600/$value"`, scritto al posto di `$value`, equivale a `"$value": "{color.brand.600}"`.
 
 La figura seguente mette a confronto i due formati: le graffe occupano tutto il valore, `$ref` può puntare a una sua parte.
 
 ![Confronto tra graffe e $ref: "{color.brand.600}" è valido perché occupa tutto il valore, la stringa rgba con le graffe dentro non lo è; $ref raggiunge la prima componente del colore con un percorso JSON Pointer](images/35-graffe-contro-ref.svg)
+
+*Figura A.3: le graffe puntano a un token intero e occupano tutto il valore; `$ref` può raggiungere una parte del valore.*
 
 Gli strumenti devono supportare entrambi i formati. Nel repository usiamo solo le graffe, che sono più leggibili e bastano per i nostri riferimenti a token interi.
 
@@ -287,6 +302,8 @@ Un controllo minimo, fatto con uno script, cerca queste cose:
 7. Dove c'è un `hex`, corrisponde ai `components`.
 
 ![I sette controlli su un file di token, ognuno con un riquadro da spuntare: JSON valido, nomi, struttura a token e gruppi, tipi, forma dei valori, riferimenti e hex](images/36-sette-controlli-token.svg)
+
+*Figura A.4: i sette controlli minimi su un file di token.*
 
 Non serve uno strumento complesso: è uno script breve, `tokens/validate.mjs`, introdotto nel capitolo 6. Al punto 2 lo script è più severo della specifica: accetta solo le chiavi `$value`, `$type`, `$description`, `$extensions`, `$deprecated` e `$schema`. Una chiave inventata, come `$colore`, è una "proprietà sconosciuta"; per `$root`, `$extends` e `$ref` il messaggio dice che la chiave "è prevista dallo standard, ma non è supportata da questo repository". Lo script controlla anche le regole del repository che lo standard non ha: i temi e i marchi del capitolo 14, e `$deprecated` come detto sopra.
 

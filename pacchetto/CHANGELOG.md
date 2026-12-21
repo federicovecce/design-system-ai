@@ -13,7 +13,7 @@ I componenti che mancavano alle schermate di un'applicazione intera: elenchi a p
 - Tono `pericolo` per `Card`: la conferma di un'azione distruttiva, nella pagina. Il bordo usa il ruolo `border.danger`; il pulsante che esegue l'azione è `danger`.
 - Componente `BarraLaterale`, la navigazione principale: un `nav` con link veri, la voce della pagina attuale con `aria-current="page"`, e `onNaviga` per cambiare pagina con il router dell'applicazione.
 - Componente `BarraSuperiore`, la testata: il marchio (logo e nome, forniti dall'applicazione) come link alla pagina iniziale, e l'area della sessione con avatar, nome dell'utente ed Esci, oppure Accedi.
-- Chiavi di testo nuove: `paginazione.*`, `caricamento.testo`, `navigazione.principale`, `sessione.area`, `sessione.accedi`, `sessione.esci`.
+- Chiavi di testo nuove: `paginazione.*`, `caricamento.testo`, `navigazione.principale`, `sessione.area`, `sessione.accedi`, `sessione.esci`, e `elenco.eliminazioneFallita` per l'esempio di errore della notifica.
 
 ### Modificato
 - Nessuna modifica ai componenti esistenti. Chi non passa `tono` a `Card` vede la stessa scheda di prima.

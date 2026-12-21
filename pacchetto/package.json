@@ -8,7 +8,9 @@
     "tokens/tokens.css",
     "tokens/theme.css",
     "tokens/tokens.json",
-    "docs",
+    "docs/regole-d-uso.md",
+    "docs/breakpoint.md",
+    "docs/schermate-enterprise.md",
     "src/i18n/glossario.md"
   ],
   "types": "./dist-lib/types/index.d.ts",

@@ -23,5 +23,5 @@
   <text x="488" y="191" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Esc: chiude, valore invariato</text>
 
   <text x="40" y="312" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Il focus non esce dal campo: l'opzione evidenziata si comunica con aria-activedescendant.</text>
-  <text x="40" y="340" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Lo screen reader annuncia ogni opzione mentre la si evidenzia, senza spostare il focus.</text>
+  <text x="40" y="340" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Il lettore di schermo annuncia ogni opzione mentre la si evidenzia, senza spostare il focus.</text>
 </svg>

@@ -30,3 +30,5 @@ export const Centrale: Story = { args: { paginaIniziale: 3 } };
 export const Ultima: Story = { args: { paginaIniziale: 5 } };
 // Una sola pagina: entrambi i pulsanti sono disabilitati.
 export const PaginaUnica: Story = { args: { pagineTotali: 1 } };
+// Tema scuro: pulsanti, testo della pagina e focus prendono i ruoli del tema.
+export const TemaScuro: Story = { args: { paginaIniziale: 3 }, parameters: { tema: 'scuro' } };

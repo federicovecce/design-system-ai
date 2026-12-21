@@ -11,3 +11,5 @@ type Story = StoryObj<typeof meta>;
 
 // Segnaposto mentre la schermata carica i dati: il testo è letto dallo screen reader.
 export const InCorso: Story = {};
+// Tema scuro: il segnaposto resta visibile sul fondo scuro.
+export const TemaScuro: Story = { parameters: { tema: 'scuro' } };

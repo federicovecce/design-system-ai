@@ -40,6 +40,8 @@ Tutti i sistemi di internazionalizzazione, dal più piccolo alla libreria più c
 
 ![I quattro pezzi: lingua corrente, catalogo dei messaggi, funzione di traduzione, formato. Sotto, il nome di ogni pezzo nel repository, in i18next e in react-intl](images/49-pezzi-sistema-i18n.svg)
 
+*Figura 10.1: i quattro pezzi di ogni sistema di i18n, con il loro nome nel repository, in i18next e in react-intl.*
+
 - **La lingua corrente.** Un valore unico per tutta l'applicazione, che ogni componente può leggere. Da dove arriva è una scelta di prodotto: la preferenza salvata dall'utente, poi la lingua del browser (`navigator.languages`), poi una lingua di riserva.
 - **Il catalogo dei messaggi.** Un dizionario per lingua: a ogni chiave corrisponde un testo. Qui lo chiamiamo *dizionario*; le librerie lo chiamano *messages*, *resources* o *catalog*.
 - **La funzione di traduzione.** Per convenzione si chiama `t()`. Riceve una chiave e le variabili, cerca il testo nel dizionario della lingua corrente e sostituisce le variabili.
@@ -60,6 +62,8 @@ Nei capitoli precedenti i testi stavano dentro i file: `<button>Salva</button>`,
 Il metodo è un altro. Il codice conosce una **chiave**, un nome che dice a cosa serve il testo. I testi stanno in un file a parte, uno per lingua:
 
 ![A sinistra il testo scritto nel codice, a destra la chiave e i tre dizionari con la sua traduzione](images/37-chiavi-fuori-dal-codice.svg)
+
+*Figura 10.2: il codice conosce solo la chiave; i testi stanno in un dizionario per lingua, con le stesse chiavi.*
 
 Il file con l'italiano è la lingua di partenza: è l'unico che una persona scrive a mano. Le altre lingue hanno le stesse chiavi. In questo repository il file è `src/i18n/messaggi.ts`:
 
@@ -238,14 +242,14 @@ Il passaggio costa poco se le regole di questo capitolo sono state rispettate. L
 
 ## I testi dentro i componenti
 
-Un design system ha testi propri, che non vengono dalla pagina. Il `ComboBox` mostra "Nessun risultato." quando la ricerca non trova niente. I chip con le scelte hanno un pulsante di rimozione con l'etichetta "Rimuovi Francia", letta dagli screen reader. Anche gli `aria-label` sono testi, e vanno tradotti quanto il resto.
+Un design system ha testi propri, che non vengono dalla pagina. Il `ComboBox` mostra "Nessun risultato." quando la ricerca non trova niente. I chip con le scelte hanno un pulsante di rimozione con l'etichetta "Rimuovi Francia", letta dai lettori di schermo. Anche gli `aria-label` sono testi, e vanno tradotti quanto il resto.
 
 Ci sono due strade per questi testi:
 
 1. **Il testo arriva come proprietà.** È la strada del `Button` e dell'`Input`: l'etichetta, il suggerimento e l'errore li passa chi usa il componente, già tradotti. Il componente non cambia, e lo stesso `Input` serve in ogni lingua.
-2. **Il design system porta messaggi predefiniti, da sovrascrivere.** È la strada del `ComboBox`: se la proprietà `emptyMessage` non c'è, compare il testo di default. Comodo, ma il default è scritto in italiano dentro il componente. Un default è un testo nel codice, anche se è pensato per essere cambiato.
+2. **Il design system porta messaggi predefiniti, da sovrascrivere.** È la strada del `ComboBox`: se la proprietà `emptyMessage` non c'è, compare il testo predefinito. Comodo, ma il testo predefinito è scritto in italiano dentro il componente. Un testo predefinito è un testo nel codice, anche se è pensato per essere cambiato.
 
-Nel nostro `ComboBox` ci sono testi scritti dentro il componente: il messaggio di default "Nessun risultato.", e le etichette "Rimuovi …" e "… scelte". Il repository li lascia così, per una ragione precisa: la regola 10 di `CLAUDE.md` vieta di aggiungere proprietà ai componenti senza chiedere. Il compito corretto è segnalare il problema e proporre la modifica, come nell'esercizio del capitolo 9. La proposta è di passare le etichette come proprietà, con un valore di default in italiano che però sia documentato come tale, e aggiungere le chiavi al dizionario.
+Nel nostro `ComboBox` ci sono testi scritti dentro il componente: il messaggio predefinito "Nessun risultato.", e le etichette "Rimuovi …" e "… scelte". Il repository li lascia così, per una ragione precisa: la regola 10 di `CLAUDE.md` vieta di aggiungere proprietà ai componenti senza chiedere. Il compito corretto è segnalare il problema e proporre la modifica, come nell'esercizio del capitolo 9. La proposta è di passare le etichette come proprietà, con un valore predefinito in italiano che però sia documentato come tale, e aggiungere le chiavi al dizionario.
 
 Nelle storie di `Button` e `Input`, invece, i testi sono già chiavi. `Button.stories.tsx` non scrive "Salva": scrive `chiave: 'azione.salva'`, e un piccolo wrapper traduce la chiave e passa il testo al `Button`:
 
@@ -263,13 +267,13 @@ function PulsanteTradotto({ chiave, variant, disabled, soloIcona }: ArgomentiTra
 }
 ```
 
-Con `soloIcona` la chiave non diventa testo visibile ma `aria-label`: il nome che legge lo screen reader è tradotto come tutto il resto.
+Con `soloIcona` la chiave non diventa testo visibile ma `aria-label`: il nome che legge il lettore di schermo è tradotto come tutto il resto.
 
 Lo stesso schema vale per `Input.stories.tsx`, con etichetta, suggerimento ed errore. Il componente `Button` e il componente `Input` restano uguali a prima: non ricevono nulla di nuovo.
 
 Il wrapper ha un prezzo, e va detto. Nel file della storia `component` non è più `Button`: è `PulsanteTradotto`. Il pannello Controls mostra quindi gli argomenti del wrapper, `chiave` e `soloIcona`, e non le proprietà vere del componente, `children` e `iconOnly`. Chi apre la storia per imparare a usare `Button` deve leggere il wrapper, o il README del componente. È un compromesso accettabile in un catalogo che serve a controllare le lingue; in un catalogo che serve soprattutto da documentazione converrebbe tenere `component: Button` e tradurre dentro la funzione `render` della storia.
 
-Le storie di `Card`, `Grid`, `Table` e `ComboBox` restano invece in italiano: i loro testi sono dati di esempio (nomi di clienti, paesi, stati di un ordine), e convertirli tutti avrebbe riempito il dizionario di chiavi che non insegnano niente di nuovo. Con il selettore su English mostrano ancora "Ordini recenti" e "Modifica". Non è una svista nascosta: la regola 12 di `CLAUDE.md` elenca questi file come "non ancora convertiti", così un assistente AI sa che i testi fissi che trova lì non sono un modello da copiare.
+Le storie di `Card`, `Grid`, `Table` e `ComboBox` restano invece in italiano: i loro testi sono dati di esempio (nomi di clienti, paesi, stati di un ordine), e convertirli tutti avrebbe riempito il dizionario di chiavi che non insegnano niente di nuovo. Con il selettore su English mostrano ancora "Ordini recenti" e "Modifica". Non è una svista nascosta: la regola 12 di `CLAUDE.md` rimanda al debito `testi` di `docs/debiti.md` (il registro dei debiti nasce nel capitolo 18), che elenca questi file come non ancora convertiti, così un assistente AI sa che i testi fissi che trova lì non sono un modello da copiare.
 
 I messaggi di errore dei campi, già visti nel capitolo 3, vanno trattati allo stesso modo. "Manca la @ nell'indirizzo." è un testo di prodotto, non del componente: il componente mostra l'errore che riceve, e chi scrive la pagina sceglie la chiave, `campo.emailErrore`, e la traduzione.
 
@@ -393,6 +397,8 @@ La stessa frase, in lingue diverse, ha lunghezze diverse. Il tedesco e il france
 
 ![Pulsanti con larghezza fissa che escono dal bordo in tedesco, e pulsanti con larghezza flessibile che si adattano al testo](images/39-testo-allungato-tre-lingue.svg)
 
+*Figura 10.3: con la larghezza fissa il testo tedesco esce dal pulsante; con la larghezza flessibile il pulsante segue il testo.*
+
 La regola pratica è questa: il layout si progetta sul testo più lungo, non sul proprio. I pulsanti crescono con il testo, con un massimo ragionevole. Le tabelle e le card non hanno larghezze fisse per le etichette. Il caso `TestoLungo` del `Button` esiste proprio per questo: la storia mostra una frase lunga, e va guardata in ogni lingua.
 
 ### Lingue da destra a sinistra
@@ -409,7 +415,7 @@ Le icone richiedono una scelta. Una freccia "avanti" si specchia in arabo; un or
 
 ### L'attributo lang
 
-Il browser e lo screen reader usano l'attributo `lang` per scegliere la pronuncia e per andare a capo dividendo le parole in sillabe, quando il CSS lo chiede con `hyphens: auto`. Una pagina in inglese con un testo in italiano dentro deve avere `lang="it"` su quel testo. Nel repository l'attributo è sul contenitore di ogni storia: il decoratore di `preview.tsx` lo imposta con la lingua scelta. In un'applicazione vera va messo sull'elemento `html` al cambio di lingua.
+Il browser e il lettore di schermo usano l'attributo `lang` per scegliere la pronuncia e per andare a capo dividendo le parole in sillabe, quando il CSS lo chiede con `hyphens: auto`. Una pagina in inglese con un testo in italiano dentro deve avere `lang="it"` su quel testo. Nel repository l'attributo è sul contenitore di ogni storia: il decoratore di `preview.tsx` lo imposta con la lingua scelta. In un'applicazione vera va messo sull'elemento `html` al cambio di lingua.
 
 ### La pseudo-localizzazione
 
@@ -434,7 +440,9 @@ Nel capitolo 9 la barra degli strumenti di Storybook aveva già il selettore Vie
 
 ![La barra degli strumenti di Storybook con il selettore Lingua aperto: Italiano, English, Deutsch](images/38-selettore-lingua-storybook.svg)
 
-Il selettore è una voce `globalTypes` in `.storybook/preview.tsx`. Il valore iniziale sta in `initialGlobals`: Storybook 11 ha tolto il vecchio `defaultValue` dentro `globalTypes`, che trovi ancora nelle cartelle dei capitoli dal 10 al 14, scritte prima del cambio. Il valore scelto arriva a ogni storia in `context.globals.lingua`, e un decoratore lo passa al `LinguaProvider` e imposta `lang` sul contenitore:
+*Figura 10.4: il selettore Lingua nella barra di Storybook cambia il testo della storia, non il componente.*
+
+Il selettore è una voce `globalTypes` in `.storybook/preview.tsx`. Il valore iniziale sta in `initialGlobals`: da Storybook 11 non si scrive più come `defaultValue` dentro `globalTypes`, un'opzione che la versione 11 ha tolto e che si trova ancora in molti esempi in rete. Il valore scelto arriva a ogni storia in `context.globals.lingua`, e un decoratore lo passa al `LinguaProvider` e imposta `lang` sul contenitore:
 
 ```tsx
 initialGlobals: { lingua: 'it' },
@@ -468,6 +476,8 @@ Una cosa va ricordata: il selettore cambia la lingua dei testi, non il component
 Tradurre dieci chiavi a mano è facile. Tradurne mille, ogni volta che una schermata cambia, no. Il flusso che proponiamo è questo:
 
 ![Il flusso in cinque passi: testo in italiano, chiavi mancanti, traduzione con l'AI, revisione umana, controllo](images/40-flusso-traduzione-ai.svg)
+
+*Figura 10.5: il flusso delle traduzioni con l'AI, dal testo italiano al controllo finale, con la revisione di una persona.*
 
 1. **Si scrive solo l'italiano.** Chi lavora sulla schermata aggiunge le chiavi in `messaggi.ts`, con il nome che dice il ruolo.
 2. **Uno script trova le chiavi mancanti.** `npm run check:i18n` confronta le lingue e segnala quello che non c'è in inglese o in tedesco.
@@ -590,7 +600,7 @@ La versione attiva del design system è `design-system/capitolo-10/`. Rispetto a
 - `.storybook/preview.tsx`: il selettore di lingua nella barra degli strumenti e il decoratore che imposta `lang` e ripiega sull'italiano se la lingua chiesta non esiste.
 - `src/index.ts`: esporta il provider e gli hook della traduzione.
 - `package.json`: lo script `check:i18n`, incluso in `check`.
-- `CLAUDE.md` e `docs/regole-d-uso.md`: la regola 12, "nessun testo nel codice", con l'elenco dei file non ancora convertiti.
+- `CLAUDE.md` e `docs/regole-d-uso.md`: la regola 12, "nessun testo nel codice". I file non ancora convertiti sono il debito `testi`, che dal capitolo 18 sta in `docs/debiti.md`.
 
 I componenti `Button`, `Input`, `Card`, `Grid`, `Table` e `ComboBox` non cambiano. Il `ComboBox` ha ancora i suoi testi in italiano, come descritto sopra: è la segnalazione dell'esercizio.
 
@@ -651,7 +661,7 @@ La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 - **Il pulsante con la traduzione lunga rompe il layout.** La larghezza è fissa. Togli la larghezza fissa dal componente o dal contenitore, e controlla con la storia `TestoLungo` in ogni lingua.
 - **La traduzione automatica ha cambiato un termine del prodotto.** Il glossario non era nel prompt, o il termine non c'era. Aggiungilo al glossario e rigenera la chiave.
 - **La combo box mostra "Nessun risultato." in inglese.** Il testo sta dentro il componente, non passa dalla pagina. È il caso della segnalazione descritta sopra: il componente va cambiato, con una proprietà in più, dopo la conferma.
-- **Una storia di `Table` o `Card` resta in italiano con un'altra lingua.** Non è un errore tuo: quelle storie non hanno ancora chiavi, e la regola 12 le elenca come non convertite.
+- **Una storia di `Table` o `Card` resta in italiano con un'altra lingua.** Non è un errore tuo: quelle storie non hanno ancora chiavi, e sono nel debito `testi` a cui rimanda la regola 12.
 
 ## Domande frequenti
 

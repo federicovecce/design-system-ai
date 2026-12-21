@@ -56,6 +56,8 @@ Una regola che l'assistente segue ha sei parti. Non tutte sono obbligatorie, ma 
 
 ![Anatomia di una regola: cosa fare, perché in una riga, un esempio da fare, un esempio da non fare, il controllo che la verifica e il caso non previsto, in cui l'assistente si ferma e chiede](images/57-anatomia-regola.svg)
 
+*Figura 16.1: le sei parti di una regola, sull'esempio della regola 1. Una parte che manca si dichiara, con il motivo.*
+
 1. **Che cosa fare.** La frase principale dice l'azione, non il divieto. "Usa solo token" è un divieto. "Per i colori usa `var(--color-action-primary)`" è un'azione.
 2. **Il motivo, in una riga.** Perché la regola esiste. L'assistente applica meglio una regola che capisce.
 3. **Un esempio da fare.** Un frammento corto, copiabile, che rispetta la regola.
@@ -83,11 +85,11 @@ Dopo:
 >
 > Da non fare: `padding: 12px; color: #1a1a1a;`
 >
-> Controllo: `npm run lint:css` rifiuta i valori arbitrari nelle classi Tailwind e `tokens/usage.mjs` rifiuta le variabili che non esistono in `components/`. Nessun controllo cerca un colore esadecimale scritto a mano in un CSS: fino a quando non c'è, questa parte si verifica in revisione.
+> Controllo: `tokens/fixed-colors.mjs`, dentro `npm run check:tokens`, trova i colori scritti a mano; `npm run lint:css` rifiuta i valori arbitrari nelle classi Tailwind. Nessun controllo vede un primitivo usato in un componente: `tokens/usage.mjs` accetta ogni variabile che esiste, e `--color-neutral-900` esiste. Questa parte si verifica in revisione.
 >
 > Il caso non previsto: se nessun token copre il valore che serve, non scrivere il valore e non inventare un token. Segnalalo e proponi l'aggiunta.
 
-È la riscrittura completa: tutte e sei le parti, nell'ordine della figura. Le due che seguono sono più corte, e dicono quali parti mancano.
+È la riscrittura completa: tutte e sei le parti, nell'ordine della figura. Le due che seguono sono più corte, e dicono quali parti mancano. Le tre versioni "dopo" sono quelle che oggi stanno in `CLAUDE.md`, nella forma compatta che la sezione sulle date spiega più avanti.
 
 **Regola 6, testi chiari.**
 
@@ -99,7 +101,7 @@ Dopo:
 
 > I pulsanti descrivono l'azione: "Salva", "Elimina". Non "OK", "Clicca qui" o "Invia" quando l'azione è un'altra. Controllo: nessuno automatico. Il caso non previsto: un testo che non si capisce senza il contesto va segnalato, non inventato.
 
-La seconda versione è più lunga, e non ha un controllo. Lo dichiara, invece di fingere che ci sia. Mancano il motivo e gli esempi in forma di codice: per una regola sulle parole, gli esempi sono le parole stesse, e il motivo ("chi legge deve sapere che cosa succede prima di premere") sta nel capitolo 3.
+La seconda versione è più lunga, e non ha un controllo. Lo dichiara, invece di fingere che ci sia. Mancano gli esempi in forma di codice: per una regola sulle parole, gli esempi sono le parole stesse, e la regola lo dice. In `CLAUDE.md` la regola aggiunge il motivo in una riga: chi legge deve sapere che cosa succede prima di premere.
 
 **Regola 17, formati (capitolo 11).**
 
@@ -111,7 +113,7 @@ Dopo:
 
 > Numeri, importi, percentuali, date e ore si formattano e si leggono solo con le funzioni di `src/i18n/formati.ts` (`useFormati()`), mai con `Intl` né con codici di lingua scritti a mano. I valori si salvano in forma neutra. Controllo: `npm run check:formati`.
 
-Il confronto mostra la differenza che conta: la prima versione lascia all'assistente la scelta di come formattare, la seconda la toglie, e dice dove trovare la funzione giusta. Mancano tre parti: il motivo, gli esempi e il caso non previsto. In `CLAUDE.md` la regola completa aggiunge due cose: la lingua e il formato sono scelte separate, e i valori digitati si leggono con `leggiNumero` e `leggiData`; gli esempi stanno in `docs/regole-d-uso.md`, nella tabella dei casi da evitare. Il caso non previsto, per esempio un formato che `formati.ts` non offre, non c'è ancora: è una parte da aggiungere.
+Il confronto mostra la differenza che conta: la prima versione lascia all'assistente la scelta di come formattare, la seconda la toglie, e dice dove trovare la funzione giusta. Mancano quattro parti: il motivo, i due esempi e il caso non previsto. In `CLAUDE.md` la regola completa le aggiunge in forma breve: il motivo (il formato è una preferenza dell'utente, non della lingua), il rimando agli esempi della tabella dei casi da evitare in `docs/regole-d-uso.md`, il limite del controllo (non vede `parseFloat` né `new Date(testo)`) e il caso non previsto, un formato che `formati.ts` non offre. Aggiunge anche che la lingua e il formato sono scelte separate, che `toLocaleString` e `localeCompare` valgono come `Intl`, e che i valori digitati si leggono con `leggiNumero` e `leggiData`.
 
 ### Un caso più difficile: la sezione sulle date
 
@@ -133,7 +135,7 @@ Ha già due parti: che cosa fare, con le funzioni giuste, e un divieto preciso. 
 >
 > Il caso non previsto: un testo che non è in nessuna delle tre forme ISO, come `03/11/2026` da un vecchio servizio, non si interpreta a intuito. Segnalalo: il formato va concordato con chi manda il dato.
 
-La versione completa è lunga cinque volte la prima, e mostra il limite del metodo. Con le sei parti per ogni punto, le due sezioni triplicherebbero, e `CLAUDE.md` diventerebbe il file troppo lungo di cui parla la sezione "Lunghezza e ordine del file". Le parti si possono dividere: in `CLAUDE.md` restano che cosa fare, il controllo e il caso non previsto, cioè le parti che cambiano il comportamento dell'assistente; il motivo e gli esempi vanno nel file di dettaglio, `docs/regole-d-uso.md`, con un rimando. La parte che conviene aggiungere subito è quella sul limite del controllo: senza, l'assistente crede che `check:date` copra anche `new Date(variabile)`.
+La versione completa è lunga cinque volte la prima, e mostra il limite del metodo. Con le sei parti per ogni punto, le due sezioni triplicherebbero, e `CLAUDE.md` diventerebbe il file troppo lungo di cui parla la sezione "Lunghezza e ordine del file". Le parti si possono dividere: in `CLAUDE.md` restano che cosa fare, il controllo e il caso non previsto, cioè le parti che cambiano il comportamento dell'assistente; il motivo e gli esempi vanno nel file di dettaglio, `docs/regole-d-uso.md`, con un rimando. È la forma che `CLAUDE.md` usa oggi: una riga in cima alle regole dice dove stanno il motivo e gli esempi, e la sezione sulle date ha il limite del controllo e il caso non previsto. Il limite è la parte che conta di più: senza, l'assistente crede che `check:date` copra anche `new Date(variabile)`.
 
 ### Due esempi da copiare
 
@@ -176,9 +178,9 @@ Le regole sono in ordine di nascita. Per leggerle conviene un ordine per argomen
 - **Che cosa entra nel design system:** la sezione con le decisioni di partenza.
 - **Azioni da chiedere prima:** regole 3, 7 e 10, e la sezione "Come lavorare".
 
-Ogni regola compare in un gruppo solo. La regola 4, un pulsante primario per schermata, riguarda l'uso dei componenti, non il modo di lavorare.
+Quasi ogni regola compare in un gruppo solo. Le regole 3 e 10 sono in due gruppi, perché descrivono un uso dei componenti e sono anche permessi. La regola 4, un pulsante primario per schermata, riguarda l'uso dei componenti, non il modo di lavorare, e sta solo lì.
 
-Il riordino però cambia i numeri, e i numeri sono già citati nel libro. I capitoli da 9 a 15 e l'appendice B rimandano alle regole 7, 10, 11, 12, 13, 15, 16 e 17. Cambiare numero a una regola senza aggiornare quei capitoli produce rimandi sbagliati, cioè esattamente il tipo di errore che una regola sbagliata produce nell'assistente.
+Il riordino però cambia i numeri, e i numeri sono già citati nel libro. I capitoli da 9 a 15 e l'appendice B rimandano alle regole 7, 10, 11, 12, 13, 14, 15, 16 e 17, e i capitoli 16–18 e l'appendice C anche alle altre. Cambiare numero a una regola senza aggiornare quei capitoli produce rimandi sbagliati, cioè esattamente il tipo di errore che una regola sbagliata produce nell'assistente.
 
 **La scelta.** Niente riordino dei numeri. Ogni regola ha un nome stabile, e l'indice in cima a `CLAUDE.md` raggruppa le regole per argomento: è la sezione "Indice per argomento", aggiunta in questo capitolo. Il numero resta come rimando interno, e le citazioni nel libro restano vere.
 
@@ -190,7 +192,7 @@ Questo capitolo segue la seconda strada per le sue aggiunte: "Responsive (capito
 
 Oggi quindi non c'è un conflitto di numeri: 1–17 sono le regole numerate, e le quattro sezioni hanno solo un titolo. Il conflitto arriverebbe se le sezioni ricevessero un numero. Dovrebbero ricevere i numeri dal **18** in poi, mai un numero già usato, e la scelta andrebbe scritta in `CLAUDE.md` nello stesso commit che aggiorna i capitoli che le citano.
 
-Un tempo la sezione sulle date aveva anche un limite scritto nel testo: valeva solo per una cartella, perché la versione attiva di allora non conteneva il codice delle date. Era una regola che dipendeva da una versione, e lo diceva. È il tipo di eccezione che l'assistente deve trovare scritta, non dedurre; e quando la versione attiva è stata ricostruita sopra il capitolo 13, la nota è stata tolta nello stesso commit, come chiede la sezione che segue.
+Una regola può valere solo per una versione, per esempio "vale solo per `design-system/capitolo-13/`, perché la versione attiva non contiene ancora il codice delle date". È il tipo di eccezione che l'assistente deve trovare scritta, non dedurre; e quando la versione attiva cambia, la nota si toglie nello stesso commit, come chiede la sezione che segue.
 
 ## Le regole che arrivano da altri capitoli
 
@@ -219,9 +221,9 @@ Una regola diventa falsa quando il codice cambia e la regola no. Succede in tre 
 
 **Gli elenchi dentro le regole.** La regola 12 elencava le storie di `Card`, `Grid`, `Table` e `ComboBox` come "non ancora convertite", e la regola 15 i "limiti noti" del tema scuro. Ogni elenco va aggiornato quando cambia il codice, ed è facile che nessuno lo faccia. Un elenco di debiti va tenuto in un file a parte, con la regola che lo cita.
 
-**Le regole rimaste indietro rispetto al codice.** Dal capitolo 10 la regola 12 elencava, tra le cose non ancora convertite, "la lingua di ordinamento della `Table`". Il capitolo 11 ha convertito l'ordinamento, che da allora segue la lingua e la regione dell'utente, ma la voce è rimasta nella regola, e in `docs/regole-d-uso.md` di ogni versione successiva, fino alla revisione del libro. Un assistente che la leggeva poteva credere di dover ordinare a mano, o di non dover toccare la `Table`. Nessun controllo poteva accorgersene: la frase era corretta nella forma e falsa nei fatti. Lo stesso è successo a una riga di `docs/regole-d-uso.md` scritta nel capitolo 10: "Le date, i numeri, le valute e i plurali si formattano con `Intl` e la lingua corrente, mai a mano.". Dal capitolo 11 la regola 17 dice il contrario, cioè `useFormati()` e il formato dell'utente, non la lingua. Le due frasi sono convissute nella versione attiva fino a questo capitolo, che corregge la riga; le versioni storiche dalla 11 alla 14 la conservano com'era. L'appendice B lo dice con una frase che vale per tutto il capitolo: una regola rimasta indietro rispetto al codice è peggio di una regola che manca.
+**Le regole rimaste indietro rispetto al codice.** Dal capitolo 10 la regola 12 elencava, tra le cose non ancora convertite, "la lingua di ordinamento della `Table`". Il capitolo 11 ha convertito l'ordinamento, che da allora segue la lingua e la regione dell'utente, ma la voce è rimasta nella regola, e in `docs/regole-d-uso.md` delle versioni successive. Un assistente che la leggeva poteva credere di dover ordinare a mano, o di non dover toccare la `Table`. Nessun controllo poteva accorgersene: la frase era corretta nella forma e falsa nei fatti. Lo stesso è successo a una riga di `docs/regole-d-uso.md` scritta nel capitolo 10: "Le date, i numeri, le valute e i plurali si formattano con `Intl` e la lingua corrente, mai a mano." Dal capitolo 11 la regola 17 dice il contrario, cioè `useFormati()` e il formato dell'utente, non la lingua. Le due frasi sono convissute nella versione attiva fino a questo capitolo, che corregge la riga; le versioni storiche dalla 11 alla 14 la conservano com'era, a testimonianza. L'appendice B lo dice con una frase che vale per tutto il capitolo: una regola rimasta indietro rispetto al codice è peggio di una regola che manca.
 
-**Il file dei debiti.** `docs/debiti.md`, nella versione attiva, raccoglie gli elenchi di cose non convertite, i limiti noti del contrasto e le dimensioni fisse in pixel: per ognuno dice dove sta, chi lo chiude ed entro quando. Le regole 1, 12 e 15 rimandano al file invece di tenere gli elenchi. Chi cambia il codice aggiorna il file nella stessa modifica, e un controllo lo tiene onesto: `npm run check:debiti` (`docs/controlla-debiti.mjs`) fallisce se una data in "Entro" è passata, e se i valori in pixel nel CSS dei componenti salgono sopra il tetto scritto nel file, o scendono sotto senza che il tetto si abbassi. Il capitolo 18 racconta come si governa.
+**Il file dei debiti.** La cura è un file a parte per gli elenchi di cose non convertite, i limiti noti del contrasto e le dimensioni fisse in pixel: per ognuno dice dove sta, chi lo chiude ed entro quando, e le regole lo citano invece di tenere l'elenco. Lo aggiunge il capitolo 18, come `docs/debiti.md` nella versione attiva, con un controllo che lo tiene onesto: `npm run check:debiti` fallisce se una data in "Entro" è passata, e se i valori in pixel nel CSS dei componenti salgono sopra il tetto scritto nel file, o scendono sotto senza che il tetto si abbassi. Nel `CLAUDE.md` di fine libro le regole 1, 12 e 15 rimandano già al file.
 
 **Chi aggiorna le regole, e quando.** La regola si aggiorna insieme alla modifica che la rende falsa, nello stesso commit. Non in un commit di manutenzione a parte, che arriva sempre dopo. Ogni capitolo che aggiunge codice aggiorna nella stessa passata `README.md`, `design-system/README.md`, `CLAUDE.md` e `ai/prompt-di-esempio.md`, quando servono.
 
@@ -280,7 +282,7 @@ Anche questi vincoli hanno un limite, che la documentazione dichiara: una regola
 
 Un file di istruzioni lungo non è sbagliato per la lunghezza. Lo diventa quando la regola importante si perde tra le altre. Oggi `CLAUDE.md` supera le duemila parole: abbastanza per chiedersi che cosa sta in cima e che cosa potrebbe stare altrove.
 
-Un numero di riferimento c'è. La documentazione di Claude Code suggerisce di tenere ogni `CLAUDE.md` sotto le 200 righe (verificato a dicembre 2026 su code.claude.com/docs/en/memory), e Codex legge al massimo 32 KiB, come vediamo più avanti. Il controllo dei rimandi fallisce oltre uno dei due limiti, per `CLAUDE.md` e per `applicazione/CLAUDE.md`: oggi sono circa 125 e 117 righe. Spezzare il file con `@import` non aiuta: il file importato entra comunque nel contesto, all'avvio. Quello che lo riduce davvero sono le regole per cartella di `.claude/rules/`, con un campo `paths` che le carica solo quando l'assistente lavora sui file corrispondenti. Le sezioni "Date" e "Fusi orari" sarebbero le prime candidate, con `paths` su `src/date/`. È una proposta, non fatta: Codex non legge quella cartella, e chi usa tutti e due gli strumenti perderebbe quelle regole.
+Un numero di riferimento c'è. La documentazione di Claude Code suggerisce di tenere ogni `CLAUDE.md` sotto le 200 righe (verificato a dicembre 2026 su code.claude.com/docs/en/memory), e Codex legge al massimo 32 KiB, come vediamo più avanti. Il controllo dei rimandi fallisce oltre uno dei due limiti, per `CLAUDE.md` e per `applicazione/CLAUDE.md`: oggi sono circa 130 e 120 righe. Il limite di Codex vale per la somma dei file che unisce, e Codex avviato in `applicazione/` legge tutti e due: per questo il controllo misura anche i due file insieme, oggi poco sotto i 32 KiB. È il segnale che il prossimo testo da aggiungere va in un file di dettaglio, non qui. Spezzare il file con un import (una riga `@percorso`) non aiuta: il file importato entra comunque nel contesto, all'avvio, insieme a quello che lo importa. Quello che lo riduce davvero sono i file di `.claude/rules/` con un campo `paths`: un elenco di percorsi, anche con `*`, che li carica solo quando l'assistente lavora su un file corrispondente. Le sezioni "Date" e "Fusi orari" sarebbero le prime candidate, ma `paths` su `src/date/` non basterebbe: le regole valgono anche per `src/ui/Data.tsx` e per ogni pagina che mostra date, quindi l'elenco dei percorsi andrebbe scritto con cura. È una proposta, non fatta: Codex non legge quella cartella, e chi usa tutti e due gli strumenti perderebbe quelle regole.
 
 **In cima, quello che vale per ogni richiesta.** Le fonti di verità (quale cartella usare, quali file non toccare) e l'indice per argomento. Un assistente che legge solo l'inizio del file deve sapere almeno dove lavorare e dove cercare.
 
@@ -288,16 +290,16 @@ Un numero di riferimento c'è. La documentazione di Claude Code suggerisce di te
 
 **Altrove, il dettaglio.** Il motivo lungo, la tabella dei casi da evitare, gli esempi completi vanno in `docs/regole-d-uso.md` o nel `README.md` del componente, con un rimando. È la divisione proposta per la sezione sulle date.
 
-**Il segnale che il file è troppo lungo.** Non è un numero di parole, ma un comportamento: l'assistente ignora una regola che c'è, ben scritta, e la segue appena gliela si ricorda nella richiesta. È la terza causa della sezione "Quando l'assistente ignora una regola". Prima di accorciare, si controlla che non sia una delle altre due.
+**Il segnale che il file è troppo lungo.** Non è un numero di parole, ma un comportamento: l'assistente ignora una regola che c'è, ben scritta, e la segue appena gliela si ricorda nella richiesta. È la terza causa del paragrafo "Quando l'assistente ignora una regola", più avanti. Prima di accorciare, si controlla che non sia una delle altre due.
 
 ## Le istruzioni fuori da questo repository
 
 Le istruzioni per l'assistente non stanno tutte nella radice del repository.
 
-- **Il file distribuito con il pacchetto (appendice B).** Il pacchetto che il lettore costruisce ha il suo `CLAUDE.md`, con i percorsi del pacchetto e non del repository. Le regole vanno tenute allineate tra i due file, e l'appendice dice quali righe cambiano. Allineate non vuol dire uguali. Il pacchetto aggiunge `Notifica`, che il repository non ha: nel suo file la regola 16 non nomina più il messaggio di notifica tra i componenti che mancano, mentre nel repository la regola resta vera così com'è. Copiare la regola del repository nel pacchetto farebbe rifiutare `Notifica` all'assistente; copiare quella del pacchetto nel repository gli farebbe cercare un componente che non c'è. Ogni file descrive il codice che ha accanto.
-- **Il `CLAUDE.md` dell'applicazione (appendice C).** L'applicazione eredita le regole del pacchetto e ne aggiunge alcune, specifiche per il prodotto. Il suo file, `applicazione/CLAUDE.md`, dice esplicitamente che cosa eredita, con il rimando, per non ripetere le regole del pacchetto.
+- **Il file del tuo design system (appendice B).** Chi costruisce il proprio design system con l'appendice B scrive il suo `CLAUDE.md`, nella radice del suo repository e con i suoi percorsi. Non entra nel pacchetto pubblicato: parla a chi modifica il design system, non a chi lo usa. Le regole vanno tenute allineate tra quel file e questo, e l'appendice dice quali righe cambiano. Allineate non vuol dire uguali. Il pacchetto dell'appendice aggiunge `Notifica`, che la versione attiva di questo repository non ha: in quel file la regola 16 non nomina più il messaggio di notifica tra i componenti che mancano, mentre qui la regola resta vera così com'è. Copiare la regola di questo repository nell'altro farebbe rifiutare `Notifica` all'assistente; copiare l'altra qui gli farebbe cercare un componente che non c'è. Ogni file descrive il codice che ha accanto.
+- **Il `CLAUDE.md` dell'applicazione (appendice C).** `applicazione/CLAUDE.md` parla a chi lavora sull'applicazione. Rimanda alle regole 1–17 del `CLAUDE.md` della radice e ne riassume i gruppi, senza ripeterle; poi dice dove stanno i file nel pacchetto installato e quali componenti il pacchetto aggiunge rispetto alla versione attiva, come `Paginazione`, `Caricamento` e `Notifica`. È lì che il caso del punto precedente si risolve: la regola 16 della radice li dà per mancanti, il file dell'applicazione dice che nel pacchetto ci sono.
 - **Istruzioni per cartella.** Quando design system e applicazione convivono nello stesso repository, un `CLAUDE.md` in una sottocartella può aggiungere regole locali. Vanno scritte come aggiunte, non come riscritture: il file della radice resta la fonte.
-- **Altri assistenti.** Alcuni strumenti, come Codex, leggono `AGENTS.md` invece di `CLAUDE.md`. Il repository ha oggi un solo file. Le scelte sono due: una sola fonte, e l'altro file è un rimando; oppure due copie, che vanno tenute allineate. La seconda è più fragile, e per questo la proposta è la prima. La sezione qui sotto spiega come si fa con Codex.
+- **Altri assistenti.** Alcuni strumenti, come Codex, leggono `AGENTS.md` invece di `CLAUDE.md`. Anche GitHub Copilot legge `AGENTS.md`, oltre al suo `.github/copilot-instructions.md`, e altri editor hanno le loro regole di progetto: il contenuto e il ragionamento non cambiano. Il repository ha oggi un solo file. Le scelte sono due: una sola fonte, e l'altro file è un rimando; oppure due copie, che vanno tenute allineate. La seconda è più fragile, e per questo la proposta è la prima. La sezione qui sotto spiega come si fa con Codex.
 
 ## Se usi Codex
 
@@ -325,14 +327,14 @@ Il contenuto del file non cambia: le regole numerate, l'indice, le fonti di veri
 
 Il repository del libro segue la seconda strada senza dichiararla: ha solo `CLAUDE.md`.
 
-E se nella stessa cartella ci sono tutti e due i file? Claude Code (dalla versione 2.1.277) legge `AGENTS.md` solo se non trova un `CLAUDE.md` nella cartella o sopra; con entrambi legge solo `CLAUDE.md`, a meno che l'impostazione delle istruzioni di progetto (`claude-md-and-agents-md`) dica altro. Un repository con il solo `AGENTS.md` funziona quindi con tutti e due gli strumenti (verificato a dicembre 2026 su code.claude.com/docs/en/memory). Chi parte da zero con Codex può scrivere direttamente `AGENTS.md` e seguire il libro sostituendo il nome. Il controllo dei rimandi legge `CLAUDE.md` se non riceve argomenti; se la fonte è `AGENTS.md`, si passa il nome: `node ai/controlla-regole.mjs AGENTS.md`.
+E se nella stessa cartella ci sono tutti e due i file? Claude Code (dalla versione 2.1.277) legge `AGENTS.md` solo se non trova un `CLAUDE.md` nella cartella o sopra; con entrambi legge solo `CLAUDE.md`, a meno che l'impostazione "Project instructions" valga `claude-md-and-agents-md` (si sceglie con `/config`, o nelle impostazioni dell'utente, non in quelle del progetto). Conta anche un `CLAUDE.local.md`: chi ne aggiunge uno per le sue note fa smettere a Claude Code di leggere `AGENTS.md`. Con queste cautele, un repository con il solo `AGENTS.md` funziona con tutti e due gli strumenti (verificato a dicembre 2026 su code.claude.com/docs/en/memory). Chi parte da zero con Codex può scrivere direttamente `AGENTS.md` e seguire il libro sostituendo il nome. Il controllo dei rimandi legge `CLAUDE.md` se non riceve argomenti; se la fonte è `AGENTS.md`, si passa il nome: `node ai/controlla-regole.mjs AGENTS.md`.
 
 ## Oltre il file di istruzioni
 
 Il file di istruzioni è la parte più visibile, ma ci sono altri posti dove l'assistente trova indicazioni.
 
 - **I prompt di esempio in `ai/`.** `ai/prompt-di-esempio.md` contiene richieste complete, pronte da incollare. Servono come modello per chi scrive una richiesta, e l'assistente le legge come esempi. Citano percorsi della versione attiva: quando la versione cambia, vanno aggiornati nella stessa passata.
-- **Procedure per i lavori che si ripetono.** Un componente nuovo, una chiave di testo, un marchio: sono le operazioni che il libro fa più spesso, e ciascuna ha dei passi precisi. Oggi i passi sono nei capitoli e nei prompt. Si possono mettere in una procedura riutilizzabile, ma è una dipendenza in più da decidere, e per questo non è fatta in questo capitolo.
+- **Procedure per i lavori che si ripetono.** Un componente nuovo, una chiave di testo, un marchio: sono le operazioni che il libro fa più spesso, e ciascuna ha dei passi precisi. Oggi i passi sono nei capitoli e nei prompt. Si possono mettere in una procedura riutilizzabile (una skill), ma è un pezzo in più da mantenere allineato con le regole, e per questo non è fatto in questo capitolo.
 - **Accesso al catalogo e ai controlli.** L'assistente lavora meglio se può eseguire `npm run check` e leggere il catalogo delle storie, non solo il testo delle regole. Un controllo che fallisce dice il problema con più precisione di una regola letta.
 - **Le versioni storiche `capitolo-NN`.** Il file dice di non toccarle. Il motivo è pratico: le cartelle storiche contengono copie degli stessi componenti, e un assistente che trova un pulsante con lo stesso nome in due posti può modificare quello sbagliato. La regola "Fonti di verità" dice quale cartella usare, e il motivo è una riga.
 
@@ -361,9 +363,9 @@ La tabella ha quindi le colonne "ripetizioni", "passate con" e "passate senza" l
 - classi Tailwind non ammesse (questo lo conta già `npm run lint:css`);
 - azioni fatte senza chiedere: una variante, una dipendenza, un token aggiunti senza conferma.
 
-**Un esempio annotato.** Il libro non riporta prove con e senza regole, ma ha un esempio vero di regola con controllo che ha funzionato. La prima schermata Ordini del capitolo 15 formattava date e importi con `Intl` e il codice della lingua, scritto in una versione che non aveva ancora la regola 17. Quando la versione 15 è stata ricostruita sopra la 13, la schermata è entrata in una cartella con la regola e il suo controllo, e `npm run check:formati` l'ha fermata: prima le righe con `Intl`, poi la riga con `'it-IT'` scritto a mano. La correzione ha usato `useFormati()` e il componente `Data`, come chiede la regola. Tre cose rendono l'esempio utile: la regola diceva quale funzione usare, il controllo indicava il file e la riga, e l'errore era di un tipo che il controllo sa riconoscere. Per un `new Date(variabile)` il controllo delle date non avrebbe detto nulla.
+**Un esempio annotato.** Il libro non riporta prove con e senza regole, ma la schermata Ordini del capitolo 15 mostra una regola con il suo controllo al lavoro. Scritta come la scriverebbe un assistente che non conosce la regola 17, con `Intl` e il codice della lingua, la schermata non passa `npm run check:formati`: il controllo segnala prima le righe con `Intl`, poi la riga con `'it-IT'` scritto a mano. La versione nel repository usa `useFormati()` e il componente `Data`, come chiede la regola. Tre cose rendono l'esempio utile: la regola dice quale funzione usare, il controllo indica il file e la riga, e l'errore è di un tipo che il controllo sa riconoscere. Per un `new Date(variabile)` il controllo delle date non direbbe nulla.
 
-**Il controllo dei rimandi.** `node ai/controlla-regole.mjs`, dalla radice del repository, legge `CLAUDE.md` e i file di `ai/`, e verifica che ogni percorso scritto tra apici inversi esista e che ogni `npm run` citato sia uno script della versione attiva. I percorsi che iniziano con `design-system/`, `ai/`, `book/` o `applicazione/` si cercano dalla radice, gli altri dalla versione attiva. Controlla anche che la versione attiva sia scritta per intero in un punto solo: i prompt di `ai/` usano percorsi relativi alla versione, e il README principale la nomina solo dove la indica. Così il passaggio a una versione nuova cambia la riga della versione attiva in `CLAUDE.md`, e il controllo segnala tutte le altre: ogni `design-system/capitolo-NN` diverso dalla versione attiva, in `CLAUDE.md`, nell'hook `.githooks/pre-commit` e nei workflow di `.github/workflows/`, è un errore. Una cartella storica esiste, e un rimando che punta lì passerebbe il controllo dell'esistenza: per questo serve il controllo della versione. Il controllo misura anche la lunghezza dei due `CLAUDE.md`, e fallisce oltre le 200 righe o i 32 KiB (la sezione "Lunghezza e ordine del file" spiega perché). Dall'appendice C legge anche `applicazione/CLAUDE.md` e i file di `applicazione/ai/`, con le basi dell'applicazione: i percorsi partono da `applicazione/`, gli `npm run` sono i suoi, e i file del pacchetto installato si cercano nel file `.tgz` che l'applicazione installa, senza `npm install`. Oggi controlla circa centosettanta rimandi. Non è dentro `npm run check`, perché `CLAUDE.md` sta fuori dalla cartella della versione: si esegue quando cambia il file, o quando si sposta un file che il file cita.
+**Il controllo dei rimandi.** `node ai/controlla-regole.mjs`, dalla radice del repository, legge `CLAUDE.md` e i file di `ai/`, e verifica che ogni percorso scritto tra apici inversi esista e che ogni `npm run` citato sia uno script della versione attiva. I percorsi che iniziano con `design-system/`, `ai/`, `book/` o `applicazione/` si cercano dalla radice, gli altri dalla versione attiva. Controlla anche che la versione attiva sia scritta per intero in un punto solo: i prompt di `ai/` usano percorsi relativi alla versione, e il README principale la nomina solo dove la indica. Così il passaggio a una versione nuova cambia la riga della versione attiva in `CLAUDE.md`, e il controllo segnala tutte le altre: ogni `design-system/capitolo-NN` diverso dalla versione attiva, in `CLAUDE.md`, nell'hook `.githooks/pre-commit` e nei workflow di `.github/workflows/`, è un errore. Una cartella storica esiste, e un rimando che punta lì passerebbe il controllo dell'esistenza: per questo serve il controllo della versione. Il controllo misura anche la lunghezza dei due `CLAUDE.md`, e fallisce oltre le 200 righe o i 32 KiB, anche per i due file insieme (la sezione "Lunghezza e ordine del file" spiega perché). Dall'appendice C legge anche `applicazione/CLAUDE.md` e i file di `applicazione/ai/`, con le basi dell'applicazione: i percorsi partono da `applicazione/`, gli `npm run` sono i suoi, e i file del pacchetto installato si cercano nel file `.tgz` che l'applicazione installa, senza `npm install`. Oggi controlla circa centosettanta rimandi. Non è dentro `npm run check`, perché `CLAUDE.md` sta fuori dalla cartella della versione: si esegue quando cambia il file, o quando si sposta un file che il file cita.
 
 **Quando l'assistente ignora una regola.** Le cause più comuni sono tre. La regola è scritta male: è vaga, o non ha un esempio. Due regole sono in conflitto: una dice di usare un componente, un'altra un elemento semplice. Il file è troppo lungo, e la regola importante è sepolta tra le altre. Prima di riscrivere la regola si controlla quale delle tre è.
 
@@ -373,9 +375,9 @@ La tabella ha quindi le colonne "ripetizioni", "passate con" e "passate senza" l
 
 Il capitolo non aggiunge una cartella di versione: i componenti, i token e i controlli di `design-system/capitolo-15/` non cambiano. Cambiano le istruzioni e i file intorno:
 
-- `CLAUDE.md`: l'indice per argomento in cima, con il gruppo "Azioni da chiedere prima"; le sezioni "Responsive (capitolo 5)" e "Che cosa entra nel design system"; l'esempio in React, con la chiave di testo;
+- `CLAUDE.md`: l'indice per argomento in cima, con il gruppo "Azioni da chiedere prima"; le sezioni "Responsive (capitolo 5)" e "Che cosa entra nel design system"; le regole 1, 6 e 17 riscritte come in questo capitolo; i limiti dei controlli nelle regole 11, 12 e nella sezione sulle date, con il caso non previsto; la riga in cima alle regole che rimanda al file di dettaglio per motivo ed esempi; l'esempio in React, con la chiave di testo;
 - `design-system/capitolo-15/docs/regole-d-uso.md`: la riga del capitolo 10 sui formati con `Intl`, rimasta in contrasto con la regola 17, ora rimanda a `useFormati()`;
-- `ai/controlla-regole.mjs`: il controllo dei rimandi di `CLAUDE.md`, senza dipendenze;
+- `ai/controlla-regole.mjs`: il controllo dei rimandi di `CLAUDE.md`, senza dipendenze, con i tetti di lunghezza per ciascun file e per la somma;
 - `ai/richieste-di-prova.md`: dieci richieste di prova e la tabella dei risultati da riempire.
 
 Restano proposte, da decidere:
@@ -383,7 +385,7 @@ Restano proposte, da decidere:
 1. un controllo sui valori esadecimali nei CSS dei componenti, che oggi non esiste (regola 1); il capitolo 17 lo aggiunge, come `tokens/fixed-colors.mjs`;
 2. un controllo che verifichi che ogni componente in `src/ui/` abbia un file di storie con una storia per variante (regola 11): `build:storybook` compila le storie, ma non controlla che esistano tutte;
 3. il file `docs/debiti.md`, che raccolga gli elenchi di cose non convertite e i limiti noti: lo aggiunge il capitolo 18, con il suo controllo;
-4. la divisione delle sezioni sulle date e sui fusi tra `CLAUDE.md` e `docs/regole-d-uso.md`, come nel caso di studio.
+4. lo spostamento delle sezioni sulle date e sui fusi in `.claude/rules/`, con un elenco di percorsi scritto con cura, se il file cresce ancora (sezione "Lunghezza e ordine del file").
 
 ## Prova
 
@@ -411,7 +413,7 @@ Restano proposte, da decidere:
 
 - **La regola che dice che cosa non fare, senza dire che cosa fare.** "Non usare colori fissi" lascia l'assistente senza una strada. Dì quale variabile usare.
 - **La regola copiata in due file.** Dopo un mese i due file dicono cose diverse. Un rimando basta.
-- **L'elenco di cose da fare che nessuno aggiorna.** Va in `docs/debiti.md`, con la regola che lo cita e il controllo delle scadenze.
+- **L'elenco di cose da fare che nessuno aggiorna.** Va in un file di debiti (nel repository, `docs/debiti.md` dal capitolo 18), con la regola che lo cita e il controllo delle scadenze.
 - **Il numero cambiato senza aggiornare il libro.** Le citazioni "regola 12" si rompono. Usa il nome.
 - **La regola senza il caso non previsto.** L'assistente sceglie da solo, e la sua scelta diventa il riferimento.
 - **L'esempio rimasto indietro.** Le regole cambiano e l'esempio no: l'esempio in HTML di `CLAUDE.md` è sopravvissuto alle regole 10 e 12. Quando nasce una regola, si rilegge l'esempio.
@@ -439,7 +441,7 @@ Controlla il capitolo con queste domande:
 - Ogni regola citata come numero esiste ancora nel file, con lo stesso contenuto?
 - `node ai/controlla-regole.mjs` passa? Verifica i percorsi e gli `npm run` citati in `CLAUDE.md`.
 - Ogni gruppo dell'indice porta a regole o sezioni che esistono?
-- Ogni regola ha un esempio da fare e uno da non fare, o dichiara perché no?
+- Ogni regola ha un esempio da fare e uno da non fare, o rimanda al file che li contiene, o dichiara perché no?
 - Ogni regola che nomina un controllo dice anche che cosa il controllo non vede, quando c'è qualcosa che non vede?
 - L'esempio in fondo a `CLAUDE.md` rispetta tutte le regole che cita?
 

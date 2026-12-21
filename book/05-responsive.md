@@ -10,6 +10,8 @@ Il codice è in `design-system/capitolo-05/`. Rispetto al capitolo 4, cambiano i
 
 ![Stessa card in due contenitori: su un'area larga ha immagine e testo affiancati, in una colonna laterale stretta sono impilati](images/17-card-in-due-posti.svg)
 
+*Figura 5.1: la stessa card in un'area larga e in una colonna laterale. Reagisce allo spazio del contenitore, non allo schermo.*
+
 Una card può stare a tutta pagina su un portatile, oppure in una colonna laterale larga 280 px. Nel primo caso ha senso disporre immagine e testo affiancati. Nel secondo no. Lo schermo è lo stesso, ma lo spazio disponibile alla card è diverso.
 
 Le media query guardano la larghezza della finestra (`viewport`). Le **container query** guardano la larghezza del contenitore in cui il componente si trova. Per un componente riusabile sono la scelta giusta: il componente decide come cambiare in base allo spazio che ha, non in base allo schermo che lo ospita.
@@ -53,10 +55,12 @@ Non funziona. Le variabili CSS non si possono usare dentro `@media`: il browser 
 
 ![Due strade per una soglia: nei componenti una container query con la soglia nel loro CSS, nelle pagine una media query con la soglia copiata da docs/breakpoint.md](images/18-soglie-componenti-pagine.svg)
 
-Il sistema ha quindi due strade, e il libro ne sceglie una per combinazione di casi.
+*Figura 5.2: le due strade per una soglia. Nei componenti una container query, nelle pagine una media query con il valore copiato da `docs/breakpoint.md`.*
+
+Il sistema ha quindi due strade, e le usa entrambe, ciascuna nel suo caso.
 
 1. **Container query, nei componenti.** Le soglie dei componenti non sono media query: sono soglie di contenitore, scritte nel CSS del componente accanto al suo README. Il componente resta autonomo. La soglia di un componente è locale: si scrive in `rem` nel suo CSS, con un commento che dice perché quel valore, e non diventa un token. Anche qui le variabili CSS non entrano nella condizione: `@container (min-width: var(--x))` non funziona, per la stessa ragione di `@media`.
-2. **Media query, nelle pagine e nel layout.** Per la struttura della pagina (per esempio la navigazione) servono le media query. Le soglie stanno in un solo file, `docs/breakpoint.md`, e nel CSS si scrivono con un commento che rimanda a quel file.
+2. **Media query, nelle pagine e nel layout.** Per la struttura della pagina (per esempio la navigazione) servono le media query. Le soglie sono token in `tokens.json`; il riferimento per chi scrive una media query è un solo file, `docs/breakpoint.md`, e nel CSS il valore si copia con un commento che rimanda a quel file.
 
 ```css
 /* soglia: layout.breakpoint.md, vedi docs/breakpoint.md */
@@ -75,7 +79,7 @@ Il file `docs/breakpoint.md` ha una tabella con le soglie del sistema. Così chi
 | `layout.breakpoint.md` | 48rem (768 px) | Navigazione, colonne laterali |
 | `layout.breakpoint.lg` | 64rem (1024 px) | Layout a più colonne della pagina |
 
-Le soglie sono comunque token: stanno in `tokens.json` come `layout.breakpoint.sm`, `md` e `lg`, ciascuna con una `$description`, e diventano variabili in `tokens.css`. Il nome e il valore hanno quindi una fonte sola. Quello che il token non può fare è entrare in una `@media`: lì il valore è copiato a mano nel CSS, come i colori in `tokens.css` fino al capitolo 6. Dal capitolo 7 le pagine scritte con Tailwind prendono le soglie dai token. Per le media query scritte a mano non c'è un controllo: il capitolo 17 constata che nel CSS dei componenti non ce ne sono, e la regola si verifica in revisione. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
+Le soglie sono comunque token: stanno in `tokens.json` come `layout.breakpoint.sm`, `md` e `lg`, ciascuna con una `$description`, e diventano variabili in `tokens.css`. Il nome e il valore hanno quindi una fonte sola, `tokens.json`; `docs/breakpoint.md` ne riporta la tabella e spiega come si usano. Quello che il token non può fare è entrare in una `@media`: lì il valore è copiato a mano nel CSS, come i colori in `tokens.css` fino al capitolo 6. Dal capitolo 7 le pagine scritte con Tailwind prendono le soglie dai token. Per le media query scritte a mano non c'è un controllo: il capitolo 17 constata che nel CSS dei componenti non ce ne sono, e la regola si verifica in revisione. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
 
 ## Il limite dello standard: niente valori fluidi
 
@@ -89,9 +93,11 @@ Lo standard DTCG (appendice A) non ha un tipo per questo. Una `dimension` ha un 
 
 ![Grafico: la dimensione del testo cresce con una curva continua tratteggiata, oppure a gradini fissi che cambiano solo a una soglia](images/19-font-passi-contro-clamp.svg)
 
+*Figura 5.3: testo fluido con `clamp()` contro passi fissi a una soglia. Solo i passi restano dentro il formato DTCG.*
+
 Le strade sono tre, e nessuna è perfetta:
 
-- **Scala a passi fissi.** Il token ha un valore per schermo: per esempio `font-size.md` varrebbe 1 rem sul telefono e 1,125 rem sul desktop, con il cambio a una soglia, in un blocco del file dei token CSS. È la strada che questo libro consiglia quando serve: il file JSON resta valido, e il comportamento è leggibile.
+- **Scala a passi fissi.** Il token ha un valore per schermo: per esempio `typography.fontSize.md` varrebbe 1 rem sul telefono e 1,125 rem sul desktop, con il cambio a una soglia, in un blocco del file dei token CSS. È la strada che questo libro consiglia quando serve: il file JSON resta valido, e il comportamento è leggibile.
 - **Un'estensione.** `$extensions` può contenere i dati dello strumento, ma il valore fluido resterebbe fuori dal formato e nessuno strumento lo leggerebbe in modo standard.
 - **`clamp()` scritto a mano.** Rompe la regola "usa solo token" e ogni pagina può inventare la propria curva.
 
@@ -124,7 +130,7 @@ Due criteri WCAG proteggono chi ingrandisce il testo o usa lo zoom:
 - **1.4.4 Ridimensionamento del testo (AA)**: il testo deve poter essere ingrandito fino al 200% senza perdere contenuto o funzioni.
 - **1.4.10 Reflow (AA)**: a una larghezza di 320 px (equivalente a uno zoom del 400% su un portatile da 1280 px) il contenuto deve andare a capo in una colonna, senza scorrimento orizzontale. Fanno eccezione tabelle, mappe e contenuti che hanno bisogno di due dimensioni.
 
-Il sistema rispetta il primo per costruzione, se i font sono in `rem`. Il secondo dipende dai componenti: la griglia del capitolo 4 lo rispetta, perché passa a una colonna. La tabella lo rispetta solo perché sta in `.table-wrap`: è un'eccezione ammessa, ma va dichiarata nel suo README. Il campo, la card e il pulsante devono poter andare a capo senza tagliare il testo.
+Il primo si rispetta anche con lo zoom del browser, che ingrandisce pure i `px`; i font in `rem` permettono in più di ingrandire il solo carattere, dalle impostazioni del browser, senza perdere nulla. Il secondo dipende dai componenti: la griglia del capitolo 4 lo rispetta, perché passa a una colonna. La tabella lo rispetta solo perché sta in `.table-wrap`: è un'eccezione ammessa, ma va dichiarata nel suo README. Il campo, la card e il pulsante devono poter andare a capo senza tagliare il testo.
 
 Un pulsante con testo lungo, per esempio "Salva le modifiche al profilo", su 320 px può andare su due righe. Il componente non deve avere una larghezza fissa, né un'altezza fissa che tagli il testo. Il padding e l'altezza minima ci sono, ma l'altezza cresce con il contenuto.
 
@@ -148,11 +154,13 @@ Qui la griglia non basta, e serve una media query, con la soglia del sistema:
 </header>
 ```
 
-Il pulsante `Menu` è visibile solo sotto la soglia `layout.breakpoint.md`. Sopra, la navigazione è sempre visibile e il pulsante è nascosto. Il pulsante usa `aria-expanded` e `aria-controls`: lo screen reader sa se il menu è aperto. Il comportamento di apertura è codice della pagina, non del componente `button`.
+Il pulsante `Menu` è visibile solo sotto la soglia `layout.breakpoint.md`. Sopra, la navigazione è sempre visibile e il pulsante è nascosto. Il pulsante usa `aria-expanded` e `aria-controls`: il lettore di schermo sa se il menu è aperto. Il comportamento di apertura è codice della pagina, non del componente `button`.
 
-Lo stesso ragionamento vale per una tabella di dati che, su un telefono, diventa un elenco di schede. Il capitolo 4 ha scelto lo scorrimento in `.table-wrap`. È la soluzione più semplice e quella da preferire, perché la tabella resta una tabella per lo screen reader. La trasformazione in schede è possibile, ma diventa un componente nuovo, e va proposta con la forma vista nel capitolo 3.
+Lo stesso ragionamento vale per una tabella di dati che, su un telefono, diventa un elenco di schede. Il capitolo 4 ha scelto lo scorrimento in `.table-wrap`. È la soluzione più semplice e quella da preferire, perché la tabella resta una tabella per il lettore di schermo. La trasformazione in schede è possibile, ma diventa un componente nuovo, e va proposta con la forma vista nel capitolo 3.
 
 ![Decisione: se cambia quanti elementi, griglia senza soglie; se cambia dove sta un elemento, soglia di layout; se cambia che cosa è, componente nuovo](images/20-decisione-griglia-soglia-componente.svg)
+
+*Figura 5.4: che cosa scegliere secondo ciò che cambia con lo spazio: quanti elementi, dove stanno o che cosa sono.*
 
 Un criterio pratico per decidere:
 
@@ -178,12 +186,9 @@ Il sistema non è obbligato a 44 px, ma conviene scegliere in modo esplicito. La
 
 Il pulsante prende `min-height: var(--target-min)`. Il valore diventa 44 px, il testo resta centrato, e il pulsante cresce solo se il contenuto lo richiede. Il cambio tocca tutti i pulsanti, quindi va verificato come ogni modifica ai token: cercare dove il componente è usato, e controllare le schermate con un pulsante primario.
 
-Il token non vale per tutto, e conviene saperlo. Nella versione attiva:
+Il token non vale per tutto, e conviene saperlo. In questa versione lo usa solo il pulsante. Non lo usano il campo e il `select` con la classe del campo, alti 42 px; il pulsante che toglie un chip della combo box, 24 px, il minimo AA, per scelta, perché sta dentro il campo; il pulsante di ordinamento della tabella, che occupa l'intestazione. Nei capitoli successivi lo usa anche la casella di spunta (capitolo 15).
 
-- **usano `--target-min`:** `Button` e `Checkbox` (capitolo 15); nel pacchetto anche `BarraLaterale` e `BarraSuperiore`, e `Paginazione`, che usa `Button` (misurati 44 px);
-- **non lo usano:** `Input` e il `select` con la classe del campo, alti 42 px; il pulsante che toglie un chip della combo box, 24 px, il minimo AA, per scelta, perché sta dentro il campo; il pulsante di ordinamento della `Table`, che occupa l'intestazione.
-
-Portare a 44 px anche questi è una decisione da prendere caso per caso, non un errore da correggere in silenzio.
+Portare a 44 px anche gli altri è una decisione da prendere caso per caso, non un errore da correggere in silenzio.
 
 ## Le regole che ne derivano
 
@@ -256,7 +261,7 @@ Poi apri `components/grid/grid.html` e restringi la finestra a 320 px, o usa la 
 
 **Le container query funzionano anche con Tailwind?** Sì: dal capitolo 7 le varianti `@sm:`, `@md:` e `@lg:` usano le soglie del sistema, come `sm:`, `md:` e `lg:` per le media query.
 
-**Serve una tabella che diventa schede sui telefoni?** Solo se gli utenti la usano davvero dal telefono, e allora è un componente nuovo, da proporre. Lo scorrimento dentro `.table-wrap` resta la scelta predefinita, perché la tabella resta una tabella per lo screen reader.
+**Serve una tabella che diventa schede sui telefoni?** Solo se gli utenti la usano davvero dal telefono, e allora è un componente nuovo, da proporre. Lo scorrimento dentro `.table-wrap` resta la scelta predefinita, perché la tabella resta una tabella per il lettore di schermo.
 
 ## Verifica
 
@@ -268,15 +273,15 @@ Controlla il risultato con questa lista, a tre larghezze: 320 px, 768 px e 1280 
 - [ ] Il focus visibile resta su pulsanti, campi e link a ogni larghezza.
 - [ ] Nessun componente ha `font-size` in `px`, né una soglia scritta fuori da `docs/breakpoint.md`.
 - [ ] I controlli toccabili hanno almeno 24 px, e i pulsanti principali 44 px.
-- [ ] La griglia di card ha una colonna sola a 320 px, e le colonne a 1280 px.
+- [ ] La griglia di card ha una colonna sola a 320 px, e più colonne a 1280 px.
 
 Per il test dello zoom basta il browser: `Ctrl +` fino al 200% o 400%, oppure la finestra ridotta a 320 px. Per il test del menu, prova a usarlo solo con Tab e Invio.
 
 ## Esercizio
 
-Prendi la card del capitolo 3 e inseriscila in due contenitori: una colonna laterale di 16 rem e una area di 40 rem. Scrivi la container query che la fa passare da una colonna a due. Poi prova a farla con una media query e annota la differenza: quale dei due codici funziona se la card viene spostata in un'altra pagina?
+Prendi la card del capitolo 3 e inseriscila in due contenitori: una colonna laterale di 16 rem e un'area di 40 rem. Scrivi la container query che la fa passare da una colonna a due. Poi prova a farla con una media query e annota la differenza: quale dei due codici funziona se la card viene spostata in un'altra pagina?
 
-Poi controlla con lo zoom al 200% la pagina dell'ordine del capitolo 3. Annota ogni punto in cui il testo viene tagliato o si sovrappone.
+Poi metti in un file tuo il form del capitolo 3 (la sezione "Mettere insieme i componenti") e la card, e controllali con lo zoom al 200%. Annota ogni punto in cui il testo viene tagliato o si sovrappone.
 
 ## Riepilogo
 

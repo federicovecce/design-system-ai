@@ -12,7 +12,7 @@
   <text x="700" y="117" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1f6f78">nell'esempio</text>
   <rect x="30" y="164" width="740" height="56" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
   <text x="50" y="189" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Caricamento ed errore</text>
-  <text x="50" y="208" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Nessun componente per segnaposto o messaggio di errore: da proporre, regola 10</text>
+  <text x="50" y="208" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Nessun componente per segnaposto o messaggio di errore: da proporre, regola 16</text>
   <text x="700" y="189" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#b42318">componente mancante</text>
   <rect x="30" y="236" width="740" height="46" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
   <text x="50" y="256" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Accesso negato</text>

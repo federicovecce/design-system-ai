@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 420" role="img" aria-labelledby="t6 d6">
-  <title id="t6">Quattro stati del campo di testo: default, focus, errore, disabilitato</title>
-  <desc id="d6">Quattro campi in una griglia 2 per 2. Default ha il bordo grigio. Focus ha un contorno verde petrolio ben visibile. Errore ha il bordo rosso e un messaggio sotto. Disabilitato ha lo sfondo grigio chiaro e il testo attenuato.</desc>
+  <title id="t6">Quattro stati del campo di testo: predefinito, focus, errore, disabilitato</title>
+  <desc id="d6">Quattro campi in una griglia 2 per 2. Predefinito ha il bordo grigio. Focus ha un contorno verde petrolio ben visibile. Errore ha il bordo rosso e un messaggio sotto. Disabilitato ha lo sfondo grigio chiaro e il testo attenuato.</desc>
   <rect width="800" height="420" fill="#ffffff"/>
 
-  <!-- Default -->
-  <text x="40" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Default</text>
+  <!-- Predefinito -->
+  <text x="40" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Predefinito</text>
   <rect x="40" y="52" width="320" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
   <text x="58" y="82" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">nome@esempio.it</text>
 

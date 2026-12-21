@@ -21,7 +21,7 @@ const deprecated = new Map();
 (function walk(node, path) {
   if (node === null || typeof node !== 'object') return;
   if ('$value' in node) {
-    if ('$deprecated' in node) {
+    if ('$deprecated' in node && node.$deprecated !== false) {
       const indicazione = typeof node.$deprecated === 'string' ? node.$deprecated : 'vedi il registro delle modifiche';
       deprecated.set(cssName(path), indicazione);
     }
@@ -59,11 +59,11 @@ for (const file of files(COMPONENTS)) {
 }
 
 if (warnings.length) {
-  console.warn(`${warnings.length} usi di token deprecati (avviso, non errore):`);
+  console.warn(warnings.length === 1 ? '1 uso di un token deprecato (avviso, non errore):' : `${warnings.length} usi di token deprecati (avviso, non errore):`);
   for (const w of warnings) console.warn('  ' + w);
 }
 if (errors.length) {
-  console.error(`${errors.length} variabili CSS che non esistono:`);
+  console.error(errors.length === 1 ? '1 variabile CSS che non esiste:' : `${errors.length} variabili CSS che non esistono:`);
   for (const e of errors) console.error('  ' + e);
   process.exit(1);
 }

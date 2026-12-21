@@ -50,7 +50,7 @@ La combo box deve funzionare senza mouse:
 - **Freccia su**: apre l'elenco se è chiuso, evidenziando l'ultima opzione; poi sposta l'evidenziazione in alto.
 - **Invio**: sceglie l'opzione evidenziata (o la toglie, nella modalità multipla, dove l'evidenziazione resta sulla voce). Senza evidenziazione non fa nulla, e nel form lascia il comportamento normale di invio.
 - **Esc**: chiude l'elenco senza scegliere. Il testo scritto resta nel campo.
-- **Backspace**: a campo vuoto, nella modalità multipla, toglie l'ultima scelta.
+- **Backspace**: a campo vuoto, nella modalità multipla, toglie l'ultimo chip.
 - **Tab**: esce dal campo e chiude l'elenco, senza scegliere. Il testo scritto resta nel campo, e viene controllato all'invio.
 
 Non sono gestiti Home e Fine, Alt + frecce e la ricerca per prima lettera, che il modello di riferimento ARIA prevede come facoltativi.

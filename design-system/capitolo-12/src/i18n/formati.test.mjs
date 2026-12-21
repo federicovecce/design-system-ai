@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { creaFormatori, leggiData, leggiNumero, normalizzaPerRicerca, preferenzeDi } from './formati.ts';
+import { creaTraduttore } from './traduttore.ts';
 
 // Intl separa il simbolo della valuta con uno spazio non separabile: lo confrontiamo come spazio normale.
 const sp = (testo) => testo.replace(/\s/g, ' ');
@@ -102,4 +103,18 @@ test('confronta ordina numeri e date per valore e il testo come la regione', () 
   assert.ok(it.confronta('999', '1100') < 0, 'numeric: 999 prima di 1100');
   assert.ok(it.confronta(new Date(2026, 0, 2), new Date(2026, 0, 1)) > 0);
   assert.ok(it.confronta('è', 'f') < 0, 'la è si ordina con la e, non dopo la z');
+});
+
+test("l'ordine dei testi non dipende dall'ordine dei dati", () => {
+  const atteso = ['perche', 'Perche', 'perché', 'pèrche'];
+  for (const partenza of [['pèrche', 'perché', 'Perche', 'perche'], ['Perche', 'perche', 'pèrche', 'perché']]) {
+    assert.deepEqual([...partenza].sort(it.confronta), atteso);
+  }
+});
+
+test('il numero dentro un plurale segue il formato, non la lingua dei testi', () => {
+  // In italiano il separatore delle migliaia compare da 10.000: per questo il numero è 12345.
+  assert.equal(creaTraduttore('en', 'it-IT').plurale('ordini', 12345), '12.345 open orders');
+  assert.equal(creaTraduttore('en').plurale('ordini', 12345), '12,345 open orders', 'senza formato segue la lingua');
+  assert.equal(creaTraduttore('it', 'en-US').plurale('ordini', 1), '1 ordine aperto', 'la forma resta quella della lingua');
 });

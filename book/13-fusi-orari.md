@@ -2,7 +2,7 @@
 
 Un'applicazione enterprise ha utenti, clienti e server in posti diversi. Lo stesso istante è le 9:00 a Milano, le 8:00 a Londra e le 3:00 a New York, e ognuno si aspetta di leggere la propria ora. Il capitolo 12 ha distinto il giorno dall'istante: un compleanno è un giorno, la creazione di un ordine è un istante. Questo capitolo si occupa degli istanti e delle ore locali: come salvarli, in quale fuso mostrarli, come farli inserire, e che cosa succede quando l'orologio di un luogo cambia.
 
-Il formato ISO del capitolo 12 è lo stesso anche qui. Un istante si scrive `2026-12-13T08:00:00Z`, con la `Z` che dice "UTC". Per il giorno di calendario, i tre tipi di data e il formato ISO rimandiamo a [`book/12-date-formato-iso.md`](12-date-formato-iso.md).
+Il formato ISO del capitolo 12 è lo stesso anche qui. Un istante si scrive `2026-12-13T08:00:00Z`, con la `Z` che dice "UTC". Per il giorno di calendario, i tre tipi di data e il formato ISO rimandiamo al capitolo 12.
 
 Versione del design system: `design-system/capitolo-13/`. Parte dalla versione del capitolo 12 e aggiunge il modulo `src/date/fusi.ts`, il fuso tra le preferenze di formato e le proprietà `fuso` e `conFuso` del componente `Data`.
 
@@ -19,6 +19,8 @@ Le due cose hanno la stessa radice: l'ora è stata salvata senza il luogo a cui 
 
 ![Un istante salvato in UTC e letto da tre riquadri: Milano legge le 09:00, Londra le 08:00 e New York le 03:00. Il dato è uno solo; cambia l'orologio con cui lo si legge](images/55-stesso-istante-tre-orologi.svg)
 
+*Figura 13.1: un solo istante salvato in UTC, letto con tre orologi: Milano, Londra e New York.*
+
 ## UTC, scostamento, fuso
 
 Tre parole sono usate come sinonimi e non lo sono.
@@ -29,7 +31,7 @@ Tre parole sono usate come sinonimi e non lo sono.
 
 La differenza conta perché lo scostamento non basta a descrivere un luogo. Milano a dicembre è `+01:00`; a luglio è `+02:00`. Se si salva `+01:00` per "Milano", a luglio l'appuntamento è sbagliato di un'ora. Chi salva solo lo scostamento salva una fotografia, non la regola.
 
-Il repository lo mostra nel codice. La funzione `scostamentoDi` in `src/date/fusi.ts` riceve un istante e un fuso e restituisce lo scostamento di quel momento:
+Il repository lo mostra nel codice. La funzione `scostamentoDi` in `src/date/fusi.ts` riceve un istante e un fuso e restituisce lo scostamento di quel momento. Negli esempi del capitolo istanti e giorni sono scritti come testo per brevità; nel codice TypeScript passano da `parseIstanteIso` e `comeDataIso`, come nel capitolo 12.
 
 ```ts
 scostamentoDi('2026-12-13T08:00:00Z', 'Europe/Rome')  // "+01:00"
@@ -38,7 +40,7 @@ scostamentoDi('2026-07-13T08:00:00Z', 'Europe/Rome')  // "+02:00"
 
 ### UTC, GMT e Z
 
-Tre scritture creano confusione. `Z` alla fine di un istante vuol dire scostamento zero: è UTC. GMT è il nome storico dell'ora di Greenwich, e oggi è soprattutto il nome dell'ora solare britannica: il fuso `Europe/London` è GMT d'inverno e BST d'estate, quindi "ora di Londra" e "UTC" coincidono solo per metà dell'anno. Nel codice e nei dati si scrive UTC; GMT compare solo come testo che `Intl` produce per l'utente ("GMT-5").
+Tre scritture creano confusione. `Z` alla fine di un istante vuol dire scostamento zero: è UTC. GMT è il nome storico dell'ora di Greenwich, e oggi è soprattutto il nome dell'ora solare britannica: il fuso `Europe/London` è GMT d'inverno e BST d'estate, quindi "ora di Londra" e "UTC" coincidono solo per circa cinque mesi l'anno, da fine ottobre a fine marzo. Nel codice e nei dati si scrive UTC; GMT compare solo come testo che `Intl` produce per l'utente ("GMT-5").
 
 ### I nomi dei fusi
 
@@ -77,6 +79,8 @@ Due volte l'anno l'orologio di molti paesi cambia. In Italia l'ultima domenica d
 
 ![Due linee del tempo dell'orologio di Roma. Il 29 marzo le 02:30 non esistono e l'orologio salta alle 03:00. Il 25 ottobre le 02:30 si ripetono, una alle 00:30 UTC e una alle 01:30 UTC](images/56-ora-legale-salto-e-ripetizione.svg)
 
+*Figura 13.2: il 29 marzo le 02:30 non esistono; il 25 ottobre esistono due volte, alle 00:30 e alle 01:30 UTC.*
+
 La differenza tra "tra 24 ore" e "domani alla stessa ora" è la forma più comune dell'errore. Sabato 28 marzo alle 09:00 di Roma, "tra 24 ore" è domenica alle 10:00 di Roma, mentre "domani alla stessa ora" è domenica alle 09:00. Le due frasi dicono cose diverse, e un promemoria deve usare quella che l'utente ha in mente. Il design system ha la seconda, che conserva anche secondi e millesimi:
 
 ```ts
@@ -92,7 +96,7 @@ Chi scrive codice dall'Italia pensa all'ora legale come a "un'ora in più a fine
 - **Scostamenti non interi.** L'India è a `+05:30`, il Nepal a `+05:45`, una parte dell'Australia a `+09:30`. Un calcolo che arrotonda all'ora sbaglia di mezz'ora o di tre quarti d'ora.
 - **Ora legale di mezz'ora.** L'isola di Lord Howe, in Australia, sposta l'orologio di trenta minuti: d'inverno è `+10:30`, d'estate `+11:00`. Il 4 ottobre 2026 le 02:15 non esistono.
 - **L'emisfero sud.** A Sydney l'ora legale va da ottobre ad aprile. Il 5 aprile 2026 le 02:30 si ripetono, mentre in Europa l'ora legale è appena cominciata. Una riunione tra Milano e Sydney cambia distanza quattro volte l'anno, non due.
-- **Il cambio a mezzanotte.** In alcuni paesi l'orologio cambiava a mezzanotte: a San Paolo, il 4 novembre 2018, si passava dalle 00:00 all'01:00, e quel giorno cominciava all'01:00. Un codice che costruisce "l'inizio del giorno" con `T00:00` trova un'ora che non esiste. `intervalloGiornoNelFuso` usa `istanteDaOraSpostata` e restituisce il primo istante esistente del giorno.
+- **Il cambio a mezzanotte.** In alcuni paesi l'orologio cambiava a mezzanotte: a San Paolo, il 4 novembre 2018, si passava dalle 00:00 alle 01:00, e quel giorno cominciava all'una. Un codice che costruisce "l'inizio del giorno" con `T00:00` trova un'ora che non esiste. `intervalloGiornoNelFuso` usa `istanteDaOraSpostata` e restituisce il primo istante esistente del giorno.
 - **Un giorno saltato.** Samoa, a fine 2011, ha spostato la linea del cambio di data: dopo il 29 dicembre è venuto il 31. Il 30 dicembre 2011 a Samoa non esiste, e `intervalloGiornoNelFuso` restituisce un intervallo di durata zero, in cui nessun ordine può cadere.
 - **Regole che non seguono le stagioni.** Il Marocco è a `+01:00` per quasi tutto l'anno, ma torna a `+00:00` durante il Ramadan, che ogni anno cade in un periodo diverso. Nessuna regola "marzo e ottobre" lo descrive.
 - **Le ore medie del luogo.** Prima che i fusi esistessero, ogni città aveva la sua ora, con i secondi: Roma era `+00:49:56`. Lo scostamento scritto come RFC 3339 non ha i secondi, e `scostamentoDi` lo arrotonda a `+00:50`. Riguarda solo date storiche, ma un archivio di documenti ottocenteschi ci finisce dentro.
@@ -116,7 +120,7 @@ prossimeOccorrenze({ giornoSettimana: 1, ora: '09:00', fuso: 'Europe/Rome' }, '2
 // ["2026-03-23T08:00:00.000Z", "2026-03-30T07:00:00.000Z"]
 ```
 
-Il lunedì 23 marzo le 09:00 sono le 08:00 UTC, perché l'ora solare non è ancora cambiata. Il lunedì 30 sono le 07:00 UTC. In UTC il valore cambia; nel luogo no.
+Il lunedì 23 marzo le 09:00 sono le 08:00 UTC, perché l'ora legale non è ancora cominciata. Il lunedì 30 sono le 07:00 UTC. In UTC il valore cambia; nel luogo no.
 
 La funzione controlla la regola prima di calcolare: un'ora scritta `9:00`, un fuso `Europa/Roma` o un giorno `7` vengono rifiutati con un messaggio che dice che cosa non va nella regola. È una scelta deliberata: senza il controllo l'errore uscirebbe dall'interno, con un messaggio su un'ora costruita dalla funzione, che chi ha scritto la regola non riconosce. La regola del repository copre solo la ricorrenza settimanale, senza data di fine e senza eccezioni. Un calendario vero ne ha bisogno, e il formato da imitare è quello di RFC 5545 (`RRULE`), che le prevede.
 
@@ -161,7 +165,8 @@ Due regole tengono il caso sotto controllo. La prima: un fuso scelto nel profilo
 Per mostrare un'ora il design system usa i formattatori di `formati.ts`, che passano a `Intl.DateTimeFormat` l'opzione `timeZone`. Il formato decide l'aspetto (24 o 12 ore, ordine, separatori), il fuso decide l'orologio. Sono due scelte diverse, e restano separate anche nel codice: `data`, `ora` e `dataOra` ricevono il fuso come ultimo parametro, e senza fuso usano quello delle preferenze.
 
 ```tsx
-<Data tipo="istante" valore="2026-12-13T08:00:00Z" stile="corto" fuso="America/New_York" conFuso />
+// ordine.creato è l'istante 2026-12-13T08:00:00Z
+<Data tipo="istante" valore={ordine.creato} stile="corto" fuso="America/New_York" conFuso />
 // mostra "13/12/26, 03:00 GMT-5" in it-IT: il nome breve del fuso lo scrive Intl
 ```
 
@@ -169,7 +174,7 @@ Una nota sul codice. Il capitolo 12 chiede di non comporre data e ora concatenan
 
 ### Il nome del fuso
 
-Il nome del fuso accanto all'ora (`conFuso`) serve quando l'ora appartiene a un altro luogo, e va detto da dove viene: "03:00 GMT-5" dice che è un'ora diversa, "03:00" no. Quando l'ora è del fuso dell'utente, il nome nel valore è superfluo e ingombra: il componente lo lascia fuori per default, e il fuso si dichiara una volta sola, nell'etichetta della colonna o del campo ("Creato (ora di Roma)").
+Il nome del fuso accanto all'ora (`conFuso`) serve quando l'ora appartiene a un altro luogo, e va detto da dove viene: "03:00 GMT-5" dice che è un'ora diversa, "03:00" no. Quando l'ora è del fuso dell'utente, il nome nel valore è superfluo e ingombra: il componente lo lascia fuori se non si passa `conFuso`, e il fuso si dichiara una volta sola, nell'etichetta della colonna o del campo ("Creato (ora di Roma)").
 
 `Intl` conosce quattro forme del nome, e `nomeFuso` le offre tutte:
 
@@ -248,7 +253,7 @@ Il conto alla rovescia è una durata, ma il suo traguardo spesso no. "L'offerta 
 
 ## Lavori pianificati e promemoria
 
-Un lavoro pianificato ogni notte alle 02:30 ora di Roma non gira il 29 marzo, perché le 02:30 non esistono, e il 25 ottobre può girare due volte. Che cosa faccia lo scheduler dipende dall'implementazione: alcuni recuperano l'esecuzione saltata, altri no; alcuni evitano il doppio giro, altri no. Le regole che reggono sono due. I lavori tecnici (backup, pulizie, sincronizzazioni) si pianificano in UTC, che non ha cambi d'ora. I lavori legati alla giornata di un luogo (il riepilogo delle 8:00 per il team di Milano) si pianificano nel fuso del luogo, fuori dalla fascia in cui cadono i cambi d'ora europei. Nell'Unione Europea l'ora cambia alle 01:00 UTC in tutti i paesi insieme, cioè tra l'01:00 (Londra, Lisbona) e le 04:00 (Helsinki, Atene) locali: il 29 marzo 2026 Londra è passata dalle 01 alle 02, Roma dalle 02 alle 03, Helsinki dalle 03 alle 04. Se un lavoro deve stare per forza in quella fascia, si controlla la sua ora con `esitoOra`, che dice se esiste, se è ripetuta o se manca.
+Un lavoro pianificato ogni notte alle 02:30 ora di Roma non gira il 29 marzo, perché le 02:30 non esistono, e il 25 ottobre può girare due volte. Che cosa faccia lo scheduler dipende dall'implementazione: alcuni recuperano l'esecuzione saltata, altri no; alcuni evitano il doppio giro, altri no. Le regole che reggono sono due. I lavori tecnici (backup, pulizie, sincronizzazioni) si pianificano in UTC, che non ha cambi d'ora. I lavori legati alla giornata di un luogo (il riepilogo delle 8:00 per il team di Milano) si pianificano nel fuso del luogo, fuori dalla fascia in cui cadono i cambi d'ora europei. In Europa (Unione europea e Regno Unito) l'ora cambia alle 01:00 UTC in tutti i paesi insieme, cioè tra le 01:00 (Londra, Lisbona) e le 04:00 (Helsinki, Atene) locali: il 29 marzo 2026 Londra è passata dalle 01 alle 02, Roma dalle 02 alle 03, Helsinki dalle 03 alle 04. Se un lavoro deve stare per forza in quella fascia, si controlla la sua ora con `esitoOra`, che dice se esiste, se è ripetuta o se manca.
 
 Un promemoria per un utente si calcola come istante, nel momento in cui lo si fissa, a partire dall'ora locale dell'evento e dal suo fuso: la riunione delle 9:00 di Milano con un promemoria 15 minuti prima è un istante, le 06:45 UTC d'estate. Se l'evento è ricorrente, il promemoria si ricalcola per ogni occorrenza da `prossimeOccorrenze`, non si sposta di una settimana in millisecondi.
 
@@ -293,7 +298,7 @@ Il capitolo 12 aveva scritto che le sue funzioni non coprono i fusi, e che quand
 
 Le funzioni di `fusi.ts` sono poche, si appoggiano all'archivio di `Intl` e non lo copiano, e i test fissano i casi difficili. È una soluzione che regge per questo repository. Quando `Temporal` sarà disponibile dove serve, le funzioni di `fusi.ts` resteranno la facciata e cambierà solo il loro interno: chi usa il design system non cambia codice. Se i casi crescono (ricorrenze con eccezioni, calendari condivisi, fusi storici), la scelta si rifà con l'utente.
 
-Un'avvertenza sulla regola: il design system non calcola mai uno scostamento fisso. Nel codice non si trova `'+01:00'` scritto a mano, né `getTimezoneOffset`, né un giorno in millisecondi, e `npm run check:date` segnala tutti e tre. Il controllo cerca forme riconoscibili nel testo: un `+ 3600000` nascosto in una variabile non lo vede, e lì servono la revisione e i test. Lo scostamento si chiede al fuso per l'istante di cui si ha bisogno.
+Un'avvertenza sulla regola: il design system non calcola mai uno scostamento fisso. Nel codice non si trova `'+01:00'` scritto a mano, né `getTimezoneOffset`, né un giorno in millisecondi fuori da `iso.ts` e `fusi.ts` (che lo usano per l'aritmetica in UTC e per cercare gli scostamenti), e `npm run check:date` segnala tutti e tre. Il controllo cerca forme riconoscibili nel testo: un `+ 3600000` nascosto in una variabile non lo vede, e lì servono la revisione e i test. Lo scostamento si chiede al fuso per l'istante di cui si ha bisogno.
 
 ## La schermata Ordini
 
@@ -339,7 +344,7 @@ Un assistente AI che scrive codice con date e ore ripete gli stessi errori: usa 
 - un'ora inesistente o ripetuta si riconosce con `esitoOra` e si gestisce con una scelta scritta;
 - un filtro su un giorno manda al server l'intervallo di `intervalloGiornoNelFuso`.
 
-Il prompt di esempio è una schermata con appuntamenti tra sedi in fusi diversi. Il testo è in [`ai/prompt-di-esempio.md`](../ai/prompt-di-esempio.md): chiede all'assistente di usare il fuso dell'evento per l'orario, quello dell'utente per il promemoria, di segnalare le ore che non esistono nel giorno del cambio d'ora, e di fermarsi a proporre prima di creare un campo o un selettore di fuso.
+Il prompt di esempio è una schermata con appuntamenti tra sedi in fusi diversi. Il testo è in `ai/prompt-di-esempio.md`: chiede all'assistente di usare il fuso dell'evento per l'orario, quello dell'utente per il promemoria, di segnalare le ore che non esistono nel giorno del cambio d'ora, e di fermarsi a proporre prima di creare un campo o un selettore di fuso.
 
 ## Il repository dopo questo capitolo
 
@@ -389,7 +394,7 @@ Per verificare che il capitolo funzioni, si fanno quattro prove.
 
 **Quanto è affidabile `Intl` per l'ora legale?** È affidabile quanto l'archivio del runtime che lo esegue. Una versione vecchia del motore può avere regole superate; l'aggiornamento arriva con il sistema o con il browser. Per questo i test del repository fissano date del 2026, e per un evento futuro si salva l'ora locale con il fuso: un archivio vecchio sbaglia un calcolo, non il dato.
 
-**E i secondi intercalari?** Il design system li ignora, come `Date`, che conta ogni giorno di 86.400 secondi. Per un'applicazione gestionale l'errore è al massimo di un secondo, e non si vede. La conferenza internazionale dei pesi e delle misure ha deciso nel 2022 di smettere di aggiungerli entro il 2035.
+**E i secondi intercalari?** Il design system li ignora, come `Date`, che conta ogni giorno di 86.400 secondi. Per un'applicazione gestionale l'errore è al massimo di un secondo, e non si vede. La Conferenza generale dei pesi e delle misure (CGPM) ha deciso nel 2022 di smettere di aggiungerli entro il 2035.
 
 **Serve un selettore di fuso in ogni schermata?** No. Serve dove l'utente deve scegliere un luogo per un evento. Dove il fuso è implicito (la schermata del proprio calendario) non serve, e aggiungerlo confonde.
 
@@ -403,7 +408,7 @@ Per verificare che il capitolo funzioni, si fanno quattro prove.
 - Il giorno del cambio d'ora dura 23 o 25 ore, e "domani alla stessa ora" non è "tra 24 ore".
 - Un appuntamento ricorrente resta alla stessa ora locale attraverso il cambio d'ora.
 - Un giorno di calendario non cambia con il fuso scelto nelle preferenze.
-- Nel codice non compaiono scostamenti scritti a mano, `getTimezoneOffset` o un giorno in millisecondi: `npm run check:date` lo conferma.
+- Nel codice non compaiono scostamenti scritti a mano, `getTimezoneOffset` o un giorno in millisecondi fuori da `iso.ts` e `fusi.ts`: `npm run check:date` lo conferma.
 - `npm run check` nella cartella `design-system/capitolo-13/` termina senza errori.
 
 ## Esercizio

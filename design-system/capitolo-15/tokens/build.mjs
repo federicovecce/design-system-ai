@@ -39,6 +39,11 @@ const overrides = [
   }),
 ];
 
+// Lo schema del tema di partenza, quello dei ruoli di semantic: chiaro. I temi di themes
+// dichiarano il proprio in $extensions, e il loro blocco lo sostituisce: ha la stessa
+// specificità di :root e viene dopo nel file.
+const BASE_SCHEME = 'light';
+
 // Un blocco CSS per tema o marchio. rows: coppie [nome della variabile, valore].
 function overrideBlock(o, rows) {
   const lines = [`${o.selector} {`];
@@ -86,6 +91,11 @@ export function buildCss() {
     ' * Per cambiare un valore, cambia tokens.json e rigenera: npm run build:tokens',
     ' */',
     ':root {',
+    // Il tema di partenza è chiaro, e lo dichiara come i temi di themes: senza questa riga, con
+    // <meta name="color-scheme" content="light dark"> e il sistema operativo scuro, una pagina
+    // nel tema chiaro avrebbe barre di scorrimento e controlli nativi scuri.
+    `  color-scheme: ${BASE_SCHEME};`,
+    '',
   ];
   let current = null;
   for (const token of tokens) {
@@ -196,6 +206,9 @@ export function buildTheme() {
     for (const name of names) lines.push(`  ${name}: ${value};`);
   }
   lines.push('}', '');
+  // @theme accetta solo variabili: lo schema del tema di partenza sta in un blocco a sé, prima
+  // dei blocchi dei temi, che lo sostituiscono.
+  lines.push(':root {', `  color-scheme: ${BASE_SCHEME};`, '}', '');
   // Lo stesso tema, con valori finali: Tailwind non carica tokens.css, e le utility leggono queste variabili.
   for (const o of overrides) {
     const rows = o.tokens.flatMap((t) => {

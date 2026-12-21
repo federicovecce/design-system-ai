@@ -18,7 +18,9 @@ permissions:
 
 concurrency:
   group: controlli-${{ github.ref }}
-  cancel-in-progress: true
+  # Su una pull request un push nuovo rende inutile il giro precedente; su main ogni commit
+  # va verificato fino in fondo.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   regole:

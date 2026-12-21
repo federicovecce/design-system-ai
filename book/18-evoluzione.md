@@ -30,7 +30,7 @@ Una modifica si può collocare in tre famiglie. L'appendice B le elenca con l'es
 - **corregge**: un errore che non tocca il contratto, come un refuso o un focus che non si vedeva;
 - **rompe**: un nome tolto o rinominato, una proprietà che non c'è più, un valore predefinito cambiato.
 
-La terza famiglia è quella da trattare con cura, ma il confine non è sempre netto. Un colore che cambia valore non tocca il codice di nessuno: è un cambio visibile, ma non tocca il contratto, e nel registro lo scriviamo come aggiunta, come fa l'appendice B. Chi ha test visivi, però, vede la differenza in ogni schermata. Una soglia misurabile, invece, esiste già: un colore nuovo che fa scendere una coppia sotto il contrasto minimo rompe davvero, perché rende illeggibile un testo o un bordo, e `tokens/contrast.mjs` lo ferma prima della build. Il libro sceglie di trattarla come aggiunta e di dichiararla in evidenza; un'altra organizzazione può decidere diversamente. Non è una regola tecnica: è una scelta da scrivere una volta, in un documento che non cambia a ogni versione, e da applicare sempre (vedi "Versioni e registro delle modifiche").
+La terza famiglia è quella da trattare con cura, ma il confine non è sempre netto. Un colore che cambia valore non tocca il codice di nessuno: è un cambio visibile, ma non tocca il contratto. Chi ha test visivi, però, vede la differenza in ogni schermata. C'è un solo caso in cui un cambio di colore rompe senza discussione: quando fa scendere una coppia sotto il contrasto minimo, perché rende illeggibile un testo o un bordo. Quel caso non arriva alle applicazioni, perché `tokens/contrast.mjs` lo ferma prima della build. Per tutti gli altri cambi di colore il libro sceglie di scriverli nel registro come aggiunte, come fa l'appendice B, e di dichiararli in evidenza; un'altra organizzazione può decidere diversamente. Non è una regola tecnica: è una scelta da scrivere una volta, in un documento che non cambia a ogni versione, e da applicare sempre (vedi "Versioni e registro delle modifiche").
 
 ### Chi si accorge della rottura
 
@@ -61,6 +61,8 @@ La procedura ha tre tempi, come spiega il capitolo 2 e come riprende l'appendice
 
 ![Tre riquadri in fila: aggiungere il nuovo nome accanto al vecchio, migrare le schermate, togliere il vecchio solo quando nessuno lo usa più](images/59-tre-tempi-rinomina.svg)
 
+*Figura 18.1: la rinomina in tre tempi. Il vecchio nome esce solo quando la ricerca non trova più usi.*
+
 1. **Aggiungere il nuovo.** Il token o la proprietà nuovi entrano accanto ai vecchi, con lo stesso valore in ogni tema e con ogni marchio. Nulla si rompe: le schermate continuano a usare il nome vecchio. Per un token, "lo stesso valore" ha una trappola, spiegata nella sezione "Il vecchio nome nei temi e nei marchi".
 2. **Migrare.** Le schermate passano al nome nuovo, una per una o con una modifica ripetitiva, come si dice più avanti. Durante questo tempo il vecchio e il nuovo esistono insieme.
 3. **Togliere il vecchio.** Solo quando la ricerca non trova più usi e le applicazioni sono passate, il vecchio nome esce, e la versione che lo toglie è una versione che rompe.
@@ -79,7 +81,7 @@ La regola che funziona è questa: durante la migrazione, ogni tema e ogni marchi
 
 ### `$deprecated`
 
-Lo standard DTCG prevede `$deprecated` per segnare un token da non usare più. L'appendice A lo descrive: vale `true`, oppure una stringa che dice che cosa usare al posto del token. Il valore resta, così i riferimenti non si rompono. Un esempio, con un nome inventato:
+Lo standard DTCG prevede `$deprecated` per segnare un token da non usare più. L'appendice A lo descrive: vale `true`, oppure una stringa che dice che cosa usare al posto del token; `false` dice che il token non è deprecato, e serve ad annullare un `$deprecated` scritto sul gruppo. Il valore resta, così i riferimenti non si rompono. Un esempio, con un nome inventato:
 
 ```json
 "action": {
@@ -94,7 +96,7 @@ Lo standard DTCG prevede `$deprecated` per segnare un token da non usare più. L
 
 Lo standard dice che cosa significa il campo, non che cosa debba farne uno strumento. Nel repository lo leggono due script della cartella `tokens/`, dentro `npm run check:tokens`:
 
-- `validate.mjs` ferma la build in tre casi: `$deprecated` non è né `true` né una stringa; la stringa nomina un token che non esiste (nell'esempio, `semantic.color.action.primary` deve esserci); un tema o un marchio sostituisce il nome nuovo e non il vecchio. Il nome nuovo lo prende dalla stringa, o dal riferimento in `$value`. Rifiuta anche un `$deprecated` scritto dentro `themes` o `brands`: il campo va sul token di base.
+- `validate.mjs` ferma la build in tre casi: `$deprecated` non è `true`, `false` o una stringa; la stringa nomina un token che non esiste (nell'esempio, `semantic.color.action.primary` deve esserci); un tema o un marchio sostituisce il nome nuovo e non il vecchio. Il nome nuovo lo prende dalla stringa, o dal riferimento in `$value`. Rifiuta anche un `$deprecated` scritto dentro `themes` o `brands`: il campo va sul token di base. Su un gruppo controlla solo che il valore abbia una di quelle tre forme: gli altri controlli, e l'avviso di `usage.mjs`, leggono il campo scritto sul token.
 - `usage.mjs` avvisa quando il CSS di un componente usa la variabile di un token deprecato, e ripete la stringa con la sostituzione. È un avviso, non un errore: il vecchio nome resta valido fino al terzo tempo.
 
 `build.mjs` non legge il campo: un token deprecato produce le stesse variabili di un token normale, perché le schermate non ancora migrate ne hanno bisogno. Oggi nessun token del repository è deprecato, quindi i due controlli non dicono niente: li abbiamo provati su copie di `tokens.json` con un token deprecato usato da un componente, con un sostituto inesistente e con un marchio che sostituiva solo il nome nuovo.
@@ -120,7 +122,7 @@ Quello che questo capitolo aggiunge è il lavoro attorno al numero:
 - **Il registro delle modifiche** scritto per chi usa il sistema. Una voce per versione, con tre sezioni: che cosa è stato aggiunto, che cosa è cambiato, e la sezione "Da fare nelle applicazioni". L'ultima è la più usata, e conviene scriverla anche quando la risposta è "niente".
 - **Il criterio per il valore di un colore.** Come detto sopra, il libro lo tratta come aggiunta e lo scrive in evidenza nel registro. Chi ha test visivi o un marchio che controlla ogni pixel può decidere che è una rottura. La scelta non va nel registro, che ha una voce per versione: va scritta una volta in un documento che resta, per esempio le decisioni iniziali dell'appendice B o `docs/regole-d-uso.md`, e applicata sempre allo stesso modo. Nel registro va la conseguenza: in quale sezione finisce ogni cambio di colore.
 - **Più pacchetti, più registri.** Con un pacchetto solo, il registro si scrive a mano. Quando i pacchetti diventano più di uno, nello stesso repository, conviene uno strumento come Changesets, che raccoglie una nota per ogni modifica e calcola le versioni, o i commit convenzionali, che ricavano il numero dal messaggio di commit. Il repository non li usa.
-- **La versione di prova.** Prima di una versione che rompe conviene pubblicarne una di prova, per verificare la guida di migrazione su un'applicazione vera. npm lo permette senza strumenti nuovi: un numero con un suffisso, come `2.0.0-beta.0`, pubblicato con `npm publish --tag next`. Il suffisso tiene la versione fuori dagli intervalli come `^1.4.2`, e l'etichetta `next` evita che `npm install` la scelga al posto dell'ultima definitiva: la installa solo chi la chiede per nome. L'appendice B non la descrive e il repository non la prevede: se un'organizzazione la usa, va scritta come procedura.
+- **La versione di prova.** Prima di una versione che rompe conviene pubblicarne una di prova, per verificare la guida di migrazione su un'applicazione vera. npm lo permette senza strumenti nuovi: un numero con un suffisso, come `2.0.0-beta.0`, pubblicato con `npm publish --tag next`. L'etichetta `next` evita che `npm install` la scelga al posto dell'ultima definitiva: la installa solo chi la chiede per nome. Il suffisso conta anche per gli intervalli: una versione di prova come `1.5.0-beta.0` resta fuori da `^1.4.2`, anche se il numero ci starebbe, perché npm esclude le versioni con suffisso da un intervallo che non le nomina. Per la `2.0.0-beta.0` basta già il primo numero. L'appendice B non la descrive e il repository non la prevede: se un'organizzazione la usa, va scritta come procedura.
 
 Nel repository il registro e il numero di versione esistono solo per il pacchetto delle appendici, nella cartella `pacchetto/`. Il `package.json` è alla versione 1.1.0, e `pacchetto/CHANGELOG.md` ha due voci: la 1.0.0, il pacchetto nato al passo 6 dell'appendice B, e la 1.1.0, con i componenti aggiunti al passo C4 dell'appendice C. La voce 1.1.0 ha le tre sezioni di questo capitolo, e la sezione "Da fare nelle applicazioni" c'è anche se dice "Niente". Le cartelle `design-system/capitolo-NN/` invece non hanno registro: il `package.json` di `design-system/capitolo-15/` riporta un numero (`0.15.0`) che non corrisponde al criterio di questo capitolo, perché è un numero di cartella, non una promessa a chi usa un pacchetto.
 
@@ -165,6 +167,8 @@ Una modifica al sistema tocca quasi sempre cinque posti nel repository: il token
 
 ![Cinque posti nel repository, ognuno con il suo controllo o con la sola lettura, e un sesto fuori: le applicazioni, raggiunte dal registro delle modifiche](images/60-cinque-posti-di-una-modifica.svg)
 
+*Figura 18.2: i cinque posti che una modifica tocca nel repository, ognuno con il suo controllo, e il sesto fuori: le applicazioni.*
+
 Nel repository ognuno ha il suo file:
 
 | Posto | Dove sta | Che cosa controlla il sistema |
@@ -175,7 +179,7 @@ Nel repository ognuno ha il suo file:
 | Testi | `src/i18n/messaggi.ts` | `check:i18n` |
 | Regole | `CLAUDE.md` | `ai/controlla-regole.mjs`, per i percorsi |
 
-La colonna dell'ultima riga dice la cosa più importante. La documentazione e le regole non hanno un controllo che sappia se dicono il vero. Per questo la lista di controllo di una modifica al contratto deve avere le voci che i controlli non fanno:
+L'ultima colonna dice la cosa più importante. La documentazione e le regole non hanno un controllo che sappia se dicono il vero. Per questo la lista di controllo di una modifica al contratto deve avere le voci che i controlli non fanno:
 
 - è scritto nel registro, con la sezione "Da fare nelle applicazioni"?
 - le storie coprono la variante o il nome nuovo, nel tema scuro e nel marchio 2?
@@ -199,7 +203,7 @@ Da questo capitolo stanno in un file solo, `design-system/capitolo-15/docs/debit
 
 Il controllo è `npm run check:debiti` (`docs/controlla-debiti.mjs`), dentro `npm run check` subito dopo `check:tokens`. Legge la tabella e fallisce in tre casi:
 
-- una data in "Entro" è passata: il debito si chiude, o chi possiede il sistema sposta la data e lo scrive;
+- una data in "Entro" è passata: il debito si chiude, o chi possiede il sistema sposta la data e lo scrive. Il controllo dipende dal calendario: il giorno dopo la scadenza fallisce anche su `main` e sulle pull request che non c'entrano, senza che nessuno abbia cambiato codice. È voluto, ma va saputo;
 - i valori in pixel nei file CSS di `components/` superano il tetto: qualcuno ne ha aggiunto uno;
 - i valori scendono sotto il tetto e il tetto resta dov'è: qualcuno ne ha tolto uno senza abbassarlo.
 
@@ -238,10 +242,13 @@ Su GitHub il responsabile si può scrivere anche in un file, `CODEOWNERS`, nella
 
 ```text
 /design-system/capitolo-15/tokens/  @acme/design-system
-/ai/controlla-regole.mjs            @acme/design-system
+/design-system/capitolo-15/docs/    @acme/design-system
+/ai/                                @acme/design-system
+/.githooks/                         @acme/design-system
+/.github/                           @acme/design-system
 ```
 
-Da solo, il file chiede la revisione di quelle persone. Con la regola sul ramo `main` che il capitolo 17 consiglia per la pipeline, e con l'opzione che richiede l'approvazione dei responsabili, una modifica ai token o al controllo dei rimandi non si unisce senza il loro sì. È il complemento della riga `Controllo-modificato`: la riga rende visibile la modifica, `CODEOWNERS` dice chi la deve approvare. Il repository del libro non ha il file, perché ha un autore solo; `@acme/design-system` è un nome inventato.
+Da solo, il file chiede la revisione di quelle persone. Con la regola sul ramo `main` che il capitolo 17 consiglia per la pipeline, e con l'opzione che richiede l'approvazione dei responsabili, una modifica ai token, ai debiti dichiarati o ai controlli non si unisce senza il loro sì. Le ultime tre righe contano più di quanto sembri: su una pull request gira il workflow scritto nella pull request stessa, e chi potesse modificarlo senza approvazione potrebbe togliere proprio il controllo che lo riguarda. È il complemento della riga `Controllo-modificato`: la riga rende visibile la modifica, `CODEOWNERS` dice chi la deve approvare. Il repository del libro non ha il file, perché ha un autore solo; `@acme/design-system` è un nome inventato.
 
 ### Come arriva una richiesta e come viene valutata
 
@@ -251,7 +258,7 @@ L'appendice B elenca tre domande, in quest'ordine:
 2. **Serve a più di una schermata?** Se serve una volta sola, resta nell'applicazione, costruito con i token. Un componente entra quando compare in tre schermate, come dice `CLAUDE.md`; un token o una variante possono entrare prima, perché costano meno.
 3. **È un token, una variante o un componente?** Il token è la modifica più piccola; il componente la più grande.
 
-Una richiesta arriva scritta in quattro righe: il problema, con la schermata in cui nasce; che cosa si aggiunge; perché quello che c'è non basta; che cosa cambia per chi già usa il sistema. La quarta riga è quella che molte richieste non scrivono, e senza di lei la valutazione non si può fare.
+Una richiesta arriva scritta in quattro righe: il problema, con la schermata in cui nasce; che cosa si aggiunge; perché quello che c'è non basta; che cosa cambia per chi già usa il sistema. La quarta riga è quella che molte richieste non scrivono, e senza di essa la valutazione non si può fare.
 
 ### Contributi dalle squadre
 
@@ -300,7 +307,7 @@ Ci sono momenti in cui una revisione profonda costa meno di tante modifiche picc
 - le eccezioni sono più delle schermate che seguono il sistema, o scadono senza che nessuno le rinnovi;
 - i debiti dichiarati si allungano più in fretta di quanto si chiudano;
 - le migrazioni costano più delle modifiche che le hanno causate, e le applicazioni restano ferme a versioni vecchie per scelta, non per dimenticanza;
-- il nome di un ruolo non descrive più il suo uso, e il passo di tre tempi ha ormai più versioni di ritardo che di anticipo.
+- molti nomi di ruolo non descrivono più il loro uso, e le rinomine in tre tempi si accumulano più in fretta di quanto le applicazioni riescano a migrare.
 
 Quando una revisione profonda è necessaria, due versioni maggiori convivono per un periodo. Il libro lo fa con le cartelle `capitolo-NN`: la cartella precedente resta com'è, e la nuova parte da una copia. In un progetto vero si può fare con due pacchetti di nome diverso, o con due cartelle; la regola è la stessa: la versione vecchia non si modifica più, e la nuova si costruisce in parallelo. Chi migra, migra quando è pronto, con la sua guida.
 
@@ -312,7 +319,7 @@ Quando una revisione profonda è necessaria, due versioni maggiori convivono per
 - ogni modifica al contratto aggiorna storie e documentazione, e il registro quando esisterà;
 - un nome ritirato non si usa nel codice nuovo.
 
-Aggiungerle è una modifica di `CLAUDE.md`, che questo capitolo non fa: va decisa e fatta come ogni altra regola, e la sua presenza va verificata con i controlli dei rimandi, `node ai/controlla-regole.mjs`, se il nuovo testo cita percorsi.
+Aggiungerle è una modifica di `CLAUDE.md`, che questo capitolo non fa: va decisa e fatta come ogni altra regola, e se il nuovo testo cita percorsi o comandi, li verifica il controllo dei rimandi, `node ai/controlla-regole.mjs`.
 
 Un prompt di esempio per la rinomina di un ruolo semantico in tutto il repository sarebbe il caso di `ai/prompt-di-esempio.md`. Non lo aggiungiamo in questo capitolo: la richiesta giusta è la stessa del passo "Prima l'elenco" di sopra, con l'elenco delle occorrenze come primo risultato e la modifica solo dopo la conferma.
 
@@ -326,8 +333,8 @@ Cambiano questi file:
 - `design-system/capitolo-15/tokens/validate.mjs` e `tokens/usage.mjs`: la lettura di `$deprecated`, con la stessa modifica in `pacchetto/tokens/`;
 - `CLAUDE.md`: le regole 1, 12 e 15 rimandano a `docs/debiti.md`, e `docs/controlla-debiti.mjs` entra nell'elenco degli script protetti;
 - `design-system/README.md`: una riga nella tabella e un paragrafo per il capitolo 18, senza una cartella;
-- `book/appendice-b-design-system-da-zero.md`: nella domanda "Serve a più di una schermata?" il criterio per un componente diventa quello di `CLAUDE.md`, tre schermate con lo stesso comportamento;
-- `ai/prompt-di-esempio.md`: tre prompt chiedevano `npm run check` nella cartella di una versione storica, e ora rimandano alla versione attiva;
+- `book/appendice-b-design-system-da-zero.md`: nella domanda "Serve a più di una schermata?" il criterio per un componente è quello di `CLAUDE.md`, tre schermate con lo stesso comportamento;
+- `ai/prompt-di-esempio.md`: i prompt che chiedono `npm run check` rimandano alla versione attiva;
 - `README.md` della radice: la voce del capitolo 18, spuntata e con il link al capitolo.
 
 Non cambiano i token, i componenti né l'appendice C. Le richieste di prova in `ai/richieste-di-prova.md` restano come sono.

@@ -34,7 +34,7 @@
   <rect x="772" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
   <text x="809" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Catalogo</text>
   <text x="809" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">build:storybook</text>
-  <text x="44" y="160" font-family="system-ui, sans-serif" font-size="11" fill="#33415a">Ogni passo si ferma al primo errore: l'ordine conta. Token: colori scritti a mano e contrasto. Debiti: scadenze e tetti.</text>
+  <text x="44" y="160" font-family="system-ui, sans-serif" font-size="11" fill="#33415a">Il comando si ferma al primo passo che fallisce: l'ordine conta. Token: colori scritti a mano e contrasto. Debiti: scadenze e tetti.</text>
   <rect x="24" y="196" width="832" height="140" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
   <text x="44" y="224" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Non controllato da npm run check, o controllato solo in parte</text>
   <text x="44" y="252" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Funzioni play: girano solo aprendo la storia nel catalogo.</text>

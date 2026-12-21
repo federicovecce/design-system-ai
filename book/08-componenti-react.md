@@ -32,6 +32,8 @@ export type ButtonVariant = 'primary' | 'secondary' | 'danger';
 
 ![Due prove sulla variante: variant tertiary non compila, perché non è nel tipo ButtonVariant; variant primary compila e produce il pulsante del sistema](images/26-varianti-tipi.svg)
 
+*Figura 8.1: la variante è un tipo: `tertiary` non compila, `primary` sì.*
+
 Se chi scrive il codice passa `variant="tertiary"`, il compilatore segnala l'errore prima di eseguire la pagina. La prova è nel file `example-app/esempi-errori.tsx`, che contiene l'errore marcato con `@ts-expect-error`: se il compilatore smettesse di segnalarlo, il controllo fallirebbe.
 
 ### Il pulsante con sola icona
@@ -94,6 +96,8 @@ const describedBy =
 
 ![Il componente Input con un messaggio d'errore: etichetta, campo con aria-invalid, testo di aiuto e messaggio d'errore collegati dagli id generati con useId](images/27-campo-react.svg)
 
+*Figura 8.2: il componente `Input` collega da solo etichetta, aiuto ed errore al campo.*
+
 Chi usa il componente scrive `<Input label="Email" hint="Ti scriviamo solo per l'ordine." error={errore} />`. Non deve ricordare gli id, né quale campo sia in errore: l'attributo `aria-invalid` compare quando c'è un `error`, e il messaggio si collega al campo.
 
 `useId` genera un id unico per ogni campo, anche quando lo stesso componente compare più volte nella pagina. È il motivo per cui non si usano id scritti a mano, che si ripeterebbero.
@@ -108,7 +112,7 @@ La card ha una struttura fissa: un titolo, un corpo, e azioni in fondo. Il titol
 <Card title="Dati personali" level={2}>...</Card>
 ```
 
-Un titolo di livello sbagliato non dà errori nel browser, ma rompe la struttura che gli screen reader usano per la navigazione. Il tipo ammette solo i livelli previsti dal sistema.
+Un titolo di livello sbagliato non dà errori nel browser, ma rompe la struttura che i lettori di schermo usano per la navigazione. Il tipo ammette solo i livelli previsti dal sistema.
 
 ## I componenti avanzati
 
@@ -125,7 +129,7 @@ La griglia del capitolo 4 usa `repeat(auto-fit, minmax(min(var(--layout-column-m
 
 Il componente non ha una proprietà per cambiare la larghezza minima. Una proprietà come `minColumn="12rem"` accetterebbe qualunque stringa: sarebbe un valore scritto a mano, lo stesso problema di `p-[13px]` nel capitolo 7. Se una griglia ha davvero bisogno di colonne più strette, quella larghezza diventa un token nuovo, proposto e documentato. Poi il tipo può accettare solo i nomi dei token, non un valore qualsiasi.
 
-Ogni figlio diventa un elemento della lista, così la griglia resta un elenco per chi usa lo screen reader.
+Ogni figlio diventa un elemento della lista, così la griglia resta un elenco per chi usa il lettore di schermo.
 
 ### Table
 
@@ -169,6 +173,8 @@ Le opzioni visibili sono quelle che contengono il testo scritto. Non serve aggio
 
 ![Le due modalità della combo box: a scelta singola il valore è una stringa o null, a scelta multipla è una lista di stringhe con i chip](images/28-combo-modalita.svg)
 
+*Figura 8.3: le due modalità della combo box, separate dal tipo del valore.*
+
 La combo box ha due modalità, e il tipo le separa. In singola il valore è una stringa o `null`; in multipla è una lista:
 
 ```tsx
@@ -193,7 +199,7 @@ Il compilatore non controlla però il rapporto tra il testo e il valore, che son
 - **Quando il valore cambia da fuori.** Se la pagina passa un valore iniziale, o lo azzera con Annulla, il testo segue: mostra "Italia" per `it`, e si svuota per `null`. Il reset del form è gestito a parte, perché il valore può già essere `null` quando il testo non corrisponde più alla scelta: vedi "Reset del form" qui sotto.
 - **Quando il form invia.** Il nome del campo (`name="paese"`) non sta sul campo di testo, ma su un campo nascosto con il valore. Il form riceve `paese=fr`, non `paese=Francia`.
 
-Nella modalità multipla le scelte diventano chip, e ogni chip ha un pulsante per toglierlo con `aria-label="Rimuovi Italiano"`. Un campo nascosto per ogni scelta fa arrivare al form il valore, con lo stesso nome del campo. Backspace su un campo vuoto toglie l'ultima scelta.
+Nella modalità multipla le scelte diventano chip, e ogni chip ha un pulsante per toglierlo con `aria-label="Rimuovi Italiano"`. Un campo nascosto per ogni scelta fa arrivare al form il valore, con lo stesso nome del campo. Backspace su un campo vuoto toglie l'ultimo chip.
 
 L'elenco si apre con le frecce o scrivendo, non quando il campo riceve il focus: chi attraversa il form con Tab non vede elenchi aprirsi e chiudersi a ogni passaggio. È la tabella dei tasti del capitolo 4, invariata.
 
@@ -205,15 +211,17 @@ Nel capitolo 4 la combo box controllava da sola il valore obbligatorio, all'invi
 
 ![Tre stati della combo box: chiusa con il valore scelto, aperta con una voce evidenziata collegata dal campo, e nessun risultato annunciato come messaggio di stato](images/29-combo-stati.svg)
 
-Il messaggio "Nessun paese trovato" è una regione `role="status"` sempre presente nella pagina, il cui testo cambia. Lo screen reader lo annuncia quando cambia, mentre un elemento comparso dal nulla spesso non viene letto.
+*Figura 8.4: tre stati della combo box: chiusa, aperta con una voce evidenziata, senza risultati.*
+
+Il messaggio per la lista vuota si passa con la proprietà `emptyMessage` (il predefinito è "Nessun risultato."; la pagina di esempio usa "Nessun paese trovato. Prova con le prime lettere."). Sta in una regione `role="status"` sempre presente nella pagina, il cui testo cambia. Il lettore di schermo lo annuncia quando cambia, mentre un elemento comparso dal nulla spesso non viene letto.
 
 ### Costruire o riusare?
 
-La combo box è difficile da scrivere bene: tastiera, annuncio agli screen reader, posizionamento della lista, gestione del focus. Esistono librerie che fanno questo lavoro senza imporre lo stile, per esempio React Aria e Radix. Il libro non le usa: la combo box è scritta a mano perché il libro vuole mostrare il contratto. Per un progetto reale, la scelta giusta è spesso una libreria di comportamento sotto i propri componenti. Lo stile resta del design system; il comportamento difficile lo fa la libreria. Questa scelta va fatta con il team e va scritta nel README del componente.
+La combo box è difficile da scrivere bene: tastiera, annuncio ai lettori di schermo, posizionamento della lista, gestione del focus. Esistono librerie che fanno questo lavoro senza imporre lo stile, per esempio React Aria e Radix. Il libro non le usa: la combo box è scritta a mano perché il libro vuole mostrare il contratto. Per un progetto reale, la scelta giusta è spesso una libreria di comportamento sotto i propri componenti. Lo stile resta del design system; il comportamento difficile lo fa la libreria. Questa scelta va fatta con il team e va scritta nel README del componente.
 
 ## L'applicazione di esempio
 
-L'applicazione di esempio è la pagina "Area clienti". Serve a due cose: mostrare come si usano i componenti di `src/ui/` in una pagina vera, e offrire un banco di prova nel browser per quello che il compilatore non vede, come la tastiera e lo screen reader.
+L'applicazione di esempio è la pagina "Area clienti". Serve a due cose: mostrare come si usano i componenti di `src/ui/` in una pagina vera, e offrire un banco di prova nel browser per quello che il compilatore non vede, come la tastiera e il lettore di schermo.
 
 ### Come è fatta
 
@@ -270,7 +278,7 @@ Se non ci sono errori, `salvato` diventa `true`. La regione di stato è sempre n
 <p role="status">{salvato ? 'Dati salvati.' : ''}</p>
 ```
 
-Scrivere `{salvato && <p role="status">Dati salvati.</p>}` sarebbe più corto, ma l'elemento comparirebbe dal nulla, e molti screen reader non lo leggono. È la stessa regola del messaggio "Nessun paese trovato". Ogni modifica successiva ai campi svuota il messaggio, che altrimenti parlerebbe di dati ormai diversi.
+Scrivere `{salvato && <p role="status">Dati salvati.</p>}` sarebbe più corto, ma l'elemento comparirebbe dal nulla, e molti lettori di schermo non lo leggono. È la stessa regola del messaggio "Nessun paese trovato". Ogni modifica successiva ai campi svuota il messaggio, che altrimenti parlerebbe di dati ormai diversi.
 
 Annulla è un `type="reset"`. Il reset nativo però non basta: i campi controllati vivono in React, e il browser non sa come riportarli all'inizio. Il form ascolta l'evento `reset` e rimette tutti i valori allo stato iniziale, errori compresi.
 
@@ -327,7 +335,7 @@ Con il server avviato si provano questi comportamenti:
 - combo box a scelta singola: scrivere "fr", Invio, testo "Francia", lista chiusa, e nel form `paese=fr`;
 - cambiando il testo dopo la scelta, il valore si azzera e Salva segnala "Scegli un paese dall'elenco.", con il focus sul campo;
 - scrivendo "zz" compare "Nessun paese trovato";
-- modalità multipla: Invio su "Italiano" crea il chip e il campo nascosto `lingue=it`, la voce resta nell'elenco con `aria-selected="true"`, un secondo Invio la toglie; Backspace a campo vuoto toglie l'ultima scelta;
+- modalità multipla: Invio su "Italiano" crea il chip e il campo nascosto `lingue=it`, la voce resta nell'elenco con `aria-selected="true"`, un secondo Invio la toglie; Backspace a campo vuoto toglie l'ultimo chip;
 - email vuota: "Inserisci un indirizzo email valido." con `aria-invalid="true"`, e il focus sul campo email;
 - Annulla svuota email, paese, lingue ed errori, anche quando il paese era stato scritto senza essere scelto;
 - ordinamento su Totale: 38,50 €, 249,00 €, 1120,00 €, con `aria-sort="ascending"`.
@@ -368,13 +376,16 @@ design-system/capitolo-08/
 ├── src/
 │   ├── index.ts          # punto di ingresso del design system
 │   └── ui/               # Button, Input, Card, Grid, Table, ComboBox in TSX
+├── .gitignore            # esclude node_modules/, dist/ e dist-app/
 ├── example-app/
 │   ├── index.html
 │   ├── main.tsx          # applicazione di esempio
 │   └── esempi-errori.tsx # errori attesi del compilatore
 ├── components/           # CSS e HTML dei capitoli 3 e 4, invariati e usati dai componenti
+├── examples/             # pagine HTML con Tailwind del capitolo 7
 ├── styles/               # Tailwind, come nel capitolo 7
 ├── tokens/               # token generati, come nel capitolo 6
+├── dist/                 # CSS compilato da build:css, non nel repository
 └── dist-app/             # build dell'applicazione, non nel repository
 ```
 
@@ -382,13 +393,13 @@ I CSS dei componenti restano in `components/`. I componenti React li importano, 
 
 In `package.json`, `react` e `react-dom` sono dipendenze di sviluppo: qui servono solo a far girare l'applicazione di esempio. Quando il design system diventerà un pacchetto da installare in altre applicazioni, passeranno tra le `peerDependencies`. Così l'applicazione che lo usa porta la sua copia di React, e non ne arrivano due nella stessa pagina.
 
-Il controllo delle classi del capitolo 7 ora legge anche `src/` ed `example-app/`, e `npm run lint:css` compila prima il CSS: una classe sbagliata in un componente React viene segnalata come in una pagina HTML.
+Il controllo delle classi del capitolo 7 ora legge anche `src/` ed `example-app/`, e `npm run lint:css` compila prima il CSS. Controlla le classi scritte per intero in un attributo, come `className="mx-auto flex gap-md"`: lì una classe sbagliata viene segnalata come in una pagina HTML. Non controlla le classi composte nel codice, come l'array ``['button', `button--${variant}`, className]`` del pulsante o i valori di una mappa: per quelle restano il tipo, che limita le varianti, e la revisione.
 
 ## Prova
 
 Apri un terminale nella cartella `design-system/capitolo-08/`.
 
-1. Esegui `npm install`, poi `npm run check`. Deve passare: token, CSS, classi, tipi, e build dell'applicazione.
+1. Esegui `npm install`, poi `npm run check`. Deve passare: token, CSS, classi, tipi, e build dell'applicazione. Con le versioni recenti di npm l'installazione può avvisare che gli script di installazione di `esbuild` e `@parcel/watcher` non sono approvati: è un avviso, e i comandi del libro funzionano lo stesso.
 2. Esegui `npm run dev` e apri la pagina indicata nel terminale.
 3. Premi "Salva" con i campi vuoti: devono comparire i due messaggi d'errore, e il focus deve andare sul campo email.
 4. Nel campo "Paese di residenza", scrivi `fr`, premi la freccia giù e Invio. Il campo deve mostrare "Francia" e la lista deve chiudersi.
@@ -408,7 +419,7 @@ Apri un terminale nella cartella `design-system/capitolo-08/`.
 
 **Un valore che non corrisponde al testo.** Nella combo box a scelta singola, il valore va azzerato quando il testo cambia, e il testo va aggiornato quando il valore cambia da fuori. Nel componente lo fanno il gestore del campo e il confronto con il valore precedente, ma chi scrive una combo nuova deve ricordarsene.
 
-**Un messaggio di stato che compare dal nulla.** `{salvato && <p role="status">…</p>}` crea la regione insieme al messaggio, e lo screen reader spesso non lo legge. La regione va scritta sempre, e cambia solo il testo.
+**Un messaggio di stato che compare dal nulla.** `{salvato && <p role="status">…</p>}` crea la regione insieme al messaggio, e il lettore di schermo spesso non lo legge. La regione va scritta sempre, e cambia solo il testo.
 
 **Un campo senza `ref`.** Un componente che non accetta `ref` impedisce alla pagina di portare il focus sul primo errore. Per questo `Input` e `ComboBox` lo accettano.
 
@@ -418,7 +429,7 @@ Apri un terminale nella cartella `design-system/capitolo-08/`.
 
 ## Domande frequenti
 
-**Il design system deve essere in React?** Non deve. Deve essere un contratto: varianti, stati, accessibilità. React è la tecnologia più diffusa, e il codice che l'AI scrive per React è il più affidabile. Il contratto del capitolo 3 è valido anche in Vue o nei web component.
+**Il design system deve essere in React?** Non deve. Deve essere un contratto: varianti, stati, accessibilità. Il libro usa React per le ragioni dette all'inizio del capitolo, ma il contratto del capitolo 3 è valido anche in Vue o nei web component.
 
 **Perché i tipi e non solo i test?** I test controllano i casi che qualcuno ha pensato di scrivere. I tipi controllano ogni uso, anche quelli che nessuno ha previsto, e lo fanno prima di eseguire il codice. I test restano utili per il comportamento; i tipi per il contratto.
 
@@ -431,7 +442,7 @@ Apri un terminale nella cartella `design-system/capitolo-08/`.
 - [ ] `npm run check` passa: token, CSS, classi, tipi e build.
 - [ ] `esempi-errori.tsx` ha tre `@ts-expect-error`, e togliendone uno il typecheck fallisce.
 - [ ] La combo box a scelta singola azzera il valore quando il testo cambia, mostra il valore che riceve dalla pagina e invia il valore, non l'etichetta.
-- [ ] Nella modalità multipla le voci scelte hanno `aria-selected="true"`, Invio le toglie, e Backspace a campo vuoto toglie l'ultima scelta.
+- [ ] Nella modalità multipla le voci scelte hanno `aria-selected="true"`, Invio le toglie, e Backspace a campo vuoto toglie l'ultimo chip.
 - [ ] Dopo un invio con errori il focus è sul primo campo sbagliato.
 - [ ] "Dati salvati." compare in una regione `role="status"` già presente nella pagina.
 - [ ] La tabella ordina i numeri come numeri, e `aria-sort` segue lo stato.

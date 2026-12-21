@@ -17,7 +17,6 @@ const preview: Preview = {
   globalTypes: {
     lingua: {
       description: 'Lingua dei testi',
-      defaultValue: 'it',
       toolbar: {
         title: 'Lingua',
         icon: 'globe',
@@ -25,6 +24,11 @@ const preview: Preview = {
         items: lingue.map((l) => ({ value: l.codice, title: l.nome })),
       },
     },
+  },
+  // I valori di partenza dei selettori. Da Storybook 11 stanno qui, non in defaultValue dentro
+  // globalTypes, che è stato rimosso.
+  initialGlobals: {
+    lingua: 'it',
   },
   decorators: [
     (Storia, contesto) => {

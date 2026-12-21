@@ -55,4 +55,4 @@ Vedi `grid.html` per una griglia di tre card e per una griglia in un contenitore
 
 ## Storie
 
-Il componente React `Grid` ha le sue storie in `src/ui/Grid.stories.tsx`: una per variante e per stato, compresi i casi difficili. Si aprono con `npm run storybook`, nel gruppo `Componenti/Grid`.
+Il componente React `Grid` ha le sue storie in `src/ui/Grid.stories.tsx`: non ha varianti, quindi le storie cambiano il contenuto (poche voci, molte voci, altezze diverse). Si aprono con `npm run storybook`, nel gruppo `Componenti/Grid`.

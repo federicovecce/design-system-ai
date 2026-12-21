@@ -92,6 +92,8 @@ export const it = {
   'elenco.spediti.other': '{n} ordini segnati come spediti.',
   'elenco.eliminati.one': '{n} ordine eliminato.',
   'elenco.eliminati.other': '{n} ordini eliminati.',
+  // Messaggio di errore nella notifica dell'elenco: dice che cosa non è successo e che cosa fare.
+  'elenco.eliminazioneFallita': "L'eliminazione non è riuscita. Controlla la connessione e riprova.",
   // Esito di un filtro, letto dallo screen reader nella regione di stato: quanti ordini restano.
   'elenco.risultati.one': '{n} ordine trovato.',
   'elenco.risultati.other': '{n} ordini trovati.',
@@ -193,6 +195,7 @@ export const en: Dizionario = {
   'elenco.spediti.other': '{n} orders marked as shipped.',
   'elenco.eliminati.one': '{n} order deleted.',
   'elenco.eliminati.other': '{n} orders deleted.',
+  'elenco.eliminazioneFallita': 'The deletion failed. Check your connection and try again.',
   'elenco.risultati.one': '{n} order found.',
   'elenco.risultati.other': '{n} orders found.',
   'elenco.vuotoTitolo': 'No orders match the filters',
@@ -271,6 +274,7 @@ export const de: Dizionario = {
   'elenco.spediti.other': '{n} Bestellungen als versandt markiert.',
   'elenco.eliminati.one': '{n} Bestellung gelöscht.',
   'elenco.eliminati.other': '{n} Bestellungen gelöscht.',
+  'elenco.eliminazioneFallita': 'Das Löschen ist fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
   'elenco.risultati.one': '{n} Bestellung gefunden.',
   'elenco.risultati.other': '{n} Bestellungen gefunden.',
   'elenco.vuotoTitolo': 'Keine Bestellung entspricht den Filtern',

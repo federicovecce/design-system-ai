@@ -104,7 +104,7 @@ const { t } = useTraduttoreApp();
 ## 5. Che cosa non fare
 
 - Non modificare `node_modules/`. Un cambio al pacchetto si fa nel design system e si pubblica con una versione nuova (passo C4).
-- Per aggiornare il pacchetto: leggi `../pacchetto/CHANGELOG.md` e, per ogni versione più nuova di quella installata, applica la sezione "Da fare nelle applicazioni". Poi disinstalla il pacchetto, pulisci la cache di npm (`npm cache clean --force`), reinstallalo dal file `.tgz` ed esegui `npm run check`. Se una schermata si rompe, correggila seguendo il registro, con un commit per gruppo di schermate (passo C16).
+- Per aggiornare il pacchetto: leggi `../pacchetto/CHANGELOG.md` e, per ogni versione più nuova di quella installata, applica la sezione "Da fare nelle applicazioni". Poi installa il file della nuova versione, per esempio `npm install ../pacchetto/federicovecce-design-system-1.1.0.tgz`: il comando aggiorna `package.json` e `package-lock.json`, con l'integrità del nuovo file. Infine esegui `npm run check`. Se una schermata si rompe, correggila seguendo il registro, con un commit per gruppo di schermate (passo C16).
 - Non aggiungere dipendenze, varianti o proprietà ai componenti senza chiedere.
 - Non scrivere regole di business dentro i componenti del pacchetto.
 - Non usare `Intl`, codici di lingua scritti a mano (`'it-IT'`), `parseFloat` o `new Date(testo)`: si usano le funzioni del pacchetto.
