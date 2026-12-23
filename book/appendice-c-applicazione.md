@@ -145,8 +145,8 @@ body {
 }
 
 @layer base {
-  h1 { font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); }
-  h2 { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+  h1 { font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); color: var(--color-text-default); }
+  h2 { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: var(--color-text-default); }
 }
 ```
 
@@ -309,13 +309,25 @@ Il registro delle modifiche ha una voce per versione, e dice sempre che cosa far
 ```markdown
 ## 1.1.0
 
+I componenti che mancavano alle schermate di un'applicazione intera: elenchi a pagine, attese, esiti, conferme distruttive, navigazione e testata.
+
 ### Aggiunto
 - Componente `Paginazione`, per gli elenchi a pagine.
 - Componente `Caricamento`, il segnaposto per le schermate che aspettano dati.
-- Componente `Notifica`, con i toni `informativo` ed `errore`. Il testo è facoltativo: la notifica vuota resta nella pagina, pronta a ricevere l'esito.
-- Tono `pericolo` per `Card`: la conferma di un'azione distruttiva, nella pagina.
-- Componente `BarraLaterale`, la navigazione principale.
-- Componente `BarraSuperiore`, la testata con il marchio e la sessione.
+- Componente `Notifica`, con i toni `informativo` ed `errore`, per l'esito di un'azione e per l'errore di caricamento. Il testo è facoltativo: la pagina tiene la notifica sempre presente, vuota, e le dà il testo quando arriva l'esito, così il lettore di schermo lo legge.
+- Tono `pericolo` per `Card`: la conferma di un'azione distruttiva, nella pagina. Il bordo usa il ruolo `border.danger`; il pulsante che esegue l'azione è `danger`.
+- Componente `BarraLaterale`, la navigazione principale: un `nav` con link veri, la voce della pagina attuale con `aria-current="page"`, e `onNaviga` per cambiare pagina con il router dell'applicazione.
+- Componente `BarraSuperiore`, la testata: il marchio (logo e nome, forniti dall'applicazione) come link alla pagina iniziale, e l'area della sessione con avatar, nome dell'utente ed Esci, oppure Accedi.
+- Chiavi di testo nuove: `paginazione.*`, `caricamento.testo`, `navigazione.principale`, `sessione.area`, `sessione.accedi`, `sessione.esci`, e `elenco.eliminazioneFallita` per l'esempio di errore della notifica.
+
+### Modificato
+- Nessuna proprietà dei componenti esistenti cambia. Chi non passa `tono` a `Card` vede la stessa scheda di prima.
+
+### Corretto
+- `Table`: `aria-sort` solo sulla colonna ordinata, come chiede ARIA. Prima le altre colonne avevano `aria-sort="none"`.
+- `Data` con `tipo="locale"`: un'ora che nel fuso del browser cade nel salto dell'ora legale si mostra com'è scritta, con il nuovo formattatore `dataOraLocale`. Prima le 02:30 diventavano le 03:30.
+- `ComboBox`: il passaggio del mouse evidenzia l'opzione, come le frecce.
+- Tema chiaro: `color-scheme: light`, così i controlli nativi restano chiari anche con il sistema operativo scuro.
 
 ### Da fare nelle applicazioni
 - Niente. I componenti e il tono sono nuovi: le applicazioni che non li usano non cambiano.
@@ -335,7 +347,7 @@ Il registro delle modifiche ha una voce per versione, e dice sempre che cosa far
 
 Due accorgimenti per il rilascio:
 
-- `npm run build:lib` va eseguito prima di `npm pack`, così il pacchetto contiene i tipi nuovi.
+- `npm pack` esegue da solo `build:lib`, grazie allo script `prepack`, così il pacchetto contiene i tipi nuovi.
 - Nell'applicazione si installa il file nuovo: `npm install ../pacchetto/federicovecce-design-system-1.1.0.tgz`. Il nome del file cambia con la versione, e il comando aggiorna `package.json` e `package-lock.json`, con l'integrità del file nuovo. Se l'archivio si rifà con lo stesso numero di versione, si ripete lo stesso comando, così il lockfile registra l'integrità del file nuovo.
 
 ### C5. I testi dell'applicazione
@@ -682,7 +694,7 @@ function Voce({ etichetta, children }: { etichetta: Chiave; children: ReactNode 
 **Verifica.**
 
 - Un indirizzo come `/ordini?q=ross&stato=spedito`, copiato in un'altra scheda, mostra lo stesso elenco.
-- Le colonne ordinabili dichiarano `aria-sort` (lo fa `Table`).
+- La colonna ordinata dichiara `aria-sort` (lo fa `Table`).
 - Caricamento, errore e vuoto si vedono con gli scenari del server finto.
 - Il dettaglio mette i dati su due colonne quando c'è spazio, su una sola a schermo stretto.
 
@@ -1080,7 +1092,7 @@ Verifica la procedura rifacendo il passaggio da 1.0.0 a 1.1.0.
 
 **Che cosa è nato.** La procedura nel `CLAUDE.md` dell'applicazione. Il registro è quello scritto al passo C4: una voce per versione, con la sezione "Da fare nelle applicazioni" sempre presente.
 
-**Verifica.** Il passaggio da 1.0.0 a 1.1.0 è un aggiornamento minore: aggiunge componenti e una proprietà facoltativa, e il registro dice che nelle applicazioni non c'è niente da fare. Dopo la reinstallazione `npm run check` è verde, e le schermate non cambiano.
+**Verifica.** Il passaggio da 1.0.0 a 1.1.0 è un aggiornamento minore: aggiunge componenti e una proprietà facoltativa e corregge alcuni comportamenti (la sezione "Corretto" del registro), senza chiedere modifiche al codice delle applicazioni. Dopo la reinstallazione `npm run check` è verde.
 
 **Perché così.** Il registro è scritto per chi usa il pacchetto, non per chi lo sviluppa: dice che cosa fare, non che cosa è cambiato nel codice. Una versione che rompe le schermate (2.0.0) non c'è ancora, e la seconda metà della procedura aspetta quel giorno.
 

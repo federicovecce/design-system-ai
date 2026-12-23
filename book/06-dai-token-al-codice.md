@@ -134,7 +134,7 @@ Questo libro li salva. Il diff di una modifica al colore mostra il valore vecchi
 
 ### Con più persone sullo stesso file
 
-Quando due persone cambiano token in rami diversi, il conflitto compare anche nei file generati, che nessuno ha scritto a mano. Non si risolve lì: si risolve in `tokens.json`, poi si rigenera, e i file generati tornano coerenti da soli. Se qualcuno dimentica di rigenerare, `npm run check:tokens` fallisce, e nella pipeline del capitolo 17 blocca la modifica prima che entri nel ramo principale. Con molte squadre sullo stesso sistema l'alternativa è non salvare i file generati e crearli nella pipeline o al momento della pubblicazione, come fa il pacchetto dell'Appendice B. Chi decide quale strada prendere, e chi approva un cambio ai token, lo vediamo nel capitolo 18.
+Quando due persone cambiano token in rami diversi, il conflitto compare anche nei file generati, che nessuno ha scritto a mano. Non si risolve lì: si risolve in `tokens.json`, poi si rigenera, e i file generati tornano coerenti da soli. Se qualcuno dimentica di rigenerare, `npm run check:tokens` fallisce, e nella pipeline del capitolo 17 blocca la modifica prima che entri nel ramo principale. Con molte squadre sullo stesso sistema l'alternativa è non salvare i file generati e crearli nella pipeline o al momento della pubblicazione. Chi decide quale strada prendere, e chi approva un cambio ai token, lo vediamo nel capitolo 18.
 
 Il comando di build è:
 

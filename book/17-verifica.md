@@ -19,7 +19,7 @@ Altri capitoli hanno rimandato a questo. La tabella dice che cosa è stato conse
 | Controlli sui valori scritti fuori dai token | Capitolo 1 | Parziale: i token, le variabili CSS e i colori sono controllati; le dimensioni fisse nel CSS dei componenti no |
 | Controllo automatico dei contrasti | Capitolo 2, Appendice B | Fatto: `tokens/contrast.mjs`, dentro `check:tokens` |
 | Test con la tastiera, trasformato in checklist | Capitolo 3 | Fatto: è la checklist di questo capitolo |
-| Soglie scritte a mano nelle media query | Capitolo 5 | Non esiste. Nel CSS dei componenti non ci sono media query, quindi oggi non c'è nulla da controllare |
+| Soglie scritte a mano nelle media query | Capitolo 5 | Non esiste. Nel CSS dei componenti non ci sono media query con soglie di schermo (solo `forced-colors`), quindi oggi non c'è nulla da controllare |
 | Test visivi e test di interazione in automatico | Capitolo 9 | Non esistono. Le funzioni `play` girano solo aprendo la storia |
 | Contrasto per tema | Capitolo 14 | Fatto: lo stesso script ripete il calcolo per ogni tema e marchio |
 | Test visivi per tema e marchio | Capitolo 14 | Non esistono |
@@ -59,7 +59,7 @@ Nella prova di questo capitolo, `npm run check` è passato. Hanno risposto:
 - `Date: nessun uso diretto che sposta il giorno e nessuno scostamento scritto a mano`;
 - `Utility: tutte le classi esistono, nessun valore arbitrario o scala numerica`.
 
-I test hanno dato 16 su 16 per i formati, 20 su 20 per le date e 25 su 25 per i fusi. Il catalogo è stato costruito senza errori.
+I test hanno dato 17 su 17 per i formati, 20 su 20 per le date e 25 su 25 per i fusi. Il catalogo è stato costruito senza errori.
 
 La tabella dice quale controllo trova quale errore. Le ultime sette righe sono quelle che `check` non copre, o copre solo in parte.
 

@@ -132,7 +132,7 @@ Il nome cambia leggermente passando dal JSON al CSS. Questa tabella mostra le co
 | `typography.fontWeight.medium` | `--font-weight-medium` |
 | `typography.lineHeight.body` | `--line-height-body` |
 
-Le regole sono tre: i gruppi `semantic` e `typography` scompaiono, i punti diventano trattini, e i nomi in *camel case* (`primaryHover`, `fontSize`) diventano in *kebab case* (`primary-hover`, `font-size`). La corrispondenza è manuale in questa versione: dal capitolo 6 sarà uno script ad applicarla.
+Le regole sono tre: i gruppi `semantic` e `typography` scompaiono, i punti diventano trattini, e i nomi in *camel case* (`primaryHover`, `fontSize`) diventano *kebab case* (`primary-hover`, `font-size`). La corrispondenza è manuale in questa versione: dal capitolo 6 sarà uno script ad applicarla.
 
 ## Come si nomina un token
 

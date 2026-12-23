@@ -88,8 +88,6 @@ function Scheda({ ordine }: { ordine: Ordine }) {
 
 // Una coppia etichetta e valore: l'etichetta piccola e attenuata, il valore in evidenza.
 // Le coppie vanno a capo quando una colonna scenderebbe sotto il token layout.column.min.
-// Non si usa la utility grid di Tailwind: il pacchetto ha una classe .grid (componente Grid)
-// con lo stesso nome, che la sovrascrive.
 function Voce({ etichetta, children }: { etichetta: Chiave; children: ReactNode }) {
   const { t } = useTraduttoreApp();
   return (

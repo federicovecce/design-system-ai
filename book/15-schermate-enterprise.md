@@ -217,7 +217,7 @@ Il file `ai/prompt-di-esempio.md` ha il prompt completo per la schermata di elen
 
 ## Regole per l'AI
 
-`CLAUDE.md` ha ora una regola per le schermate: la regola 16. Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, o dichiara quali di questi stati non gestisce e perché. Le schermate usano i modelli documentati in `docs/schermate-enterprise.md`. La regola 12, sui testi, ora dice che `example-app/enterprise.tsx` è già convertita alle chiavi, mentre `main.tsx` resta in italiano. Le regole raccolte finora sono in `CLAUDE.md`; il capitolo 16 le raggrupperà per argomento, senza cambiare i numeri.
+`CLAUDE.md` ha ora una regola per le schermate: la regola 16. Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, o dichiara quali di questi stati non gestisce e perché. Le schermate usano i modelli documentati in `docs/schermate-enterprise.md`. Per la regola 12, sui testi, `docs/regole-d-uso.md` segna che `example-app/enterprise.tsx` è già convertita alle chiavi, mentre `main.tsx` resta in italiano. Le regole raccolte finora sono in `CLAUDE.md`; il capitolo 16 le raggrupperà per argomento, senza cambiare i numeri.
 
 ## Il repository dopo questo capitolo
 
@@ -270,7 +270,7 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
    npm run check
    ```
 
-   Il controllo deve terminare senza errori. Verifica i token, le traduzioni, i formati, le date e i fusi, poi compila il CSS, i tipi, le due pagine e Storybook.
+   Il controllo deve terminare senza errori. Verifica i token, i debiti, le traduzioni, i formati, le date e i fusi, poi compila il CSS, i tipi, le due pagine e Storybook.
 
 ## Errori tipici
 

@@ -297,7 +297,7 @@ Riferimenti: [capitolo 2](02-token-di-design.md) per primitivi, ruoli, nomi e co
 
 ### L'ordine
 
-Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultimi. I primi sette sono nella cartella di riferimento: per ciascuno copia il file in `src/ui/`, le sue storie e la sua cartella in `components/`, poi adattalo ai tuoi token. L'ultimo lo scrivi con il codice di questa appendice.
+Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultimi. I primi sette sono nella cartella di riferimento: per ciascuno copia il file in `src/ui/`, le sue storie e la sua cartella in `components/`, poi adattalo ai tuoi token. Copia anche `src/ui/Data.tsx` con la sua storia (non ha una cartella in `components/`): la schermata modello lo importa. L'ultimo lo scrivi con il codice di questa appendice.
 
 ![Gli otto componenti in ordine. Verdi: presenti nella cartella di riferimento, con il capitolo che li spiega. Tratteggiata: la notifica, con il codice in questa appendice](images/b-04-ordine-componenti.svg)
 
@@ -534,7 +534,7 @@ Poi la riga in `src/index.ts`, accanto agli altri componenti:
 export { Notifica, type NotificaProps } from './ui/Notifica';
 ```
 
-Infine la documentazione, che è parte del componente. `docs/schermate-enterprise.md` dice ancora che i messaggi sono un `<p role="status">`. Con il componente nuovo vanno aggiornate due cose: la riga "Messaggi" della tabella dei componenti, che diventa `Notifica`, e l'elenco dei componenti mancanti, da cui esce il messaggio di notifica. La riga "Conferma" resta una `Card`, e la notifica temporanea e la finestra di dialogo restano nell'elenco dei mancanti.
+Infine la documentazione, che è parte del componente. `docs/schermate-enterprise.md` dice ancora che i messaggi sono un `<p role="status">`. Con il componente nuovo va aggiornata la riga "Messaggi" della tabella dei componenti, che diventa `Notifica`. L'elenco dei componenti mancanti resta com'è. La riga "Conferma" resta una `Card`, e la notifica temporanea e la finestra di dialogo restano nell'elenco dei mancanti.
 
 Va aggiornata anche la regola 16 di `CLAUDE.md`. Oggi nomina "il messaggio di notifica" tra i componenti che mancano, e chiede di segnalarlo e di non crearlo: un assistente che la legge rifiuterebbe di usare `Notifica`. Dopo la modifica nomina solo la paginazione, il segnaposto di caricamento e la notifica temporanea, e dice che gli esiti usano `Notifica` e che le conferme restano una `Card` nella pagina. Una regola rimasta indietro rispetto al codice è peggio di una regola che manca.
 
@@ -720,7 +720,7 @@ jobs:
 
 Con un altro servizio cambia il file, non i comandi: `npm ci` in un ambiente pulito, poi `npm run check`. La regola da impostare nel servizio è una: una modifica non entra nel ramo principale se `check` fallisce.
 
-Finché la pipeline non c'è, il controllo prima del commit del capitolo 17 copre il lavoro di ogni giorno: copia `.githooks/pre-commit`, adatta la cartella in cui esegue `npm run check`, e attivalo con `git config core.hooksPath .githooks`. Si può saltare con `--no-verify`, e per questo non sostituisce la pipeline.
+Finché la pipeline non c'è, il controllo prima del commit del capitolo 17 copre il lavoro di ogni giorno: copia `.githooks/pre-commit`, togli la riga `node ai/controlla-regole.mjs` (il tuo repository non ha quello script), adatta la cartella in cui esegue `npm run check`, e attivalo con `git config core.hooksPath .githooks`. Si può saltare con `--no-verify`, e per questo non sostituisce la pipeline.
 
 Riferimenti: [capitolo 6](06-dai-token-al-codice.md) per i controlli sui token; [capitolo 7](07-tailwind-css.md) per `lint:css`; [capitolo 9](09-storybook.md) per i quattro livelli di test; [capitolo 10](10-traduzioni.md) per `check:i18n`; [capitolo 14](14-temi-multi-brand.md) per le regole 13, 14 e 15; [capitolo 15](15-schermate-enterprise.md) per la regola 16; [capitolo 16](16-regole-per-ai.md) per le regole; [capitolo 17](17-verifica.md) per test visivi e lista di verifica.
 

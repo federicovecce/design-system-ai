@@ -129,7 +129,7 @@ La griglia del capitolo 4 usa `repeat(auto-fit, minmax(min(var(--layout-column-m
 
 Il componente non ha una proprietà per cambiare la larghezza minima. Una proprietà come `minColumn="12rem"` accetterebbe qualunque stringa: sarebbe un valore scritto a mano, lo stesso problema di `p-[13px]` nel capitolo 7. Se una griglia ha davvero bisogno di colonne più strette, quella larghezza diventa un token nuovo, proposto e documentato. Poi il tipo può accettare solo i nomi dei token, non un valore qualsiasi.
 
-Ogni figlio diventa un elemento della lista, così la griglia resta un elenco per chi usa il lettore di schermo.
+Ogni figlio diventa un elemento della lista, così la griglia resta un elenco per chi usa il lettore di schermo (con l'eccezione di Safari con VoiceOver, vista nel capitolo 4).
 
 ### Table
 
@@ -164,7 +164,7 @@ La didascalia della tabella dà il nome alla regione che scorre (`aria-labelledb
 La combo box è il componente più difficile del libro. Nel capitolo 4 era uno script di circa 260 righe, con la tastiera, lo stato del campo e i chip gestiti a mano. In React lo stato è dichiarato, e il comportamento segue dallo stato:
 
 ```tsx
-const [query, setQuery] = useState('');
+const [query, setQuery] = useState(() => labelOf(options, singleValue));
 const [open, setOpen] = useState(false);
 const [active, setActive] = useState(-1);
 ```
@@ -201,7 +201,7 @@ Il compilatore non controlla però il rapporto tra il testo e il valore, che son
 
 Nella modalità multipla le scelte diventano chip, e ogni chip ha un pulsante per toglierlo con `aria-label="Rimuovi Italiano"`. Un campo nascosto per ogni scelta fa arrivare al form il valore, con lo stesso nome del campo. Backspace su un campo vuoto toglie l'ultimo chip.
 
-L'elenco si apre con le frecce o scrivendo, non quando il campo riceve il focus: chi attraversa il form con Tab non vede elenchi aprirsi e chiudersi a ogni passaggio. È la tabella dei tasti del capitolo 4, invariata. Anche il mouse fa quello che faceva: il passaggio su un'opzione la evidenzia, il clic la sceglie.
+L'elenco si apre con le frecce o scrivendo, non quando il campo riceve il focus: chi attraversa il form con Tab non vede elenchi aprirsi e chiudersi a ogni passaggio. I tasti sono quelli del capitolo 4, con due differenze: mentre scrivi la prima voce è già evidenziata, quindi Invio la sceglie senza usare le frecce, e nella modalità multipla il testo del filtro resta dopo la scelta. Anche il mouse fa quello che faceva: il passaggio su un'opzione la evidenzia, il clic la sceglie.
 
 Il componente accetta anche `hint`, il testo di aiuto, collegato con `aria-describedby` come nell'`Input`, e un `ref` che arriva al campo di testo.
 

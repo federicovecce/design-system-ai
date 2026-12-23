@@ -18,7 +18,7 @@ I percorsi dei prompt sono relativi alla versione attiva del design system, indi
 
 ## Traduzione di una chiave nuova
 
-> Ho aggiunto la chiave `azione.archivia` in italiano in `src/i18n/messaggi.ts`. Traducila in inglese e in tedesco con lo stesso ruolo, senza cambiare le variabili. Usa i termini e il tono di `src/i18n/glossario.md` e il commento sopra la chiave. Se un termine del prodotto manca dal glossario, segnalalo invece di inventarlo. Poi esegui `npm run check:i18n` dalla cartella `` e correggi quello che segnala. Non toccare altri file.
+> Ho aggiunto la chiave `azione.archivia` in italiano in `src/i18n/messaggi.ts`. Traducila in inglese e in tedesco con lo stesso ruolo, senza cambiare le variabili. Usa i termini e il tono di `src/i18n/glossario.md` e il commento sopra la chiave. Se un termine del prodotto manca dal glossario, segnalalo invece di inventarlo. Poi esegui `npm run check:i18n` dalla cartella della versione attiva e correggi quello che segnala. Non toccare altri file.
 
 ## Nuovo marchio
 
