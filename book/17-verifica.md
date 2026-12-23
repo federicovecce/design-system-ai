@@ -441,7 +441,7 @@ examples/bottone-tailwind.html:15: "bg-blue-500" — classe che non esiste nel t
 
 Riporta la classe com'era. Scegli poi un'altra riga della tabella "Rompi e guarda" e ripeti.
 
-Dalla radice del repository, esegui `node ai/controlla-regole.mjs`: deve dire che tutti i rimandi di `CLAUDE.md` esistono. Infine esegui `sh .githooks/pre-commit`: deve fare le stesse cose e terminare senza errori.
+Dalla radice del repository, esegui `node ai/controlla-regole.mjs`: deve dire che tutti i rimandi di `CLAUDE.md` esistono. Infine esegui `sh .githooks/pre-commit` (su Windows, da Git Bash): deve fare le stesse cose e terminare senza errori.
 
 ## Errori tipici
 

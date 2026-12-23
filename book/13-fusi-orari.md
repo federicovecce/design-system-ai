@@ -372,7 +372,11 @@ Per verificare che il capitolo funzioni, si fanno quattro prove.
 1. Dalla cartella `design-system/capitolo-13/`, eseguire `npm run check:fusi`. Devono passare tutti e 25 i test.
 2. Aprire Storybook con `npm run storybook`, scegliere la storia `Componenti/Data/Istante` e il fuso "Milano": l'ordine delle 9:30 UTC si legge alle 10:30. Poi scegliere "New York": per lo stesso istante l'ora passa alle 04:30. La storia `Giorno` invece non cambia.
 3. Impostare il fuso del sistema operativo a `Europe/Rome`, poi a `America/New_York`, e riaprire la storia dell'istante con un fuso scelto nella barra. Il risultato deve restare quello del fuso scelto, non quello del sistema. Con "Fuso del browser" invece segue il sistema, ed è giusto così.
-4. Chiamare `esitoOra('2026-03-29T02:30', 'Europe/Rome')` e poi `istanteDaOraSpostata` con lo stesso valore: il primo deve dire `inesistente`, il secondo deve restituire `2026-03-29T01:30:00.000Z`. Un campo che accetta un'ora locale deve fare lo stesso controllo prima di salvarla.
+4. Chiamare `esitoOra('2026-03-29T02:30', 'Europe/Rome')` e poi `istanteDaOraSpostata` con lo stesso valore: il primo deve dire `inesistente`, il secondo deve restituire `2026-03-29T01:30:00.000Z`. Un campo che accetta un'ora locale deve fare lo stesso controllo prima di salvarla. Per chiamare le due funzioni dal terminale, nella cartella `design-system/capitolo-13/`:
+
+   ```bash
+   node -e "import('./src/date/fusi.ts').then((m) => console.log(m.esitoOra('2026-03-29T02:30', 'Europe/Rome'), m.istanteDaOraSpostata('2026-03-29T02:30', 'Europe/Rome')))"
+   ```
 
 ## Errori tipici
 

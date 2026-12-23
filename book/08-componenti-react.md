@@ -401,15 +401,15 @@ Il controllo delle classi del capitolo 7 ora legge anche `src/` ed `example-app/
 
 Apri un terminale nella cartella `design-system/capitolo-08/`.
 
-1. Esegui `npm install`, poi `npm run check`. Deve passare: token, CSS, classi, tipi, e build dell'applicazione. Con le versioni recenti di npm l'installazione può avvisare che gli script di installazione di `esbuild` e `@parcel/watcher` non sono approvati: è un avviso, e i comandi del libro funzionano lo stesso.
+1. Esegui `npm install`, poi `npm run check`. Deve passare: token, CSS, classi, tipi, e build dell'applicazione. Con le versioni recenti di npm l'installazione può avvisare che lo script di installazione di `@parcel/watcher` non è approvato: è un avviso, e i comandi del libro funzionano lo stesso.
 2. Esegui `npm run dev` e apri la pagina indicata nel terminale.
 3. Premi "Salva" con i campi vuoti: devono comparire i due messaggi d'errore, e il focus deve andare sul campo email.
 4. Nel campo "Paese di residenza", scrivi `fr`, premi la freccia giù e Invio. Il campo deve mostrare "Francia" e la lista deve chiudersi.
 5. Scrivi una lettera in più. Premi Esc, scrivi un'email valida e premi "Salva": il modulo deve segnalare "Scegli un paese dall'elenco.", con il focus sul paese.
 6. Nel campo "Lingue parlate", premi la freccia giù e Invio: deve comparire un chip con la lingua, e la voce deve restare nell'elenco con il segno di spunta. Premi di nuovo Invio: il chip deve sparire.
-7. Premi "Annulla": email, paese e lingue devono tornare vuoti. Ripeti la prova dopo aver scritto "Franciax" nel paese senza scegliere: il testo deve svuotarsi lo stesso.
+7. Premi Esc per chiudere l'elenco delle lingue, poi "Annulla": email, paese e lingue devono tornare vuoti. Ripeti la prova dopo aver scritto "Franciax" nel paese senza scegliere: il testo deve svuotarsi lo stesso.
 8. Clicca sull'intestazione "Totale" della tabella: le righe devono salire, e l'intestazione deve dichiarare `aria-sort="ascending"`.
-9. In `example-app/esempi-errori.tsx`, togli un `@ts-expect-error`, poi esegui `npm run typecheck`. Deve fallire, e dire quale riga non dà più errore.
+9. In `example-app/esempi-errori.tsx`, togli un `@ts-expect-error`, poi esegui `npm run typecheck`. Deve fallire e indicare la riga, ora senza marcatore, con il suo errore di tipo.
 
 ## Errori tipici
 

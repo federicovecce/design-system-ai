@@ -1,6 +1,7 @@
 {
   "name": "@federicovecce/design-system",
   "version": "1.1.0",
+  "license": "GPL-3.0-only",
   "description": "Design system del capitolo 15: schermate enterprise, casella di spunta e selezione in tabella",
   "type": "module",
   "files": [
