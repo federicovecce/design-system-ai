@@ -237,14 +237,14 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
 
 1. Entra nella cartella del capitolo e installa le dipendenze:
 
-   ```
+   ```bash
    cd design-system/capitolo-15
    npm ci
    ```
 
 2. Avvia l'applicazione:
 
-   ```
+   ```bash
    npm run dev
    ```
 
@@ -266,7 +266,7 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
 
 11. Crea la build e il controllo completo:
 
-   ```
+   ```bash
    npm run check
    ```
 

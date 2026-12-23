@@ -391,7 +391,7 @@ Restano proposte, da decidere:
 
 1. Dalla radice del repository esegui il controllo dei rimandi:
 
-   ```
+   ```bash
    node ai/controlla-regole.mjs
    ```
 
@@ -399,7 +399,7 @@ Restano proposte, da decidere:
 
 2. Copia `CLAUDE.md` in un file di prova, per esempio `prova.md` nella radice, e cambia `src/date/fusi.ts` in `src/date/fuso.ts` e `npm run check:date` in `npm run check:data`. Poi:
 
-   ```
+   ```bash
    node ai/controlla-regole.mjs prova.md
    ```
 

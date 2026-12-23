@@ -148,7 +148,7 @@ Se un elemento ha due classi che impostano la stessa proprietà, come `p-md p-lg
 
 Questo libro usa Tailwind 4 con la sua CLI. Non serve un bundler: basta un file di ingresso e un comando.
 
-```
+```bash
 npm install -D tailwindcss @tailwindcss/cli
 ```
 
@@ -174,7 +174,7 @@ Le due differenze con Tailwind 3 sono queste. La configurazione non sta in un fi
 
 Il comando di build è:
 
-```
+```bash
 npm run build:css
 ```
 
@@ -359,7 +359,7 @@ La quarta regola è la più importante. Tailwind ignora in silenzio una classe c
 
 Il controllo dà un messaggio per ogni problema, con il file e la riga:
 
-```
+```text
 examples/pagina-login.html:16: "shadow-sm" — classe che non esiste nel tema né nei componenti
 ```
 
@@ -390,7 +390,7 @@ Il prompt non chiede "rendila bella": chiede di usare i nomi del sistema. È la 
 
 ## Il repository dopo questo capitolo
 
-```
+```text
 design-system/capitolo-07/
 ├── package.json        # script: build:tokens, check:tokens, build:css, lint:css, typecheck, check
 ├── tsconfig.json

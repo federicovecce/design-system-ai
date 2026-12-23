@@ -56,13 +56,13 @@ Storybook è installato nel pacchetto del design system, come la build dei token
 
 Gli script nuovi sono:
 
-```
+```bash
 npm run storybook
 ```
 
 Avvia il catalogo su `http://localhost:6006`.
 
-```
+```bash
 npm run build:storybook
 ```
 
@@ -97,7 +97,7 @@ Durante il lavoro si tiene aperto `npm run storybook`. Storybook usa Vite, come 
 
 Una storia è un componente in uno stato preciso. Il file della storia sta accanto al componente, in `src/ui/`, e ha il nome `*.stories.tsx`:
 
-```
+```text
 src/ui/
   Button.tsx
   Button.stories.tsx
@@ -335,14 +335,14 @@ La cartella `design-system/capitolo-08/` non cambia: resta la versione storica.
 
 1. Entra nella cartella del design system e installa le dipendenze, se non l'hai già fatto:
 
-   ```
+   ```bash
    cd design-system/capitolo-09
    npm ci
    ```
 
 2. Avvia il catalogo:
 
-   ```
+   ```bash
    npm run storybook
    ```
 
@@ -363,7 +363,7 @@ La cartella `design-system/capitolo-08/` non cambia: resta la versione storica.
 
 9. Ferma il catalogo con Ctrl+C. Poi crea la versione statica:
 
-   ```
+   ```bash
    npm run build:storybook
    ```
 
@@ -371,7 +371,7 @@ La cartella `design-system/capitolo-08/` non cambia: resta la versione storica.
 
 10. Esegui il controllo completo:
 
-    ```
+    ```bash
     npm run check
     ```
 

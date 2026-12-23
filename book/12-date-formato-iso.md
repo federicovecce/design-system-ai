@@ -24,7 +24,7 @@ Che cosa succede quando si salva il testo visualizzato? Tre problemi, uno dopo l
 
 ISO 8601 è lo standard internazionale per scrivere date e ore. Il formato del giorno è il più semplice: `AAAA-MM-GG`, con l'anno a quattro cifre e il mese e il giorno a due.
 
-```
+```text
 2026-12-13
 ```
 
@@ -38,13 +38,13 @@ Il formato non dipende dal fuso orario né dalla lingua. `2026-12-13` è lo stes
 
 Quando serve anche l'ora, ISO aggiunge una `T` e l'ora in formato `hh:mm:ss`:
 
-```
+```text
 2026-12-13T09:30:00
 ```
 
 Questa forma non ha fuso: è un'ora locale, "le 9:30 di un giorno, dove sta chi l'ha scritta". Per un istante, cioè un punto preciso nel tempo, si aggiunge il fuso, in due modi: la `Z`, che indica UTC, oppure lo scostamento da UTC.
 
-```
+```text
 2026-12-13T09:30:00Z        # UTC: le 9:30 di Greenwich
 2026-12-13T10:30:00+01:00   # lo stesso istante, visto da Roma in inverno
 ```
@@ -245,7 +245,7 @@ Il messaggio deve dirlo. Un testo come "Scrivi una data che esiste" sarebbe sbag
 
 Un messaggio di errore è un testo, e passa da una chiave come ogni testo (capitolo 10). La chiave `campo.dataErrore` dice che cosa scrivere, con un esempio nel formato dell'utente:
 
-```
+```text
 it: Scrivi una data valida, con l'anno a quattro cifre, per esempio {esempio}.
 en: Enter a valid date with a four-digit year, for example {esempio}.
 de: Geben Sie ein gültiges Datum mit vierstelliger Jahreszahl ein, zum Beispiel {esempio}.

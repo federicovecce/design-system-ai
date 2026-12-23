@@ -325,7 +325,7 @@ Il modulo nuovo è `src/i18n/formati.ts`. Il traduttore passa in `src/i18n/tradu
 
 Dalla cartella `design-system/capitolo-11/`:
 
-```
+```bash
 npm ci
 npm run check:formati
 npm run storybook

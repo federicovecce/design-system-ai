@@ -369,7 +369,7 @@ Altre volte serve davvero un componente nuovo, perché il comportamento è diver
 
 ## Il repository dopo questo capitolo
 
-```
+```text
 design-system/capitolo-03/
 ├── tokens/
 │   ├── tokens.json     # aggiunti text.danger, border.input, border.danger

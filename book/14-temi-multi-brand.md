@@ -406,14 +406,14 @@ La cartella `design-system/capitolo-13/` non cambia: resta la versione storica.
 
 1. Entra nella cartella del design system e installa le dipendenze, se non l'hai già fatto:
 
-   ```
+   ```bash
    cd design-system/capitolo-14
    npm ci
    ```
 
 2. Controlla i token e i file generati:
 
-   ```
+   ```bash
    npm run check:tokens
    ```
 
@@ -421,7 +421,7 @@ La cartella `design-system/capitolo-13/` non cambia: resta la versione storica.
 
 3. Avvia il catalogo:
 
-   ```
+   ```bash
    npm run storybook
    ```
 
@@ -433,7 +433,7 @@ La cartella `design-system/capitolo-13/` non cambia: resta la versione storica.
 
 7. Esegui il controllo completo:
 
-   ```
+   ```bash
    npm run check
    ```
 

@@ -202,7 +202,7 @@ Queste regole entrano in `CLAUDE.md` nel capitolo 16. Le anticipiamo qui perché
 
 ## Il repository dopo questo capitolo
 
-```
+```text
 design-system/capitolo-05/
 ├── tokens/
 │   ├── tokens.json     # font in rem, aggiunti target.min e layout.breakpoint.sm, md, lg

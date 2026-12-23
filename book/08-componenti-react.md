@@ -240,7 +240,7 @@ Gli stili arrivano da due parti. `styles/app.css` carica Tailwind per il layout 
 
 Dalla cartella `design-system/capitolo-08/`:
 
-```
+```bash
 npm install
 npm run dev
 ```
@@ -368,7 +368,7 @@ Il punto è lo stesso del capitolo 7: non "rendila bella", ma "usa quello che ab
 
 ## Il repository dopo questo capitolo
 
-```
+```text
 design-system/capitolo-08/
 ├── package.json          # script: dev, build:app, typecheck, check, più quelli dei capitoli 6 e 7
 ├── tsconfig.json         # JSX, tipi di Vite, controllo rigoroso

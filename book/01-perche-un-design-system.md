@@ -166,7 +166,7 @@ Il libro e il design system stanno nello stesso repository, `design-system-ai`. 
 
 Qui sotto c'è la parte del repository che serve a questo capitolo:
 
-```
+```text
 design-system-ai/
 ├── README.md
 ├── CLAUDE.md                 # regole che l'assistente legge prima di scrivere codice

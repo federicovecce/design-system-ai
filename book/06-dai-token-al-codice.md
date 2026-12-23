@@ -34,7 +34,7 @@ Per seguire il libro non serve diventare esperti di TypeScript. Bastano tre cose
 
 Il progetto richiede Node.js in versione LTS, dalla 22.18 in poi. Gli script che leggono e generano i token sono file `.mjs`, JavaScript senza librerie: funzionano appena clonato il repository, senza installare nulla. L'unica dipendenza è di sviluppo, `typescript`, e serve a un solo comando, `npm run typecheck`. Si installa una volta con `npm install`. Il `tsconfig.json` attiva i controlli più severi.
 
-```
+```text
 design-system/capitolo-06/
 ├── package.json       # script: validate:tokens, build:tokens, check:tokens, typecheck, check
 ├── tsconfig.json      # controlli TypeScript
@@ -58,7 +58,7 @@ design-system/capitolo-06/
 
 La catena è semplice. Il file `tokens.json` in formato DTCG, lo standard visto nell'Appendice A, passa per uno script di build. Lo script produce i file che il codice usa.
 
-```
+```text
 tokens.json (DTCG)  →  validate  →  build  →  tokens.css  →  usage (componenti)
                                           →  tokens.ts   →  typecheck
 ```
@@ -117,7 +117,7 @@ Per `tokens.css` la catena non si risolve: il riferimento resta `var(...)`, e lo
 
 I file `tokens.css` e `tokens.ts` non si modificano a mano. Ognuno comincia con un'intestazione che lo dice:
 
-```
+```css
 /*
  * Generato da tokens/build.mjs a partire da tokens.json. Non modificare a mano.
  */
@@ -138,7 +138,7 @@ Quando due persone cambiano token in rami diversi, il conflitto compare anche ne
 
 Il comando di build è:
 
-```
+```bash
 npm run build:tokens
 ```
 
@@ -175,7 +175,7 @@ Il refuso più frequente non sta in `tokens.json` né nel TypeScript. Sta nel CS
 
 Lo script `usage.mjs` legge i file CSS, HTML e JavaScript sotto `components/` e controlla che ogni `var(--…)` sia un token. Una variabile dichiarata nel componente stesso è ammessa. Il messaggio dice file e riga:
 
-```
+```text
 components/button/button.css:28: --color-action-primay non è un token
 ```
 
@@ -185,7 +185,7 @@ components/button/button.css:28: --color-action-primay non è un token
 
 In un'azienda la build non si lancia a mano. Lo stesso comando gira in ogni integrazione continua, a ogni modifica:
 
-```
+```bash
 npm ci
 npm run check
 ```
@@ -213,7 +213,7 @@ Il prompt dice di cambiare il riferimento, non il primitivo: `color.brand.600` �
 
 ## Il repository dopo questo capitolo
 
-```
+```text
 design-system/capitolo-06/
 ├── package.json       # nuovo, con typescript come unica dipendenza di sviluppo
 ├── tsconfig.json      # nuovo

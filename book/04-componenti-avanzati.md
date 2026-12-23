@@ -349,7 +349,7 @@ Le due regole insieme hanno una conseguenza: una combo box non va messa dentro u
 
 ## Il repository dopo questo capitolo
 
-```
+```text
 design-system/capitolo-04/
 ├── tokens/
 │   ├── tokens.json     # aggiunti layout.column.min e layout.list.max

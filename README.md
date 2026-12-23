@@ -20,7 +20,7 @@ Non serve un'esperienza avanzata con i design system. Serve conoscere HTML, CSS 
 
 ## Struttura del repository
 
-```
+```text
 design-system-ai/
 ├── CLAUDE.md        # Istruzioni per l'assistente AI, lette prima di ogni modifica
 ├── LICENSE          # Licenza del codice (GPL v3)
