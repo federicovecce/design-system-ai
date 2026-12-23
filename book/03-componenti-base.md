@@ -1,5 +1,7 @@
 # Capitolo 3: componenti base
 
+**Livello: base.** Alla fine del capitolo saprai costruire e documentare pulsante, campo di testo e card, con varianti, stati e accessibilità.
+
 Nel capitolo 2 abbiamo definito i token: i colori hanno un nome, e i componenti li usano attraverso i ruoli semantici. In questo capitolo costruiamo i componenti che un'interfaccia usa ogni giorno: il pulsante, il campo di testo e la card. Per ognuno vediamo le regole d'uso, gli stati e le scelte di accessibilità, perché un componente è utile solo se chi lo usa, persona o AI, sa come comportarsi.
 
 Il codice è in `design-system/capitolo-03/components/`. Il pulsante è lo stesso del capitolo 2, con la documentazione ampliata. I componenti nuovi sono `input` e `card`.
@@ -32,6 +34,8 @@ Tutti i componenti seguono la stessa convenzione di nomi, chiamata BEM (*Block, 
 | Blocco | `nome` | `card` | Il componente |
 | Elemento | `nome__parte` | `card__title` | Una parte del componente, che esiste solo dentro di esso |
 | Modificatore | `nome--variante` | `button--primary` | Una variante del blocco o dell'elemento |
+
+*Tabella 3.1: le parti della convenzione BEM per i nomi delle classi.*
 
 La convenzione non è elegante da leggere, ma ha un vantaggio decisivo: dal nome di una classe capisci a quale componente appartiene, e se puoi usarla da sola. `card__title` fuori da una `.card` è un errore che si vede a occhio. Per l'AI vale lo stesso: un pattern regolare è più facile da rispettare di nomi scelti caso per caso, e rende evidente quando inventa una classe che non esiste.
 
@@ -90,6 +94,8 @@ Il componente supporta due modi di disabilitare un pulsante, con effetti diversi
 | Si può premere? | No, il browser lo impedisce | Sì: l'azione va bloccata nel codice |
 | Si raggiunge con Tab? | No | Sì |
 | Il lettore di schermo lo trova? | Spesso no, se l'utente naviga con Tab | Sì, e lo annuncia come non disponibile |
+
+*Tabella 3.2: differenze tra `disabled` e `aria-disabled`.*
 
 `aria-disabled` serve quando l'utente deve poter trovare il pulsante e capire che esiste, per esempio per leggere un messaggio che spiega perché non è disponibile. Ma l'attributo da solo non blocca nulla: senza una riga di JavaScript che ignora il clic, il pulsante funziona come prima, solo con l'aspetto spento.
 
@@ -156,6 +162,8 @@ Il componente quindi richiede l'etichetta visibile. Il placeholder resta un esem
 | Sola lettura | `readonly` | sfondo `surface.subtle`, testo e bordo a contrasto pieno |
 | Disabilitato | `disabled` | sfondo `surface.subtle`, testo attenuato |
 
+*Tabella 3.3: stati del campo di testo, come si ottengono e come appaiono.*
+
 Nota che nessuno stato si ottiene con una classe. L'errore, in particolare, è agganciato all'attributo `aria-invalid`: il bordo rosso compare solo se il lettore di schermo sa che il campo non è valido. Non è possibile avere l'uno senza l'altro, ed è proprio il punto.
 
 ### Sola lettura o disabilitato?
@@ -215,6 +223,8 @@ Il messaggio è la parte che l'AI scrive più spesso in modo generico, e che l'u
 | "Campo non valido" | "La password deve avere almeno 8 caratteri." | Dà il criterio, non solo il giudizio. |
 | "Formato errato" | "Il CAP ha cinque cifre, per esempio 20121." | Mostra il formato atteso. |
 | "Campo obbligatorio" | "Inserisci il nome." | Dice che cosa fare, non quale regola è stata violata. |
+
+*Tabella 3.4: messaggi di errore generici e versioni che dicono come correggere.*
 
 Tre regole pratiche:
 
@@ -329,6 +339,8 @@ Tutti i `README.md` dei componenti hanno la stessa struttura. Non è un caso: un
 | **Varianti e stati** | Ogni variante e stato, con come si ottiene | Non inventare classi per uno stato |
 | **Regole** | Ciò che il CSS non può imporre | Rispettare le scelte che non si vedono nel codice |
 | **Esempio** | Un frammento di HTML corretto, da copiare | Partire da un modello giusto |
+
+*Tabella 3.5: sezioni del `README.md` di un componente.*
 
 La sezione più importante è "Quando usarlo", e in particolare la sua seconda metà: quando *non* usarlo. Un assistente che sa solo che il pulsante esiste lo userà anche per navigare. Uno che legge "per navigare si usa un link" sceglie l'elemento giusto.
 

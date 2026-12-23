@@ -1,5 +1,7 @@
 # Capitolo 15: schermate enterprise
 
+**Livello: intermedio.** Alla fine del capitolo saprai comporre una schermata con filtri, tabella, dettaglio e azioni di gruppo, gestirne gli stati e chiederla per intero all'AI.
+
 I componenti da soli non fanno un'applicazione. Una schermata enterprise è un elenco di dati con filtri, ordinamento, un pannello di dettaglio e azioni che toccano più righe alla volta. Nessuno di questi pezzi è difficile da scrivere da solo. Il problema è metterli insieme in modo coerente, e dire all'assistente AI che cosa deve tenere insieme.
 
 Questo capitolo costruisce una schermata di esempio, la lista degli ordini, usando solo i componenti di `src/`. Dove un componente manca, lo dice invece di inventarlo, come chiede `CLAUDE.md`: uno solo, la casella di spunta, è stato aggiunto dopo la conferma.
@@ -183,6 +185,8 @@ Tutti gli stati, in una tabella:
 | Sessione scaduta | il server risponde 401 | l'accesso, poi il ritorno alla stessa pagina | il titolo della pagina di accesso |
 | Conflitto di modifica | qualcun altro ha cambiato il dato | il valore nuovo e la scelta tra tenere e sovrascrivere | il messaggio, subito |
 | Accesso negato | l'azione non è permessa | l'azione nascosta o disabilitata, con il motivo | il motivo, legato all'azione |
+
+*Tabella 15.1: gli stati della schermata, con ciò che si vede e si annuncia.*
 
 Ogni stato che il sistema supporta ha la sua storia in Storybook. Lo stato "Nessun risultato" della schermata è nell'esempio della pagina, non in una storia, perché la schermata non sta in `src/ui/`: la regola 11 di `CLAUDE.md` chiede storie per i componenti, non per le pagine.
 

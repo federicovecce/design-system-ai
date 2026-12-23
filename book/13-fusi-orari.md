@@ -1,5 +1,7 @@
 # Capitolo 13: fusi orari
 
+**Livello: avanzato.** Alla fine del capitolo saprai salvare, mostrare e inserire istanti e ore locali in fusi diversi, gestendo l'ora legale.
+
 Un'applicazione enterprise ha utenti, clienti e server in posti diversi. Lo stesso istante è le 9:00 a Milano, le 8:00 a Londra e le 3:00 a New York, e ognuno si aspetta di leggere la propria ora. Il capitolo 12 ha distinto il giorno dall'istante: un compleanno è un giorno, la creazione di un ordine è un istante. Questo capitolo si occupa degli istanti e delle ore locali: come salvarli, in quale fuso mostrarli, come farli inserire, e che cosa succede quando l'orologio di un luogo cambia.
 
 Il formato ISO del capitolo 12 è lo stesso anche qui. Un istante si scrive `2026-12-13T08:00:00Z`, con la `Z` che dice "UTC". Per il giorno di calendario, i tre tipi di data e il formato ISO rimandiamo al capitolo 12.
@@ -185,6 +187,8 @@ Il nome del fuso accanto all'ora (`conFuso`) serve quando l'ora appartiene a un 
 | `lungo` | Central Standard Time | Ora standard centrale USA |
 | `scostamento` | GMT-6 | GMT-6 |
 
+*Tabella 13.1: le quattro forme del nome di un fuso.*
+
 La forma breve ha due difetti. È ambigua: CST è l'ora centrale americana, quella di Cuba e quella della Cina. E dipende dalla regione: in italiano `Intl` ha la sigla per Roma ("CET") ma non per Chicago, e scrive lo scostamento. Per un'ora di un luogo lontano, la forma lunga o quella generica sono più chiare. Oggi `Data` usa la forma breve; aggiungere una proprietà per scegliere la forma è una modifica del contratto del componente, e va proposta prima di farla.
 
 ### Due ore nella stessa riga, e il giorno che cambia
@@ -287,6 +291,8 @@ Il repository usa `Intl` e funzioni proprie in `src/date/fusi.ts`. `Intl` sa gi�
 | `intervalloGiornoNelFuso(giorno, fuso)` | Dove comincia e finisce un giorno, per i filtri |
 | `stessaOraDomani(istante, fuso)` | Il giorno dopo, alla stessa ora del luogo |
 | `prossimeOccorrenze(regola, da, quante)` | Gli istanti di una ricorrenza settimanale |
+
+*Tabella 13.2: le funzioni di `fusi.ts`.*
 
 La tecnica è una sola, e conviene conoscerla. Per sapere l'orologio di un luogo in un istante si chiede a `Intl` di scrivere le parti numeriche (anno, mese, giorno, ore, minuti, secondi) in quel fuso, e dalla differenza con UTC si ricava lo scostamento. Il percorso inverso, dall'orologio all'istante, prova gli scostamenti del giorno prima e del giorno dopo, e tiene quelli che tornano: nessuno se l'ora non esiste, due se si ripete. Il formattatore che legge le parti si crea una volta per fuso e si tiene in memoria: crearne uno a ogni conversione costa più della conversione stessa, e una tabella di mille righe ne chiederebbe mille.
 

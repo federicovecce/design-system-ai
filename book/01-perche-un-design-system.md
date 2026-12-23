@@ -1,5 +1,7 @@
 # Capitolo 1: perché un design system aiuta l'AI
 
+**Livello: base.** Alla fine del capitolo saprai spiegare perché un assistente AI produce interfacce generiche e quali tre parti di un design system gli danno il contesto che manca.
+
 Chiedi a un assistente AI: "Fammi una pagina di login". Otterrai quasi certamente una pagina funzionante, con un campo email, un campo password, un bottone e un link "Password dimenticata?". Ma il blu del bottone è quello del framework più diffuso, non quello del tuo prodotto. Il raggio degli angoli è diverso da quello degli altri bottoni, il font è quello che il modello preferisce e non il tuo, e magari il contorno del focus da tastiera è stato tolto con `outline: none` perché "più pulito".
 
 Non è un difetto dell'assistente. È il risultato che ci si aspetta quando non gli dai nessuna informazione sul tuo prodotto. Ha fatto una scelta media, cioè generica.
@@ -148,16 +150,6 @@ Saltare i primi tre passi per arrivare subito alle funzionalità significa costr
 >
 > Riprenderemo queste decisioni nei capitoli 16 (le regole) e 18 (chi decide, come arriva una richiesta).
 
-## Errori tipici di chi inizia con l'AI
-
-Chi lavora con un assistente AI per la prima volta tende a ripetere alcuni errori. Eccoli, con la correzione.
-
-- **Accettare la prima versione senza rileggerla.** Il risultato sembra finito perché funziona. Controlla almeno colori, font, stati e focus con la checklist del capitolo 17.
-- **Chiedere "rendilo più bello" senza riferimenti.** Senza regole, "più bello" significa una cosa diversa a ogni richiesta. Indica il componente e la variante da usare.
-- **Tenere lo stile solo nella chat.** Le regole spiegate in una conversazione non arrivano nella successiva: una nuova sessione riparte da zero. Scrivile in `CLAUDE.md`, dove restano per ogni sessione.
-- **Ricreare un componente invece di riusarlo.** Ogni copia è un punto in cui lo stile può divergere. Se il componente esiste, usalo.
-- **Cambiare un token a metà progetto senza controllare dove è usato.** Il cambio si propaga a tutta l'interfaccia. Prima verifica l'impatto, poi modifica.
-
 ## Cosa trovi nel repository
 
 Il libro e il design system stanno nello stesso repository, `design-system-ai`. Non serve un repository separato: il design system è una cartella del progetto, e l'applicazione di esempio la usa.
@@ -201,6 +193,20 @@ Ogni cartella ha un ruolo preciso:
 - `CLAUDE.md`: le regole che l'assistente legge prima di lavorare su questo repository.
 - `example-app/`: un rimando all'applicazione di esempio. Dal capitolo 8 l'applicazione sta dentro ogni versione del design system, in `design-system/capitolo-NN/example-app/`.
 
+## Glossario
+
+Alcuni termini ricorreranno in tutto il libro:
+
+- **Token**: un valore di design dato per nome, come `color-brand-600`, `color-focus` o `space-md`. Il nome può indicare un gradino di una scala (`brand-600`, `space-md`) o un ruolo (`focus`); nel capitolo 2 vedremo perché conviene distinguere i due tipi.
+- **Componente**: un elemento d'interfaccia riutilizzabile, come un pulsante, con il suo aspetto e comportamento.
+- **Variante**: una versione di un componente con un aspetto o uno scopo diverso, come `primary` o `danger` per il pulsante.
+- **Stato**: la condizione di un elemento in un dato momento, come *hover*, *focus*, *disabilitato*.
+- **Fonte di verità**: il file in cui un valore è definito in modo autorevole. Tutto il resto lo copia o lo usa.
+- **Focus visibile**: l'indicazione grafica che mostra quale elemento è selezionato con la tastiera. Non va mai rimossa.
+- **Regola d'uso**: un'indicazione su come usare il design system, con un motivo e un esempio.
+- **CLAUDE.md**: il file di istruzioni che Claude Code legge prima di lavorare su un repository. Altri strumenti usano file equivalenti con nomi diversi.
+- **AGENTS.md**: il file di istruzioni di Codex, l'equivalente di `CLAUDE.md`. Stesso contenuto, stessa posizione.
+
 ## Prova subito
 
 Puoi vedere il design system in azione senza installare nulla.
@@ -210,6 +216,16 @@ Puoi vedere il design system in azione senza installare nulla.
 3. Ricarica la pagina. Il pulsante `primary` diventa viola, senza che tu tocchi il componente.
 4. Passa il mouse sul pulsante: l'hover resta del colore originale, perché usa un token separato, `--color-brand-700`. Ecco cosa intendevamo con "cambi i token del brand": un colore di marca è fatto di più token, e vanno modificati insieme. Nel capitolo 2 vedremo come organizzarli perché sia facile farlo.
 5. Rimetti il valore originale prima di passare oltre, così `tokens.css` torna uguale a `tokens.json`.
+
+## Errori tipici
+
+Chi lavora con un assistente AI per la prima volta tende a ripetere alcuni errori. Eccoli, con la correzione.
+
+- **Accettare la prima versione senza rileggerla.** Il risultato sembra finito perché funziona. Controlla almeno colori, font, stati e focus con la checklist del capitolo 17.
+- **Chiedere "rendilo più bello" senza riferimenti.** Senza regole, "più bello" significa una cosa diversa a ogni richiesta. Indica il componente e la variante da usare.
+- **Tenere lo stile solo nella chat.** Le regole spiegate in una conversazione non arrivano nella successiva: una nuova sessione riparte da zero. Scrivile in `CLAUDE.md`, dove restano per ogni sessione.
+- **Ricreare un componente invece di riusarlo.** Ogni copia è un punto in cui lo stile può divergere. Se il componente esiste, usalo.
+- **Cambiare un token a metà progetto senza controllare dove è usato.** Il cambio si propaga a tutta l'interfaccia. Prima verifica l'impatto, poi modifica.
 
 ## Verifica
 
@@ -242,17 +258,3 @@ Non serve correggere nulla ancora. Le tue risposte sono la misura del problema, 
 - Le regole riducono gli errori, ma il risultato va sempre controllato.
 
 Nel prossimo capitolo definiremo i token di design: colori, spaziature e tipografia come dati.
-
-## Glossario
-
-Alcuni termini ricorreranno in tutto il libro:
-
-- **Token**: un valore di design dato per nome, come `color-brand-600`, `color-focus` o `space-md`. Il nome può indicare un gradino di una scala (`brand-600`, `space-md`) o un ruolo (`focus`); nel capitolo 2 vedremo perché conviene distinguere i due tipi.
-- **Componente**: un elemento d'interfaccia riutilizzabile, come un pulsante, con il suo aspetto e comportamento.
-- **Variante**: una versione di un componente con un aspetto o uno scopo diverso, come `primary` o `danger` per il pulsante.
-- **Stato**: la condizione di un elemento in un dato momento, come *hover*, *focus*, *disabilitato*.
-- **Fonte di verità**: il file in cui un valore è definito in modo autorevole. Tutto il resto lo copia o lo usa.
-- **Focus visibile**: l'indicazione grafica che mostra quale elemento è selezionato con la tastiera. Non va mai rimossa.
-- **Regola d'uso**: un'indicazione su come usare il design system, con un motivo e un esempio.
-- **CLAUDE.md**: il file di istruzioni che Claude Code legge prima di lavorare su un repository. Altri strumenti usano file equivalenti con nomi diversi.
-- **AGENTS.md**: il file di istruzioni di Codex, l'equivalente di `CLAUDE.md`. Stesso contenuto, stessa posizione.

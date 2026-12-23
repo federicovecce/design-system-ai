@@ -1,5 +1,7 @@
 # Capitolo 17: verifica
 
+**Livello: avanzato.** Alla fine del capitolo saprai dire che cosa controllano davvero i controlli automatici, provarli rompendoli e rileggere a mano ciò che non coprono.
+
 Le regole riducono gli errori, non li eliminano. Un assistente che ha letto `CLAUDE.md` scrive ancora, ogni tanto, un colore fisso o un testo nel codice. Molti controlli sono già arrivati con i capitoli: i token, le classi, le traduzioni, i formati, le date, i fusi orari, i tipi. Questo capitolo li mette in ordine, dice con precisione che cosa controllano davvero, aggiunge i due controlli che si potevano scrivere senza dipendenze nuove, e dice che cosa resta da guardare con gli occhi.
 
 Il codice di questo capitolo sta nella versione attiva, `design-system/capitolo-15/`: due script in `tokens/`, uno per i colori scritti a mano e uno per il contrasto. Altri file stanno nella radice del repository: i due controlli di Git, `.githooks/pre-commit` e `.githooks/commit-msg`, lo script `ai/controlla-controlli.mjs` che il secondo esegue, e la pipeline, `.github/workflows/check.yml`. Non esiste una cartella `design-system/capitolo-17/`: i due script entrano nella versione che si usa, e `design-system/README.md` lo dichiara.
@@ -24,6 +26,8 @@ Altri capitoli hanno rimandato a questo. La tabella dice che cosa è stato conse
 | Contrasto per tema | Capitolo 14 | Fatto: lo stesso script ripete il calcolo per ogni tema e marchio |
 | Test visivi per tema e marchio | Capitolo 14 | Non esistono |
 | Pipeline di integrazione continua | Appendice B | Fatto: `.github/workflows/check.yml`, su ogni pull request e su ogni push a `main`. Per bloccare davvero l'unione serve una regola sul ramo, da impostare su GitHub |
+
+*Tabella 17.1: controlli promessi nei capitoli precedenti e loro stato.*
 
 Le voci "non esiste" non sono dimenticanze del capitolo, e non hanno tutte lo stesso motivo. I test visivi e quelli di interazione richiedono una dipendenza nuova, e il repository non ne aggiunge senza conferma. Le dimensioni fisse richiedono una decisione di progetto. Le decisioni aperte sono raccolte in una tabella, alla fine del capitolo. La pipeline invece c'è, e la sezione "Quando si eseguono i controlli" la descrive.
 
@@ -87,6 +91,8 @@ La tabella dice quale controllo trova quale errore. Le ultime sette righe sono q
 | `new Date(ordine.data)`, con una variabile | nessuno: `check:date` vede solo le date scritte tra virgolette; aiutano i tipi, perché un `DataIso` non è un `Date` | 12 |
 | `a.nome.localeCompare(b.nome)` in una pagina, invece di `confronta` | nessuno: è un metodo delle stringhe, e cercarlo darebbe falsi allarmi | 11 |
 
+*Tabella 17.2: quale controllo trova quale errore.*
+
 `new Date(anno, mese, giorno)` non è nella tabella per una ragione diversa: è legittimo nei test, nelle storie e in `formati.ts`, dove costruisce un giorno senza passare da un testo, e i controlli non lo cercano.
 
 ### Fuori da `check`: i rimandi di `CLAUDE.md`
@@ -111,6 +117,8 @@ Un controllo verde dice che non ha trovato niente. Non dice che sa trovare qualc
 | `check:date` | in `enterprise.tsx`, una riga con `new Date('2026-03-29')` | `example-app/enterprise.tsx:1: new Date con una data ISO scritta a mano: usa dateDaDataIso` |
 | `lint:css` | in `examples/bottone-tailwind.html`, `bg-action-primary` diventa `bg-blue-500` | `examples/bottone-tailwind.html:15: "bg-blue-500" — classe che non esiste nel tema né nei componenti` |
 | `typecheck` | in `enterprise.tsx`, `variant="primary"` diventa `variant="principale"` | `error TS2322: Type '"principale"' is not assignable to type 'ButtonVariant \| undefined'` |
+
+*Tabella 17.3: modifiche per provare ogni controllo e messaggi attesi.*
 
 I test di formati, date e fusi non sono in tabella: un test che fallisce stampa `not ok` con il nome del caso, e alla fine `fail 1`. Si provano rompendo la funzione, non il test.
 
@@ -292,6 +300,8 @@ Nella prova del capitolo abbiamo misurato ogni passo, una volta, su un computer 
 | `build:app` | 0,6 s |
 | `build:storybook` | 2,1 s |
 
+*Tabella 17.4: tempi misurati dei passi di `npm run check`.*
+
 Tutto `npm run check`, con il controllo dei rimandi (0,2 s), ha richiesto circa 5,7 secondi. I numeri cambiano da un computer all'altro, ma il rapporto resta: il catalogo è il passo più lento, circa due quinti del totale. Oggi non c'è nessun motivo per saltare un passo. Quando il catalogo crescerà, la tentazione arriverà, e la risposta resta la stessa: i controlli lenti rimangono in `check`. Se li si toglie per velocità, il primo a saltarli è chi ha fretta, cioè chi ha più bisogno di loro.
 
 ### Il controllo prima del commit
@@ -343,6 +353,8 @@ Prima di toccare qualcosa, leggi tutto il messaggio. Non tutti i controlli dicon
 | i test `*.test.mjs` | il nome del caso, il valore atteso e quello ottenuto |
 | `typecheck` | il file, la riga, la colonna, il tipo atteso e quello trovato |
 
+*Tabella 17.5: che cosa dice il messaggio di ogni controllo.*
+
 Il controllo che fallisce quasi sempre ha ragione. La correzione va nella fonte, mai nel file generato:
 
 - `tokens.css` non corrisponde a `tokens.json`: non si modifica `tokens.css`. Si esegue `npm run build:tokens` dopo aver corretto il JSON, e poi `npm run check`.
@@ -362,6 +374,8 @@ Quanti errori trova ogni controllo, nel tempo? Il comando scrive l'esito a scher
 | 2026-12-14 | "aggiungi un pulsante per confermare l'ordine" | `bg-blue-500` in un esempio | `lint:css` | — |
 | 2026-12-14 | stessa | testo "Conferma" scritto nel componente | rilettura | controllo dei testi nei `.tsx` |
 
+*Tabella 17.6: formato di un registro degli errori trovati.*
+
 Le due righe sono un esempio di formato, non errori registrati. Le richieste di `ai/richieste-di-prova.md`, del capitolo 16, sono un buon punto di partenza: sono dieci, sempre uguali, e si possono ripetere dopo ogni cambio di regole o di controlli. Valgono le condizioni scritte nel file: almeno cinque ripetizioni per richiesta, modello e versione annotati, criteri decisi prima, e una soglia oltre la quale un peggioramento è una regressione.
 
 Due cose conviene misurare. La prima: quali errori arrivano fino alla rilettura, cioè le righe con "rilettura" nella quarta colonna. Un errore che sfugge a `check` e che una persona trova è la prova che manca una regola o un controllo, e la quinta colonna dice quale. La seconda: quali controlli non scattano mai. Un controllo che non trova nulla per mesi può essere ben fatto, o può non guardare il posto giusto. La tabella "Rompi e guarda" serve a distinguere i due casi.
@@ -375,6 +389,8 @@ Tre cose mancano perché aspettano una decisione, non perché nessuno le ha scri
 | Dimensioni fisse nel CSS | ogni `px` passa per un token o per un'eccezione scritta | token di spessore da proporre, o un elenco di eccezioni da mantenere | nessuna | continuare con il comando di ricerca e la rilettura |
 | Runner per le funzioni `play` e per axe su tutte le storie | le tre storie del `ComboBox` e l'accessibilità di tutte le storie entrano in `check` | un browser di prova da installare; `check` più lento | sì, per esempio l'addon per Vitest con il suo browser | aprire le storie a mano, come oggi |
 | Test visivi | le modifiche involontarie di aspetto diventano visibili | ambiente fisso, immagini di riferimento da approvare, manutenzione | sì: uno strumento di confronto o un servizio esterno | la checklist e il catalogo aperto a mano |
+
+*Tabella 17.7: decisioni aperte sui controlli, con vantaggi e costi.*
 
 La pipeline di integrazione continua non è in tabella perché esiste: `.github/workflows/check.yml` esegue i controlli su ogni pull request, come descrive la sezione "Quando si eseguono i controlli". Resta una sola azione, che non è nel repository: la regola sul ramo `main` che rende i lavori obbligatori, da impostare su GitHub.
 
