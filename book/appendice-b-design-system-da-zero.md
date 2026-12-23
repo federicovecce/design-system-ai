@@ -60,7 +60,7 @@ La cartella di riferimento copre i primi quattro passi, tranne la notifica. Il r
 | Formati, date e fusi orari | sì: `src/i18n/formati.ts` e `src/date/`, con i loro controlli e test (capitoli 11, 12 e 13) | passo 4 |
 | Tema scuro e secondo marchio | sì: `themes.dark` e `brands.marchio-2` in `tokens.json` (capitolo 14) | passo 4 |
 | Densità compatta | no: nel capitolo 14 resta una proposta | passo 4 |
-| Istruzioni per l'AI | sì, `CLAUDE.md` nella radice del repository | modelli nel passo 5 e in appendice C |
+| Istruzioni per l'AI | sì, `CLAUDE.md` nella radice del repository | modelli nel passo 5 e in Appendice C |
 | Controlli con un solo comando | sì, `npm run check` | passo 5 |
 | Controllo prima del commit | sì, `.githooks/pre-commit` nella radice del repository del libro (capitolo 17) | passo 5 |
 | Pipeline di integrazione continua | non nella cartella: `.github/workflows/check.yml` nella radice del repository del libro (capitolo 17) | file da aggiungere, passo 5 |
@@ -291,13 +291,13 @@ Se il tuo tema scuro ha un verde più chiaro per l'azione principale, le coppie 
 - `npm run build:tokens` scrive i tre file generati;
 - `npm run check:tokens` stampa `Contrasto:` senza coppie sotto la soglia fuori dai limiti noti. Prima del passo 3, quando `components/` è vuota, esegui `node tokens/contrast.mjs` da solo.
 
-Riferimenti: [capitolo 2](02-token-di-design.md) per primitivi, ruoli, nomi e contrasto; [capitolo 14](14-temi-multi-brand.md) per il contrasto nel tema scuro; [appendice A](appendice-a-dtcg.md) per il formato, tipo per tipo; [capitolo 5](05-responsive.md) per le unità e le soglie; [capitolo 6](06-dai-token-al-codice.md) per la build e i file generati; [capitolo 7](07-tailwind-css.md) per il tema di Tailwind.
+Riferimenti: [capitolo 2](02-token-di-design.md) per primitivi, ruoli, nomi e contrasto; [capitolo 14](14-temi-multi-brand.md) per il contrasto nel tema scuro; [Appendice A](appendice-a-dtcg.md) per il formato, tipo per tipo; [capitolo 5](05-responsive.md) per le unità e le soglie; [capitolo 6](06-dai-token-al-codice.md) per la build e i file generati; [capitolo 7](07-tailwind-css.md) per il tema di Tailwind.
 
 ## Passo 3: i componenti
 
 ### L'ordine
 
-Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultimi. I primi sette sono nella cartella di riferimento: per ciascuno copia il file in `src/ui/`, le sue storie e la sua cartella in `components/`, poi adattalo ai tuoi token. L'ultimo lo scrivi con il codice di questa appendice.
+Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultimi. I primi sette sono nella cartella di riferimento: per ciascuno copia il file in `src/ui/`, le sue storie e la sua cartella in `components/`, poi adattalo ai tuoi token. Copia anche `src/ui/Data.tsx` con la sua storia (non ha una cartella in `components/`): la schermata modello lo importa. L'ultimo lo scrivi con il codice di questa appendice.
 
 ![Gli otto componenti in ordine. Verdi: presenti nella cartella di riferimento, con il capitolo che li spiega. Tratteggiata: la notifica, con il codice in questa appendice](images/b-04-ordine-componenti.svg)
 
@@ -347,7 +347,7 @@ Ne eredita anche il limite. Due esiti uguali di seguito producono lo stesso test
 
 La notifica non chiede decisioni. La conferma di un'azione distruttiva resta quella del capitolo 15: una `Card` dentro la pagina, con il pulsante `danger` e "Annulla". La notifica arriva dopo, per dire com'è andata.
 
-Il codice qui sotto ha lo stesso contratto della `Notifica` che il pacchetto del repository, nella cartella `pacchetto/`, esporta dalla versione 1.1.0: stesso nome, stessi toni, stesse classi, e le stesse storie e lo stesso README. Chi segue questa appendice e poi l'appendice C ce l'ha già, e al passo C4 la verifica invece di costruirla.
+Il codice qui sotto ha lo stesso contratto della `Notifica` che il pacchetto del repository, nella cartella `pacchetto/`, esporta dalla versione 1.1.0: stesso nome, stessi toni, stesse classi, e le stesse storie e lo stesso README. Chi segue questa appendice e poi l'Appendice C ce l'ha già, e al passo C4 la verifica invece di costruirla.
 
 ![La notifica nei due toni, informativo e di errore, e vuota: resta nella pagina e viene annunciata dal lettore di schermo](images/b-05-notifica.svg)
 
@@ -414,7 +414,7 @@ Lo stato vuoto è una classe, `notifica--vuota`, decisa dal valore che arriva al
 
 Il bordo da `1px` è una dimensione fissa, come quelle degli altri componenti, e `npm run check:debiti` se ne accorge: i valori in pixel passano da 24 a 25, oltre il tetto di `docs/debiti.md`, e il controllo si ferma. Un token per lo spessore dei bordi non c'è: la scelta è tra proporlo o accettare il debito con gli altri bordi. Nella copia di prova lo abbiamo accettato, e il tetto è passato a 25 nello stesso commit. È la regola dei debiti: un debito può crescere, ma solo per una decisione scritta.
 
-I testi delle storie sono chiavi. L'esito riuscito esiste già in `src/i18n/messaggi.ts`: è la chiave `elenco.eliminati` della schermata del capitolo 15, con il plurale per il conteggio. Ne serve una sola nuova, per il messaggio di errore. Il nome è diverso da `elenco.errore.eliminazione`, la chiave che l'applicazione dell'appendice C tiene nel proprio dizionario: il controllo dei testi dell'applicazione rifiuta una chiave che esiste anche nel pacchetto. In italiano, con il commento che dà il contesto:
+I testi delle storie sono chiavi. L'esito riuscito esiste già in `src/i18n/messaggi.ts`: è la chiave `elenco.eliminati` della schermata del capitolo 15, con il plurale per il conteggio. Ne serve una sola nuova, per il messaggio di errore. Il nome è diverso da `elenco.errore.eliminazione`, la chiave che l'applicazione dell'Appendice C tiene nel proprio dizionario: il controllo dei testi dell'applicazione rifiuta una chiave che esiste anche nel pacchetto. In italiano, con il commento che dà il contesto:
 
 ```ts
   // Messaggio di errore nella notifica dell'elenco: dice che cosa non è successo e che cosa fare.
@@ -534,7 +534,7 @@ Poi la riga in `src/index.ts`, accanto agli altri componenti:
 export { Notifica, type NotificaProps } from './ui/Notifica';
 ```
 
-Infine la documentazione, che è parte del componente. `docs/schermate-enterprise.md` dice ancora che i messaggi sono un `<p role="status">`. Con il componente nuovo vanno aggiornate due cose: la riga "Messaggi" della tabella dei componenti, che diventa `Notifica`, e l'elenco dei componenti mancanti, da cui esce il messaggio di notifica. La riga "Conferma" resta una `Card`, e la notifica temporanea e la finestra di dialogo restano nell'elenco dei mancanti.
+Infine la documentazione, che è parte del componente. `docs/schermate-enterprise.md` dice ancora che i messaggi sono un `<p role="status">`. Con il componente nuovo va aggiornata la riga "Messaggi" della tabella dei componenti, che diventa `Notifica`. L'elenco dei componenti mancanti resta com'è. La riga "Conferma" resta una `Card`, e la notifica temporanea e la finestra di dialogo restano nell'elenco dei mancanti.
 
 Va aggiornata anche la regola 16 di `CLAUDE.md`. Oggi nomina "il messaggio di notifica" tra i componenti che mancano, e chiede di segnalarlo e di non crearlo: un assistente che la legge rifiuterebbe di usare `Notifica`. Dopo la modifica nomina solo la paginazione, il segnaposto di caricamento e la notifica temporanea, e dice che gli esiti usano `Notifica` e che le conferme restano una `Card` nella pagina. Una regola rimasta indietro rispetto al codice è peggio di una regola che manca.
 
@@ -720,7 +720,7 @@ jobs:
 
 Con un altro servizio cambia il file, non i comandi: `npm ci` in un ambiente pulito, poi `npm run check`. La regola da impostare nel servizio è una: una modifica non entra nel ramo principale se `check` fallisce.
 
-Finché la pipeline non c'è, il controllo prima del commit del capitolo 17 copre il lavoro di ogni giorno: copia `.githooks/pre-commit`, adatta la cartella in cui esegue `npm run check`, e attivalo con `git config core.hooksPath .githooks`. Si può saltare con `--no-verify`, e per questo non sostituisce la pipeline.
+Finché la pipeline non c'è, il controllo prima del commit del capitolo 17 copre il lavoro di ogni giorno: copia `.githooks/pre-commit`, togli la riga `node ai/controlla-regole.mjs` (il tuo repository non ha quello script), adatta la cartella in cui esegue `npm run check`, e attivalo con `git config core.hooksPath .githooks`. Si può saltare con `--no-verify`, e per questo non sostituisce la pipeline.
 
 Riferimenti: [capitolo 6](06-dai-token-al-codice.md) per i controlli sui token; [capitolo 7](07-tailwind-css.md) per `lint:css`; [capitolo 9](09-storybook.md) per i quattro livelli di test; [capitolo 10](10-traduzioni.md) per `check:i18n`; [capitolo 14](14-temi-multi-brand.md) per le regole 13, 14 e 15; [capitolo 15](15-schermate-enterprise.md) per la regola 16; [capitolo 16](16-regole-per-ai.md) per le regole; [capitolo 17](17-verifica.md) per test visivi e lista di verifica.
 
@@ -818,7 +818,7 @@ Togli `"private": true` e aggiungi questi campi. Il nome è quello deciso in ape
 - `types`, accanto a quello dentro `exports`, serve agli strumenti che non leggono `exports`.
 - `peerDependencies` dice che React lo porta l'applicazione. Così non ce ne sono due copie. Tailwind è una dipendenza facoltativa (`peerDependenciesMeta`): serve solo all'applicazione che importa `theme.css`, e chi la usa deve avere la versione 4.
 
-Il pacchetto è **solo ESM**: `dist-lib/index.js` usa `import` ed `export`, e non c'è una versione CommonJS. Va bene per applicazioni con un bundler, come quella con Vite dell'appendice C. La condizione `"default"` accanto a `"import"` aiuta gli strumenti che non chiedono la condizione `import`, ma non trasforma il file: un ambiente CommonJS, come Jest nella sua configurazione predefinita, non lo carica.
+Il pacchetto è **solo ESM**: `dist-lib/index.js` usa `import` ed `export`, e non c'è una versione CommonJS. Va bene per applicazioni con un bundler, come quella con Vite dell'Appendice C. La condizione `"default"` accanto a `"import"` aiuta gli strumenti che non chiedono la condizione `import`, ma non trasforma il file: un ambiente CommonJS, come Jest nella sua configurazione predefinita, non lo carica.
 
 Il pacchetto è anche **per applicazioni client**. I componenti usano lo stato e gli effetti di React, e in un framework con componenti server, come Next.js, il file va segnato con la direttiva `"use client"` in testa: si aggiunge con un'opzione della build di Vite, e il pacchetto del repository non lo fa.
 
@@ -839,7 +839,7 @@ E due script:
 
 ### Le istruzioni per le applicazioni
 
-Il `CLAUDE.md` nella radice del repository parla a chi modifica il design system: non entra nel pacchetto, e infatti non è nel campo `files`. A chi usa il sistema serve un file diverso, con percorsi diversi: lo scrive ogni applicazione, nella propria radice, e rimanda ai file del pacchetto installato. Come si scrive è il passo C2 dell'[appendice C](appendice-c-applicazione.md).
+Il `CLAUDE.md` nella radice del repository parla a chi modifica il design system: non entra nel pacchetto, e infatti non è nel campo `files`. A chi usa il sistema serve un file diverso, con percorsi diversi: lo scrive ogni applicazione, nella propria radice, e rimanda ai file del pacchetto installato. Come si scrive è il passo C2 dell'[Appendice C](appendice-c-applicazione.md).
 
 ### Controlla prima di pubblicare
 
@@ -853,7 +853,7 @@ npm pack --dry-run
 
 Il secondo comando elenca i file che entrerebbero nel pacchetto, senza pubblicare nulla. Sulla copia di prova sono 26 file, 28 kB compressi: i componenti, i tipi (anche quelli dei moduli di formati, date e fusi), i tre file dei token, i documenti di `docs/`, il glossario e `package.json`. Se nell'elenco compaiono le storie, `example-app/` o uno script, correggi `files`.
 
-Leggere l'elenco a occhio trova i file in più, ma non quelli che mancano. Il pacchetto del repository ha un controllo per questo, `scripts/controlla-pacchetto.mjs`, dentro il suo `npm run check` (`check:pacchetto`): esegue la build, chiede a `npm pack --dry-run --json` l'elenco dei file, e verifica che ogni file promesso da `types` ed `exports` ci sia. Un file uscito da `files`, o rinominato dalla build, non dà errori a chi sviluppa il pacchetto: rompe l'import nell'applicazione. Copia lo script nella cartella `scripts/` e aggiungilo a `check`. Lo script funziona anche su Windows, dove `npm` è un file `.cmd`: nella pipeline del repository il pacchetto ha per questo un lavoro anche su Windows. Per controlli più ampi esistono `publint`, che legge il `package.json`, e `@arethetypeswrong/cli`, che prova i tipi nei vari modi di risolvere i moduli: sono dipendenze nuove, da decidere. La prova d'installazione vera resta un'applicazione: nel repository del libro è il lavoro della pipeline che installa il pacchetto nell'applicazione dell'appendice C ed esegue il suo `npm run check`.
+Leggere l'elenco a occhio trova i file in più, ma non quelli che mancano. Il pacchetto del repository ha un controllo per questo, `scripts/controlla-pacchetto.mjs`, dentro il suo `npm run check` (`check:pacchetto`): esegue la build, chiede a `npm pack --dry-run --json` l'elenco dei file, e verifica che ogni file promesso da `types` ed `exports` ci sia. Un file uscito da `files`, o rinominato dalla build, non dà errori a chi sviluppa il pacchetto: rompe l'import nell'applicazione. Copia lo script nella cartella `scripts/` e aggiungilo a `check`. Lo script funziona anche su Windows, dove `npm` è un file `.cmd`: nella pipeline del repository il pacchetto ha per questo un lavoro anche su Windows. Per controlli più ampi esistono `publint`, che legge il `package.json`, e `@arethetypeswrong/cli`, che prova i tipi nei vari modi di risolvere i moduli: sono dipendenze nuove, da decidere. La prova d'installazione vera resta un'applicazione: nel repository del libro è il lavoro della pipeline che installa il pacchetto nell'applicazione dell'Appendice C ed esegue il suo `npm run check`.
 
 ### Il registro
 
@@ -915,7 +915,7 @@ Riferimenti: [capitolo 9](09-storybook.md) per il catalogo; [capitolo 10](10-tra
 
 Questo passo è stato provato con il pacchetto del passo 6, installato dal file prodotto da `npm pack` in un'applicazione Vite nuova: `tsc` e la build passano.
 
-Il passo dimostra due cose: che il pacchetto si installa, e che il tema arriva. Un'applicazione intera, con più pagine, dati, form, lingue e preferenze, è l'appendice C.
+Il passo dimostra due cose: che il pacchetto si installa, e che il tema arriva. Un'applicazione intera, con più pagine, dati, form, lingue e preferenze, è l'Appendice C.
 
 ### Installa
 
@@ -925,7 +925,7 @@ Nell'applicazione, con React, Vite e Tailwind già installati:
 npm install @federicovecce/design-system
 ```
 
-Il comando funziona se il pacchetto è su un registro. Il repository del libro tiene invece il file prodotto da `npm pack`, nella cartella `pacchetto/`, e l'appendice C lo installa da lì (`npm install ../pacchetto/federicovecce-design-system-1.1.0.tgz`): serve al libro, che deve funzionare senza un registro. Con più applicazioni il pacchetto si pubblica su un registro, privato (npm con un'organizzazione, GitHub Packages) o pubblico, e lo pubblica la pipeline, non una persona dal suo computer. Sul registro pubblico di npm, da un repository pubblico e da GitHub Actions o GitLab, il pacchetto può portare anche la prova di quale workflow e quale commit l'hanno costruito (*provenance*): la aggiunge `npm publish --provenance`, oppure la pubblicazione attendibile (*trusted publishing*), che non chiede di salvare un token nella pipeline. Con un registro privato, o da un repository privato, questa prova non c'è.
+Il comando funziona se il pacchetto è su un registro. Il repository del libro tiene invece il file prodotto da `npm pack`, nella cartella `pacchetto/`, e l'Appendice C lo installa da lì (`npm install ../pacchetto/federicovecce-design-system-1.1.0.tgz`): serve al libro, che deve funzionare senza un registro. Con più applicazioni il pacchetto si pubblica su un registro, privato (npm con un'organizzazione, GitHub Packages) o pubblico, e lo pubblica la pipeline, non una persona dal suo computer. Sul registro pubblico di npm, da un repository pubblico e da GitHub Actions o GitLab, il pacchetto può portare anche la prova di quale workflow e quale commit l'hanno costruito (*provenance*): la aggiunge `npm publish --provenance`, oppure la pubblicazione attendibile (*trusted publishing*), che non chiede di salvare un token nella pipeline. Con un registro privato, o da un repository privato, questa prova non c'è.
 
 ### Importa il tema e gli stili
 
@@ -974,11 +974,11 @@ createRoot(document.getElementById('root')!).render(
 );
 ```
 
-Il passo è finito quando il pulsante appare con il colore dell'azione principale del tema, e non con lo stile predefinito del browser, e lo spazio intorno corrisponde a `p-lg`. Se il pulsante ha lo stile giusto ma lo spazio manca, manca `theme.css` in `app.css`. La build non lo segnala: Tailwind ignora in silenzio le classi che non conosce. Per accorgersene serve un controllo delle classi, come `lint:css` del design system, che l'appendice C porta nell'applicazione (passo C3).
+Il passo è finito quando il pulsante appare con il colore dell'azione principale del tema, e non con lo stile predefinito del browser, e lo spazio intorno corrisponde a `p-lg`. Se il pulsante ha lo stile giusto ma lo spazio manca, manca `theme.css` in `app.css`. La build non lo segnala: Tailwind ignora in silenzio le classi che non conosce. Per accorgersene serve un controllo delle classi, come `lint:css` del design system, che l'Appendice C porta nell'applicazione (passo C3).
 
 ### Che cosa resta fuori
 
-Pagine, dati, form, testi propri dell'applicazione, preferenze, temi di prodotto e il file di istruzioni per l'assistente dell'applicazione non sono in questo passo. Sono nell'appendice C, passo per passo.
+Pagine, dati, form, testi propri dell'applicazione, preferenze, temi di prodotto e il file di istruzioni per l'assistente dell'applicazione non sono in questo passo. Sono nell'Appendice C, passo per passo.
 
 ## Mantenerlo nel tempo
 

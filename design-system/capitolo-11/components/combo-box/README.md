@@ -8,7 +8,7 @@ Campo di testo con un elenco di suggerimenti che si filtra mentre si scrive. Ser
 - Quando l'utente conosce già il valore, o ne conosce le prime lettere.
 - Per scegliere più valori da un elenco lungo, con la modalità multipla.
 
-Non usarla per una scelta tra poche opzioni, come sì o no o tre tipi di spedizione: per quelle servono pulsanti radio o un menu a tendina, che il sistema non ha ancora.
+Non usarla per una scelta tra poche opzioni, come sì o no o tre tipi di spedizione: per quelle servono un menu a tendina (`<select class="input">`, descritto nel README di `input`) o dei pulsanti radio, che il sistema non ha ancora.
 
 ## Anatomia
 

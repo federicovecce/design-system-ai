@@ -35,7 +35,7 @@ Tutti i componenti seguono la stessa convenzione di nomi, chiamata BEM (*Block, 
 
 La convenzione non è elegante da leggere, ma ha un vantaggio decisivo: dal nome di una classe capisci a quale componente appartiene, e se puoi usarla da sola. `card__title` fuori da una `.card` è un errore che si vede a occhio. Per l'AI vale lo stesso: un pattern regolare è più facile da rispettare di nomi scelti caso per caso, e rende evidente quando inventa una classe che non esiste.
 
-Le classi non hanno un prefisso: `button`, non `ds-button`. Va bene finché il sistema serve un'applicazione sola, che non ha altre classi con gli stessi nomi. Con più applicazioni, o accanto a una libreria di utility, un prefisso evita le collisioni: Tailwind, che arriva nel capitolo 7, ha una utility `grid` e una `table`, con gli stessi nomi di due nostri blocchi. Per questo il pacchetto npm dell'appendice B chiama quei due blocchi `ds-grid` e `ds-table`.
+Le classi non hanno un prefisso: `button`, non `ds-button`. Va bene finché il sistema serve un'applicazione sola, che non ha altre classi con gli stessi nomi. Con più applicazioni, o accanto a una libreria di utility, un prefisso evita le collisioni: Tailwind, che arriva nel capitolo 7, ha una utility `grid` e una `table`, con gli stessi nomi di due nostri blocchi. Per questo il pacchetto npm dell'Appendice B chiama quei due blocchi `ds-grid` e `ds-table`.
 
 ## Il componente button, rivisto
 
@@ -369,7 +369,7 @@ Altre volte serve davvero un componente nuovo, perché il comportamento è diver
 
 ## Il repository dopo questo capitolo
 
-```
+```text
 design-system/capitolo-03/
 ├── tokens/
 │   ├── tokens.json     # aggiunti text.danger, border.input, border.danger

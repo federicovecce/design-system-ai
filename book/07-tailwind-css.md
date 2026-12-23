@@ -39,7 +39,7 @@ Tailwind non è una libreria di stili pronti da includere. È un compilatore: le
 
 ### 1. La scansione
 
-Tailwind cerca nei file indicati con `@source` (e, per impostazione, nel progetto) ogni stringa che assomiglia a una classe. Non esegue l'HTML né il JavaScript: è una ricerca di testo. Ne segue due conseguenze:
+Tailwind cerca nei file indicati con `@source` (e, per impostazione, nel progetto) ogni stringa che assomiglia a una classe. Non esegue l'HTML né il JavaScript: è una ricerca di testo. Ne seguono due conseguenze:
 
 - una classe costruita a runtime, come `'text-' + colore`, non viene trovata: Tailwind vede `text-` e non sa quale colore sarà. Le classi vanno scritte per intero, anche in un file JavaScript o TypeScript;
 - un commento o una stringa che contiene `p-4` viene trovato lo stesso. La scansione non distingue il markup dal testo.
@@ -148,7 +148,7 @@ Se un elemento ha due classi che impostano la stessa proprietà, come `p-md p-lg
 
 Questo libro usa Tailwind 4 con la sua CLI. Non serve un bundler: basta un file di ingresso e un comando.
 
-```
+```bash
 npm install -D tailwindcss @tailwindcss/cli
 ```
 
@@ -174,7 +174,7 @@ Le due differenze con Tailwind 3 sono queste. La configurazione non sta in un fi
 
 Il comando di build è:
 
-```
+```bash
 npm run build:css
 ```
 
@@ -359,7 +359,7 @@ La quarta regola è la più importante. Tailwind ignora in silenzio una classe c
 
 Il controllo dà un messaggio per ogni problema, con il file e la riga:
 
-```
+```text
 examples/pagina-login.html:16: "shadow-sm" — classe che non esiste nel tema né nei componenti
 ```
 
@@ -390,7 +390,7 @@ Il prompt non chiede "rendila bella": chiede di usare i nomi del sistema. È la 
 
 ## Il repository dopo questo capitolo
 
-```
+```text
 design-system/capitolo-07/
 ├── package.json        # script: build:tokens, check:tokens, build:css, lint:css, typecheck, check
 ├── tsconfig.json
@@ -425,7 +425,7 @@ Apri un terminale nella cartella `design-system/capitolo-07/`.
 7. Riporta la classe e rilancia il controllo: deve passare.
 8. Apri `examples/bottone-tailwind.html` nel browser e passa con Tab sui due pulsanti: il primo mostra il contorno di focus staccato dal bordo, il secondo è disabilitato e non riceve il focus.
 
-Poi cambia un token. In `tokens/tokens.json`, porta `semantic.color.action.primary` a `{color.brand.700}`, rigenera con `npm run build:tokens`, rilancia `npm run build:css`, e controlla che `.bg-action-primary` in `dist/app.css` usi il nuovo colore. Ripristina il valore originale.
+Poi cambia un token. In `tokens/tokens.json`, porta `semantic.color.action.primary` a `{color.brand.700}`, rigenera con `npm run build:tokens`, rilancia `npm run build:css`, e controlla che in `dist/app.css` la variabile `--color-action-primary` abbia il nuovo valore (la regola `.bg-action-primary` non cambia). Ripristina il valore originale.
 
 ## Errori tipici
 

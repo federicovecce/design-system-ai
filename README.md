@@ -20,7 +20,7 @@ Non serve un'esperienza avanzata con i design system. Serve conoscere HTML, CSS 
 
 ## Struttura del repository
 
-```
+```text
 design-system-ai/
 ├── CLAUDE.md        # Istruzioni per l'assistente AI, lette prima di ogni modifica
 ├── LICENSE          # Licenza del codice (GPL v3)
@@ -74,7 +74,7 @@ design-system-ai/
 18. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
 19. **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
 20. **Appendice B: un design system da zero**: da una cartella vuota e dalla versione del capitolo 15 a un design system proprio, pubblicato come pacchetto e pronto per le applicazioni future.
-21. **Appendice C: un'applicazione con il design system e l'AI**: un'applicazione intera costruita sul pacchetto dell'appendice B, con più pagine, dati dal server, form, lingue, preferenze e temi.
+21. **Appendice C: un'applicazione con il design system e l'AI**: un'applicazione intera costruita sul pacchetto dell'Appendice B, con più pagine, dati dal server, form, lingue, preferenze e temi.
 22. **Appendice D: fonti e riferimenti**: gli indirizzi delle fonti esterne citate dal libro, dagli standard di accessibilità a RFC 3339, dall'archivio IANA alla documentazione degli assistenti AI.
 
 ## Come iniziare

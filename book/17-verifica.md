@@ -17,9 +17,9 @@ Altri capitoli hanno rimandato a questo. La tabella dice che cosa è stato conse
 | Rimando | Dove era promesso | Stato |
 |---|---|---|
 | Controlli sui valori scritti fuori dai token | Capitolo 1 | Parziale: i token, le variabili CSS e i colori sono controllati; le dimensioni fisse nel CSS dei componenti no |
-| Controllo automatico dei contrasti | Capitolo 2, appendice B | Fatto: `tokens/contrast.mjs`, dentro `check:tokens` |
+| Controllo automatico dei contrasti | Capitolo 2, Appendice B | Fatto: `tokens/contrast.mjs`, dentro `check:tokens` |
 | Test con la tastiera, trasformato in checklist | Capitolo 3 | Fatto: è la checklist di questo capitolo |
-| Soglie scritte a mano nelle media query | Capitolo 5 | Non esiste. Nel CSS dei componenti non ci sono media query, quindi oggi non c'è nulla da controllare |
+| Soglie scritte a mano nelle media query | Capitolo 5 | Non esiste. Nel CSS dei componenti non ci sono media query con soglie di schermo (solo `forced-colors`), quindi oggi non c'è nulla da controllare |
 | Test visivi e test di interazione in automatico | Capitolo 9 | Non esistono. Le funzioni `play` girano solo aprendo la storia |
 | Contrasto per tema | Capitolo 14 | Fatto: lo stesso script ripete il calcolo per ogni tema e marchio |
 | Test visivi per tema e marchio | Capitolo 14 | Non esistono |
@@ -59,7 +59,7 @@ Nella prova di questo capitolo, `npm run check` è passato. Hanno risposto:
 - `Date: nessun uso diretto che sposta il giorno e nessuno scostamento scritto a mano`;
 - `Utility: tutte le classi esistono, nessun valore arbitrario o scala numerica`.
 
-I test hanno dato 16 su 16 per i formati, 20 su 20 per le date e 25 su 25 per i fusi. Il catalogo è stato costruito senza errori.
+I test hanno dato 17 su 17 per i formati, 20 su 20 per le date e 25 su 25 per i fusi. Il catalogo è stato costruito senza errori.
 
 La tabella dice quale controllo trova quale errore. Le ultime sette righe sono quelle che `check` non copre, o copre solo in parte.
 
@@ -91,7 +91,7 @@ La tabella dice quale controllo trova quale errore. Le ultime sette righe sono q
 
 ### Fuori da `check`: i rimandi di `CLAUDE.md`
 
-Il capitolo 16 ha aggiunto un controllo che non sta dentro `npm run check`: `node ai/controlla-regole.mjs`, da eseguire dalla radice del repository. Verifica che ogni percorso e ogni `npm run` citati in `CLAUDE.md`, nei file di `ai/` e, dall'appendice C, in `applicazione/CLAUDE.md` e nei file di `applicazione/ai/` esistano, e che la versione attiva sia scritta per intero in un punto solo. Non entra in `check` perché `CLAUDE.md` sta fuori dalla cartella della versione. Si esegue quando cambia `CLAUDE.md` o quando si sposta un file che il file cita: un file spostato non rompe la build, ma lascia una regola che rimanda al nulla. Il controllo prima del commit, più avanti, lo esegue insieme a `check`.
+Il capitolo 16 ha aggiunto un controllo che non sta dentro `npm run check`: `node ai/controlla-regole.mjs`, da eseguire dalla radice del repository. Verifica che ogni percorso e ogni `npm run` citati in `CLAUDE.md`, nei file di `ai/` e, dall'Appendice C, in `applicazione/CLAUDE.md` e nei file di `applicazione/ai/` esistano, e che la versione attiva sia scritta per intero in un punto solo. Non entra in `check` perché `CLAUDE.md` sta fuori dalla cartella della versione. Si esegue quando cambia `CLAUDE.md` o quando si sposta un file che il file cita: un file spostato non rompe la build, ma lascia una regola che rimanda al nulla. Il controllo prima del commit, più avanti, lo esegue insieme a `check`.
 
 ## Rompi e guarda
 
@@ -178,7 +178,7 @@ Il contrasto del capitolo 2 è una proprietà di una coppia di colori, e il capi
 
 I numeri coincidono, arrotondati, con quelli calcolati a mano nel capitolo 14: 2,28 a 1 per il primario al passaggio del mouse, 2,76 per il pericolo al passaggio del mouse, 2,42 per il viola del marchio 2. Se un token cambia, la tabella del capitolo 14 può invecchiare; lo script no.
 
-La lista delle coppie è la parte da tenere aggiornata: un componente che accosta due ruoli nuovi aggiunge una coppia. L'appendice B ha una versione dello stesso script per chi costruisce un design system da zero, con meno coppie e senza le forme dei pulsanti. Questa è la versione del repository.
+La lista delle coppie è la parte da tenere aggiornata: un componente che accosta due ruoli nuovi aggiunge una coppia. L'Appendice B ha una versione dello stesso script per chi costruisce un design system da zero, con meno coppie e senza le forme dei pulsanti. Questa è la versione del repository.
 
 ## I test di interazione
 
@@ -273,7 +273,7 @@ I controlli si eseguono in tre momenti, e ognuno ha un compito diverso.
 
 - **Mentre si lavora.** Si esegue il controllo che riguarda il file toccato: `check:tokens` dopo un token, `check:i18n` dopo un testo, `lint:css` dopo una classe. Serve per non accumulare errori.
 - **Prima del commit.** `npm run check` completo, compresa la build del catalogo, e il controllo dei rimandi di `CLAUDE.md`. Lo fa da solo il file `.githooks/pre-commit`, descritto qui sotto.
-- **Nella pipeline.** `.github/workflows/check.yml` esegue i controlli su GitHub, su ogni pull request e su ogni push a `main`, con sei lavori in parallelo: il controllo dei rimandi di `CLAUDE.md`; `npm ci` e `npm run check` nella versione attiva, nel pacchetto (appendice B), di nuovo nel pacchetto ma su Windows, dove npm e la shell si comportano diversamente, e nell'applicazione (appendice C); e, sulle pull request, il controllo dei commit che toccano i controlli, descritto qui sotto. Il file è piccolo, non chiede dipendenze, e gira su un computer che nessuno può saltare. I lavori usano Node 22, la versione minima dichiarata nel `package.json`: così la pipeline prova il caso più stretto. Da solo, però, non blocca niente: segna la pull request come fallita. Per impedire l'unione serve una regola sul ramo `main` (un *ruleset* o la *branch protection* di GitHub) che richieda i lavori di `check.yml`, e la imposta a mano chi possiede il repository, nelle impostazioni.
+- **Nella pipeline.** `.github/workflows/check.yml` esegue i controlli su GitHub, su ogni pull request e su ogni push a `main`, con sei lavori in parallelo: il controllo dei rimandi di `CLAUDE.md`; `npm ci` e `npm run check` nella versione attiva, nel pacchetto (Appendice B), di nuovo nel pacchetto ma su Windows, dove npm e la shell si comportano diversamente, e nell'applicazione (Appendice C); e, sulle pull request, il controllo dei commit che toccano i controlli, descritto qui sotto. Il file è piccolo, non chiede dipendenze, e gira su un computer che nessuno può saltare. I lavori usano Node 22, la versione minima dichiarata nel `package.json`: così la pipeline prova il caso più stretto. Da solo, però, non blocca niente: segna la pull request come fallita. Per impedire l'unione serve una regola sul ramo `main` (un *ruleset* o la *branch protection* di GitHub) che richieda i lavori di `check.yml`, e la imposta a mano chi possiede il repository, nelle impostazioni.
 
 ### Quanto costano
 

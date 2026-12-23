@@ -41,7 +41,7 @@ Una griglia dispone elementi uguali in colonne. Il caso tipico è una lista di c
 
 La griglia è un elenco (`ul`), e ogni card sta in un elemento dell'elenco (`li`). A occhio non cambia nulla, perché la griglia azzera gli stili dell'elenco. Per il lettore di schermo cambia molto: annuncia "elenco, 2 elementi", e l'utente sa subito quanti ordini ci sono e può saltare da uno all'altro. Se gli elementi non sono una serie dello stesso tipo, per esempio i riquadri eterogenei di un cruscotto, va bene anche un `div`.
 
-C'è un'eccezione da conoscere: Safari con VoiceOver toglie la semantica di elenco a un `ul` senza marcatori, cioè con `list-style: none`, proprio come la nostra griglia. Per non perderla si scrive il ruolo in modo esplicito, `<ul class="grid" role="list">`. La versione attiva e il pacchetto lo fanno, e il componente React del capitolo 8 lo mette da solo; l'esempio di questo capitolo resta senza, per mostrare la forma più semplice. Non l'abbiamo potuto provare su VoiceOver: il comportamento è documentato, ma la verifica richiede un Mac.
+C'è un'eccezione da conoscere: Safari con VoiceOver toglie la semantica di elenco a un `ul` senza marcatori, cioè con `list-style: none`, proprio come la nostra griglia. Per non perderla si scrive il ruolo in modo esplicito, `<ul class="grid" role="list">`. La versione attiva e il pacchetto lo fanno, e il loro componente React `Grid` lo mette da solo; l'esempio di questo capitolo resta senza, per mostrare la forma più semplice, come il componente del capitolo 8. Non l'abbiamo potuto provare su VoiceOver: il comportamento è documentato, ma la verifica richiede un Mac.
 
 ![La stessa griglia di card su schermo largo, con tre colonne affiancate, e su schermo stretto, con una colonna sola](images/04-01-griglia-colonne.svg)
 
@@ -311,9 +311,9 @@ La tabella di questo capitolo serve a leggere e ordinare. I bisogni che la super
 - **selezione delle righe**, con una casella per riga e una per tutte: capitolo 15;
 - **intestazione fissa** mentre si scorre: un `position: sticky` sulle intestazioni, che il componente non ha;
 - **densità**, cioè righe più basse per vedere più dati: il capitolo 14 spiega perché il sistema non l'ha ancora;
-- **paginazione**: capitolo 15 e appendice C; con migliaia di righe caricate un po' alla volta (virtualizzazione), la tabella dichiara il totale con `aria-rowcount` e la posizione di ogni riga con `aria-rowindex`;
+- **paginazione**: capitolo 15 e Appendice C; con migliaia di righe caricate un po' alla volta (virtualizzazione), la tabella dichiara il totale con `aria-rowcount` e la posizione di ogni riga con `aria-rowindex`;
 - **navigazione con le frecce** da una cella all'altra: richiede un altro ruolo, come spiegato sotto;
-- **stati vuoto e caricamento**: capitolo 15 e appendice C.
+- **stati vuoto e caricamento**: capitolo 15 e Appendice C.
 
 Il criterio per scegliere: `table` per leggere dati, anche con un pulsante o una casella in qualche cella. Il ruolo `grid` (da non confondere con la nostra griglia di card) serve solo quando le celle sono interattive e ci si muove tra loro con le frecce, come in un foglio di calcolo. Allora è un componente nuovo, con la sua tastiera e il suo README: si propone, non si ottiene aggiungendo un attributo alla tabella.
 
@@ -349,7 +349,7 @@ Le due regole insieme hanno una conseguenza: una combo box non va messa dentro u
 
 ## Il repository dopo questo capitolo
 
-```
+```text
 design-system/capitolo-04/
 ├── tokens/
 │   ├── tokens.json     # aggiunti layout.column.min e layout.list.max

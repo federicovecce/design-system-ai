@@ -90,7 +90,7 @@ L'esempio ha otto ordini in memoria. Con migliaia di righe, il lavoro passa al s
 - **"Seleziona tutti" chiede una scelta esplicita**: tutte le righe della pagina, o tutti i risultati dei filtri. Nel secondo caso l'azione manda al server i filtri, non un elenco di identificativi che la pagina non ha;
 - **filtri, ordinamento e pagina stanno nell'indirizzo**, così una lista si condivide e il tasto indietro funziona.
 
-Le alternative alla paginazione sono la densità compatta, che mostrerebbe più righe per schermata ma nel capitolo 14 resta una proposta, e la virtualizzazione, con i limiti detti sopra. L'appendice C applica questa forma all'applicazione di esempio, con i dati in memoria ma con filtri e pagina nell'indirizzo.
+Le alternative alla paginazione sono la densità compatta, che mostrerebbe più righe per schermata ma nel capitolo 14 resta una proposta, e la virtualizzazione, con i limiti detti sopra. L'Appendice C applica questa forma all'applicazione di esempio, con i dati in memoria ma con filtri e pagina nell'indirizzo.
 
 ## Selezione e azioni di gruppo
 
@@ -176,8 +176,8 @@ Tutti gli stati, in una tabella:
 | Pieno | i dati ci sono | tabella, azioni, conteggio | il conteggio, in una regione di stato |
 | Vuoto iniziale | non c'è ancora nessun dato | una frase e l'azione per creare il primo | niente: la frase si legge con la pagina |
 | Vuoto da filtro | i filtri non trovano nulla | il motivo e "Rimuovi i filtri" | "Nessun ordine corrisponde ai filtri", nella regione di stato |
-| Caricamento | i dati stanno arrivando | un segnaposto: manca, nell'appendice C è `Caricamento` | "Caricamento in corso" |
-| Errore | i dati non arrivano | il messaggio e "Riprova": manca, nell'appendice C è `Notifica` | il messaggio, subito (`role="alert"`) |
+| Caricamento | i dati stanno arrivando | un segnaposto: manca, nell'Appendice C è `Caricamento` | "Caricamento in corso" |
+| Errore | i dati non arrivano | il messaggio e "Riprova": manca, nell'Appendice C è `Notifica` | il messaggio, subito (`role="alert"`) |
 | Errore parziale | un'azione di gruppo riesce solo in parte | quali righe sono riuscite e quali no | l'esito, con i due numeri |
 | Dati vecchi in aggiornamento | si ricarica una lista già mostrata | la lista di prima, con un segno di aggiornamento | niente finché non cambia, poi il conteggio |
 | Sessione scaduta | il server risponde 401 | l'accesso, poi il ritorno alla stessa pagina | il titolo della pagina di accesso |
@@ -217,7 +217,7 @@ Il file `ai/prompt-di-esempio.md` ha il prompt completo per la schermata di elen
 
 ## Regole per l'AI
 
-`CLAUDE.md` ha ora una regola per le schermate: la regola 16. Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, o dichiara quali di questi stati non gestisce e perché. Le schermate usano i modelli documentati in `docs/schermate-enterprise.md`. La regola 12, sui testi, ora dice che `example-app/enterprise.tsx` è già convertita alle chiavi, mentre `main.tsx` resta in italiano. Le regole raccolte finora sono in `CLAUDE.md`; il capitolo 16 le raggrupperà per argomento, senza cambiare i numeri.
+`CLAUDE.md` ha ora una regola per le schermate: la regola 16. Ogni schermata che carica dati gestisce caricamento, vuoto ed errore, o dichiara quali di questi stati non gestisce e perché. Le schermate usano i modelli documentati in `docs/schermate-enterprise.md`. Per la regola 12, sui testi, `docs/regole-d-uso.md` segna che `example-app/enterprise.tsx` è già convertita alle chiavi, mentre `main.tsx` resta in italiano. Le regole raccolte finora sono in `CLAUDE.md`; il capitolo 16 le raggrupperà per argomento, senza cambiare i numeri.
 
 ## Il repository dopo questo capitolo
 
@@ -237,14 +237,14 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
 
 1. Entra nella cartella del capitolo e installa le dipendenze:
 
-   ```
+   ```bash
    cd design-system/capitolo-15
    npm ci
    ```
 
 2. Avvia l'applicazione:
 
-   ```
+   ```bash
    npm run dev
    ```
 
@@ -266,11 +266,11 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
 
 11. Crea la build e il controllo completo:
 
-   ```
+   ```bash
    npm run check
    ```
 
-   Il controllo deve terminare senza errori. Verifica i token, le traduzioni, i formati, le date e i fusi, poi compila il CSS, i tipi, le due pagine e Storybook.
+   Il controllo deve terminare senza errori. Verifica i token, i debiti, le traduzioni, i formati, le date e i fusi, poi compila il CSS, i tipi, le due pagine e Storybook.
 
 ## Errori tipici
 

@@ -1,6 +1,6 @@
 # Appendice C: un'applicazione con il design system e l'AI
 
-L'appendice B finisce con un pacchetto pubblicato e una pagina di prova con un pulsante. Questa appendice racconta che cosa succede dopo: come si costruisce un'applicazione intera sopra quel pacchetto, facendo scrivere il codice a un assistente AI.
+L'Appendice B finisce con un pacchetto pubblicato e una pagina di prova con un pulsante. Questa appendice racconta che cosa succede dopo: come si costruisce un'applicazione intera sopra quel pacchetto, facendo scrivere il codice a un assistente AI.
 
 L'applicazione è una piccola gestione ordini dell'azienda immaginaria Acme s.r.l. Ha una testata con il marchio e l'accesso, una barra laterale, l'elenco degli ordini, il dettaglio, la creazione e la modifica, i dati da un server, tre lingue, le preferenze e il tema scuro. È nel repository, nella cartella `applicazione/`, e una copia gira su GitHub Pages. Le richieste che trovi qui sono quelle che l'hanno costruita: copiale nell'ordine e otterrai la stessa applicazione.
 
@@ -90,7 +90,7 @@ A ogni passo il ciclo è lo stesso.
 
 | Decisione | Scelta | Perché |
 | --- | --- | --- |
-| Nome del pacchetto | `@federicovecce/design-system` | Lo scope `@mia-azienda` dell'appendice B era un segnaposto |
+| Nome del pacchetto | `@federicovecce/design-system` | Lo scope `@mia-azienda` dell'Appendice B era un segnaposto |
 | Versione | `1.0.0` alla partenza, `1.1.0` con i componenti che mancano (passo C4) | Il numero della cartella `capitolo-15` (0.15.0) non è il numero del pacchetto |
 | Come arriva il pacchetto | Un file `.tgz` nel repository, installato con `file:` | Un libro non deve configurare un registro. Con un registro cambia il comando di installazione, il resto no |
 | Router | `react-router` | Pagine con indirizzo, pagine protette, blocco dell'uscita da un form con modifiche |
@@ -145,8 +145,8 @@ body {
 }
 
 @layer base {
-  h1 { font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); }
-  h2 { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+  h1 { font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); color: var(--color-text-default); }
+  h2 { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: var(--color-text-default); }
 }
 ```
 
@@ -206,7 +206,7 @@ La parte più utile è la tabella "Dove stanno le cose":
 
 La regola su `select` è scritta qui, prima di ogni schermata, perché riguarda una scelta che un assistente fa da solo, e che nessun controllo automatico ferma. Un `ComboBox` usato per scegliere tra due lingue funziona, ma costringe a cancellare il testo per vedere le altre voci. Le regole d'uso del pacchetto lo dicono già: "Poche opzioni: usa un `<select class="input">`".
 
-Non serve invece una regola sulla utility `grid` di Tailwind. La classe del componente `Grid` nel pacchetto è `.ds-grid`, con il prefisso che l'appendice B consiglia (passo 6): la utility e il componente hanno nomi diversi, e un'applicazione può usare tutti e due.
+Non serve invece una regola sulla utility `grid` di Tailwind. La classe del componente `Grid` nel pacchetto è `.ds-grid`, con il prefisso che l'Appendice B consiglia (passo 6): la utility e il componente hanno nomi diversi, e un'applicazione può usare tutti e due.
 
 ### C3. I controlli dell'applicazione
 
@@ -279,7 +279,7 @@ pacchetto, poi build:lib, npm pack, e installa la 1.1.0 nell'applicazione.
 | `BarraLaterale` | Navigazione principale, con `aria-current="page"` | Ogni pagina |
 | `BarraSuperiore` | Testata: marchio e sessione (avatar, nome, Esci o Accedi) | Ogni pagina |
 
-La `Notifica` è la stessa che l'appendice B costruisce al passo 3, con lo stesso contratto. Chi ha seguito l'appendice B ce l'ha già, e in questo passo la verifica invece di costruirla: i due toni, il testo facoltativo, la storia vuota e quella nel tema scuro. Il testo è facoltativo perché la regione deve esistere prima dell'esito: una regione di stato che nasce insieme al testo spesso non viene letta (passo C11).
+La `Notifica` è la stessa che l'Appendice B costruisce al passo 3, con lo stesso contratto. Chi ha seguito l'Appendice B ce l'ha già, e in questo passo la verifica invece di costruirla: i due toni, il testo facoltativo, la storia vuota e quella nel tema scuro. Il testo è facoltativo perché la regione deve esistere prima dell'esito: una regione di stato che nasce insieme al testo spesso non viene letta (passo C11).
 
 Ogni componente nuovo ha il suo `README.md` in `pacchetto/components/`: `notifica/`, `caricamento/`, `paginazione/`, oltre a quelli delle barre.
 
@@ -309,13 +309,25 @@ Il registro delle modifiche ha una voce per versione, e dice sempre che cosa far
 ```markdown
 ## 1.1.0
 
+I componenti che mancavano alle schermate di un'applicazione intera: elenchi a pagine, attese, esiti, conferme distruttive, navigazione e testata.
+
 ### Aggiunto
 - Componente `Paginazione`, per gli elenchi a pagine.
 - Componente `Caricamento`, il segnaposto per le schermate che aspettano dati.
-- Componente `Notifica`, con i toni `informativo` ed `errore`. Il testo è facoltativo: la notifica vuota resta nella pagina, pronta a ricevere l'esito.
-- Tono `pericolo` per `Card`: la conferma di un'azione distruttiva, nella pagina.
-- Componente `BarraLaterale`, la navigazione principale.
-- Componente `BarraSuperiore`, la testata con il marchio e la sessione.
+- Componente `Notifica`, con i toni `informativo` ed `errore`, per l'esito di un'azione e per l'errore di caricamento. Il testo è facoltativo: la pagina tiene la notifica sempre presente, vuota, e le dà il testo quando arriva l'esito, così il lettore di schermo lo legge.
+- Tono `pericolo` per `Card`: la conferma di un'azione distruttiva, nella pagina. Il bordo usa il ruolo `border.danger`; il pulsante che esegue l'azione è `danger`.
+- Componente `BarraLaterale`, la navigazione principale: un `nav` con link veri, la voce della pagina attuale con `aria-current="page"`, e `onNaviga` per cambiare pagina con il router dell'applicazione.
+- Componente `BarraSuperiore`, la testata: il marchio (logo e nome, forniti dall'applicazione) come link alla pagina iniziale, e l'area della sessione con avatar, nome dell'utente ed Esci, oppure Accedi.
+- Chiavi di testo nuove: `paginazione.*`, `caricamento.testo`, `navigazione.principale`, `sessione.area`, `sessione.accedi`, `sessione.esci`, e `elenco.eliminazioneFallita` per l'esempio di errore della notifica.
+
+### Modificato
+- Nessuna proprietà dei componenti esistenti cambia. Chi non passa `tono` a `Card` vede la stessa scheda di prima.
+
+### Corretto
+- `Table`: `aria-sort` solo sulla colonna ordinata, come chiede ARIA. Prima le altre colonne avevano `aria-sort="none"`.
+- `Data` con `tipo="locale"`: un'ora che nel fuso del browser cade nel salto dell'ora legale si mostra com'è scritta, con il nuovo formattatore `dataOraLocale`. Prima le 02:30 diventavano le 03:30.
+- `ComboBox`: il passaggio del mouse evidenzia l'opzione, come le frecce.
+- Tema chiaro: `color-scheme: light`, così i controlli nativi restano chiari anche con il sistema operativo scuro.
 
 ### Da fare nelle applicazioni
 - Niente. I componenti e il tono sono nuovi: le applicazioni che non li usano non cambiano.
@@ -335,7 +347,7 @@ Il registro delle modifiche ha una voce per versione, e dice sempre che cosa far
 
 Due accorgimenti per il rilascio:
 
-- `npm run build:lib` va eseguito prima di `npm pack`, così il pacchetto contiene i tipi nuovi.
+- `npm pack` esegue da solo `build:lib`, grazie allo script `prepack`, così il pacchetto contiene i tipi nuovi.
 - Nell'applicazione si installa il file nuovo: `npm install ../pacchetto/federicovecce-design-system-1.1.0.tgz`. Il nome del file cambia con la versione, e il comando aggiorna `package.json` e `package-lock.json`, con l'integrità del file nuovo. Se l'archivio si rifà con lo stesso numero di versione, si ripete lo stesso comando, così il lockfile registra l'integrità del file nuovo.
 
 ### C5. I testi dell'applicazione
@@ -682,7 +694,7 @@ function Voce({ etichetta, children }: { etichetta: Chiave; children: ReactNode 
 **Verifica.**
 
 - Un indirizzo come `/ordini?q=ross&stato=spedito`, copiato in un'altra scheda, mostra lo stesso elenco.
-- Le colonne ordinabili dichiarano `aria-sort` (lo fa `Table`).
+- La colonna ordinata dichiara `aria-sort` (lo fa `Table`).
 - Caricamento, errore e vuoto si vedono con gli scenari del server finto.
 - Il dettaglio mette i dati su due colonne quando c'è spazio, su una sola a schermo stretto.
 
@@ -1080,7 +1092,7 @@ Verifica la procedura rifacendo il passaggio da 1.0.0 a 1.1.0.
 
 **Che cosa è nato.** La procedura nel `CLAUDE.md` dell'applicazione. Il registro è quello scritto al passo C4: una voce per versione, con la sezione "Da fare nelle applicazioni" sempre presente.
 
-**Verifica.** Il passaggio da 1.0.0 a 1.1.0 è un aggiornamento minore: aggiunge componenti e una proprietà facoltativa, e il registro dice che nelle applicazioni non c'è niente da fare. Dopo la reinstallazione `npm run check` è verde, e le schermate non cambiano.
+**Verifica.** Il passaggio da 1.0.0 a 1.1.0 è un aggiornamento minore: aggiunge componenti e una proprietà facoltativa e corregge alcuni comportamenti (la sezione "Corretto" del registro), senza chiedere modifiche al codice delle applicazioni. Dopo la reinstallazione `npm run check` è verde.
 
 **Perché così.** Il registro è scritto per chi usa il pacchetto, non per chi lo sviluppa: dice che cosa fare, non che cosa è cambiato nel codice. Una versione che rompe le schermate (2.0.0) non c'è ancora, e la seconda metà della procedura aspetta quel giorno.
 
@@ -1176,4 +1188,4 @@ Rimandi:
 - [capitolo 16](16-regole-per-ai.md): regole per l'AI;
 - [capitolo 17](17-verifica.md): verifica;
 - [capitolo 18](18-evoluzione.md): evoluzione;
-- [appendice B](appendice-b-design-system-da-zero.md): il pacchetto.
+- [Appendice B](appendice-b-design-system-da-zero.md): il pacchetto.

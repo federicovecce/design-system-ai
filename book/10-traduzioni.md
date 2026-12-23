@@ -612,14 +612,14 @@ La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 
 1. Entra nella cartella del design system e installa le dipendenze, se non l'hai già fatto:
 
-   ```
+   ```bash
    cd design-system/capitolo-10
    npm ci
    ```
 
 2. Controlla i dizionari:
 
-   ```
+   ```bash
    npm run check:i18n
    ```
 
@@ -627,7 +627,7 @@ La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 
 3. Avvia il catalogo:
 
-   ```
+   ```bash
    npm run storybook
    ```
 
@@ -645,7 +645,7 @@ La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 
 10. Esegui il controllo completo:
 
-    ```
+    ```bash
     npm run check
     ```
 

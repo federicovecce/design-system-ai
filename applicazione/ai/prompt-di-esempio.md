@@ -32,20 +32,20 @@ La schermata è l'elenco degli ordini, in `src/pagine/ElencoOrdini.tsx`, già es
 
 - Azione di gruppo "Segna come spediti" (`elenco.segnaSpediti`), un `Button` `secondary`: il primario della schermata è "Nuovo ordine". Parte solo con almeno una riga selezionata: senza selezione è disabilitato. Il testo ha la variabile `{n}`: passa il numero di righe selezionate.
 - Azione distruttiva "Elimina selezionati" (`elenco.eliminaSelezionati`), un `Button` `danger` con `data-azione="elimina"`. Apre una conferma costruita con `Card` e `tono="pericolo"` (il tono di conferma del pacchetto, `node_modules/@federicovecce/design-system/docs/schermate-enterprise.md`), nella stessa pagina, non in una finestra. La conferma ha:
-  - il titolo `elenco.confermaTitolo` e il testo `elenco.confermaTesto` (plurale, con `n`), in un `span` con `id="avviso-eliminazione"`;
-  - il pulsante di conferma `danger`, con `autoFocus` e `aria-describedby="avviso-eliminazione"`, con il testo `elenco.confermaElimina` (plurale);
+  - il titolo `elenco.confermaTitolo` e il testo `elenco.confermaTesto` (plurale, con `n`), in un `span` con un `id` generato con `useId`;
+  - il pulsante di conferma `danger`, con `autoFocus` e `aria-describedby` che punta a quell'`id`, con il testo `elenco.confermaElimina` (plurale);
   - il pulsante "Annulla" (`azione.annulla`) `secondary`, che chiude la conferma e riporta il focus al pulsante `data-azione="elimina"`;
   - la conferma si chiude da sola quando la selezione si svuota.
   Il focus, dopo un'eliminazione riuscita, va al titolo della pagina.
 - Dopo un'azione riuscita la lista si ricarica chiamando `riprova()` da `useRichiesta`, e la selezione si svuota.
 - L'esito si mostra con `Notifica`: riuscito (`tono` informativo) oppure errore (`tono` errore), con un testo che il lettore di schermo annuncia. Un'azione fallita non cancella né modifica nulla e lascia la selezione com'è.
-  - Errore di "Segna come spediti": chiave `elenco.errore.segnaSpediti`, nuova. Aggiungila nei tre file di traduzione.
+  - Errore di "Segna come spediti": chiave `elenco.errore.segnaSpediti`, già esistente.
   - Errore di eliminazione: `elenco.errore.eliminazione`, già esistente.
 
 ### Stati della schermata
 
 - Caricamento: `Caricamento`, senza testo. Il componente non accetta un testo.
-- Vuoto: se nessun ordine corrisponde ai filtri, `elenco.vuotoTitolo` e `elenco.vuotoTesto`, con il pulsante "Rimuovi i filtri" (`elenco.rimuoviFiltri`). Se non ci sono ordini affatto, un vuoto diverso, senza pulsante, con un testo che non parla di filtri. Chiave: `elenco.vuotoAssoluto`, nuova. Aggiungila nei tre file di traduzione.
+- Vuoto: se nessun ordine corrisponde ai filtri, `elenco.vuotoTitolo` e `elenco.vuotoTesto`, con il pulsante "Rimuovi i filtri" (`elenco.rimuoviFiltri`). Se non ci sono ordini affatto, un vuoto diverso, senza pulsante, con un testo che non parla di filtri. Chiave: `elenco.vuotoAssoluto`, già esistente.
 - Errore del caricamento: `Notifica` con tono errore e `errore.caricamento`, con il pulsante `azione.riprova` che chiama `riprova()`.
 
 ### Permessi

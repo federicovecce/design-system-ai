@@ -5,7 +5,7 @@ Campo di testo con etichetta e messaggio. È il secondo componente base del sist
 ## Quando usarlo
 
 - Per chiedere all'utente un testo libero o un valore breve: email, nome, codice.
-- Non usarlo per scegliere tra opzioni predefinite: per quello servono un menu a tendina o dei pulsanti radio (non ancora nel sistema).
+- Non usarlo per scegliere tra opzioni predefinite: per quello servono un menu a tendina (`<select class="input">`, descritto più sotto) o dei pulsanti radio (non ancora nel sistema).
 
 ## Anatomia
 

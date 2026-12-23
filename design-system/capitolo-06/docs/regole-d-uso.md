@@ -4,7 +4,7 @@ Queste regole valgono per chiunque scriva interfacce in questo progetto, persone
 
 ## Regole generali
 
-1. **Token prima di tutto.** Colori, spaziature, font e raggi vengono da `tokens/tokens.json` (copiati in `tokens/tokens.css`). Non scrivere valori come `#1f6f78`, `13px` o `Arial` direttamente nei componenti.
+1. **Token prima di tutto.** Colori, spaziature, font e raggi vengono da `tokens/tokens.json` (da cui la build genera `tokens/tokens.css` e `tokens/tokens.ts`). Non scrivere valori come `#1f6f78`, `13px` o `Arial` direttamente nei componenti.
 2. **Componenti prima di tutto.** Se esiste un componente (es. `button`), usalo. Non ricrearlo con un `div` stilizzato.
 3. **Varianti, non stili nuovi.** Se serve un aspetto diverso, scegli una variante esistente. Creare una variante nuova richiede di aggiornare questa documentazione.
 4. **Accessibilità di base.** Ogni elemento interattivo deve essere raggiungibile da tastiera, avere un focus visibile e un nome accessibile.
@@ -23,7 +23,7 @@ Queste regole valgono per chiunque scriva interfacce in questo progetto, persone
 
 ## Come cambiare il design system
 
-- Aggiungi o modifica un token in `tokens/tokens.json` e riporta lo stesso valore in `tokens/tokens.css`. Un nuovo colore va prima nei primitivi, poi nel semantico che lo usa (vedi capitolo 2).
+- Aggiungi o modifica un token solo in `tokens/tokens.json`, poi rigenera con `npm run build:tokens` e verifica con `npm run check`. I file generati non si modificano a mano. Un nuovo colore va prima nei primitivi, poi nel semantico che lo usa (vedi capitolo 2).
 - Aggiorna la documentazione del componente se cambi varianti o stati.
 - Non cambiare un token esistente senza verificare dove è usato: il cambio si propaga a tutta l'interfaccia.
 
