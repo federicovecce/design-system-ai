@@ -359,7 +359,7 @@ La cartella `design-system/capitolo-08/` non cambia: resta la versione storica.
 5. Apri `Componenti / ComboBox / Singolo`. Scrivi `fr` nel campo: compare Francia. Scegli Francia con Invio. Il valore cambia, e il campo di testo mostra la scelta.
    Poi apri `Componenti / ComboBox / Scelta Da Tastiera`: la storia scrive, sceglie e controlla da sola. Nel pannello Interactions l'esito deve essere PASS. Se è FAIL con `aria-expanded="false"`, fai clic nell'anteprima e riesegui la storia: vedi la sezione "Quando la digitazione simulata non arriva a React".
 
-6. Apri `Componenti / Table / Molte Righe`. Clicca sull'intestazione `Totale`: le righe si ordinano.
+6. Apri `Componenti / Table / Molte Righe`. Clicca due volte sull'intestazione `Totale`: le righe partono già in ordine crescente, e al secondo clic l'ordine si inverte.
 
 7. Apri `Componenti / Grid / Molte Voci` e scegli le larghezze nel selettore Viewport, da 360 px a `lg`: le colonne passano da una a più di una.
 

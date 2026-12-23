@@ -74,7 +74,9 @@ export function ComboBox(props: ComboBoxProps) {
   // L'id di un'opzione segue la sua posizione nell'elenco completo, non in quello filtrato
   const optionId = (o: ComboOption) => `${id}-opzione-${options.indexOf(o)}`;
   const activeId = open && visible[active] ? optionId(visible[active]) : undefined;
-  const showEmpty = open && visible.length === 0;
+  // Con un testo che non trova nulla il messaggio resta anche dopo il blur: se sparisse, i pulsanti
+  // sotto il campo si sposterebbero proprio mentre li si preme
+  const showEmpty = visible.length === 0 && (open || q !== '');
 
   const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ') || undefined;
 
