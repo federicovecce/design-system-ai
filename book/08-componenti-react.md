@@ -1,5 +1,7 @@
 # Capitolo 8: componenti in React
 
+**Livello: intermedio.** Alla fine del capitolo saprai scrivere i componenti in React e TypeScript, con varianti e regole di accessibilità controllate dai tipi, e usarli in un'applicazione.
+
 Fino a qui un componente era un pezzo di HTML da copiare, con le sue classi. Funziona, finché le copie restano poche. In un'applicazione enterprise diventa codice: si importa, si configura con le proprietà, e il compilatore segnala gli usi sbagliati. Una variante inventata, un pulsante senza testo che non ha `aria-label`, un campo che non riceve il messaggio d'errore: sono errori che nel capitolo 3 si scoprivano a mano, e qui si scoprono prima di aprire la pagina.
 
 Questo capitolo riscrive i componenti dei capitoli 3 e 4 in React e TypeScript, e costruisce l'applicazione di esempio che li usa.

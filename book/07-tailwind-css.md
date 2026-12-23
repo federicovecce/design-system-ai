@@ -1,5 +1,7 @@
 # Capitolo 7: Tailwind CSS
 
+**Livello: intermedio.** Alla fine del capitolo saprai collegare Tailwind ai token con un tema generato, e decidere quando usare le utility e quando i componenti.
+
 Tailwind CSS è la libreria di classi di utilità più diffusa, e gli assistenti AI la conoscono molto bene. Proprio per questo va guidata. Senza un tema, un assistente che scrive `bg-blue-500` e `p-4` produce interfacce con i colori e le spaziature predefinite di Tailwind, non i nostri. È il problema del capitolo 1, di nuovo, in una forma più veloce.
 
 Questo capitolo collega Tailwind ai token. Il tema non lo scriviamo a mano: lo genera la build del capitolo 6, e Tailwind legge i nomi dei token come nomi di utility.
@@ -198,6 +200,8 @@ Dentro `@theme`, Tailwind legge variabili con un nome speciale. Il prefisso deci
 | `--breakpoint-*` | `md:`, `lg:` (media query) |
 | `--container-*` | `max-w-*`, `min-w-*`, `@md:` (contenitori) |
 
+*Tabella 7.1: prefissi delle variabili del tema e utility corrispondenti.*
+
 Il file `tokens/theme.css` è un terzo output della build del capitolo 6, accanto a `tokens.css` e `tokens.ts`. Ogni token diventa una variabile del tema con il nome giusto, secondo la tabella di corrispondenza che lo script applica:
 
 | Token in `tokens.json` | Variabile nel tema | Utility |
@@ -212,6 +216,8 @@ Il file `tokens/theme.css` è un terzo output della build del capitolo 6, accant
 | `layout.breakpoint.md` | `--breakpoint-md` e `--container-md` | `md:`, `@md:` |
 | `layout.column.min` | `--container-column-min` | `min-w-column-min` |
 | `target.min` | `--spacing-target-min` | `min-h-target-min` |
+
+*Tabella 7.2: dai token alle variabili del tema e alle utility.*
 
 ![Tre esempi di corrispondenza: il token semantic.color.action.primary diventa la variabile --color-action-primary e la utility bg-action-primary; space.md diventa --spacing-md e p-md; layout.breakpoint.md diventa --breakpoint-md e --container-md, usate da md: e @md:](images/07-03-token-tema-utility.svg)
 
@@ -267,6 +273,8 @@ Alcuni token hanno due nomi di variabile: uno in `tokens.css` e uno nel tema.
 | `space.md` | `--space-md` | `--spacing-md` |
 | `typography.fontSize.md` | `--font-size-md` | `--text-md` |
 | `typography.lineHeight.body` | `--line-height-body` | `--leading-body` |
+
+*Tabella 7.3: token con un nome diverso in `tokens.css` e nel tema.*
 
 I nomi del tema li impone Tailwind: è il prefisso che decide quale utility li usa. Il CSS dei componenti usa sempre i nomi di `tokens.css`, perché i componenti funzionano anche senza Tailwind. Un componente che scrive `var(--spacing-md)` funziona solo nelle pagine che caricano Tailwind; `npm run check:tokens` lo segnala, perché `--spacing-md` non è una variabile di `tokens.css`. La regola è anche in `CLAUDE.md`.
 

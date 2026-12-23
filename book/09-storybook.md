@@ -1,5 +1,7 @@
 # Capitolo 9: Storybook
 
+**Livello: intermedio.** Alla fine del capitolo saprai documentare i componenti in Storybook con una storia per ogni stato, e provarne accessibilità e interazioni.
+
 Un design system che nessuno riesce a sfogliare non viene usato. Nei capitoli precedenti i componenti si vedevano in due modi: nei file `.html` di esempio e nell'applicazione di esempio, dove un pulsante compare solo nella pagina in cui è stato messo. Per vedere tutte le varianti e tutti gli stati bisognava modificare la pagina.
 
 Storybook risolve questo problema. È un catalogo: mostra ogni componente in ogni variante e stato, fuori dall'applicazione, e lascia cambiare le proprietà con un pannello. Diventa anche il posto dove i componenti si verificano: un controllo automatico può girare su ogni storia.
@@ -209,6 +211,8 @@ Un catalogo è utile solo se le sue storie restano vere: quando un componente ca
 | Accessibilità | Che la storia non abbia violazioni note | pannello Accessibility | sì, su tutte le storie |
 | Interazione | Che una sequenza di tasti dia il risultato atteso | pannello Interactions | sì, due storie |
 | Visivo | Che l'aspetto non sia cambiato rispetto a prima | fuori dal catalogo | no, capitolo 17 |
+
+*Tabella 9.1: i quattro livelli di verifica delle storie.*
 
 ![I quattro livelli di verifica, dal più automatico al più umano: tipi, accessibilità e interazione sono in questo capitolo, il visivo è rimandato al capitolo 17](images/09-03-quattro-livelli-test.svg)
 

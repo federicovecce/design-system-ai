@@ -1,5 +1,7 @@
 # Capitolo 4: componenti avanzati
 
+**Livello: intermedio.** Alla fine del capitolo saprai costruire griglia, combo box e tabella di dati, con il loro comportamento da tastiera e i messaggi di stato.
+
 Nel capitolo 3 abbiamo costruito il pulsante, il campo e la card. Sono componenti semplici: fanno una cosa, e il loro comportamento si capisce in un attimo. In questo capitolo ne aggiungiamo tre che hanno più parti, più stati e un comportamento da tastiera che va oltre il clic:
 
 - la **griglia**, che dispone elementi uguali in colonne;
@@ -125,6 +127,8 @@ La ragione è pratica. Se il focus andasse sull'opzione, l'utente non potrebbe p
 | Backspace | a campo vuoto, nella selezione multipla, toglie l'ultimo chip |
 | Tab | esce dal campo e chiude l'elenco, senza scegliere |
 
+*Tabella 4.1: comandi da tastiera della combo box.*
+
 Il comportamento sta in `combo-box.js`: circa 260 righe, commenti compresi, senza dipendenze. Il file segue le regole della tabella, e una in più che le riassume: nessun tasto cambia il valore senza una scelta esplicita.
 
 Il modello di riferimento ARIA prevede anche tasti facoltativi che il componente non gestisce: Home e Fine per andare alla prima e all'ultima opzione, Alt + freccia giù per aprire l'elenco senza muovere l'evidenziazione. Sono elencati in testa allo script come limiti noti: se un giorno serviranno, si aggiungono lì, non in una pagina.
@@ -141,6 +145,8 @@ Il mouse ha un comportamento a parte. Il passaggio su un'opzione la evidenzia, c
 | Scelta | Invio o clic | il campo prende il valore, `aria-selected="true"` |
 | Nessun risultato | il testo non corrisponde a nessuna opzione | messaggio di stato, vedi sotto |
 | Errore | valore non valido all'invio | bordo `border.danger` e messaggio collegato, vedi sotto |
+
+*Tabella 4.2: stati della combo box.*
 
 L'evidenziazione merita una nota. Lo sfondo `surface.subtle` sul bianco ha un contrasto di circa 1,1:1: da solo si vede appena. Per questo l'opzione evidenziata ha anche il testo in grassetto e una barra verticale nel colore del focus, che sul bianco è circa 7,8:1. Chi vede poco il contrasto, o usa uno schermo al sole, capisce comunque dove si trova.
 
@@ -291,6 +297,8 @@ Una colonna ordinabile ha un pulsante dentro la sua intestazione (`.table__sort`
 | `ascending` | ordinata in modo crescente |
 | `descending` | ordinata in modo decrescente |
 | `none`, o attributo assente | non ordinata ora |
+
+*Tabella 4.3: valori di `aria-sort` in una colonna ordinabile.*
 
 Una sola colonna è ordinata alla volta: quando l'utente ne sceglie un'altra, `aria-sort` si toglie dalla precedente. Il segno ▲ o ▼ è decorativo: lo stato è in `aria-sort`, non nel simbolo.
 

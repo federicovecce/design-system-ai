@@ -34,6 +34,8 @@ Queste scelte cambiano i passi successivi. Scrivile in un file, per esempio `doc
 | Registro | Il pacchetto va su un registro privato o pubblico? | passo 6 |
 | Responsabile | Chi approva un token o un componente nuovo? | manutenzione |
 
+*Tabella B.1: le decisioni da prendere prima di iniziare.*
+
 Sullo stack: il libro usa React, TypeScript e Tailwind. I passi 2 e 5, cioè token, regole e controlli, valgono per qualunque stack. Gli altri no: il passo 1 installa React e Storybook per React, il passo 3 scrive componenti React, il passo 6 costruisce una libreria React. Con un altro stack resta l'ordine dei lavori, e cambiano gli strumenti.
 
 ### Strumenti
@@ -67,6 +69,8 @@ La cartella di riferimento copre i primi quattro passi, tranne la notifica. Il r
 | Pacchetto pubblicabile | no: `"private": true`, nessun `exports` | configurazione da aggiungere, passo 6 |
 | Test di interazione eseguiti in automatico | no: l'addon di Vitest non è installato (capitolo 9) | passo 5 |
 | Test visivi | no: il capitolo 17 li lascia come decisione aperta | passo 5 |
+
+*Tabella B.2: che cosa c'è nella cartella di riferimento e che cosa si aggiunge.*
 
 Una nota sulla licenza. Il codice del repository del libro è distribuito con la licenza GPL v3 (file `LICENSE`). Se copi gli script nel tuo repository e poi lo distribuisci, valgono i termini di quella licenza. Se il tuo design system deve avere una licenza diversa, usa gli script come esempio e riscrivili.
 
@@ -154,6 +158,8 @@ Apri `package.json`. Metti il nome deciso in apertura, aggiungi `"type": "module
 | `.storybook/` | `main.ts` e `preview.tsx`, con i selettori Lingua, Fuso, Formato, Tema e Marchio | si copiano |
 | `tsconfig.json`, `vite.config.ts` | TypeScript e Vite; `vite.config.ts` elenca le pagine da compilare | si copiano |
 | `.gitignore`, `.gitattributes` | file esclusi e file generati | si copiano |
+
+*Tabella B.3: cartelle e file del repository di riferimento.*
 
 Il `.gitignore` di riferimento esclude `node_modules/`, `dist/`, `dist-app/` e `storybook-static/`. Il `.gitattributes` segna i tre file generati dai token, così nei confronti compaiono compressi.
 
@@ -313,6 +319,8 @@ Costruisci un componente alla volta, in quest'ordine: i primi servono agli ultim
 | Combo box | `ComboBox` | capitoli 4 e 8 |
 | Tabella | `Table` | capitoli 4, 8 e 15 |
 | Notifica | `Notifica` | questa appendice |
+
+*Tabella B.4: componenti, nomi in React e capitoli che li spiegano.*
 
 ### Le quattro parti di un componente
 
@@ -665,6 +673,8 @@ Il file del passo 1 cresce insieme al sistema: ogni capitolo del libro chiude co
 | Come lavorare | che cosa leggere prima di una modifica; come si propone un token; che cosa non fare senza richiesta |
 | Esempio | una richiesta, con il codice da fare e quello da non fare |
 
+*Tabella B.5: le sezioni del file di istruzioni.*
+
 Quattro criteri per scriverlo:
 
 - **Ogni regola ha un controllo o un esempio.** "Usa solo token" è verificata da `check:tokens`; "testi chiari" ha l'esempio "Salva", non "OK". Una regola senza l'uno né l'altro viene ignorata. Nel riferimento la regola 15, sul contrasto per tema, ha il suo controllo dal capitolo 17: lo script del passo 2. Le regole responsive invece non ne hanno, e lo dicono.
@@ -687,6 +697,8 @@ Il metodo completo, con gli esempi di cosa fare e cosa non fare, è il tema del 
 | `npm run typecheck` | tipi di componenti, storie e applicazione di prova | sì |
 | `npm run build:app` | le pagine dell'applicazione di prova compilano, schermata compresa | sì |
 | `npm run build:storybook` | il catalogo si costruisce | sì |
+
+*Tabella B.6: i comandi di controllo e che cosa verificano.*
 
 `npm run check` li esegue in sequenza e si ferma al primo che fallisce. Usalo prima di ogni commit e prima di ogni pubblicazione.
 
@@ -744,6 +756,8 @@ Tutto questo passo è **da aggiungere**: il `package.json` di riferimento ha `"p
 | Token sorgente | `tokens/tokens.json` | all'AI, che ci legge le descrizioni |
 | Regole d'uso, soglie di pagina e modello di schermata | `docs/regole-d-uso.md`, `docs/breakpoint.md`, `docs/schermate-enterprise.md` | alle persone e all'AI |
 | Glossario | `src/i18n/glossario.md` | a chi traduce i testi dell'applicazione |
+
+*Tabella B.7: il contenuto del pacchetto pubblicato.*
 
 Restano fuori le storie, l'applicazione di prova e gli script, compresi quelli di `docs/`: per questo `files` elenca i documenti uno per uno, invece della cartella.
 
@@ -875,6 +889,8 @@ Il numero di versione è una promessa a chi usa il pacchetto. Ha tre parti, e og
 | Rompe il codice di chi lo usa | un componente, una proprietà o un token tolti o rinominati; un valore predefinito cambiato | la prima parte: 1.4.2 diventa 2.0.0 |
 | Aggiunge senza rompere | un componente, una variante o un token nuovi | la seconda: 1.4.2 diventa 1.5.0 |
 | Corregge senza cambiare il contratto | un errore di focus, un refuso in una descrizione | la terza: 1.4.2 diventa 1.4.3 |
+
+*Tabella B.8: quale parte del numero di versione sale.*
 
 Un caso tipico dei design system: cambiare il valore di un token, per esempio un verde più scuro per `action.primary`. Il codice delle applicazioni non si rompe, ma l'aspetto cambia ovunque. Trattalo come un'aggiunta (seconda parte) e scrivilo in evidenza nel registro delle modifiche.
 
@@ -1016,6 +1032,8 @@ Un'eccezione, cioè una schermata che per una buona ragione non segue il sistema
 | L'AI ignora i componenti | l'applicazione non ha il file di istruzioni, o i percorsi sono sbagliati | controlla `CLAUDE.md` e i percorsi che cita |
 | Applicazioni ferme a una versione vecchia | l'aggiornamento costa troppo | scrivi meglio i passi di migrazione; rompi meno spesso |
 | Le richieste smettono di arrivare | chi sviluppa ha smesso di chiedere e fa da sé | parla con chi sviluppa; guarda che cosa hanno costruito senza il sistema |
+
+*Tabella B.9: segnali che il sistema non viene usato, cause e rimedi.*
 
 L'ultimo è il più serio, ed è l'unico che nessuno script trova.
 

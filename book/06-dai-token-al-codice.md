@@ -1,5 +1,7 @@
 # Capitolo 6: dai token al codice
 
+**Livello: intermedio.** Alla fine del capitolo saprai generare `tokens.css` e `tokens.ts` da `tokens.json` con uno script di build, e controllare che restino allineati.
+
 Fino a qui il design system è fatto di file HTML, CSS e un `tokens.json`. Vanno bene per imparare, ma in un'azienda non bastano. Ci sono più team, più applicazioni, più persone che toccano gli stessi token, e nessuno vuole copiare a mano un colore da un file all'altro.
 
 Questo capitolo apre la seconda parte del libro. Il design system esce dai file scritti a mano e diventa un pacchetto di codice. Il primo passo riguarda i token: `tokens.json` resta la fonte di verità, e tutto il resto viene generato da lui.

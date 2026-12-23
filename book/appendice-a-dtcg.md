@@ -17,6 +17,8 @@ La fonte è la specifica del Design Tokens Community Group (DTCG), versione 2025
 | `number` | un numero senza unità | `1.5` |
 | `strokeStyle`, `border`, `transition`, `shadow`, `gradient`, `typography` | tipi composti: un oggetto (o un elenco) di valori dei tipi sopra | vedi "I tipi composti" |
 
+*Tabella A.1: i tipi DTCG, con la forma del valore e un esempio.*
+
 ## Il file come albero
 
 Un file di token è un oggetto JSON. Ogni nodo è un **gruppo**, cioè un oggetto che contiene altri nodi, oppure un **token**, cioè un oggetto che ha `$value`.
@@ -75,6 +77,8 @@ Un gruppo può anche ereditare i token di un altro gruppo con `$extends`, e poi 
 | `$root` | dentro un gruppo | Il token base del gruppo. |
 | `$extends` | gruppo | Eredita i token da un altro gruppo. |
 | `$ref` | al posto di `$value`, o di una parte del valore | Riferimento in formato JSON Pointer (vedi "I riferimenti"). |
+
+*Tabella A.2: le proprietà riservate del formato DTCG.*
 
 Nel repository usiamo `$value`, `$type` e `$description`, e dal capitolo 14 `$extensions` per dichiarare se un tema è chiaro o scuro. `$deprecated` è ammesso e, dal capitolo 18, letto da due controlli: `tokens/validate.mjs` verifica che valga `true`, `false` o una stringa, che il sostituto nominato esista, e che durante la migrazione ogni tema e ogni marchio sostituiscano anche il vecchio nome; `tokens/usage.mjs` avvisa quando un componente lo usa. Oggi nessun token è deprecato. `$root`, `$extends` e `$ref` sono dello standard, ma la build del repository non li gestisce: `validate.mjs` li rifiuta con un messaggio che lo dice, invece di saltarli in silenzio.
 
@@ -205,6 +209,8 @@ Un peso è un numero da 1 a 1000, oppure uno di questi nomi:
 | 900 | `black`, `heavy` |
 | 950 | `extra-black`, `ultra-black` |
 
+*Tabella A.3: nomi ammessi per i pesi dei font.*
+
 Un nome è esattamente equivalente al suo numero. Qualunque altra stringa non è valida, anche se cambia solo per una maiuscola (`"Bold"`), e gli strumenti devono rifiutarla. Nel repository usiamo solo numeri, che si copiano in CSS così come sono.
 
 ### `number`
@@ -241,6 +247,8 @@ La specifica definisce anche tipi che raggruppano più valori in un solo token. 
 | `shadow` | `color`, `offsetX`, `offsetY`, `blur`, `spread` (dimensioni) e, facoltativo, `inset`. Il valore può essere anche un elenco di ombre sovrapposte. |
 | `gradient` | un elenco di punti, ciascuno con `color` e `position` (un numero tra 0 e 1) |
 | `typography` | `fontFamily`, `fontSize` (dimensione), `fontWeight`, `letterSpacing` (dimensione), `lineHeight` (numero, moltiplicatore di `fontSize`) |
+
+*Tabella A.4: i tipi composti e i loro campi.*
 
 Un esempio di ombra che usa i riferimenti:
 

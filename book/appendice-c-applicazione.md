@@ -60,6 +60,8 @@ Tutto il resto parte da questa distinzione. Quando l'assistente ha un dubbio, la
 | Formati di numeri, date e fusi (`useFormati`, `Data`) | Dati, server finto, confine con il server |
 | Modelli di schermata (`docs/schermate-enterprise.md`) | Marchio e logo di Acme, preferenze salvate nel browser |
 
+*Tabella C.1: che cosa sta nel design system e che cosa nell'applicazione.*
+
 ![I livelli dell'applicazione: le pagine usano il pacchetto per l'aspetto e il livello dei dati per i contenuti; non parlano mai con il server](images/c-02-livelli-applicazione.svg)
 
 *Figura C.2: i livelli dell'applicazione; le pagine non parlano mai con il server.*
@@ -98,6 +100,8 @@ A ogni passo il ciclo è lo stesso.
 | Validazione | `zod` | Uno schema solo, per il form e per le prove |
 | Accesso | Simulato: un nome, ricordato nel browser | Mostra testata e pagine protette senza un server di autenticazione |
 | Pubblicazione | GitHub Pages, con GitHub Actions | Il repository è già su GitHub |
+
+*Tabella C.2: le decisioni prese prima di scrivere codice.*
 
 Ogni scelta della tabella l'ha presa l'utente, su proposta dell'assistente. Nessuna dipendenza è entrata senza conferma.
 
@@ -200,6 +204,8 @@ La parte più utile è la tabella "Dove stanno le cose":
 | Regole d'uso | `node_modules/@federicovecce/design-system/docs/regole-d-uso.md` |
 | Modelli di schermata | `node_modules/@federicovecce/design-system/docs/schermate-enterprise.md` |
 
+*Tabella C.3: dove l'assistente trova le informazioni del pacchetto.*
+
 **Verifica.** Ogni percorso citato esiste: lo controlla `node ai/controlla-regole.mjs`, dalla radice del repository. Per questo file cerca i percorsi da `applicazione/` e i file del pacchetto nel `.tgz` che l'applicazione installa, e verifica che la versione del pacchetto scritta nel file sia quella installata. Una richiesta di prova ("aggiungi un pulsante di conferma") produce un `Button` e una chiave di testo, non un `div` con stili.
 
 **Perché così.** Il pacchetto non contiene il sorgente dei componenti, solo i tipi, e il file lo dice. Non è un limite: come spiega il capitolo 8, il tipo è il contratto. L'assistente legge `Button.d.ts`, vede le varianti che esistono, e non ne inventa altre.
@@ -278,6 +284,8 @@ pacchetto, poi build:lib, npm pack, e installa la 1.1.0 nell'applicazione.
 | `Card` con `tono="pericolo"` | Conferma di un'azione distruttiva, nella pagina | Elenco (eliminazione), form (uscita con modifiche) |
 | `BarraLaterale` | Navigazione principale, con `aria-current="page"` | Ogni pagina |
 | `BarraSuperiore` | Testata: marchio e sessione (avatar, nome, Esci o Accedi) | Ogni pagina |
+
+*Tabella C.4: i componenti del pacchetto 1.1.0.*
 
 La `Notifica` è la stessa che l'Appendice B costruisce al passo 3, con lo stesso contratto. Chi ha seguito l'Appendice B ce l'ha già, e in questo passo la verifica invece di costruirla: i due toni, il testo facoltativo, la storia vuota e quella nel tema scuro. Il testo è facoltativo perché la regione deve esistere prima dell'esito: una regione di stato che nasce insieme al testo spesso non viene letta (passo C11).
 
@@ -1176,6 +1184,8 @@ Sono modifiche al livello dei dati e alla sessione, non ai componenti del pacche
 | Controlli e prove | `applicazione/scripts/` |
 | Pubblicazione | `.github/workflows/pages.yml`, `applicazione/public/404.html` |
 | Pacchetto e registro | `pacchetto/`, `pacchetto/CHANGELOG.md` |
+
+*Tabella C.5: i file dell'applicazione.*
 
 Rimandi:
 

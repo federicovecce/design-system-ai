@@ -1,5 +1,7 @@
 # Capitolo 18: evoluzione
 
+**Livello: avanzato.** Alla fine del capitolo saprai cambiare il design system senza rompere le applicazioni: aggiungere, rinominare, ritirare, avvisare e decidere chi approva.
+
 Un design system non è mai finito. Cambia un colore del marchio, nasce un componente che nessuno aveva previsto, un nome scelto all'inizio non va più bene, esce una versione nuova di uno strumento da cui dipendiamo. Ogni modifica tocca applicazioni che non si vedono dal repository del sistema, e alcune di queste applicazioni non le aggiorna nessuno per mesi.
 
 Questo è soprattutto un capitolo di metodo. Non aggiunge componenti né token, e non cambia la versione attiva del design system, che resta `design-system/capitolo-15/`. Quello che spiega è come cambiare senza rompere: come aggiungere, come rinominare, come ritirare, come avvisare chi usa il sistema, e chi decide che cosa entra.
@@ -179,6 +181,8 @@ Nel repository ognuno ha il suo file:
 | Testi | `src/i18n/messaggi.ts` | `check:i18n` |
 | Regole | `CLAUDE.md` | `ai/controlla-regole.mjs`, per i percorsi |
 
+*Tabella 18.1: dove sta ogni parte del sistema e che cosa la controlla.*
+
 L'ultima colonna dice la cosa più importante. La documentazione e le regole non hanno un controllo che sappia se dicono il vero. Per questo la lista di controllo di una modifica al contratto deve avere le voci che i controlli non fanno:
 
 - è scritto nel registro, con la sezione "Da fare nelle applicazioni"?
@@ -200,6 +204,8 @@ Da questo capitolo stanno in un file solo, `design-system/capitolo-15/docs/debit
 | `testi` | storie e testi interni non ancora nelle chiavi di testo (regola 12) | non si conta: è un elenco di file |
 | `contrasto` | le forme dei pulsanti primario e di pericolo sotto i 3 a 1 sul fondo scuro (regola 15) | in `tokens/contrast.mjs`, coppia per coppia |
 | `px` | le dimensioni fisse in pixel nel CSS dei componenti (regola 1) | `check:debiti` le conta: oggi 24, e il tetto è 24 |
+
+*Tabella 18.2: i debiti dichiarati e come si misurano.*
 
 Il controllo è `npm run check:debiti` (`docs/controlla-debiti.mjs`), dentro `npm run check` subito dopo `check:tokens`. Legge la tabella e fallisce in tre casi:
 

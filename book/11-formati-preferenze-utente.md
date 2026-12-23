@@ -1,5 +1,7 @@
 # Capitolo 11: formati e preferenze dell'utente
 
+**Livello: intermedio.** Alla fine del capitolo saprai separare la lingua dal formato, raccogliere le preferenze dell'utente e formattare e leggere numeri, importi e date secondo la regione.
+
 Il capitolo 10 ha legato tutto alla lingua: scelto l'italiano, anche date, numeri e valute escono in formato italiano. Nelle applicazioni enterprise non basta. Chi lavora in inglese da Milano vuole i testi in inglese, ma le date con il giorno prima del mese, la virgola decimale e le ore su 24. Chi lavora in italiano a New York vuole il contrario. Questo capitolo separa la lingua dal formato, raccoglie le preferenze dell'utente in un solo punto e porta nel design system le funzioni che formattano e quelle che leggono ciò che l'utente digita.
 
 Versione del design system: `design-system/capitolo-11/`.
@@ -28,6 +30,8 @@ Chi decide che cosa, in sintesi:
 | numeri, importi, date, nomi dei mesi, tempo relativo, ordinamento | la regione |
 | ore su 12 o 24, valuta, primo giorno della settimana | la preferenza, con la regione come valore predefinito |
 | fuso orario | la preferenza, solo per gli istanti (capitolo 13) |
+
+*Tabella 11.1: che cosa decide la lingua, la regione e la preferenza.*
 
 La tabella fa emergere un caso che sorprende: una pagina in inglese con il formato `it-IT` mostra il tempo relativo in italiano, "ieri", perché il tempo relativo appartiene alla regione e la regione porta con sé una lingua. La prossima sezione spiega perché.
 
@@ -69,6 +73,8 @@ Le preferenze da offrire sono poche. Ogni preferenza in più è una scelta che l
 | `ora` | `'24'` o `'12'` | 17:05 oppure 5:05 PM |
 | `valuta` | codice ISO 4217 | `EUR`, `USD`, `GBP` |
 | `primoGiorno` | `'lunedi'` o `'domenica'` | la prima colonna del calendario |
+
+*Tabella 11.2: le preferenze dell'utente e i loro valori.*
 
 Le ore sono una preferenza a parte perché non seguono sempre la regione. Un utente americano che lavora per un'azienda europea può volere tutti i formati degli Stati Uniti ma le ore su 24, che usa già nei turni o negli orari dei voli. Un utente di Londra può volere il contrario, le 12 ore che usa nel parlato. Il codice di lingua può esprimere la stessa scelta con un'estensione Unicode, come `en-GB-u-hc-h23` (ore da 0 a 23) o `de-DE-u-fw-mon` (lunedì come primo giorno). Il repository usa l'opzione `hourCycle` di Intl invece dell'estensione, perché è più leggibile nel codice. Per le ore le due forme danno lo stesso risultato: `de-DE-u-hc-h12` e `hourCycle: 'h12'` scrivono entrambe `5 PM`. L'estensione `-u-fw-` invece cambia solo il primo giorno che `Intl.Locale` restituisce, perché nessun formattatore lo usa.
 
@@ -190,6 +196,8 @@ Il modo corretto è interpretare il testo secondo il formato dell'utente, e poi 
 | `1.234,50 €` | `it-IT` | `1234.5`: il simbolo della valuta si ignora |
 | `1.234` | `it-IT` | `1234` |
 | `1.234` | `en-US` | `1.234`: lo stesso testo, un numero mille volte più piccolo |
+
+*Tabella 11.3: come `leggiNumero` interpreta un testo in base alla regione.*
 
 Il caso di `1.5` è il più importante. Un italiano che scrive `1.5` probabilmente intende un valore decimale, ma il sistema non può sapere se intende `1,5` o `15`. La scelta del repository è rifiutare il testo e mostrare un messaggio, non indovinare. Un'applicazione che indovina produce importi sbagliati senza che nessuno se ne accorga.
 

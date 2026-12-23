@@ -1,5 +1,7 @@
 # Capitolo 14: temi e multi-brand
 
+**Livello: intermedio.** Alla fine del capitolo saprai aggiungere un tema scuro e più marchi cambiando i valori dei ruoli semantici, senza toccare i componenti.
+
 Il capitolo 2 ha separato i token primitivi dai semantici con una promessa: cambiare l'aspetto senza toccare i componenti. Fino a qui la promessa non è stata messa alla prova. Tutti i componenti leggevano un solo insieme di valori, quello chiaro. Questo capitolo la mette alla prova in due modi: lo stesso design system mostra un tema scuro, e veste più marchi della stessa azienda.
 
 Se la promessa regge, il lavoro si vede in pochi punti. I componenti dei capitoli 8 e 12 non cambiano una riga. Cambiano i valori dei ruoli semantici, e il resto segue. Se qualcosa invece si rompe, il problema è quasi sempre un componente che conteneva un colore fisso: la sezione "Errori tipici" dice come riconoscerlo.
@@ -46,6 +48,8 @@ Nel repository il tema scuro cambia otto dei quindici ruoli di `semantic`. Gli a
 | `border.input` | neutral 500 | neutral 500 |
 | `border.danger` | danger 600 | danger 600 |
 | `focus` | brand 700 | neutral 50 |
+
+*Tabella 14.1: i ruoli semantici che cambiano nel tema scuro.*
 
 Restano uguali l'azione principale (`action.primary`, `action.danger` e i loro passaggi del mouse), `text.onAction` e le spaziature, i raggi e i font. Il pulsante primario sul tema scuro è lo stesso verde petrolio, con lo stesso testo bianco, che sul verde dà 5,8 a 1.
 

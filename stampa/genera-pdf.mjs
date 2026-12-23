@@ -41,6 +41,7 @@ const CAPITOLI = [
   'appendice-b-design-system-da-zero.md',
   'appendice-c-applicazione.md',
   'appendice-d-fonti.md',
+  'appendice-e-glossario.md',
 ];
 
 const TITOLO = 'Design system per sviluppare con l\u2019AI';
@@ -240,7 +241,8 @@ function blocchi(righe, ctx) {
     const par = [l];
     i++;
     while (i < righe.length && !vuota(righe[i]) && !iniziaBlocco(righe, i)) { par.push(righe[i]); i++; }
-    html += `<p>${inline(par.join('\n'))}</p>\n`;
+    const classe = /^\*Tabella [\dA-Z]+\.\d+:/.test(par[0]) ? ' class="didascalia"' : '';
+    html += `<p${classe}>${inline(par.join('\n'))}</p>\n`;
   }
   return html;
 }
@@ -319,6 +321,7 @@ tr { break-inside: avoid; }
 figure { margin: 3mm 0 4mm; break-inside: avoid; text-align: center; }
 figure img { max-width: 100%; max-height: 150mm; }
 figcaption { font: italic 8pt/1.4 Georgia, serif; color: #444; margin-top: 1.5mm; text-align: center; }
+p.didascalia { font: italic 8pt/1.4 Georgia, serif; color: #444; text-align: center; margin: -2mm 0 4mm; break-before: avoid; }
 hr { border: 0; border-top: 0.5pt solid #bbb; margin: 4mm 0; }
 .collegamento { color: inherit; }
 `;

@@ -1,5 +1,7 @@
 # Capitolo 16: regole per l'AI
 
+**Livello: intermedio.** Alla fine del capitolo saprai scrivere regole che l'assistente segue, metterle ognuna al suo posto e verificare che funzionino.
+
 Le regole per l'assistente sono cresciute un capitolo alla volta: ogni volta che il sistema ha guadagnato un pezzo, `CLAUDE.md` ha guadagnato una regola. Oggi ce ne sono diciassette, numerate nell'ordine in cui sono nate, più due sezioni senza numero sulle date e sui fusi orari; alcune sono già rimaste indietro rispetto al codice. Le regole dei capitoli 11, 12 e 13 ci serviranno come esempi, perché mostrano due modi diversi di aggiungere una regola: con un numero, o con una sezione.
 
 Questo capitolo spiega come si scrive una regola che l'assistente segue davvero, e come capire se funziona. Poi mette in pratica il metodo su `CLAUDE.md`: aggiunge un indice per argomento, le regole responsive annunciate nel capitolo 5, le decisioni di partenza del capitolo 1 e un esempio scritto in React. Aggiunge anche due file in `ai/`: un controllo dei rimandi e un insieme di richieste di prova. Non crea una cartella di versione, perché il design system non cambia: la versione attiva resta `design-system/capitolo-15/`. Lo dichiarano anche il `design-system/README.md` e il testo qui sotto.
@@ -45,6 +47,8 @@ Una regola sta in un posto solo. Il file di istruzioni dice quale regola vale, e
 | Valori di design | `tokens/tokens.json` | colori, spaziature, font, temi, marchi |
 | Testi e termini | `src/i18n/messaggi.ts` e `src/i18n/glossario.md` | testi nelle tre lingue e termini fissi |
 | Prove delle istruzioni | `ai/` | prompt di esempio, richieste di prova, controllo dei rimandi |
+
+*Tabella 16.1: dove sta ogni tipo di regola e di documentazione.*
 
 Il rimando evita le copie. Se la regola sui testi elenca le storie non ancora convertite, e la stessa lista compare anche nel capitolo 10, due mesi dopo la lista non è più quella vera in nessuno dei due posti. Meglio che il capitolo rimandi alla regola, e la regola rimandi al file che cambia con il codice.
 
@@ -312,6 +316,8 @@ Gli esempi del libro usano Claude Code, l'assistente per il codice di Anthropic.
 | Istruzioni personali, per tutti i progetti | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` |
 | Procedure riutilizzabili (skill) | `.claude/skills/<nome>/SKILL.md` | `.agents/skills/<nome>/SKILL.md` |
 | Impostazioni e server MCP | `.claude/settings.json` e `.mcp.json` | `~/.codex/config.toml`, o `.codex/config.toml` nel progetto |
+
+*Tabella 16.2: nomi dei file in Claude Code e in Codex.*
 
 Il contenuto del file non cambia: le regole numerate, l'indice, le fonti di verità, gli esempi. Una regola scritta bene per un assistente è scritta bene anche per l'altro, perché tutti e due leggono il file come testo e decidono da soli quanto peso dare a ogni frase.
 

@@ -1,5 +1,7 @@
 # Capitolo 5: design system responsive
 
+**Livello: intermedio.** Alla fine del capitolo saprai scegliere tra container query, soglia di pagina e nessuna delle due, e rendere testi e controlli adatti allo zoom e al tocco.
+
 Nel capitolo 4 la griglia si è adattata da sola: le colonne hanno una larghezza minima, e quando lo spazio non basta passano a una colonna. Senza un solo breakpoint scritto a mano. È un buon inizio, ma non copre tutto. Uno schermo non è mai un solo tipo di schermo: un telefono in verticale, un tablet, un portatile con la finestra mezza aperta, un monitor con il testo ingrandito al 200%. E non tutto quello che cambia con la larghezza si risolve con una griglia.
 
 Questo capitolo aggiunge il responsive al sistema. Non come una lista di media query, ma come un insieme di decisioni: dove vive la soglia, quali token cambiano, quando serve cambiare la struttura, e come verificare il risultato. Le regole che ne derivano sono in fondo al capitolo; il capitolo 16 le riprende insieme alle altre regole per l'AI.
@@ -78,6 +80,8 @@ Il file `docs/breakpoint.md` ha una tabella con le soglie del sistema. Così chi
 | `layout.breakpoint.sm` | 30rem (480 px) | Dal telefono al telefono largo: cambia solo l'ordine di alcuni elementi |
 | `layout.breakpoint.md` | 48rem (768 px) | Navigazione, colonne laterali |
 | `layout.breakpoint.lg` | 64rem (1024 px) | Layout a più colonne della pagina |
+
+*Tabella 5.1: soglie di pagina del sistema e loro uso.*
 
 Le soglie sono comunque token: stanno in `tokens.json` come `layout.breakpoint.sm`, `md` e `lg`, ciascuna con una `$description`, e diventano variabili in `tokens.css`. Il nome e il valore hanno quindi una fonte sola, `tokens.json`; `docs/breakpoint.md` ne riporta la tabella e spiega come si usano. Quello che il token non può fare è entrare in una `@media`: lì il valore è copiato a mano nel CSS, come i colori in `tokens.css` fino al capitolo 6. Dal capitolo 7 le pagine scritte con Tailwind prendono le soglie dai token. Per le media query scritte a mano non c'è un controllo: il capitolo 17 constata che nel CSS dei componenti non ce ne sono con soglie di schermo, e la regola si verifica in revisione. Non è una soluzione elegante, ma è onesta: il linguaggio non permette di fare di meglio.
 

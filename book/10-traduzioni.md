@@ -1,5 +1,7 @@
 # Capitolo 10: traduzioni e localizzazione
 
+**Livello: intermedio.** Alla fine del capitolo saprai togliere i testi dal codice usando chiavi e dizionari, gestire plurali e formati, e tradurre le chiavi mancanti con l'AI sotto il tuo controllo.
+
 Un'applicazione enterprise parla quasi sempre più lingue. Tradurre non è solo sostituire le parole: cambiano la lunghezza dei testi, i plurali, i formati di date e numeri, a volte la direzione di lettura. Questo capitolo prepara il design system a tutto questo, e automatizza le traduzioni con l'AI.
 
 Versione del design system: `design-system/capitolo-10/`.
@@ -225,6 +227,8 @@ Le cose da sapere:
 | Chiavi controllate dai tipi | sì, tipo `Chiave` | sì, da configurare | sì, da configurare |
 | Date e numeri | `Intl` direttamente | `Intl` direttamente, o formati nei messaggi | componenti e funzioni su `Intl` |
 
+*Tabella 10.1: il meccanismo del libro a confronto con i18next e FormatJS.*
+
 La riga "chi sceglie la forma" è la più istruttiva: sotto, tutte usano il browser. Le librerie non contengono le regole delle lingue; organizzano i dizionari e chiamano `Intl`.
 
 ### Perché qui nessuna libreria, e quando aggiungerla
@@ -307,6 +311,8 @@ Il plurale non è "uno" o "più di uno". Lo standard Unicode prevede sei categor
 | Arabo | tutte e sei | |
 | Giapponese | solo `other` | nessun plurale |
 
+*Tabella 10.2: categorie del plurale in alcune lingue.*
+
 `other` esiste in ogni lingua: è la forma di riserva. Attenzione ai nomi: `one` non vuol dire "il numero 1". In russo anche 21 è `one`, e in italiano 0 è `other` ("0 ordini"). Se lo zero vuole una frase diversa, come "Nessun ordine aperto", è una chiave a parte, che la pagina sceglie con `n === 0`: è l'equivalente di `=0` nel formato dei messaggi ICU.
 
 Queste regole non si scrivono a mano. Le conosce il browser, e si interrogano con `Intl.PluralRules`:
@@ -380,6 +386,8 @@ I formattatori disponibili:
 | `Intl.Collator` | confronto per l'ordine alfabetico | |
 | `Intl.DisplayNames` | nomi di lingue, paesi e valute | `tedesco` per `de` |
 | `Intl.Segmenter` | divisione del testo in parole e caratteri | |
+
+*Tabella 10.3: formattatori di `Intl` con un esempio in italiano.*
 
 `Intl.ListFormat` merita attenzione: la virgola e la "e" finale sono testi, e scriverli a mano con `join(', ')` è un'altra forma di concatenazione.
 

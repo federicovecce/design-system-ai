@@ -1,5 +1,7 @@
 # Capitolo 2: token di design
 
+**Livello: base.** Alla fine del capitolo saprai definire i token in formato DTCG, distinguere primitivi e semantici, dare loro un nome e controllare il contrasto delle coppie di colori.
+
 Nel capitolo 1 abbiamo detto che colori, spaziature e font devono essere dati, non valori sparsi nel codice. In questo capitolo li definiamo: come si scrivono, come si chiamano e come si organizzano, in modo che un cambio di brand si faccia in un punto solo.
 
 ## Che cos'è un token
@@ -87,6 +89,8 @@ Per i colori il nostro sistema ha due livelli di token.
 | **Primitivo** | `color.brand.600` = `#1f6f78` | Quale colore è? | Solo i token semantici |
 | **Semantico** | `semantic.color.action.primary` → `color.brand.600` | A cosa serve? | Componenti e pagine |
 
+*Tabella 2.1: i due livelli dei token di colore.*
+
 Il semantico punta a un primitivo. Il componente `button` non sa che `action.primary` è verde petrolio: sa solo che è il colore dell'azione principale.
 
 Questo separa due cose che cambiano per motivi diversi:
@@ -132,6 +136,8 @@ Il nome cambia leggermente passando dal JSON al CSS. Questa tabella mostra le co
 | `typography.fontWeight.medium` | `--font-weight-medium` |
 | `typography.lineHeight.body` | `--line-height-body` |
 
+*Tabella 2.2: come i nomi dei token passano dal JSON al CSS.*
+
 Le regole sono tre: i gruppi `semantic` e `typography` scompaiono, i punti diventano trattini, e i nomi in *camel case* (`primaryHover`, `fontSize`) diventano *kebab case* (`primary-hover`, `font-size`). La corrispondenza è manuale in questa versione: dal capitolo 6 sarà uno script ad applicarla.
 
 ## Come si nomina un token
@@ -149,6 +155,8 @@ Il nome è la parte più importante e la più sottovalutata. Quattro regole:
 | `grigio2` | `text.muted` | Il nome dice quando usarlo |
 | `colore1` | `brand.600` | Una scala ha un significato in ordine |
 | `button-bg` | `action.primary` | In un sistema piccolo, un ruolo condiviso vale per tutti i componenti e non solo per il pulsante. Quando serve un terzo livello, quello dei token di componente, lo vediamo nel capitolo 14 |
+
+*Tabella 2.3: nomi di token da evitare e alternative migliori.*
 
 ## Le scale del sistema
 
@@ -195,6 +203,8 @@ Per i colori del nostro sistema:
 | Testo `text.muted` su `surface.subtle` | 4,34:1 | 4,5:1 | Non passa |
 | Contorno `focus` su bianco | 7,84:1 | 3:1 | Passa |
 | Bordo `border.default` su bianco | 1,48:1 | 3:1 | Vedi sotto |
+
+*Tabella 2.4: rapporti di contrasto delle coppie di colori del sistema.*
 
 La quinta coppia è un caso istruttivo. Il colore `text.muted` su `surface.subtle` è usato nel nostro componente solo per lo stato disabilitato, che le WCAG esentano dal requisito. Ma se lo stesso accostamento comparisse in un testo normale, la pagina non sarebbe accessibile. Per questo la `$description` di `text.muted` lo dice esplicitamente.
 

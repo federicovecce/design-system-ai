@@ -1,5 +1,7 @@
 # Capitolo 12: date, formato ISO e formato di visualizzazione
 
+**Livello: intermedio.** Alla fine del capitolo saprai scegliere il tipo di dato giusto per ogni data, salvarla in formato ISO, mostrarla e leggerla senza spostare il giorno.
+
 Una data vive in due forme. Nei dati è un valore preciso, sempre scritto allo stesso modo: `2026-12-13`. Sullo schermo è un testo per una persona: "13 dicembre 2026", "13/12/26", "domenica prossima". Gli errori nascono quando le due forme si confondono: si salva il testo, si ordina sul formato visualizzato, si converte con una funzione che sposta il giorno. Questo capitolo fissa la forma dei dati, la forma di visualizzazione e le conversioni tra le due, in entrambe le direzioni.
 
 Il capitolo 11 ha già fissato la regola generale: i dati si salvano in forma neutra, il formato serve solo a mostrarli e a leggerli. Qui la regola si applica alle date, che sono il caso in cui sbagliare costa di più. Una data che si sposta di un giorno non fa rumore: compare nella tabella, nella mail, nel PDF, e nessuno se ne accorge finché non arriva una lamentela.
@@ -144,6 +146,8 @@ Il repository sceglie la seconda strada, in `design-system/capitolo-12/src/date/
 | `anniCompiuti(nascita, al)` | L'età a una data, anche per chi è nato il 29 febbraio |
 | `nelIntervallo(d, inizio, fine)` | Vero se una data sta in un intervallo, estremi inclusi o esclusi |
 
+*Tabella 12.1: le funzioni di `iso.ts`.*
+
 Tre scelte meritano una spiegazione. Le festività non sono nel codice: cambiano per paese, per regione e per azienda, e un elenco fisso diventerebbe sbagliato in pochi mesi. Chi usa la funzione le passa come lista. `aggiungiMesi` tronca al giorno che esiste: il 31 gennaio più un mese dà il 28 febbraio, non il 3 marzo. L'aritmetica dei mesi non può inventare un giorno. E il file non usa mai `Date.UTC(anno, …)` da solo, per la trappola degli anni da 0 a 99: costruisce le date con `setUTCFullYear`, che prende l'anno com'è.
 
 La decisione ha un costo. Le funzioni coprono il caso del repository e nient'altro: niente fusi, niente ore legali, niente calendari diversi da quello gregoriano. Quando il progetto ne ha bisogno, la strada è la libreria o `Temporal`, e la scelta va fatta con l'utente.
@@ -171,6 +175,8 @@ Per un istante o una data e ora locali serve anche l'ora. La tentazione è unire
 | it-IT | 13 dic 2026, 10:30 | 13 dicembre 2026 alle ore 10:30 |
 | en-US | Dec 13, 2026, 10:30 AM | December 13, 2026 at 10:30 AM |
 | de-DE | 13.12.2026, 10:30 | 13. Dezember 2026 um 10:30 |
+
+*Tabella 12.2: data e ora unite, in stile medio ed esteso, in tre regioni.*
 
 La concatenazione perde la virgola e la preposizione, e in altre lingue anche l'ordine delle parti. Per questo `formati.ts` ha un formattatore in più, `dataOra`, che chiede a `Intl` data e ora in una volta sola, con il ciclo delle ore scelto dall'utente. È la stessa regola che il capitolo 10 applica ai testi: non si compone una frase da pezzi.
 
@@ -213,6 +219,8 @@ Il componente non ha testi fissi. Il testo viene dai formattatori, e la sola sce
 | th-TH-u-ca-gregory | 13 ธ.ค. 2026 | gregoriano, forzato |
 | ar-SA | ١٣‏/١٢‏/٢٠٢٦ | gregoriano, con cifre arabo-indiane |
 | ar-SA-u-ca-islamic-umalqura | ٤ رجب ١٤٤٨ هـ | islamico, chiesto in modo esplicito |
+
+*Tabella 12.3: calendari predefiniti di alcune regioni.*
 
 Il calendario predefinito dipende dai dati CLDR del motore, e può cambiare da una versione all'altra: per l'Arabia Saudita, per esempio, oggi è il gregoriano. I valori della tabella sono verificati a dicembre 2026 su Node 22.23 e Chromium.
 
