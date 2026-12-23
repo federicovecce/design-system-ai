@@ -4,7 +4,7 @@ Un design system non è mai finito. Cambia un colore del marchio, nasce un compo
 
 Questo è soprattutto un capitolo di metodo. Non aggiunge componenti né token, e non cambia la versione attiva del design system, che resta `design-system/capitolo-15/`. Quello che spiega è come cambiare senza rompere: come aggiungere, come rinominare, come ritirare, come avvisare chi usa il sistema, e chi decide che cosa entra.
 
-Il capitolo non ha componenti nuovi, quindi non crea una cartella `design-system/capitolo-18/`: lo dichiarano anche il `design-system/README.md` e il testo qui sotto. Aggiunge invece tre controlli alla versione attiva, perché le regole di modifica che si possono verificare non restino sulla carta: la lettura di `$deprecated` in `tokens/validate.mjs` e in `tokens/usage.mjs`, e il file dei debiti dichiarati, `docs/debiti.md`, con il suo controllo. Le regole concrete di modifica sono già scritte altrove, nel repository e nell'appendice B. Qui le richiamiamo per nome e spieghiamo il perché, senza copiarle.
+Il capitolo non ha componenti nuovi, quindi non crea una cartella `design-system/capitolo-18/`: lo dichiarano anche il `design-system/README.md` e il testo qui sotto. Aggiunge invece tre controlli alla versione attiva, perché le regole di modifica che si possono verificare non restino sulla carta: la lettura di `$deprecated` in `tokens/validate.mjs` e in `tokens/usage.mjs`, e il file dei debiti dichiarati, `docs/debiti.md`, con il suo controllo. Le regole concrete di modifica sono già scritte altrove, nel repository e nell'Appendice B. Qui le richiamiamo per nome e spieghiamo il perché, senza copiarle.
 
 ## Promesse da mantenere
 
@@ -24,13 +24,13 @@ Un design system ha un contratto: l'insieme di nomi e comportamenti su cui le ap
 - le chiavi dei testi, come `azione.salva`, che le lingue condividono;
 - le utility di Tailwind che il tema espone, come `bg-action-primary`.
 
-Una modifica si può collocare in tre famiglie. L'appendice B le elenca con l'esempio di come cambia il numero di versione; qui conta la distinzione:
+Una modifica si può collocare in tre famiglie. L'Appendice B le elenca con l'esempio di come cambia il numero di versione; qui conta la distinzione:
 
 - **aggiunge**: un token, una variante o un componente nuovi. Chi usa il sistema non deve cambiare nulla;
 - **corregge**: un errore che non tocca il contratto, come un refuso o un focus che non si vedeva;
 - **rompe**: un nome tolto o rinominato, una proprietà che non c'è più, un valore predefinito cambiato.
 
-La terza famiglia è quella da trattare con cura, ma il confine non è sempre netto. Un colore che cambia valore non tocca il codice di nessuno: è un cambio visibile, ma non tocca il contratto. Chi ha test visivi, però, vede la differenza in ogni schermata. C'è un solo caso in cui un cambio di colore rompe senza discussione: quando fa scendere una coppia sotto il contrasto minimo, perché rende illeggibile un testo o un bordo. Quel caso non arriva alle applicazioni, perché `tokens/contrast.mjs` lo ferma prima della build. Per tutti gli altri cambi di colore il libro sceglie di scriverli nel registro come aggiunte, come fa l'appendice B, e di dichiararli in evidenza; un'altra organizzazione può decidere diversamente. Non è una regola tecnica: è una scelta da scrivere una volta, in un documento che non cambia a ogni versione, e da applicare sempre (vedi "Versioni e registro delle modifiche").
+La terza famiglia è quella da trattare con cura, ma il confine non è sempre netto. Un colore che cambia valore non tocca il codice di nessuno: è un cambio visibile, ma non tocca il contratto. Chi ha test visivi, però, vede la differenza in ogni schermata. C'è un solo caso in cui un cambio di colore rompe senza discussione: quando fa scendere una coppia sotto il contrasto minimo, perché rende illeggibile un testo o un bordo. Quel caso non arriva alle applicazioni, perché `tokens/contrast.mjs` lo ferma prima della build. Per tutti gli altri cambi di colore il libro sceglie di scriverli nel registro come aggiunte, come fa l'Appendice B, e di dichiararli in evidenza; un'altra organizzazione può decidere diversamente. Non è una regola tecnica: è una scelta da scrivere una volta, in un documento che non cambia a ogni versione, e da applicare sempre (vedi "Versioni e registro delle modifiche").
 
 ### Chi si accorge della rottura
 
@@ -40,7 +40,7 @@ Nel repository di riferimento i controlli di `npm run check` catturano molte rot
 
 Nelle applicazioni la rottura arriva dopo: a una build, a un test visivo se c'è, o a un utente. Per questo il primo punto della procedura non è tecnico ma di avviso, e lo trattiamo nella sezione sui cambi che rompono. Il capitolo 17 elenca che cosa il sistema non controlla ancora.
 
-Nel libro le versioni sono cartelle `capitolo-NN`. In un progetto vero sono numeri di versione, e il numero dice a chi usa il pacchetto quanto aspettarsi, come spiega l'appendice B.
+Nel libro le versioni sono cartelle `capitolo-NN`. In un progetto vero sono numeri di versione, e il numero dice a chi usa il pacchetto quanto aspettarsi, come spiega l'Appendice B.
 
 ## Aggiungere
 
@@ -57,7 +57,7 @@ Rinominare e ritirare sono i cambi che rompono. Hanno una sola procedura, e il m
 
 ### Tre tempi
 
-La procedura ha tre tempi, come spiega il capitolo 2 e come riprende l'appendice B:
+La procedura ha tre tempi, come spiega il capitolo 2 e come riprende l'Appendice B:
 
 ![Tre riquadri in fila: aggiungere il nuovo nome accanto al vecchio, migrare le schermate, togliere il vecchio solo quando nessuno lo usa più](images/18-01-tre-tempi-rinomina.svg)
 
@@ -81,7 +81,7 @@ La regola che funziona è questa: durante la migrazione, ogni tema e ogni marchi
 
 ### `$deprecated`
 
-Lo standard DTCG prevede `$deprecated` per segnare un token da non usare più. L'appendice A lo descrive: vale `true`, oppure una stringa che dice che cosa usare al posto del token; `false` dice che il token non è deprecato, e serve ad annullare un `$deprecated` scritto sul gruppo. Il valore resta, così i riferimenti non si rompono. Un esempio, con un nome inventato:
+Lo standard DTCG prevede `$deprecated` per segnare un token da non usare più. L'Appendice A lo descrive: vale `true`, oppure una stringa che dice che cosa usare al posto del token; `false` dice che il token non è deprecato, e serve ad annullare un `$deprecated` scritto sul gruppo. Il valore resta, così i riferimenti non si rompono. Un esempio, con un nome inventato:
 
 ```json
 "action": {
@@ -105,26 +105,26 @@ Il campo dice che il nome esce, non quando. La scadenza va in `docs/debiti.md`, 
 
 ### Ritirare una proprietà o un componente
 
-Per una proprietà o un componente React il meccanismo è lo stesso, con gli strumenti che ha il codice. Il passo di avviso (appendice B, passo 1 della sequenza per le versioni che rompono) dice che cosa sparirà: nel README del componente, nel registro delle modifiche, e nel codice se possibile. TypeScript ha un'annotazione `@deprecated` che gli editor mostrano barrata: non è usata nel repository, ma è disponibile senza dipendenze nuove.
+Per una proprietà o un componente React il meccanismo è lo stesso, con gli strumenti che ha il codice. Il passo di avviso (Appendice B, passo 1 della sequenza per le versioni che rompono) dice che cosa sparirà: nel README del componente, nel registro delle modifiche, e nel codice se possibile. TypeScript ha un'annotazione `@deprecated` che gli editor mostrano barrata: non è usata nel repository, ma è disponibile senza dipendenze nuove.
 
 Il componente o la proprietà vecchi restano esportati nella versione in cui si annuncia il ritiro. Escono nella versione successiva, quella che rompe.
 
 ### Per quanto tempo tenere il vecchio
 
-L'appendice B dice di tenere il vecchio e il nuovo insieme per almeno una versione, quando è possibile. Non fissa un numero di mesi, e questo capitolo non lo fissa. La durata si misura in versioni, non in calendario: una versione che non esce mai non libera nulla. Quanto tenere il vecchio è una decisione di chi possiede il sistema, da scrivere nel registro, con la data o la versione in cui il vecchio esce.
+L'Appendice B dice di tenere il vecchio e il nuovo insieme per almeno una versione, quando è possibile. Non fissa un numero di mesi, e questo capitolo non lo fissa. La durata si misura in versioni, non in calendario: una versione che non esce mai non libera nulla. Quanto tenere il vecchio è una decisione di chi possiede il sistema, da scrivere nel registro, con la data o la versione in cui il vecchio esce.
 
 ## Versioni e registro delle modifiche
 
-Il numero di versione ha tre parti, e il criterio per salire di una o dell'altra è in "Versioni e registro delle modifiche" dell'appendice B: tre domande in fila, nell'ordine. Non lo ripetiamo qui.
+Il numero di versione ha tre parti, e il criterio per salire di una o dell'altra è in "Versioni e registro delle modifiche" dell'Appendice B: tre domande in fila, nell'ordine. Non lo ripetiamo qui.
 
 Quello che questo capitolo aggiunge è il lavoro attorno al numero:
 
 - **Il registro delle modifiche** scritto per chi usa il sistema. Una voce per versione, con tre sezioni: che cosa è stato aggiunto, che cosa è cambiato, e la sezione "Da fare nelle applicazioni". L'ultima è la più usata, e conviene scriverla anche quando la risposta è "niente".
-- **Il criterio per il valore di un colore.** Come detto sopra, il libro lo tratta come aggiunta e lo scrive in evidenza nel registro. Chi ha test visivi o un marchio che controlla ogni pixel può decidere che è una rottura. La scelta non va nel registro, che ha una voce per versione: va scritta una volta in un documento che resta, per esempio le decisioni iniziali dell'appendice B o `docs/regole-d-uso.md`, e applicata sempre allo stesso modo. Nel registro va la conseguenza: in quale sezione finisce ogni cambio di colore.
+- **Il criterio per il valore di un colore.** Come detto sopra, il libro lo tratta come aggiunta e lo scrive in evidenza nel registro. Chi ha test visivi o un marchio che controlla ogni pixel può decidere che è una rottura. La scelta non va nel registro, che ha una voce per versione: va scritta una volta in un documento che resta, per esempio le decisioni iniziali dell'Appendice B o `docs/regole-d-uso.md`, e applicata sempre allo stesso modo. Nel registro va la conseguenza: in quale sezione finisce ogni cambio di colore.
 - **Più pacchetti, più registri.** Con un pacchetto solo, il registro si scrive a mano. Quando i pacchetti diventano più di uno, nello stesso repository, conviene uno strumento come Changesets, che raccoglie una nota per ogni modifica e calcola le versioni, o i commit convenzionali, che ricavano il numero dal messaggio di commit. Il repository non li usa.
-- **La versione di prova.** Prima di una versione che rompe conviene pubblicarne una di prova, per verificare la guida di migrazione su un'applicazione vera. npm lo permette senza strumenti nuovi: un numero con un suffisso, come `2.0.0-beta.0`, pubblicato con `npm publish --tag next`. L'etichetta `next` evita che `npm install` la scelga al posto dell'ultima definitiva: la installa solo chi la chiede per nome. Il suffisso conta anche per gli intervalli: una versione di prova come `1.5.0-beta.0` resta fuori da `^1.4.2`, anche se il numero ci starebbe, perché npm esclude le versioni con suffisso da un intervallo che non le nomina. Per la `2.0.0-beta.0` basta già il primo numero. L'appendice B non la descrive e il repository non la prevede: se un'organizzazione la usa, va scritta come procedura.
+- **La versione di prova.** Prima di una versione che rompe conviene pubblicarne una di prova, per verificare la guida di migrazione su un'applicazione vera. npm lo permette senza strumenti nuovi: un numero con un suffisso, come `2.0.0-beta.0`, pubblicato con `npm publish --tag next`. L'etichetta `next` evita che `npm install` la scelga al posto dell'ultima definitiva: la installa solo chi la chiede per nome. Il suffisso conta anche per gli intervalli: una versione di prova come `1.5.0-beta.0` resta fuori da `^1.4.2`, anche se il numero ci starebbe, perché npm esclude le versioni con suffisso da un intervallo che non le nomina. Per la `2.0.0-beta.0` basta già il primo numero. L'Appendice B non la descrive e il repository non la prevede: se un'organizzazione la usa, va scritta come procedura.
 
-Nel repository il registro e il numero di versione esistono solo per il pacchetto delle appendici, nella cartella `pacchetto/`. Il `package.json` è alla versione 1.1.0, e `pacchetto/CHANGELOG.md` ha due voci: la 1.0.0, il pacchetto nato al passo 6 dell'appendice B, e la 1.1.0, con i componenti aggiunti al passo C4 dell'appendice C. La voce 1.1.0 ha le tre sezioni di questo capitolo, e la sezione "Da fare nelle applicazioni" c'è anche se dice "Niente". Le cartelle `design-system/capitolo-NN/` invece non hanno registro: il `package.json` di `design-system/capitolo-15/` riporta un numero (`0.15.0`) che non corrisponde al criterio di questo capitolo, perché è un numero di cartella, non una promessa a chi usa un pacchetto.
+Nel repository il registro e il numero di versione esistono solo per il pacchetto delle appendici, nella cartella `pacchetto/`. Il `package.json` è alla versione 1.1.0, e `pacchetto/CHANGELOG.md` ha due voci: la 1.0.0, il pacchetto nato al passo 6 dell'Appendice B, e la 1.1.0, con i componenti aggiunti al passo C4 dell'Appendice C. La voce 1.1.0 ha le tre sezioni di questo capitolo, e la sezione "Da fare nelle applicazioni" c'è anche se dice "Niente". Le cartelle `design-system/capitolo-NN/` invece non hanno registro: il `package.json` di `design-system/capitolo-15/` riporta un numero (`0.15.0`) che non corrisponde al criterio di questo capitolo, perché è un numero di cartella, non una promessa a chi usa un pacchetto.
 
 ## Migrare le applicazioni
 
@@ -132,13 +132,13 @@ Un design system che cambia ha applicazioni che cambiano a velocità diverse. Il
 
 ### Più applicazioni su versioni diverse
 
-L'appendice B ricorda che l'intervallo predefinito di npm (`^1.4.2`) ammette correzioni e aggiunte e mai una versione che rompe. Ammettere non è ricevere: la versione installata è quella in `package-lock.json`, e resta quella finché qualcuno non aggiorna. Un'applicazione ferma a una versione vecchia è normale, e va trattata come un dato, non come un errore.
+L'Appendice B ricorda che l'intervallo predefinito di npm (`^1.4.2`) ammette correzioni e aggiunte e mai una versione che rompe. Ammettere non è ricevere: la versione installata è quella in `package-lock.json`, e resta quella finché qualcuno non aggiorna. Un'applicazione ferma a una versione vecchia è normale, e va trattata come un dato, non come un errore.
 
 Quante versioni sostenere insieme non è scritto da nessuna parte. È una decisione di chi possiede il sistema e di quanto costa la manutenzione. Un criterio semplice è sostenere la versione corrente e una precedente, e dire con chiarezza quando la precedente smette di ricevere correzioni. È una proposta: il repository di riferimento non ne sostiene più di una.
 
 ### La guida di migrazione
 
-La guida sta nel registro, nella sezione dei passi di migrazione, e l'appendice B dice come scriverla: che cosa cercare nel codice, con che cosa sostituirlo. Una buona guida è una lista di ricerche e sostituzioni, non un racconto. Esempio di forma:
+La guida sta nel registro, nella sezione dei passi di migrazione, e l'Appendice B dice come scriverla: che cosa cercare nel codice, con che cosa sostituirlo. Una buona guida è una lista di ricerche e sostituzioni, non un racconto. Esempio di forma:
 
 - cerca `--color-action-main` in tutto il codice e sostituisci con `--color-action-primary`;
 - cerca `variant="primary-old"` e usa `variant="primary"`;
@@ -152,7 +152,7 @@ Una migrazione è un lavoro che l'assistente fa bene se ha regole chiare, e male
 
 1. **Prima l'elenco.** Chiedi all'assistente di cercare i punti da cambiare e di restituire un elenco, senza modificare nulla. È lo stesso schema del prompt di verifica in `ai/prompt-di-esempio.md`, che legge e non tocca.
 2. **Poi le modifiche, a piccoli gruppi.** Una schermata o una cartella alla volta, con il controllo dopo ogni gruppo.
-3. **I controlli.** Il controllo del lavoro è `npm run check` dell'applicazione: la compilazione di TypeScript, la build, e `lint:css` se l'applicazione lo ha copiato. Il pacchetto dell'appendice B non porta con sé gli script di controllo del sistema, quindi una variabile CSS che non esiste più, in un'applicazione, non la segnala nessuno: per questo la ricerca del passo successivo resta necessaria. Un controllo che fallisce si corregge alla fonte, non si aggira (regola della sezione "Come lavorare").
+3. **I controlli.** Il controllo del lavoro è `npm run check` dell'applicazione: la compilazione di TypeScript, la build, e `lint:css` se l'applicazione lo ha copiato. Il pacchetto dell'Appendice B non porta con sé gli script di controllo del sistema, quindi una variabile CSS che non esiste più, in un'applicazione, non la segnala nessuno: per questo la ricerca del passo successivo resta necessaria. Un controllo che fallisce si corregge alla fonte, non si aggira (regola della sezione "Come lavorare").
 4. **La rilettura.** Una persona legge il risultato, con la checklist del capitolo 17. Per i testi e per il tono, la rilettura umana resta obbligatoria, come chiede il capitolo 10.
 
 Le regole non sono un vincolo tecnico del sistema: sono il modo in cui il lavoro si rende ripetibile.
@@ -228,7 +228,7 @@ Aggiungere una dipendenza nuova è un'altra cosa: la regola 7 di `CLAUDE.md` vuo
 
 ### Lo standard dei token che evolve
 
-Lo standard DTCG non è fermo. Il modulo Resolver, descritto nell'appendice A e anticipato nel capitolo 14, è il formato dello standard per temi e modalità. Il repository non lo usa: temi e marchi stanno in `themes` e `brands` dentro `tokens.json`, una convenzione del progetto che il capitolo 14 spiega. Passare al Resolver è una modifica al formato, e va fatta quando il numero di temi e marchi rende scomodo il file unico, non prima. Il capitolo 14 indica il punto: quando i marchi chiedono colori diversi nel tema scuro, una voce per ogni coppia non basta più.
+Lo standard DTCG non è fermo. Il modulo Resolver, descritto nell'Appendice A e anticipato nel capitolo 14, è il formato dello standard per temi e modalità. Il repository non lo usa: temi e marchi stanno in `themes` e `brands` dentro `tokens.json`, una convenzione del progetto che il capitolo 14 spiega. Passare al Resolver è una modifica al formato, e va fatta quando il numero di temi e marchi rende scomodo il file unico, non prima. Il capitolo 14 indica il punto: quando i marchi chiedono colori diversi nel tema scuro, una voce per ogni coppia non basta più.
 
 ## Chi decide
 
@@ -236,7 +236,7 @@ Un design system senza chi decide diventa una raccolta di eccezioni. Il libro di
 
 ### Chi possiede il sistema
 
-Ogni sistema ha un responsabile, e il suo nome va scritto nelle decisioni iniziali, come prevede la lista di controllo dell'appendice B. Il libro non può indicarlo. Un nome che manca produce richieste senza risposta, e la prima conseguenza è che le squadre fanno da sé.
+Ogni sistema ha un responsabile, e il suo nome va scritto nelle decisioni iniziali, come prevede la lista di controllo dell'Appendice B. Il libro non può indicarlo. Un nome che manca produce richieste senza risposta, e la prima conseguenza è che le squadre fanno da sé.
 
 Su GitHub il responsabile si può scrivere anche in un file, `CODEOWNERS`, nella radice del repository o in `.github/`. Ogni riga associa un percorso a una persona o a una squadra:
 
@@ -252,7 +252,7 @@ Da solo, il file chiede la revisione di quelle persone. Con la regola sul ramo `
 
 ### Come arriva una richiesta e come viene valutata
 
-L'appendice B elenca tre domande, in quest'ordine:
+L'Appendice B elenca tre domande, in quest'ordine:
 
 1. **Esiste già qualcosa che lo fa?** Spesso sì, con un altro nome. La risposta è un rimando alla documentazione, e forse una descrizione da migliorare.
 2. **Serve a più di una schermata?** Se serve una volta sola, resta nell'applicazione, costruito con i token. Un componente entra quando compare in tre schermate, come dice `CLAUDE.md`; un token o una variante possono entrare prima, perché costano meno.
@@ -266,7 +266,7 @@ Una squadra che costruisce una schermata può proporre un componente o un token.
 
 ### Le eccezioni
 
-Un'eccezione è una schermata che per una buona ragione non segue il sistema. L'appendice B dice come gestirla: non si nasconde, si scrive nel codice con un commento che dice perché e fino a quando. Un'eccezione senza scadenza è una variante non documentata.
+Un'eccezione è una schermata che per una buona ragione non segue il sistema. L'Appendice B dice come gestirla: non si nasconde, si scrive nel codice con un commento che dice perché e fino a quando. Un'eccezione senza scadenza è una variante non documentata.
 
 Chi concede l'eccezione è il responsabile del sistema, o una persona a cui lo delega. La concessione va scritta in una riga di `docs/debiti.md`, con la data in cui scade: il controllo delle scadenze la ricorda a tutti quando passa. Quando scade, l'eccezione torna alla regola o diventa una richiesta.
 
@@ -278,7 +278,7 @@ L'assistente propone, non decide. `CLAUDE.md` lo dice in più punti: chiedi quan
 
 Un design system ha valore se è usato. Il repository non misura l'uso: nessuno script del sistema conta quanti componenti compaiono nelle applicazioni. Questo è il primo limite da riconoscere.
 
-I segnali che indicano un uso debole sono quelli dell'appendice B: colori e misure fissi nelle applicazioni, pulsanti e campi ricreati nelle pagine, un assistente che ignora i componenti, applicazioni ferme a una versione vecchia, richieste che smettono di arrivare. L'ultimo è il più serio, e nessuno script lo trova.
+I segnali che indicano un uso debole sono quelli dell'Appendice B: colori e misure fissi nelle applicazioni, pulsanti e campi ricreati nelle pagine, un assistente che ignora i componenti, applicazioni ferme a una versione vecchia, richieste che smettono di arrivare. L'ultimo è il più serio, e nessuno script lo trova.
 
 Per misurare senza farne una classifica, conviene contare per applicazione, nel tempo, tre cose: i valori fuori dai token, i componenti ricreati, la versione del sistema installata. Un numero che sale o scende dice se il sistema si sta allontanando dalle applicazioni. Un confronto tra squadre, scritto in pubblico, le spinge a nascondere i problemi invece che a risolverli.
 
@@ -296,7 +296,7 @@ echo "Righe con un colore fisso: $colori"
 node -p "'Versione installata: ' + require('./package-lock.json').packages['node_modules/$pacchetto'].version"
 ```
 
-Sull'applicazione dell'appendice C dà 8 file su 11, nessun colore fisso e la versione 1.1.0. I tre file che non importano il pacchetto sono il punto d'ingresso, il logo e il titolo della pagina, e nessuno dei tre dovrebbe: il numero non va letto da solo. Conta come cambia nel tempo, salvato a ogni versione. I componenti ricreati, la terza misura, non si contano con una ricerca: si trovano rileggendo le schermate.
+Sull'applicazione dell'Appendice C dà 8 file su 11, nessun colore fisso e la versione 1.1.0. I tre file che non importano il pacchetto sono il punto d'ingresso, il logo e il titolo della pagina, e nessuno dei tre dovrebbe: il numero non va letto da solo. Conta come cambia nel tempo, salvato a ogni versione. I componenti ricreati, la terza misura, non si contano con una ricerca: si trovano rileggendo le schermate.
 
 Ascoltare chi usa il sistema è il controllo che manca in ogni elenco. Quattro domande bastano per cominciare: che cosa ti manca; che cosa ti è scomodo; che cosa rifai da capo ogni volta; che cosa hai costruito senza il sistema, e perché.
 
@@ -337,7 +337,7 @@ Cambiano questi file:
 - `ai/prompt-di-esempio.md`: i prompt che chiedono `npm run check` rimandano alla versione attiva;
 - `README.md` della radice: la voce del capitolo 18, spuntata e con il link al capitolo.
 
-Non cambiano i token, i componenti né l'appendice C. Le richieste di prova in `ai/richieste-di-prova.md` restano come sono.
+Non cambiano i token, i componenti né l'Appendice C. Le richieste di prova in `ai/richieste-di-prova.md` restano come sono.
 
 ## Prova
 
@@ -407,4 +407,4 @@ Se il punto 3 non ha una risposta, il nome non è ancora pronto per essere cambi
 
 ## Riepilogo
 
-Un design system evolve senza rompere ciò che esiste se ogni modifica è classificata (aggiunge, corregge, rompe), se chi rompe segue la procedura in tre tempi, e se chi usa il sistema sa che cosa cambia prima che cambi. Il repository ha i controlli che catturano molte rotture nel sistema stesso, compresi un nome ritirato dimenticato in un tema e un debito che cresce; le applicazioni le vedono dopo. Le regole concrete di modifica sono in `design-system/capitolo-15/docs/regole-d-uso.md`, nella sezione "Come cambiare il design system"; la numerazione delle versioni, il registro e i passi di migrazione sono nell'appendice B. Questo capitolo dice perché, e lascia le decisioni a chi possiede il sistema.
+Un design system evolve senza rompere ciò che esiste se ogni modifica è classificata (aggiunge, corregge, rompe), se chi rompe segue la procedura in tre tempi, e se chi usa il sistema sa che cosa cambia prima che cambi. Il repository ha i controlli che catturano molte rotture nel sistema stesso, compresi un nome ritirato dimenticato in un tema e un debito che cresce; le applicazioni le vedono dopo. Le regole concrete di modifica sono in `design-system/capitolo-15/docs/regole-d-uso.md`, nella sezione "Come cambiare il design system"; la numerazione delle versioni, il registro e i passi di migrazione sono nell'Appendice B. Questo capitolo dice perché, e lascia le decisioni a chi possiede il sistema.

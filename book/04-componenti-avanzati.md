@@ -311,9 +311,9 @@ La tabella di questo capitolo serve a leggere e ordinare. I bisogni che la super
 - **selezione delle righe**, con una casella per riga e una per tutte: capitolo 15;
 - **intestazione fissa** mentre si scorre: un `position: sticky` sulle intestazioni, che il componente non ha;
 - **densità**, cioè righe più basse per vedere più dati: il capitolo 14 spiega perché il sistema non l'ha ancora;
-- **paginazione**: capitolo 15 e appendice C; con migliaia di righe caricate un po' alla volta (virtualizzazione), la tabella dichiara il totale con `aria-rowcount` e la posizione di ogni riga con `aria-rowindex`;
+- **paginazione**: capitolo 15 e Appendice C; con migliaia di righe caricate un po' alla volta (virtualizzazione), la tabella dichiara il totale con `aria-rowcount` e la posizione di ogni riga con `aria-rowindex`;
 - **navigazione con le frecce** da una cella all'altra: richiede un altro ruolo, come spiegato sotto;
-- **stati vuoto e caricamento**: capitolo 15 e appendice C.
+- **stati vuoto e caricamento**: capitolo 15 e Appendice C.
 
 Il criterio per scegliere: `table` per leggere dati, anche con un pulsante o una casella in qualche cella. Il ruolo `grid` (da non confondere con la nostra griglia di card) serve solo quando le celle sono interattive e ci si muove tra loro con le frecce, come in un foglio di calcolo. Allora è un componente nuovo, con la sua tastiera e il suo README: si propone, non si ottiene aggiungendo un attributo alla tabella.
 

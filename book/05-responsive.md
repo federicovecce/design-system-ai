@@ -89,7 +89,7 @@ Una tipografia fluida, che cresce con la larghezza della finestra, si scrive in 
 font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
 ```
 
-Lo standard DTCG (appendice A) non ha un tipo per questo. Una `dimension` ha un numero e un'unità, `px` o `rem`, e nient'altro. Una funzione come `clamp()` non è un valore del formato.
+Lo standard DTCG (Appendice A) non ha un tipo per questo. Una `dimension` ha un numero e un'unità, `px` o `rem`, e nient'altro. Una funzione come `clamp()` non è un valore del formato.
 
 ![Grafico: la dimensione del testo cresce con una curva continua tratteggiata, oppure a gradini fissi che cambiano solo a una soglia](images/05-03-font-passi-contro-clamp.svg)
 
@@ -105,7 +105,7 @@ Se un giorno il testo fluido servirà, la forma accessibile combina un valore in
 
 ## Dai px ai rem
 
-Nel capitolo 2 abbiamo usato `px` per tutte le dimensioni, e l'appendice A segnalava il limite: un utente che aumenta il carattere predefinito del browser non vede crescere i testi fissati in `px`. Questo capitolo chiude il punto.
+Nel capitolo 2 abbiamo usato `px` per tutte le dimensioni, e l'Appendice A segnalava il limite: un utente che aumenta il carattere predefinito del browser non vede crescere i testi fissati in `px`. Questo capitolo chiude il punto.
 
 Le dimensioni dei font passano a `rem`, con 16 px uguali a 1 rem. Un token come `typography.fontSize.md` diventa:
 

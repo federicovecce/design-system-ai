@@ -56,7 +56,7 @@ design-system/capitolo-06/
 
 *Figura 6.2: la catena di generazione, da `tokens.json` ai file generati e ai controlli.*
 
-La catena è semplice. Il file `tokens.json` in formato DTCG, lo standard visto nell'appendice A, passa per uno script di build. Lo script produce i file che il codice usa.
+La catena è semplice. Il file `tokens.json` in formato DTCG, lo standard visto nell'Appendice A, passa per uno script di build. Lo script produce i file che il codice usa.
 
 ```
 tokens.json (DTCG)  →  validate  →  build  →  tokens.css  →  usage (componenti)
@@ -65,7 +65,7 @@ tokens.json (DTCG)  →  validate  →  build  →  tokens.css  →  usage (comp
 
 Per questa costruzione esistono strumenti già pronti. **Style Dictionary** è il più diffuso: legge i token DTCG, li trasforma con regole configurabili e produce CSS, JavaScript, TypeScript e altro. **Terrazzo** è più recente e segue lo stesso schema. Uno script proprio, come quello di questo capitolo, ha un costo diverso: dipendenze zero e un comportamento che si legge in un'ora, ma va mantenuto.
 
-Questo libro usa uno script proprio, per due ragioni. La prima: si vede ogni passaggio, ed è più facile capire che cosa succede con un riferimento. La seconda: la versione 2025.10 dello standard, quella dell'appendice A, è stabile, ma gli strumenti la stanno ancora raggiungendo. I colori scritti come oggetti con `components` e le dimensioni con `value` e `unit` sono le novità che uno strumento potrebbe non leggere ancora. Se il progetto cresce, Style Dictionary è la scelta naturale: prima di adottarlo, o di adottare qualunque strumento, verifica che supporti la 2025.10.
+Questo libro usa uno script proprio, per due ragioni. La prima: si vede ogni passaggio, ed è più facile capire che cosa succede con un riferimento. La seconda: la versione 2025.10 dello standard, quella dell'Appendice A, è stabile, ma gli strumenti la stanno ancora raggiungendo. I colori scritti come oggetti con `components` e le dimensioni con `value` e `unit` sono le novità che uno strumento potrebbe non leggere ancora. Se il progetto cresce, Style Dictionary è la scelta naturale: prima di adottarlo, o di adottare qualunque strumento, verifica che supporti la 2025.10.
 
 ### Il primo output: tokens.css
 
@@ -134,7 +134,7 @@ Questo libro li salva. Il diff di una modifica al colore mostra il valore vecchi
 
 ### Con più persone sullo stesso file
 
-Quando due persone cambiano token in rami diversi, il conflitto compare anche nei file generati, che nessuno ha scritto a mano. Non si risolve lì: si risolve in `tokens.json`, poi si rigenera, e i file generati tornano coerenti da soli. Se qualcuno dimentica di rigenerare, `npm run check:tokens` fallisce, e nella pipeline del capitolo 17 blocca la modifica prima che entri nel ramo principale. Con molte squadre sullo stesso sistema l'alternativa è non salvare i file generati e crearli nella pipeline o al momento della pubblicazione, come fa il pacchetto dell'appendice B. Chi decide quale strada prendere, e chi approva un cambio ai token, lo vediamo nel capitolo 18.
+Quando due persone cambiano token in rami diversi, il conflitto compare anche nei file generati, che nessuno ha scritto a mano. Non si risolve lì: si risolve in `tokens.json`, poi si rigenera, e i file generati tornano coerenti da soli. Se qualcuno dimentica di rigenerare, `npm run check:tokens` fallisce, e nella pipeline del capitolo 17 blocca la modifica prima che entri nel ramo principale. Con molte squadre sullo stesso sistema l'alternativa è non salvare i file generati e crearli nella pipeline o al momento della pubblicazione, come fa il pacchetto dell'Appendice B. Chi decide quale strada prendere, e chi approva un cambio ai token, lo vediamo nel capitolo 18.
 
 Il comando di build è:
 
@@ -163,7 +163,7 @@ Prima di generare i file, `validate.mjs` legge `tokens.json` e controlla:
 - ogni ruolo semantico ha una `$description`;
 - due token diversi non producono lo stesso nome CSS.
 
-Dal capitolo 15 il validatore controlla anche la forma del file (in questo capitolo non lo fa ancora): un nome con `.`, `{` o `}` è un errore, perché romperebbe i riferimenti; una chiave con `$` che lo standard non prevede è una "proprietà sconosciuta"; un token che ha anche dei figli è un errore. L'appendice A dice quali chiavi dello standard il repository rifiuta perché la build non le supporta.
+Dal capitolo 15 il validatore controlla anche la forma del file (in questo capitolo non lo fa ancora): un nome con `.`, `{` o `}` è un errore, perché romperebbe i riferimenti; una chiave con `$` che lo standard non prevede è una "proprietà sconosciuta"; un token che ha anche dei figli è un errore. L'Appendice A dice quali chiavi dello standard il repository rifiuta perché la build non le supporta.
 
 Lo script elenca tutti i problemi, con il percorso di ciascun token. Il messaggio è quello che serve per correggere: `color.brand.600: hex #1f6f79 non corrisponde a components`.
 

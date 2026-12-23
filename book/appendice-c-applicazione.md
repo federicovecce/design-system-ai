@@ -1,6 +1,6 @@
 # Appendice C: un'applicazione con il design system e l'AI
 
-L'appendice B finisce con un pacchetto pubblicato e una pagina di prova con un pulsante. Questa appendice racconta che cosa succede dopo: come si costruisce un'applicazione intera sopra quel pacchetto, facendo scrivere il codice a un assistente AI.
+L'Appendice B finisce con un pacchetto pubblicato e una pagina di prova con un pulsante. Questa appendice racconta che cosa succede dopo: come si costruisce un'applicazione intera sopra quel pacchetto, facendo scrivere il codice a un assistente AI.
 
 L'applicazione è una piccola gestione ordini dell'azienda immaginaria Acme s.r.l. Ha una testata con il marchio e l'accesso, una barra laterale, l'elenco degli ordini, il dettaglio, la creazione e la modifica, i dati da un server, tre lingue, le preferenze e il tema scuro. È nel repository, nella cartella `applicazione/`, e una copia gira su GitHub Pages. Le richieste che trovi qui sono quelle che l'hanno costruita: copiale nell'ordine e otterrai la stessa applicazione.
 
@@ -90,7 +90,7 @@ A ogni passo il ciclo è lo stesso.
 
 | Decisione | Scelta | Perché |
 | --- | --- | --- |
-| Nome del pacchetto | `@federicovecce/design-system` | Lo scope `@mia-azienda` dell'appendice B era un segnaposto |
+| Nome del pacchetto | `@federicovecce/design-system` | Lo scope `@mia-azienda` dell'Appendice B era un segnaposto |
 | Versione | `1.0.0` alla partenza, `1.1.0` con i componenti che mancano (passo C4) | Il numero della cartella `capitolo-15` (0.15.0) non è il numero del pacchetto |
 | Come arriva il pacchetto | Un file `.tgz` nel repository, installato con `file:` | Un libro non deve configurare un registro. Con un registro cambia il comando di installazione, il resto no |
 | Router | `react-router` | Pagine con indirizzo, pagine protette, blocco dell'uscita da un form con modifiche |
@@ -206,7 +206,7 @@ La parte più utile è la tabella "Dove stanno le cose":
 
 La regola su `select` è scritta qui, prima di ogni schermata, perché riguarda una scelta che un assistente fa da solo, e che nessun controllo automatico ferma. Un `ComboBox` usato per scegliere tra due lingue funziona, ma costringe a cancellare il testo per vedere le altre voci. Le regole d'uso del pacchetto lo dicono già: "Poche opzioni: usa un `<select class="input">`".
 
-Non serve invece una regola sulla utility `grid` di Tailwind. La classe del componente `Grid` nel pacchetto è `.ds-grid`, con il prefisso che l'appendice B consiglia (passo 6): la utility e il componente hanno nomi diversi, e un'applicazione può usare tutti e due.
+Non serve invece una regola sulla utility `grid` di Tailwind. La classe del componente `Grid` nel pacchetto è `.ds-grid`, con il prefisso che l'Appendice B consiglia (passo 6): la utility e il componente hanno nomi diversi, e un'applicazione può usare tutti e due.
 
 ### C3. I controlli dell'applicazione
 
@@ -279,7 +279,7 @@ pacchetto, poi build:lib, npm pack, e installa la 1.1.0 nell'applicazione.
 | `BarraLaterale` | Navigazione principale, con `aria-current="page"` | Ogni pagina |
 | `BarraSuperiore` | Testata: marchio e sessione (avatar, nome, Esci o Accedi) | Ogni pagina |
 
-La `Notifica` è la stessa che l'appendice B costruisce al passo 3, con lo stesso contratto. Chi ha seguito l'appendice B ce l'ha già, e in questo passo la verifica invece di costruirla: i due toni, il testo facoltativo, la storia vuota e quella nel tema scuro. Il testo è facoltativo perché la regione deve esistere prima dell'esito: una regione di stato che nasce insieme al testo spesso non viene letta (passo C11).
+La `Notifica` è la stessa che l'Appendice B costruisce al passo 3, con lo stesso contratto. Chi ha seguito l'Appendice B ce l'ha già, e in questo passo la verifica invece di costruirla: i due toni, il testo facoltativo, la storia vuota e quella nel tema scuro. Il testo è facoltativo perché la regione deve esistere prima dell'esito: una regione di stato che nasce insieme al testo spesso non viene letta (passo C11).
 
 Ogni componente nuovo ha il suo `README.md` in `pacchetto/components/`: `notifica/`, `caricamento/`, `paginazione/`, oltre a quelli delle barre.
 
@@ -1176,4 +1176,4 @@ Rimandi:
 - [capitolo 16](16-regole-per-ai.md): regole per l'AI;
 - [capitolo 17](17-verifica.md): verifica;
 - [capitolo 18](18-evoluzione.md): evoluzione;
-- [appendice B](appendice-b-design-system-da-zero.md): il pacchetto.
+- [Appendice B](appendice-b-design-system-da-zero.md): il pacchetto.

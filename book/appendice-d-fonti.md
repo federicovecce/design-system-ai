@@ -25,18 +25,18 @@ Le regole del libro stanno nel repository. Le fonti esterne che il testo cita so
 
 ## Token e strumenti del web
 
-- **Design Tokens Community Group, specifica 2025.10**: formato, colori e resolver: `https://www.designtokens.org/TR/2025.10/` (appendice A).
+- **Design Tokens Community Group, specifica 2025.10**: formato, colori e resolver: `https://www.designtokens.org/TR/2025.10/` (Appendice A).
 - **MDN — Container queries**: `https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries` (capitolo 5).
 
 ## Storybook
 
 - **Storybook e TypeScript**: compresa la sezione su TypeScript 7, che spiega perché i controlli non leggono i tipi: `https://storybook.js.org/docs/configure/integration/typescript` (capitolo 9).
 - **Test di accessibilità in Storybook**: `https://storybook.js.org/docs/writing-tests/accessibility-testing` (capitoli 9 e 17).
-- **Addon per Vitest**: il runner che esegue le funzioni `play` fuori dal catalogo: `https://storybook.js.org/docs/writing-tests/integrations/vitest-addon` (capitoli 9 e 17, appendice B).
+- **Addon per Vitest**: il runner che esegue le funzioni `play` fuori dal catalogo: `https://storybook.js.org/docs/writing-tests/integrations/vitest-addon` (capitoli 9 e 17, Appendice B).
 
 ## Versioni, Git e GitHub
 
-- **Semantic Versioning**: le tre parti del numero di versione: `https://semver.org/` (capitolo 18, appendice B).
+- **Semantic Versioning**: le tre parti del numero di versione: `https://semver.org/` (capitolo 18, Appendice B).
 - **Gli intervalli di versione di npm**: come `^1.4.2` tratta le versioni con suffisso: `https://github.com/npm/node-semver` (capitolo 18).
 - **npm publish e npm dist-tag**: la pubblicazione con un'etichetta come `next`: `https://docs.npmjs.com/cli/commands/npm-publish/` e `https://docs.npmjs.com/cli/commands/npm-dist-tag/` (capitolo 18).
 - **Changesets**: `https://github.com/changesets/changesets` (capitolo 18).

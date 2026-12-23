@@ -110,7 +110,7 @@ Un tema è una sostituzione: dice quale valore prende un ruolo, quando un certo 
 
 Il valore è un riferimento a un primitivo, come nel capitolo 2: un tema non scrive mai `#0f172a` direttamente. Così la regola del capitolo 2 resta vera anche nel tema scuro: cambiare un primitivo cambia tutti i ruoli che lo usano, in tutti i temi.
 
-I gruppi `themes` e `brands` sono una convenzione di questo progetto, non dello standard DTCG. Uno strumento generico li leggerebbe come token normali, con il percorso `themes.dark.semantic.color.surface.default`; solo la nostra build sa che sono sostituzioni. La strada dello standard è il modulo Resolver, anticipato nell'appendice A: primitivi comuni in un file, un file di ruoli per tema, e un documento che dice come combinarli. Conviene quando i temi e i marchi sono molti e i file si moltiplicano. Qui ci sono un tema e un marchio, e un solo file si legge meglio. Il prezzo è dichiarato: chi porta questi token in un altro strumento deve tradurre i due gruppi.
+I gruppi `themes` e `brands` sono una convenzione di questo progetto, non dello standard DTCG. Uno strumento generico li leggerebbe come token normali, con il percorso `themes.dark.semantic.color.surface.default`; solo la nostra build sa che sono sostituzioni. La strada dello standard è il modulo Resolver, anticipato nell'Appendice A: primitivi comuni in un file, un file di ruoli per tema, e un documento che dice come combinarli. Conviene quando i temi e i marchi sono molti e i file si moltiplicano. Qui ci sono un tema e un marchio, e un solo file si legge meglio. Il prezzo è dichiarato: chi porta questi token in un altro strumento deve tradurre i due gruppi.
 
 ### Dal file alla variabile CSS
 
@@ -208,7 +208,7 @@ Il rischio è un lampo: la pagina appare chiara per una frazione di secondo e po
 </script>
 ```
 
-Ogni riga ha un motivo. Il `meta` dice al browser, prima ancora del CSS, che la pagina ha due temi: lo sfondo iniziale segue il sistema invece di restare bianco. Appena l'attributo e il CSS ci sono, decide la riga `color-scheme` del tema scelto, compresa quella del tema chiaro in `:root`: così barre di scorrimento e controlli nativi seguono la scelta dell'utente, non quella del sistema. La funzione che si esegue subito non lascia nomi globali. `localStorage` può lanciare un errore, e senza `try` lo script si fermerebbe lasciando la pagina chiara. L'elenco dei valori ammessi scarta un valore vecchio o scritto a mano. E la preferenza del sistema è il ripiego quando non c'è una scelta salvata. L'applicazione dell'appendice C usa questo schema, con la chiave e il JSON delle sue preferenze (passo C12).
+Ogni riga ha un motivo. Il `meta` dice al browser, prima ancora del CSS, che la pagina ha due temi: lo sfondo iniziale segue il sistema invece di restare bianco. Appena l'attributo e il CSS ci sono, decide la riga `color-scheme` del tema scelto, compresa quella del tema chiaro in `:root`: così barre di scorrimento e controlli nativi seguono la scelta dell'utente, non quella del sistema. La funzione che si esegue subito non lascia nomi globali. `localStorage` può lanciare un errore, e senza `try` lo script si fermerebbe lasciando la pagina chiara. L'elenco dei valori ammessi scarta un valore vecchio o scritto a mano. E la preferenza del sistema è il ripiego quando non c'è una scelta salvata. L'applicazione dell'Appendice C usa questo schema, con la chiave e il JSON delle sue preferenze (passo C12).
 
 Tre casi restano fuori da questo schema. Con più schede aperte, una scelta fatta in una non arriva alle altre finché non si ricaricano: le raggiunge l'evento `storage`. Con il rendering sul server il tema si legge da un cookie, e il server scrive l'attributo direttamente nell'HTML. Con una Content Security Policy rigida, uno script in linea non parte senza un `nonce` o il suo hash nella politica.
 
@@ -467,7 +467,7 @@ Va scritto a mano: un tema decide quali ruoli cambiano e con quali primitivi, e 
 Per la stessa ragione per cui il componente non conosce il tema: un attributo su un contenitore vale per tutto ciò che c'è dentro, e lo stesso selettore funziona per la pagina intera e per una storia.
 
 **Posso usare `prefers-color-scheme` insieme ai temi?**
-Sì, ed è il comportamento consigliato: la preferenza del sistema è il valore di partenza, e la scelta dell'utente la sovrascrive. Serve uno script che legga l'una e l'altra e scriva `data-theme`, come quello della sezione "La scelta dell'utente". Il design system non lo include; l'applicazione dell'appendice C sì.
+Sì, ed è il comportamento consigliato: la preferenza del sistema è il valore di partenza, e la scelta dell'utente la sovrascrive. Serve uno script che legga l'una e l'altra e scriva `data-theme`, come quello della sezione "La scelta dell'utente". Il design system non lo include; l'applicazione dell'Appendice C sì.
 
 **Serve un tema ad alto contrasto?**
 È un tema come gli altri: un insieme di sostituzioni dei ruoli. Dichiara in `$extensions` se parte dal chiaro o dallo scuro, e va verificato come il tema scuro, con il contrasto più alto richiesto dal caso d'uso. Non è incluso in questo capitolo.
