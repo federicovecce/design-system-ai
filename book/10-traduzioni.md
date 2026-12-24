@@ -429,6 +429,8 @@ Il browser e il lettore di schermo usano l'attributo `lang` per scegliere la pro
 
 Per scoprire i problemi di layout non serve aspettare le traduzioni. La **pseudo-localizzazione** è una lingua finta, generata da un programma a partire dalla lingua di partenza: ogni lettera è sostituita da una simile con un accento, il testo è allungato di un terzo e chiuso tra parentesi quadre.
 
+### Due testi pseudo-localizzati
+
 ```text
 Salva                →  [Šàļvà···]
 3 ordini aperti      →  [3 öŕðîñî àþéŕţî······]

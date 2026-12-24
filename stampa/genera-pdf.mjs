@@ -139,7 +139,14 @@ function blocchi(righe, ctx) {
         corpo.push(righe[i].slice(Math.min(ind, rientro(righe[i]))));
         i++;
       }
-      html += `<pre class="codice"><code>${esc(corpo.join('\n'))}</code></pre>\n`;
+      // Uno schema di cartelle si legge intero: non va diviso tra due pagine.
+      const albero = corpo.length <= 40 && corpo.some((r) => /[├└]── /.test(r));
+      // A fondo pagina (le righe vuote non contano): sotto le 8 righe il blocco non si divide,
+      // da 8 in su le prime 4 restano insieme.
+      const piene = corpo.flatMap((r, n) => (r.trim() ? [n] : []));
+      const intero = albero || piene.length < 8;
+      const testa = intero ? '' : ` style="orphans: ${piene[3] + 1}"`;
+      html += `<pre class="codice${intero ? ' intero' : ''}"${testa}><code>${esc(corpo.join('\n'))}</code></pre>\n`;
       continue;
     }
 
@@ -242,7 +249,11 @@ function blocchi(righe, ctx) {
     const par = [l];
     i++;
     while (i < righe.length && !vuota(righe[i]) && !iniziaBlocco(righe, i)) { par.push(righe[i]); i++; }
-    const classe = /^\*Tabella [\dA-Z]+\.\d+:/.test(par[0]) ? ' class="didascalia"' : '';
+    // Sotto un titolo serve almeno una frase chiusa dal punto, o più di 4 righe (circa 360 caratteri):
+    // un'introduzione più corta segue il blocco che introduce, e si porta dietro il titolo.
+    const testo = par.join(' ').trim();
+    const sospeso = /<\/h[2-6]>\n$/.test(html) && testo.length <= 360 && !/[.!?][*_`"”»)]*$/.test(testo);
+    const classe = /^\*Tabella [\dA-Z]+\.\d+:/.test(par[0]) ? ' class="didascalia"' : sospeso ? ' class="introduce"' : '';
     html += `<p${classe}>${inline(par.join('\n'))}</p>\n`;
   }
   return html;
@@ -301,9 +312,12 @@ p { margin: 0 0 2.4mm; orphans: 2; widows: 2; hyphens: auto; text-align: justify
 strong { font-weight: 700; }
 code { font-family: Consolas, 'Courier New', monospace; font-size: 0.9em; background: #f1f3f4; padding: 0 0.15em; border-radius: 2px; overflow-wrap: break-word; hyphens: none; }
 pre.codice { font: 7.7pt/1.38 Consolas, 'Courier New', monospace; background: #f4f6f7; border-left: 2pt solid #1f6f78; padding: 2mm 2.5mm; margin: 0 0 3mm; white-space: pre-wrap; overflow-wrap: anywhere; orphans: 3; widows: 3; text-align: left; }
+pre.intero { break-inside: avoid; }
 pre.codice code { background: none; padding: 0; font-size: inherit; border-radius: 0; }
 ul, ol { margin: 0 0 2.6mm; padding-left: 5.5mm; }
 li { margin: 0 0 1mm; }
+p.introduce { break-after: avoid; }
+p.introduce + ul > li:first-child, p.introduce + ol > li:first-child { break-inside: avoid; }
 li > p { margin: 0 0 1mm; text-align: left; }
 li > ul, li > ol { margin: 1mm 0 1mm; }
 ul.caselle { list-style: none; padding-left: 1mm; }
@@ -313,7 +327,7 @@ li.casella.fatta::before { background: #1f6f78; border-color: #1f6f78; }
 blockquote { margin: 0 0 3mm; padding: 1.5mm 3mm; border-left: 2pt solid #b9c4c6; background: #f7f9f9; color: #222; }
 blockquote p { margin: 0 0 1.5mm; text-align: left; }
 blockquote p:last-child { margin-bottom: 0; }
-table { width: 100%; border-collapse: collapse; margin: 1mm 0 3.5mm; font-size: 8pt; line-height: 1.35; }
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 3.5mm; font-size: 8pt; line-height: 1.35; break-inside: avoid; }
 thead { display: table-header-group; }
 th, td { border-bottom: 0.5pt solid #c9d0d2; padding: 1.2mm 1.5mm; vertical-align: top; text-align: left; overflow-wrap: break-word; hyphens: auto; }
 td code, th code { overflow-wrap: anywhere; }

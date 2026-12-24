@@ -156,7 +156,9 @@ Il libro e il design system stanno nello stesso repository, `design-system-ai`. 
 
 > **Il repository è quello di fine libro.** Quando lo scarichi, il repository contiene già tutti i capitoli, tutte le versioni del design system (da `capitolo-01/` a `capitolo-15/`), il pacchetto e l'applicazione dell'Appendice C. Anche `CLAUDE.md` è quello finale: indica come versione attiva `design-system/capitolo-15/` e contiene regole che il libro spiega più avanti. Quando un capitolo dice che `CLAUDE.md` "ora indica" la sua versione, o mostra com'è fatto il repository "dopo questo capitolo", descrive lo stato a quel punto del libro. Per vedere quello stato, apri la cartella `design-system/capitolo-NN/` del capitolo: le versioni precedenti restano com'erano.
 
-Qui sotto c'è la parte del repository che serve a questo capitolo:
+Qui sotto c'è la parte del repository che serve a questo capitolo.
+
+### La parte del repository di questo capitolo
 
 ```text
 design-system-ai/

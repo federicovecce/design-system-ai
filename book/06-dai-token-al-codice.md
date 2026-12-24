@@ -36,6 +36,8 @@ Per seguire il libro non serve diventare esperti di TypeScript. Bastano tre cose
 
 Il progetto richiede Node.js in versione LTS, dalla 22.18 in poi. Gli script che leggono e generano i token sono file `.mjs`, JavaScript senza librerie: funzionano appena clonato il repository, senza installare nulla. L'unica dipendenza è di sviluppo, `typescript`, e serve a un solo comando, `npm run typecheck`. Si installa una volta con `npm install`. Il `tsconfig.json` attiva i controlli più severi.
 
+### Il repository di questo capitolo
+
 ```text
 design-system/capitolo-06/
 ├── package.json       # script: validate:tokens, build:tokens, check:tokens, typecheck, check
@@ -59,6 +61,8 @@ design-system/capitolo-06/
 *Figura 6.2: la catena di generazione, da `tokens.json` ai file generati e ai controlli.*
 
 La catena è semplice. Il file `tokens.json` in formato DTCG, lo standard visto nell'Appendice A, passa per uno script di build. Lo script produce i file che il codice usa.
+
+### La catena in breve
 
 ```text
 tokens.json (DTCG)  →  validate  →  build  →  tokens.css  →  usage (componenti)
