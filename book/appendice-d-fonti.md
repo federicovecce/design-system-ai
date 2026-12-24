@@ -13,6 +13,12 @@ Le regole del libro stanno nel repository. Le fonti esterne che il testo cita so
 - **WAI-ARIA Authoring Practices (APG)**: la guida W3C WAI ai pattern accessibili, come combo box e tabelle: `https://www.w3.org/WAI/ARIA/apg/` (capitolo 4).
 - **axe-core**: il motore di controllo usato dal pannello Accessibility di Storybook: `https://github.com/dequelabs/axe-core` (capitoli 9 e 17).
 
+## Librerie di comportamento
+
+- **React Aria Components** (Adobe): `https://react-aria.adobe.com/ComboBox` (Appendice F).
+- **Base UI**: `https://base-ui.com/react/components/combobox` (Appendice F).
+- **Radix UI**: `https://www.npmjs.com/package/radix-ui` (Appendice F).
+
 ## Date, ore e formati
 
 - **ISO 8601-1:2019**: Date and time — Representations for information interchange — Part 1: Basic rules, con la modifica Amd 1:2022. Il testo è a pagamento; la scheda è nel catalogo ISO, `https://www.iso.org/standard/70907.html`, e sul sito del comitato tecnico che la cura, ISO/TC 154: `https://www.isotc154.org/standards/iso-8601-1-2019/`. RFC 3339, qui sotto, ne è un profilo pubblico e gratuito (capitoli 12 e 13).

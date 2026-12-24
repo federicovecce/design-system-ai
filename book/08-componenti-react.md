@@ -219,7 +219,7 @@ Il messaggio per la lista vuota si passa con la proprietà `emptyMessage` (il pr
 
 ### Costruire o riusare?
 
-La combo box è difficile da scrivere bene: tastiera, annuncio ai lettori di schermo, posizionamento della lista, gestione del focus. Esistono librerie che fanno questo lavoro senza imporre lo stile, per esempio React Aria e Radix. Il libro non le usa: la combo box è scritta a mano perché il libro vuole mostrare il contratto. Per un progetto reale, la scelta giusta è spesso una libreria di comportamento sotto i propri componenti. Lo stile resta del design system; il comportamento difficile lo fa la libreria. Questa scelta va fatta con il team e va scritta nel README del componente.
+La combo box è difficile da scrivere bene: tastiera, annuncio ai lettori di schermo, posizionamento della lista, gestione del focus. Esistono librerie che fanno questo lavoro senza imporre lo stile, per esempio React Aria e Base UI (Radix, diffusa per altri componenti, non ha una combo box). Il libro non le usa: la combo box è scritta a mano perché il libro vuole mostrare il contratto. Per un progetto reale, la scelta giusta è spesso una libreria di comportamento sotto i propri componenti. Lo stile resta del design system; il comportamento difficile lo fa la libreria. Questa scelta va fatta con il team e va scritta nel README del componente. L'Appendice F la mette alla prova sulla combo box.
 
 ## L'applicazione di esempio
 

@@ -39,6 +39,7 @@ Questo glossario raccoglie, in ordine alfabetico, i termini tecnici che ricorron
 - **Istante**: un punto preciso nel tempo, scritto con la `Z` o con lo scostamento da UTC; il giorno in cui cade dipende dal fuso di chi guarda (capitolo 12).
 - **l10n** (localizzazione, localization): adattare il prodotto a un mercato, con traduzione, formati, valute, unità e altro ancora (capitolo 10).
 - **Layer**: lo strato di CSS (`@layer`) che decide quali regole vincono; Tailwind usa tra gli altri `theme`, `base`, `components` e `utilities` (capitolo 7).
+- **Libreria di comportamento**: una libreria che dà ai componenti tastiera, focus, attributi ARIA e posizione degli elenchi, senza imporre uno stile (Appendice F).
 - **Lingua di riserva** (fallback): la lingua in cui si cerca un testo quando la chiave manca in quella richiesta (capitolo 10).
 - **Lint**: un controllo che legge il codice senza eseguire l'applicazione e rifiuta forme vietate; `lint:css`, per esempio, rifiuta i valori arbitrari e le classi che non esistono (capitolo 17).
 - **Locale**: la coppia lingua e paese, come `de-CH`; le librerie di traduzione usano questo nome anche per il solo codice di lingua (capitolo 10).
@@ -48,6 +49,7 @@ Questo glossario raccoglie, in ordine alfabetico, i termini tecnici che ricorron
 - **Ora legale**: lo spostamento stagionale dell'orologio di un luogo, che produce ore che non esistono o che si ripetono (capitolo 13).
 - **Pacchetto**: la forma pubblicata e installabile del design system, con componenti compilati, tipi e gli altri file che servono alle applicazioni (Appendice B).
 - **Pipeline** (integrazione continua): i controlli eseguiti in automatico su un server a ogni pull request o modifica, gli stessi che si lanciano in locale (capitolo 17).
+- **Portale**: un elemento che React disegna in un punto del documento diverso da quello del componente, di solito in fondo a `<body>` (Appendice F).
 - **Preferenze dell'utente**: le scelte di lingua, formato, fuso e simili, raccolte in un punto solo e usate anche fuori dallo schermo, per esempio in mail e documenti (capitolo 11).
 - **Primitivo**: un token che dice quale valore c'è, per esempio `color.brand.600`; lo usano i token semantici (capitolo 2).
 - **Pseudo-localizzazione**: una lingua finta generata da un programma, con accenti, testo allungato e parentesi quadre, per trovare testi fissi e problemi di layout (capitolo 10).

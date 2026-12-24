@@ -77,6 +77,7 @@ design-system-ai/
 21. **Appendice C: un'applicazione con il design system e l'AI**: un'applicazione intera costruita sul pacchetto dell'Appendice B, con più pagine, dati dal server, form, lingue, preferenze e temi.
 22. **Appendice D: fonti e riferimenti**: gli indirizzi delle fonti esterne citate dal libro, dagli standard di accessibilità a RFC 3339, dall'archivio IANA alla documentazione degli assistenti AI.
 23. **Appendice E: glossario**: i termini usati nel libro, con il capitolo che li spiega.
+24. **Appendice F: adottare una libreria di comportamento**: quando mettere una libreria sotto un componente, con una prova sulla combo box e React Aria (bozza).
 
 ## Come iniziare
 
@@ -93,7 +94,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 
 ## Stato del progetto
 
-✅ Completo. Capitoli, appendici e codice sono pubblicati.
+✅ Completo. Capitoli, appendici e codice sono pubblicati. L'Appendice F è una bozza da rileggere.
 
 - [x] [Capitolo 1: perché un design system aiuta l'AI](book/01-perche-un-design-system.md) · design system: [`capitolo-01`](design-system/capitolo-01/)
 - [x] [Capitolo 2: token di design](book/02-token-di-design.md) · design system: [`capitolo-02`](design-system/capitolo-02/)
@@ -118,6 +119,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Appendice C: un'applicazione con il design system e l'AI](book/appendice-c-applicazione.md)
 - [x] [Appendice D: fonti e riferimenti](book/appendice-d-fonti.md)
 - [x] [Appendice E: glossario](book/appendice-e-glossario.md)
+- [ ] [Appendice F: adottare una libreria di comportamento](book/appendice-f-libreria-di-comportamento.md) (bozza, da rileggere)
 
 ## Come viene usata l'intelligenza artificiale
 

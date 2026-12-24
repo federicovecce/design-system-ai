@@ -42,6 +42,7 @@ const CAPITOLI = [
   'appendice-c-applicazione.md',
   'appendice-d-fonti.md',
   'appendice-e-glossario.md',
+  'appendice-f-libreria-di-comportamento.md',
 ];
 
 const TITOLO = 'Design system per sviluppare con l\u2019AI';
