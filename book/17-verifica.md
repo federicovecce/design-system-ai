@@ -1,4 +1,11 @@
+<!--
+Livello: avanzato
+Dipendenze: capitoli 6-16, Appendice B
+Stato: bozza del 23/12/2026 alle ore 10:31, da rivedere
+-->
 # Capitolo 17: verifica
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: avanzato.** Alla fine del capitolo saprai dire che cosa controllano davvero i controlli automatici, provarli rompendoli e rileggere a mano ciò che non coprono.
 
@@ -6,7 +13,7 @@ Le regole riducono gli errori, non li eliminano. Un assistente che ha letto `CLA
 
 Il codice di questo capitolo sta nella versione attiva, `design-system/capitolo-15/`: due script in `tokens/`, uno per i colori scritti a mano e uno per il contrasto. Altri file stanno nella radice del repository: i due controlli di Git, `.githooks/pre-commit` e `.githooks/commit-msg`, lo script `ai/controlla-controlli.mjs` che il secondo esegue, e la pipeline, `.github/workflows/check.yml`. Non esiste una cartella `design-system/capitolo-17/`: i due script entrano nella versione che si usa, e `design-system/README.md` lo dichiara.
 
-Una regola di metodo vale per tutto il capitolo: ogni controllo che descriviamo è un comando che hai eseguito tu. Dove un controllo manca, il testo lo dice. Un test visivo che non esiste nel repository è un test visivo *da fare*, non un test che c'è.
+Una regola di metodo vale per tutto il capitolo: ogni controllo descritto è un comando che hai eseguito tu. Dove un controllo manca, il testo lo dice. Un test visivo che non esiste nel repository è un test visivo *da fare*, non un test che c'è.
 
 ![Dieci passi in fila dentro un riquadro etichettato npm run check: token, debiti, traduzioni, formati, date, fusi, classi, tipi, applicazione, catalogo; il passo dei token comprende anche i colori scritti a mano e il contrasto, e quello dei debiti controlla scadenze e tetti dei debiti dichiarati. Sotto, un riquadro tratteggiato elenca ciò che il comando non guarda o guarda solo in parte: funzioni play, accessibilità, test visivi, dimensioni fisse nel CSS (contate da check:debiti ma non tokenizzate), e i rimandi di CLAUDE.md, che hanno un controllo a parte](images/17-01-passi-di-npm-run-check.svg)
 
@@ -443,18 +450,6 @@ Riporta la classe com'era. Scegli poi un'altra riga della tabella "Rompi e guard
 
 Dalla radice del repository, esegui `node ai/controlla-regole.mjs`: deve dire che tutti i rimandi di `CLAUDE.md` esistono. Infine esegui `sh .githooks/pre-commit` (su Windows, da Git Bash): deve fare le stesse cose e terminare senza errori.
 
-## Errori tipici
-
-- **Il controllo dei token fallisce dopo una modifica a `tokens.json`.** Il file generato è vecchio. Esegui `npm run build:tokens`, poi `npm run check`.
-- **Il contrasto fallisce dopo un marchio nuovo.** Il colore del marchio non passa in una delle quattro combinazioni, spesso nel tema scuro. Si sceglie un altro primitivo per il marchio; non si aggiunge la coppia ai limiti noti senza chiedere.
-- **`lint:css` non trova le classi appena aggiunte.** Il controllo legge `dist/app.css`. Esegui `npm run build:css` o il comando completo.
-- **Il catalogo non si costruisce, ma l'applicazione sì.** Una storia passa una proprietà che il componente non accetta. Correggi la storia, non il componente.
-- **Un test di interazione segna FAIL solo nel catalogo.** La funzione `play` non gira in `check`. Il problema è nella storia o nel componente, non nel comando.
-- **Il commit passa senza controlli.** Il controllo prima del commit non è attivo in questa copia del repository. Esegui `git config core.hooksPath .githooks`.
-- **Il commit si ferma con "il commit modifica 1 file di controllo".** Il commit tocca uno script di controllo, e il messaggio non ha la riga `Controllo-modificato:`. Se la modifica è stata chiesta, aggiungi al messaggio la riga con il motivo; se non lo è stata, toglila dal commit e chiedi.
-- **La pull request è rossa ma si può unire lo stesso.** Manca la regola sul ramo `main` che richiede i lavori di `check.yml`: si imposta nelle impostazioni del repository su GitHub.
-- **Il controllo dice che tutto va bene, ma un pulsante è sbagliato.** Il controllo non vede l'aspetto. Serve la checklist.
-
 ## Domande frequenti
 
 **Se `check` passa, il lavoro è finito?**
@@ -472,6 +467,22 @@ Perché il controllo guarda la forma, non l'intenzione. `dark:bg-surface-subtle`
 **Chi decide quando cambiare un controllo?**
 Una persona. Il controllo è una regola del progetto, e cambiarla cambia la qualità di tutto ciò che viene dopo.
 
+## Riepilogo
+
+La verifica ha tre livelli. Il primo sono i controlli automatici di `npm run check`: token, colori scritti a mano, contrasto per tema e marchio, debiti dichiarati, traduzioni, formati, date, fusi, classi, tipi e build, in circa cinque secondi. Il controllo prima del commit li esegue da solo, ma si può saltare; la pipeline su GitHub li ripete su ogni pull request, e quella non si salta. Il secondo sono gli strumenti che esistono ma non entrano in `check`, come il pannello di accessibilità, le funzioni `play` e il controllo dei rimandi di `CLAUDE.md`. Il terzo è la persona che legge con la checklist, aiutata da due comandi di ricerca. Un controllo si prova rompendolo, e i suoi messaggi si leggono per intero. Quello che manca, cioè le dimensioni fisse, i test visivi e l'esecuzione automatica delle funzioni `play` e di axe, è dichiarato come lavoro aperto, con la decisione che aspetta.
+
+## Errori comuni
+
+- **Il controllo dei token fallisce dopo una modifica a `tokens.json`.** Il file generato è vecchio. Esegui `npm run build:tokens`, poi `npm run check`.
+- **Il contrasto fallisce dopo un marchio nuovo.** Il colore del marchio non passa in una delle quattro combinazioni, spesso nel tema scuro. Si sceglie un altro primitivo per il marchio; non si aggiunge la coppia ai limiti noti senza chiedere.
+- **`lint:css` non trova le classi appena aggiunte.** Il controllo legge `dist/app.css`. Esegui `npm run build:css` o il comando completo.
+- **Il catalogo non si costruisce, ma l'applicazione sì.** Una storia passa una proprietà che il componente non accetta. Correggi la storia, non il componente.
+- **Un test di interazione segna FAIL solo nel catalogo.** La funzione `play` non gira in `check`. Il problema è nella storia o nel componente, non nel comando.
+- **Il commit passa senza controlli.** Il controllo prima del commit non è attivo in questa copia del repository. Esegui `git config core.hooksPath .githooks`.
+- **Il commit si ferma con "il commit modifica 1 file di controllo".** Il commit tocca uno script di controllo, e il messaggio non ha la riga `Controllo-modificato:`. Se la modifica è stata chiesta, aggiungi al messaggio la riga con il motivo; se non lo è stata, toglila dal commit e chiedi.
+- **La pull request è rossa ma si può unire lo stesso.** Manca la regola sul ramo `main` che richiede i lavori di `check.yml`: si imposta nelle impostazioni del repository su GitHub.
+- **Il controllo dice che tutto va bene, ma un pulsante è sbagliato.** Il controllo non vede l'aspetto. Serve la checklist.
+
 ## Verifica
 
 - [ ] `npm run check` termina senza errori dalla cartella `design-system/capitolo-15/`.
@@ -487,6 +498,13 @@ Una persona. Il controllo è una regola del progetto, e cambiarla cambia la qual
 
 Scegli una schermata della versione attiva, per esempio la schermata di elenco di `example-app/enterprise.tsx`. Applica la checklist di rilettura voce per voce. Per ogni voce "no", scrivi la riga di codice e il controllo che avrebbe dovuto trovarla. Se nessun controllo la trova, hai trovato una lacuna: annotala nella tabella della sezione "Misurare", senza correggere il controllo.
 
-## Riepilogo
+## Fonti del capitolo
 
-La verifica ha tre livelli. Il primo sono i controlli automatici di `npm run check`: token, colori scritti a mano, contrasto per tema e marchio, debiti dichiarati, traduzioni, formati, date, fusi, classi, tipi e build, in circa cinque secondi. Il controllo prima del commit li esegue da solo, ma si può saltare; la pipeline su GitHub li ripete su ogni pull request, e quella non si salta. Il secondo sono gli strumenti che esistono ma non entrano in `check`, come il pannello di accessibilità, le funzioni `play` e il controllo dei rimandi di `CLAUDE.md`. Il terzo è la persona che legge con la checklist, aiutata da due comandi di ricerca. Un controllo si prova rompendolo, e i suoi messaggi si leggono per intero. Quello che manca, cioè le dimensioni fisse, i test visivi e l'esecuzione automatica delle funzioni `play` e di axe, è dichiarato come lavoro aperto, con la decisione che aspetta.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
+
+- *Web Content Accessibility Guidelines (WCAG) 2.2* (W3C, 2023), `https://www.w3.org/TR/WCAG22/`.
+- *axe-core* (Deque Systems), `https://github.com/dequelabs/axe-core`.
+- *Test di accessibilità in Storybook* (Storybook), `https://storybook.js.org/docs/writing-tests/accessibility-testing`.
+- *Addon per Vitest* (Storybook), `https://storybook.js.org/docs/writing-tests/integrations/vitest-addon`.
+- *githooks*, con `pre-commit`, `commit-msg` e `core.hooksPath` (Git), `https://git-scm.com/docs/githooks`.
+- *About rulesets* e *About protected branches* (GitHub), `https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets` e `https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches`.

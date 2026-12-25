@@ -17,6 +17,7 @@ Le regole numerate sono in ordine di nascita, e il libro le cita con il numero: 
 - **Schermate:** regola 16.
 - **Che cosa entra nel design system:** la sezione "Che cosa entra nel design system".
 - **Azioni da chiedere prima:** regole 3, 7 e 10, e la sezione "Come lavorare". Sono permessi, non stile: nessun controllo li verifica, e nel dubbio ci si ferma e si chiede.
+- **Scrivere il libro:** le regole di scrittura dei capitoli stanno in `book/CLAUDE.md`.
 
 Il controllo dei rimandi è `node ai/controlla-regole.mjs`, dalla radice del repository: verifica che ogni percorso e ogni `npm run` citati in questo file, nei file di `ai/`, in `applicazione/CLAUDE.md` e nei file di `applicazione/ai/` esistano, e che la versione attiva sia scritta per intero solo qui e nelle righe del README che la indicano.
 

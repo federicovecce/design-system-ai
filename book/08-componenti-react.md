@@ -1,4 +1,11 @@
+<!--
+Livello: intermedio
+Dipendenze: capitoli 3, 4, 6 e 7
+Stato: bozza del 24/12/2026 alle ore 11:52, da rivedere
+-->
 # Capitolo 8: componenti in React
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai scrivere i componenti in React e TypeScript, con varianti e regole di accessibilità controllate dai tipi, e usarli in un'applicazione.
 
@@ -309,7 +316,7 @@ useEffect(() => {
 });
 ```
 
-L'effetto non ha l'elenco delle dipendenze, ed è un'eccezione voluta, non uno schema da copiare: si riaggancia a ogni render perché `onReset` legga sempre il valore e `onChange` correnti. React 19.2 ha `useEffectEvent` per lo stesso scopo; non lo usiamo perché richiederebbe a chi usa il sistema almeno quella versione. Il listener è sul form, non sul pulsante, perché il reset arriva dal form. Il campo ha due riferimenti: quello della pagina, che arriva con `ref`, e quello interno, che serve a raggiungere il form. Il componente li unisce in una sola funzione `setInputRef`.
+L'effetto non ha l'elenco delle dipendenze, ed è un'eccezione voluta, non uno schema da copiare: si riaggancia a ogni render perché `onReset` legga sempre il valore e `onChange` correnti. React 19.2 ha `useEffectEvent` per lo stesso scopo; il sistema non lo usa perché richiederebbe a chi usa il sistema almeno quella versione. Il listener è sul form, non sul pulsante, perché il reset arriva dal form. Il campo ha due riferimenti: quello della pagina, che arriva con `ref`, e quello interno, che serve a raggiungere il form. Il componente li unisce in una sola funzione `setInputRef`.
 
 Per provarlo nel browser, chiudi prima l'elenco con Esc. Finché è aperto, l'elenco sta sopra la parte di pagina sotto il campo (capitolo 4), pulsanti compresi: nella modalità multipla resta aperto dopo ogni scelta, e un clic nel punto in cui c'è Annulla arriva all'opzione che lo copre, che viene scelta o tolta. Non è un difetto del reset, ma è un effetto dell'elenco sovrapposto da conoscere.
 
@@ -411,7 +418,27 @@ Apri un terminale nella cartella `design-system/capitolo-08/`.
 8. Clicca sull'intestazione "Totale" della tabella: le righe devono salire, e l'intestazione deve dichiarare `aria-sort="ascending"`.
 9. In `example-app/esempi-errori.tsx`, togli un `@ts-expect-error`, poi esegui `npm run typecheck`. Deve fallire e indicare la riga, ora senza marcatore, con il suo errore di tipo.
 
-## Errori tipici
+## Domande frequenti
+
+**Il design system deve essere in React?** Non deve. Deve essere un contratto: varianti, stati, accessibilità. Il libro usa React per le ragioni dette all'inizio del capitolo, ma il contratto del capitolo 3 è valido anche in Vue o nei web component.
+
+**Perché i tipi e non solo i test?** I test controllano i casi che qualcuno ha pensato di scrivere. I tipi controllano ogni uso, anche quelli che nessuno ha previsto, e lo fanno prima di eseguire il codice. I test restano utili per il comportamento; i tipi per il contratto.
+
+**Posso usare una libreria di componenti invece di scriverli?** Sì, con la stessa cautela del capitolo 1: una libreria impone uno stile, e il design system deve decidere lo stile. Per il comportamento difficile, come la combo box, una libreria senza stile è spesso la scelta migliore. Va decisa con il team e documentata.
+
+**Cosa cambia se un componente cambia proprietà?** Il tipo cambia, e il compilatore segnala tutti gli usi da aggiornare. È il vantaggio principale del capitolo: una modifica al contratto non si propaga in silenzio.
+
+## Riepilogo
+
+- Un componente React è una funzione con proprietà: il `type` predefinito, le classi e il collegamento tra etichetta, aiuto ed errore stanno dentro, non nella pagina che lo usa.
+- Le varianti sono tipi: una variante inventata non compila.
+- Le regole di accessibilità diventano tipi quando possibile: `aria-label` obbligatorio per la sola icona, il valore della combo singola o multipla.
+- Il comportamento difficile, come la combo box, va testato nel browser: il compilatore non vede la tastiera.
+- L'applicazione di esempio importa i componenti da `src/` e non li copia.
+
+Nel prossimo capitolo i componenti si documentano e si provano in isolamento con Storybook.
+
+## Errori comuni
 
 **Una variante che il tipo non conosce.** `variant="tertiary"` non compila. Se l'assistente la aggiunge alla pagina, il compilatore lo segnala. Non si aggiunge una variante al tipo senza chiedere.
 
@@ -428,16 +455,6 @@ Apri un terminale nella cartella `design-system/capitolo-08/`.
 **Una lista di opzioni che cambia a ogni render.** `options={[...]}` scritta dentro il componente crea un array nuovo a ogni render. Il componente non ne soffre, ma per liste lunghe conviene definirla fuori dalla funzione.
 
 **Riscrivere il componente nella pagina.** Una combo box copiata nella pagina diverge dal sistema alla prima correzione. Il componente andava importato.
-
-## Domande frequenti
-
-**Il design system deve essere in React?** Non deve. Deve essere un contratto: varianti, stati, accessibilità. Il libro usa React per le ragioni dette all'inizio del capitolo, ma il contratto del capitolo 3 è valido anche in Vue o nei web component.
-
-**Perché i tipi e non solo i test?** I test controllano i casi che qualcuno ha pensato di scrivere. I tipi controllano ogni uso, anche quelli che nessuno ha previsto, e lo fanno prima di eseguire il codice. I test restano utili per il comportamento; i tipi per il contratto.
-
-**Posso usare una libreria di componenti invece di scriverli?** Sì, con la stessa cautela del capitolo 1: una libreria impone uno stile, e il design system deve decidere lo stile. Per il comportamento difficile, come la combo box, una libreria senza stile è spesso la scelta migliore. Va decisa con il team e documentata.
-
-**Cosa cambia se un componente cambia proprietà?** Il tipo cambia, e il compilatore segnala tutti gli usi da aggiornare. È il vantaggio principale del capitolo: una modifica al contratto non si propaga in silenzio.
 
 ## Verifica
 
@@ -460,12 +477,10 @@ Aggiungi a `ComboBox` la navigazione con Home e Fine, che porta alla prima e all
 
 Il modello di riferimento ARIA lascia libera la scelta con la lista aperta: Home può anche riportare il cursore all'inizio del testo. Qualunque scelta fai, scrivila nel README del componente.
 
-## Riepilogo
+## Fonti del capitolo
 
-- Un componente React è una funzione con proprietà: il `type` predefinito, le classi e il collegamento tra etichetta, aiuto ed errore stanno dentro, non nella pagina che lo usa.
-- Le varianti sono tipi: una variante inventata non compila.
-- Le regole di accessibilità diventano tipi quando possibile: `aria-label` obbligatorio per la sola icona, il valore della combo singola o multipla.
-- Il comportamento difficile, come la combo box, va testato nel browser: il compilatore non vede la tastiera.
-- L'applicazione di esempio importa i componenti da `src/` e non li copia.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
 
-Nel prossimo capitolo i componenti si documentano e si provano in isolamento con Storybook.
+- *React Aria Components, ComboBox* (Adobe), `https://react-aria.adobe.com/ComboBox`.
+- *Base UI, Combobox* (Base UI), `https://base-ui.com/react/components/combobox`.
+- *Radix UI* (npm), `https://www.npmjs.com/package/radix-ui`.

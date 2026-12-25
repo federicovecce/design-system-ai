@@ -40,8 +40,8 @@
   <text x="44" y="252" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Funzioni play: girano solo aprendo la storia nel catalogo.</text>
   <text x="44" y="274" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Accessibilità: il pannello vede solo le storie aperte.</text>
   <text x="44" y="296" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Test visivi: non esistono nel repository.</text>
-  <text x="480" y="250" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Dimensioni fisse nel CSS (1px, 2px): check:debiti</text>
-  <text x="480" y="268" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">le conta contro un tetto, senza tokenizzarle (cap. 18).</text>
+  <text x="480" y="250" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Dimensioni fisse (1px, 2px): check:debiti le conta</text>
+  <text x="480" y="268" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">contro un tetto, senza tokenizzarle (capitolo 18).</text>
   <text x="480" y="292" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Rimandi di CLAUDE.md: node ai/controlla-regole.mjs,</text>
   <text x="480" y="310" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">dalla radice, a parte.</text>
 </svg>

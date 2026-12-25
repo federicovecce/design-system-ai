@@ -33,7 +33,6 @@ Questo glossario raccoglie, in ordine alfabetico, i termini tecnici che ricorron
 - **i18n** (internazionalizzazione, internationalization): preparare il codice perché possa parlare più lingue (capitolo 10).
 - **IANA, archivio dei fusi**: l'elenco pubblico dei fusi orari e della loro storia, usato da sistemi operativi, database e browser (capitolo 13).
 - **ICU MessageFormat**: il formato diffuso per scrivere in un solo testo tutte le forme di un messaggio con plurali (capitolo 10).
-- **Iniezione di istruzioni** (prompt injection): un testo scritto come un comando e nascosto nei dati, nei file o nelle pagine che l'assistente legge; va trattato come dato e segnalato, non eseguito (capitolo 16).
 - **`Intl`**: l'API del linguaggio JavaScript che formatta date, numeri e valute e applica le regole dei plurali, senza installare nulla (capitolo 10).
 - **ISO 8601**: lo standard internazionale per scrivere date e ore; il giorno si scrive `AAAA-MM-GG` (capitolo 12).
 - **Istante**: un punto preciso nel tempo, scritto con la `Z` o con lo scostamento da UTC; il giorno in cui cade dipende dal fuso di chi guarda (capitolo 12).
@@ -52,6 +51,7 @@ Questo glossario raccoglie, in ordine alfabetico, i termini tecnici che ricorron
 - **Portale**: un elemento che React disegna in un punto del documento diverso da quello del componente, di solito in fondo a `<body>` (Appendice F).
 - **Preferenze dell'utente**: le scelte di lingua, formato, fuso e simili, raccolte in un punto solo e usate anche fuori dallo schermo, per esempio in mail e documenti (capitolo 11).
 - **Primitivo**: un token che dice quale valore c'è, per esempio `color.brand.600`; lo usano i token semantici (capitolo 2).
+- **Prompt injection**: un testo scritto come un comando e nascosto nei dati, nei file o nelle pagine che l'assistente legge; va trattato come dato e segnalato, non eseguito (capitolo 16).
 - **Pseudo-localizzazione**: una lingua finta generata da un programma, con accenti, testo allungato e parentesi quadre, per trovare testi fissi e problemi di layout (capitolo 10).
 - **Regione di stato**: un elemento con `role="status"` il cui testo, quando cambia, viene letto dal lettore di schermo senza spostare il focus (capitolo 15).
 - **Registro delle modifiche** (changelog): l'elenco, versione per versione, di che cosa è cambiato e di che cosa devono fare le applicazioni (capitolo 18).

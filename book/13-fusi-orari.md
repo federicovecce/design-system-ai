@@ -1,10 +1,17 @@
+<!--
+Livello: avanzato
+Dipendenze: capitoli 11 e 12
+Stato: bozza del 23/12/2026 alle ore 10:31, da rivedere
+-->
 # Capitolo 13: fusi orari
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: avanzato.** Alla fine del capitolo saprai salvare, mostrare e inserire istanti e ore locali in fusi diversi, gestendo l'ora legale.
 
 Un'applicazione enterprise ha utenti, clienti e server in posti diversi. Lo stesso istante è le 9:00 a Milano, le 8:00 a Londra e le 3:00 a New York, e ognuno si aspetta di leggere la propria ora. Il capitolo 12 ha distinto il giorno dall'istante: un compleanno è un giorno, la creazione di un ordine è un istante. Questo capitolo si occupa degli istanti e delle ore locali: come salvarli, in quale fuso mostrarli, come farli inserire, e che cosa succede quando l'orologio di un luogo cambia.
 
-Il formato ISO del capitolo 12 è lo stesso anche qui. Un istante si scrive `2026-12-13T08:00:00Z`, con la `Z` che dice "UTC". Per il giorno di calendario, i tre tipi di data e il formato ISO rimandiamo al capitolo 12.
+Il formato ISO del capitolo 12 è lo stesso anche qui. Un istante si scrive `2026-12-13T08:00:00Z`, con la `Z` che dice "UTC". Per il giorno di calendario, i tre tipi di data e il formato ISO il riferimento è il capitolo 12.
 
 Versione del design system: `design-system/capitolo-13/`. Parte dalla versione del capitolo 12 e aggiunge il modulo `src/date/fusi.ts`, il fuso tra le preferenze di formato e le proprietà `fuso` e `conFuso` del componente `Data`.
 
@@ -75,7 +82,7 @@ Due volte l'anno l'orologio di molti paesi cambia. In Italia l'ultima domenica d
 
 **L'ora che non esiste.** Il 29 marzo 2026 alle 02:30 non c'è: l'orologio salta da 02:00 a 03:00. Un campo che accetta "02:30" e lo salva come istante non sa in quale momento collocarlo. Il design system distingue tre casi con `esitoOra`: l'ora è normale, non esiste, o si ripete.
 
-**L'ora che esiste due volte.** Il 25 ottobre 2026 l'orologio torna da 03:00 a 02:00, e le 02:30 si ripetono. Quale delle due intendiamo? La risposta è nel modo di scegliere: `istanteDaOra` con `'prima'` prende la prima occorrenza (00:30 UTC), con `'dopo'` la seconda (01:30 UTC). Va deciso e scritto, non lasciato al caso.
+**L'ora che esiste due volte.** Il 25 ottobre 2026 l'orologio torna da 03:00 a 02:00, e le 02:30 si ripetono. Quale delle due si intende? La risposta è nel modo di scegliere: `istanteDaOra` con `'prima'` prende la prima occorrenza (00:30 UTC), con `'dopo'` la seconda (01:30 UTC). Va deciso e scritto, non lasciato al caso.
 
 **I giorni di 23 e di 25 ore.** Il 29 marzo ha 23 ore: va da 23:00 UTC del 28 a 22:00 UTC del 29. Il 25 ottobre ne ha 25. Un calcolo che somma 24 ore a un istante sbaglia due giorni l'anno, senza che nessuno se ne accorga.
 
@@ -378,20 +385,6 @@ Per verificare che il capitolo funzioni, si fanno quattro prove.
    node -e "import('./src/date/fusi.ts').then((m) => console.log(m.esitoOra('2026-03-29T02:30', 'Europe/Rome'), m.istanteDaOraSpostata('2026-03-29T02:30', 'Europe/Rome')))"
    ```
 
-## Errori tipici
-
-- **L'ora del server.** `new Date(ordine.creato).getHours()` restituisce l'ora del fuso in cui gira il codice, non quella dell'utente. La regola è usare `Data` con `tipo: 'istante'`.
-- **Lo scostamento fisso.** Salvare `+01:00` per un luogo sbaglia da fine marzo a fine ottobre. Salvare il fuso `Europe/Rome` è corretto.
-- **La sigla come fuso.** "CET" o "EST" nei dati non dicono il luogo e non dicono quando cambia l'ora. Il fuso si salva come nome IANA, passato da `fusoCanonico`.
-- **Le 24 ore.** Sommare un giorno in millisecondi a un istante sbaglia nei giorni del cambio d'ora. Usare `stessaOraDomani`, o `aggiungiGiorni` sul giorno del calendario.
-- **Il fuso implicito.** Un campo che accetta "09:00" senza dire di quale luogo è l'orario produce appuntamenti sbagliati in silenzio. Dichiararlo nell'etichetta è la prima cosa da fare.
-- **Il giorno di calendario nel fuso sbagliato.** Una scadenza mostrata nel fuso delle preferenze, invece che come giorno, si sposta di un giorno per chi ha scelto un fuso a ovest.
-- **I test nel proprio fuso.** Un test che passa solo sul computer di chi lo ha scritto non prova niente. Il fuso va passato esplicitamente, e i test si ripetono con il fuso della macchina cambiato.
-- **Il filtro sul giorno UTC.** Filtrare "oggi" con `new Date().toISOString().slice(0, 10)` usa il giorno UTC. Il filtro corretto è l'intervallo di `intervalloGiornoNelFuso`.
-- **La ricorrenza come lista UTC.** Salvare gli istanti di ogni lunedì come UTC fissa l'orario di un anno e lo sposta di un'ora due volte l'anno. Salvare la regola.
-- **L'evento futuro come istante.** Un appuntamento tra un anno salvato solo in UTC si sposta se il paese cambia le regole. Salvare l'ora locale e il fuso.
-- **Il lavoro notturno alle 02:30.** Nei giorni del cambio d'ora non gira, o gira due volte. I lavori tecnici si pianificano in UTC.
-
 ## Domande frequenti
 
 **Perché non salvare tutto in ora locale dell'utente?** Perché l'utente cambia fuso (viaggi, trasferimenti) e il dato resterebbe con l'etichetta sbagliata. Un istante in UTC significa lo stesso per tutti; l'ora locale significa qualcosa solo con il suo fuso.
@@ -409,6 +402,29 @@ Per verificare che il capitolo funzioni, si fanno quattro prove.
 **Serve un selettore di fuso in ogni schermata?** No. Serve dove l'utente deve scegliere un luogo per un evento. Dove il fuso è implicito (la schermata del proprio calendario) non serve, e aggiungerlo confonde.
 
 **Che cosa succede se l'Unione europea abolisce l'ora legale?** Il dibattito c'è da anni. Se succede, l'archivio pubblicherà le regole nuove, e i dati salvati come questo capitolo chiede resteranno giusti: gli istanti passati non cambiano, gli eventi futuri sono ore locali con il fuso, e le ricorrenze sono regole. Gli unici dati da ricalcolare sono le colonne derivate.
+
+## Riepilogo
+
+- Un istante si salva in UTC e si mostra nel fuso di chi guarda o in quello del luogo dell'evento.
+- Lo scostamento è il valore di un istante; il fuso è la regola del luogo, e si salva come nome IANA nella forma di `fusoCanonico`.
+- L'ora legale crea ore che non esistono e ore che si ripetono, e giorni di 23 e 25 ore; nel mondo ci sono anche scostamenti di mezz'ora, cambi a mezzanotte e giorni saltati. Vanno gestiti con funzioni dedicate, non con somme di millisecondi.
+- Gli eventi futuri si salvano come ora locale con il fuso, gli appuntamenti ricorrenti come regola, e i giorni del calendario non si convertono.
+- I filtri e le scadenze traducono un giorno in un intervallo di istanti nel fuso giusto.
+- Il codice `src/date/fusi.ts`, i formattatori di `formati.ts` e il componente `Data` danno la forma del capitolo; i test in `src/date/fusi.test.mjs` ne fissano i casi, in più fusi.
+
+## Errori comuni
+
+- **L'ora del server.** `new Date(ordine.creato).getHours()` restituisce l'ora del fuso in cui gira il codice, non quella dell'utente. La regola è usare `Data` con `tipo: 'istante'`.
+- **Lo scostamento fisso.** Salvare `+01:00` per un luogo sbaglia da fine marzo a fine ottobre. Salvare il fuso `Europe/Rome` è corretto.
+- **La sigla come fuso.** "CET" o "EST" nei dati non dicono il luogo e non dicono quando cambia l'ora. Il fuso si salva come nome IANA, passato da `fusoCanonico`.
+- **Le 24 ore.** Sommare un giorno in millisecondi a un istante sbaglia nei giorni del cambio d'ora. Usare `stessaOraDomani`, o `aggiungiGiorni` sul giorno del calendario.
+- **Il fuso implicito.** Un campo che accetta "09:00" senza dire di quale luogo è l'orario produce appuntamenti sbagliati in silenzio. Dichiararlo nell'etichetta è la prima cosa da fare.
+- **Il giorno di calendario nel fuso sbagliato.** Una scadenza mostrata nel fuso delle preferenze, invece che come giorno, si sposta di un giorno per chi ha scelto un fuso a ovest.
+- **I test nel proprio fuso.** Un test che passa solo sul computer di chi lo ha scritto non prova niente. Il fuso va passato esplicitamente, e i test si ripetono con il fuso della macchina cambiato.
+- **Il filtro sul giorno UTC.** Filtrare "oggi" con `new Date().toISOString().slice(0, 10)` usa il giorno UTC. Il filtro corretto è l'intervallo di `intervalloGiornoNelFuso`.
+- **La ricorrenza come lista UTC.** Salvare gli istanti di ogni lunedì come UTC fissa l'orario di un anno e lo sposta di un'ora due volte l'anno. Salvare la regola.
+- **L'evento futuro come istante.** Un appuntamento tra un anno salvato solo in UTC si sposta se il paese cambia le regole. Salvare l'ora locale e il fuso.
+- **Il lavoro notturno alle 02:30.** Nei giorni del cambio d'ora non gira, o gira due volte. I lavori tecnici si pianificano in UTC.
 
 ## Verifica
 
@@ -429,11 +445,14 @@ Poi decidere quale orario scrivere nell'invito per New York. Tra l'8 e il 29 mar
 
 Per finire, aggiungere Sydney all'elenco delle sedi. A che ora è la riunione per Sydney il 31 marzo, e a che ora il 7 aprile? Perché cambia, se a Milano tra le due date l'orologio non si è mosso?
 
-## Riepilogo
+## Fonti del capitolo
 
-- Un istante si salva in UTC e si mostra nel fuso di chi guarda o in quello del luogo dell'evento.
-- Lo scostamento è il valore di un istante; il fuso è la regola del luogo, e si salva come nome IANA nella forma di `fusoCanonico`.
-- L'ora legale crea ore che non esistono e ore che si ripetono, e giorni di 23 e 25 ore; nel mondo ci sono anche scostamenti di mezz'ora, cambi a mezzanotte e giorni saltati. Vanno gestiti con funzioni dedicate, non con somme di millisecondi.
-- Gli eventi futuri si salvano come ora locale con il fuso, gli appuntamenti ricorrenti come regola, e i giorni del calendario non si convertono.
-- I filtri e le scadenze traducono un giorno in un intervallo di istanti nel fuso giusto.
-- Il codice `src/date/fusi.ts`, i formattatori di `formati.ts` e il componente `Data` danno la forma del capitolo; i test in `src/date/fusi.test.mjs` ne fissano i casi, in più fusi.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
+
+- *ISO 8601-1:2019* (ISO, 2019), con la modifica Amd 1:2022: scheda nel catalogo ISO, `https://www.iso.org/standard/70907.html`, e pagina del comitato ISO/TC 154, `https://www.isotc154.org/standards/iso-8601-1-2019/`.
+- *RFC 3339, Date and Time on the Internet: Timestamps* (IETF, 2002), `https://www.rfc-editor.org/rfc/rfc3339`.
+- *RFC 9557, Date and Time on the Internet: Timestamps with Additional Information* (IETF, 2024), `https://www.rfc-editor.org/rfc/rfc9557`.
+- *Archivio dei fusi orari (tz database)* (IANA), `https://www.iana.org/time-zones`.
+- *CLDR, Common Locale Data Repository* (Unicode Consortium), `https://cldr.unicode.org/`.
+- *ECMA-402, la specifica di `Intl`* (TC39), `https://tc39.es/ecma402/`.
+- *Temporal*, documentazione della proposta (TC39), `https://tc39.es/proposal-temporal/docs/`, e supporto nei browser e in Node (MDN Web Docs), `https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal`.

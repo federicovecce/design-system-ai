@@ -1,4 +1,11 @@
+<!--
+Livello: intermedio
+Dipendenze: capitoli 8 e 9
+Stato: bozza del 24/12/2026 alle ore 19:50, da rivedere
+-->
 # Capitolo 10: traduzioni e localizzazione
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai togliere i testi dal codice usando chiavi e dizionari, gestire plurali e formati, e tradurre le chiavi mancanti con l'AI sotto il tuo controllo.
 
@@ -34,7 +41,7 @@ Ogni lingua si indica con un codice standard, lo stesso dell'attributo `lang` de
 - `it`, `en`, `de`: solo la lingua.
 - `it-CH`, `en-GB`, `de-CH`: la lingua e il paese. Il paese non cambia le parole, o le cambia poco, ma cambia i formati: lo stesso importo in euro è `1.120,00 €` in `de` e `EUR 1'120.00` in `de-CH` (con l'apostrofo della tastiera nei dati Unicode recenti, con quello tipografico `’` nei precedenti: il capitolo 11 racconta il cambio); la stessa data è `13/12/26` in `it` e `12/13/26` in `en-US`.
 
-La coppia lingua e paese si chiama ***locale***. È la parola che si incontra in tutte le librerie: `locale="it"`, `lng: 'de'`. In questo capitolo usiamo tre codici senza paese, `it`, `en` e `de`: bastano finché il prodotto non deve distinguere, per esempio, la Germania dalla Svizzera.
+La coppia lingua e paese si chiama ***locale***. È la parola che si incontra in tutte le librerie: `locale="it"`, `lng: 'de'`. Questo capitolo usa tre codici senza paese, `it`, `en` e `de`: bastano finché il prodotto non deve distinguere, per esempio, la Germania dalla Svizzera.
 
 ### I pezzi di un sistema di i18n
 
@@ -45,7 +52,7 @@ Tutti i sistemi di internazionalizzazione, dal più piccolo alla libreria più c
 *Figura 10.1: i quattro pezzi di ogni sistema di i18n, con il loro nome nel repository, in i18next e in react-intl.*
 
 - **La lingua corrente.** Un valore unico per tutta l'applicazione, che ogni componente può leggere. Da dove arriva è una scelta di prodotto: la preferenza salvata dall'utente, poi la lingua del browser (`navigator.languages`), poi una lingua di riserva.
-- **Il catalogo dei messaggi.** Un dizionario per lingua: a ogni chiave corrisponde un testo. Qui lo chiamiamo *dizionario*; le librerie lo chiamano *messages*, *resources* o *catalog*.
+- **Il catalogo dei messaggi.** Un dizionario per lingua: a ogni chiave corrisponde un testo. Qui si chiama *dizionario*; le librerie lo chiamano *messages*, *resources* o *catalog*.
 - **La funzione di traduzione.** Per convenzione si chiama `t()`. Riceve una chiave e le variabili, cerca il testo nel dizionario della lingua corrente e sostituisce le variabili.
 - **Il formato.** Le regole che dipendono dalla lingua: quale forma del plurale usare, come scrivere un numero o una data. Non si scrivono a mano: le fornisce il browser, con l'API `Intl`.
 
@@ -90,7 +97,7 @@ export const en: Dizionario = {
 Due dettagli contano:
 
 - **Il nome dice il ruolo, non il contenuto.** `azione.salva` resta valido anche se domani il pulsante dice "Conferma". `pulsante.salva-ora` invecchia con il testo. È lo stesso principio dei token del capitolo 2: `--color-action-primary` dice a cosa serve, non che colore è.
-- **Il tipo protegge le chiavi.** `Testi` è il tipo del dizionario italiano. Il dizionario inglese è dichiarato con il tipo `Dizionario`, costruito sulle chiavi dell'italiano: se manca una chiave, o se ne ha una che l'italiano non ha, il compilatore si ferma. Una chiave che non esiste non compila, come una variante di `Button` che non esiste. Nel file vero il tipo ha una sola eccezione, per i plurali delle altre lingue: la vediamo nella sezione sui plurali.
+- **Il tipo protegge le chiavi.** `Testi` è il tipo del dizionario italiano. Il dizionario inglese è dichiarato con il tipo `Dizionario`, costruito sulle chiavi dell'italiano: se manca una chiave, o se ne ha una che l'italiano non ha, il compilatore si ferma. Una chiave che non esiste non compila, come una variante di `Button` che non esiste. Nel file vero il tipo ha una sola eccezione, per i plurali delle altre lingue: la spiega la sezione sui plurali.
 
 Questo meccanismo è scritto a mano, in poche decine di righe: un dizionario per lingua, una funzione `t()`, un contesto React con la lingua corrente. Le applicazioni vere usano di solito una libreria, e la sezione "Le librerie di i18n" più avanti le presenta e spiega perché qui non ne abbiamo aggiunta una.
 
@@ -112,7 +119,7 @@ La lingua corrente arriva dal `LinguaProvider`, che avvolge l'applicazione o, in
 
 Il componente non sa in quale lingua sta parlando. Riceve il testo già tradotto, come riceve `label` oggi.
 
-Il nostro meccanismo non ha una lingua di riserva, e non per dimenticanza: il tipo `Dizionario` obbliga ogni lingua ad avere tutte le chiavi, quindi una chiave mancante è un errore di compilazione e non un buco da coprire mentre l'applicazione gira.
+Il meccanismo del repository non ha una lingua di riserva, e non per dimenticanza: il tipo `Dizionario` obbliga ogni lingua ad avere tutte le chiavi, quindi una chiave mancante è un errore di compilazione e non un buco da coprire mentre l'applicazione gira.
 
 ## Le librerie di i18n
 
@@ -160,11 +167,11 @@ Le cose da sapere:
 
 - **Le variabili si scrivono con due graffe**, `{{count}}`, non una.
 - **Il plurale è un suffisso della chiave.** Si chiede `t('ordini', { count: 3 })` e la libreria cerca `ordini_one` o `ordini_other`, scegliendo con le stesse regole di `Intl.PluralRules`. È lo schema che abbiamo copiato nel repository con `.one` e `.other`.
-- **Il punto nelle chiavi ha un significato.** Per i18next `azione.salva` vuol dire "la voce `salva` dentro l'oggetto `azione`". Se le chiavi sono piatte, come le nostre, si spegne con `keySeparator: false`; altrimenti si scrive il dizionario a oggetti annidati.
+- **Il punto nelle chiavi ha un significato.** Per i18next `azione.salva` vuol dire "la voce `salva` dentro l'oggetto `azione`". Se le chiavi sono piatte, come quelle del repository, si spegne con `keySeparator: false`; altrimenti si scrive il dizionario a oggetti annidati.
 - **I namespace** dividono il dizionario in più file (`comune`, `ordini`, `fatture`), da caricare solo dove servono.
 - **I plugin** aggiungono i pezzi facoltativi: `i18next-browser-languagedetector` sceglie la lingua iniziale dal browser, `i18next-http-backend` scarica i dizionari a richiesta, `i18next-icu` fa leggere i messaggi in formato ICU.
 - **Il componente `Trans`** traduce le frasi che contengono elementi, per esempio un link in mezzo al testo, senza spezzarle in tre chiavi.
-- **I tipi** si collegano dichiarando il dizionario di partenza nel tipo `CustomTypeOptions` della libreria: da quel momento `t('azione.slava')` non compila, come con il nostro tipo `Chiave`.
+- **I tipi** si collegano dichiarando il dizionario di partenza nel tipo `CustomTypeOptions` della libreria: da quel momento `t('azione.slava')` non compila, come con il tipo `Chiave` del repository.
 
 È la scelta più comune quando serve flessibilità: tanti plugin, tanti framework, molta documentazione.
 
@@ -199,11 +206,11 @@ function Riepilogo({ n }: { n: number }) {
 
 Le cose da sapere:
 
-- **`IntlProvider`** è il corrispondente del nostro `LinguaProvider`: riceve il *locale* e il dizionario di quella lingua. Per cambiare lingua si cambiano le due proprietà.
+- **`IntlProvider`** è il corrispondente del `LinguaProvider` del repository: riceve il *locale* e il dizionario di quella lingua. Per cambiare lingua si cambiano le due proprietà.
 - **Due modi di tradurre**: il componente `<FormattedMessage>` dentro il JSX, e la funzione `intl.formatMessage()` dove serve una stringa, per esempio per un `aria-label` o per la proprietà `label` di un `Input`.
 - **Il traduttore vede la frase intera.** Con ICU tutte le forme del plurale stanno in un solo testo: chi traduce in polacco aggiunge le forme che servono alla sua lingua senza toccare il codice.
 - **Componenti per i formati**: `<FormattedNumber>`, `<FormattedDate>`, `<FormattedRelativeTime>` sono involucri di `Intl`.
-- **Estrazione dei messaggi.** Il testo di partenza si può scrivere accanto alla chiave, nel codice (`defaultMessage`), e uno strumento a riga di comando lo estrae in un file per i traduttori. È comodo, ma è l'opposto della nostra regola: qui il testo sta solo nel dizionario.
+- **Estrazione dei messaggi.** Il testo di partenza si può scrivere accanto alla chiave, nel codice (`defaultMessage`), e uno strumento a riga di comando lo estrae in un file per i traduttori. È comodo, ma è l'opposto della regola del repository: qui il testo sta solo nel dizionario.
 
 È la scelta naturale quando le traduzioni passano da un'agenzia o da una piattaforma di traduzione: ICU è il formato che quegli strumenti conoscono.
 
@@ -215,7 +222,7 @@ Le cose da sapere:
 
 ### Confronto
 
-| | Il nostro meccanismo | i18next + react-i18next | FormatJS (react-intl) |
+| | Il meccanismo del repository | i18next + react-i18next | FormatJS (react-intl) |
 |---|---|---|---|
 | Variabile | `{n}` | `{{count}}` | `{n}` |
 | Plurale | due chiavi: `ordini.one`, `ordini.other` | due chiavi: `ordini_one`, `ordini_other` | un messaggio ICU |
@@ -233,7 +240,7 @@ La riga "chi sceglie la forma" è la più istruttiva: sotto, tutte usano il brow
 
 ### Perché qui nessuna libreria, e quando aggiungerla
 
-In questo repository non ne aggiungiamo nessuna, per due ragioni. La regola 7 di `CLAUDE.md` chiede conferma per ogni dipendenza nuova. E con tre lingue e una decina di chiavi il meccanismo a mano basta, e si legge in una pagina.
+Questo repository non ne aggiunge nessuna, per due ragioni. La regola 7 di `CLAUDE.md` chiede conferma per ogni dipendenza nuova. E con tre lingue e una decina di chiavi il meccanismo a mano basta, e si legge in una pagina.
 
 I segnali che è ora di passare a una libreria:
 
@@ -253,7 +260,7 @@ Ci sono due strade per questi testi:
 1. **Il testo arriva come proprietà.** È la strada del `Button` e dell'`Input`: l'etichetta, il suggerimento e l'errore li passa chi usa il componente, già tradotti. Il componente non cambia, e lo stesso `Input` serve in ogni lingua.
 2. **Il design system porta messaggi predefiniti, da sovrascrivere.** È la strada del `ComboBox`: se la proprietà `emptyMessage` non c'è, compare il testo predefinito. Comodo, ma il testo predefinito è scritto in italiano dentro il componente. Un testo predefinito è un testo nel codice, anche se è pensato per essere cambiato.
 
-Nel nostro `ComboBox` ci sono testi scritti dentro il componente: il messaggio predefinito "Nessun risultato.", e le etichette "Rimuovi …" e "… scelte". Il repository li lascia così, per una ragione precisa: la regola 10 di `CLAUDE.md` vieta di aggiungere proprietà ai componenti senza chiedere. Il compito corretto è segnalare il problema e proporre la modifica, come nell'esercizio del capitolo 9. La proposta è di passare le etichette come proprietà, con un valore predefinito in italiano che però sia documentato come tale, e aggiungere le chiavi al dizionario.
+Nel `ComboBox` del repository ci sono testi scritti dentro il componente: il messaggio predefinito "Nessun risultato.", e le etichette "Rimuovi …" e "… scelte". Il repository li lascia così, per una ragione precisa: la regola 10 di `CLAUDE.md` vieta di aggiungere proprietà ai componenti senza chiedere. Il compito corretto è segnalare il problema e proporre la modifica, come nell'esercizio del capitolo 9. La proposta è di passare le etichette come proprietà, con un valore predefinito in italiano che però sia documentato come tale, e aggiungere le chiavi al dizionario.
 
 Nelle storie di `Button` e `Input`, invece, i testi sono già chiavi. `Button.stories.tsx` non scrive "Salva": scrive `chiave: 'azione.salva'`, e un piccolo wrapper traduce la chiave e passa il testo al `Button`:
 
@@ -346,7 +353,7 @@ export function plurale(base: ChiavePlurale, n: number): string {
 }
 ```
 
-Se la forma chiesta dal browser non c'è nel dizionario, `plurale()` usa `.other`. Succede in italiano con un milione, che il browser classifica come `many`: noi non abbiamo scritto `ordini.many`, e compare "1.000.000 ordini aperti". È accettabile, non perfetto: la categoria `many` esiste proprio perché l'italiano curato scrive "1.000.000 di ordini aperti". Chi ha davvero numeri di quella taglia aggiunge la chiave `ordini.many`.
+Se la forma chiesta dal browser non c'è nel dizionario, `plurale()` usa `.other`. Succede in italiano con un milione, che il browser classifica come `many`: il repository non ha `ordini.many`, e compare "1.000.000 ordini aperti". È accettabile, non perfetto: la categoria `many` esiste proprio perché l'italiano curato scrive "1.000.000 di ordini aperti". Chi ha davvero numeri di quella taglia aggiunge la chiave `ordini.many`.
 
 Qui il tipo `Dizionario` mostra un limite. Il russo ha bisogno di `ordini.few` e `ordini.many`, che l'italiano non ha, e un tipo che pretende "le stesse chiavi dell'italiano, e nessun'altra" le rifiuterebbe. Per questo nel file vero il tipo ha un'eccezione scritta apposta:
 
@@ -391,7 +398,7 @@ I formattatori disponibili:
 
 `Intl.ListFormat` merita attenzione: la virgola e la "e" finale sono testi, e scriverli a mano con `join(', ')` è un'altra forma di concatenazione.
 
-La storia `Traduzioni/Formati` mostra le tre cose nella lingua scelta: il plurale, la data e l'importo. Con `n` a 1 compare "1 ordine aperto", con 3 "3 ordini aperti", con 0 la forma `other`. I separatori cambiano da una lingua all'altra, e li decide il browser, non il nostro codice.
+La storia `Traduzioni/Formati` mostra le tre cose nella lingua scelta: il plurale, la data e l'importo. Con `n` a 1 compare "1 ordine aperto", con 3 "3 ordini aperti", con 0 la forma `other`. I separatori cambiano da una lingua all'altra, e li decide il browser, non il codice del repository.
 
 ### Ordinamento e ricerca
 
@@ -411,13 +418,13 @@ La regola pratica è questa: il layout si progetta sul testo più lungo, non sul
 
 ### Lingue da destra a sinistra
 
-L'arabo e l'ebraico si leggono da destra a sinistra. Non lo supportiamo in questo repository, ma il design system deve poterlo fare senza riscrivere tutto. Tre cose servono:
+L'arabo e l'ebraico si leggono da destra a sinistra. Questo repository non lo supporta, ma il design system deve poterlo fare senza riscrivere tutto. Tre cose servono:
 
 - l'attributo `dir="rtl"` sul contenitore, che il browser usa per invertire l'ordine di lettura;
 - le proprietà logiche di CSS al posto di quelle fisiche: `margin-inline-start` invece di `margin-left`, `padding-inline-end` invece di `padding-right`;
 - le utility logiche di Tailwind, come `ms-` e `me-`, che seguono la direzione della lingua.
 
-Il CSS dei nostri componenti è quasi pronto: la tabella allinea con `text-align: start` ed `end`, non con `left` e `right`. Resta un punto fisico, un `float: right` in `combo-box.css`, da cambiare in `float: inline-end` il giorno in cui servirà una lingua da destra a sinistra.
+Il CSS dei componenti è quasi pronto: la tabella allinea con `text-align: start` ed `end`, non con `left` e `right`. Resta un punto fisico, un `float: right` in `combo-box.css`, da cambiare in `float: inline-end` il giorno in cui servirà una lingua da destra a sinistra.
 
 Le icone richiedono una scelta. Una freccia "avanti" si specchia in arabo; un orologio o il simbolo di un video no. Un'icona che indica una direzione si specchia; una che rappresenta un oggetto reale no.
 
@@ -477,13 +484,13 @@ decorators: [
 
 Il vantaggio è che ogni storia si vede in ogni lingua senza scrivere una storia per lingua. Un link come `?globals=lingua:de` apre direttamente la versione tedesca, utile per un controllo rapido o per un collega che vuole vedere il problema.
 
-Proprio perché il valore può arrivare da un indirizzo scritto a mano, il decoratore non si fida: `?globals=lingua:fr`, con una lingua che non abbiamo, mostra la storia in italiano. Senza quel controllo il traduttore cercherebbe un dizionario che non esiste, e la storia mostrerebbe un errore al posto del componente.
+Proprio perché il valore può arrivare da un indirizzo scritto a mano, il decoratore non si fida: `?globals=lingua:fr`, con una lingua che il repository non ha, mostra la storia in italiano. Senza quel controllo il traduttore cercherebbe un dizionario che non esiste, e la storia mostrerebbe un errore al posto del componente.
 
 Una cosa va ricordata: il selettore cambia la lingua dei testi, non il componente. Se un testo non è una chiave, il selettore non lo cambia, e questo è il modo più rapido per trovare un testo rimasto nel codice.
 
 ## Traduzioni automatiche con l'AI
 
-Tradurre dieci chiavi a mano è facile. Tradurne mille, ogni volta che una schermata cambia, no. Il flusso che proponiamo è questo:
+Tradurre dieci chiavi a mano è facile. Tradurne mille, ogni volta che una schermata cambia, no. Il flusso proposto è questo:
 
 ![Il flusso in cinque passi: testo in italiano, chiavi mancanti, traduzione con l'AI, revisione umana, controllo](images/10-05-flusso-traduzione-ai.svg)
 
@@ -543,7 +550,7 @@ Le ultime due righe sono le più utili. La penultima trasforma un dubbio in una 
 
 ### Un esempio dall'inizio alla fine
 
-La chiave di questo esempio non è nel repository: serve a vedere il flusso. Aggiungiamo all'italiano un pulsante che esporta la tabella in un formato scelto dall'utente:
+La chiave di questo esempio non è nel repository: serve a vedere il flusso. Aggiungi all'italiano un pulsante che esporta la tabella in un formato scelto dall'utente:
 
 ```ts
 // Pulsante sopra la tabella degli ordini. {formato} è una sigla che non si traduce: CSV, PDF.
@@ -559,7 +566,7 @@ de: manca la chiave "azione.esporta"
 en: manca la chiave "azione.esporta"
 ```
 
-Passiamo il prompt all'assistente. Una traduzione frettolosa del tedesco potrebbe essere questa, con la variabile tradotta insieme alla frase:
+Passa il prompt all'assistente. Una traduzione frettolosa del tedesco potrebbe essere questa, con la variabile tradotta insieme alla frase:
 
 ```ts
 'azione.esporta': 'Als {format} exportieren',
@@ -585,7 +592,7 @@ L'AI traduce bene i testi semplici e ripetitivi. Non è affidabile per:
 
 ### Tenere traccia di quello che è tradotto a macchina
 
-Un testo tradotto dall'AI e un testo rivisto da una persona non sono la stessa cosa, e chi gestisce il prodotto deve poterli distinguere. La strada semplice è un campo `stato` per ogni chiave (`macchina` o `rivisto`), o un file a parte con la data della revisione. Il repository non lo implementa in questo capitolo: lo segnaliamo come passo successivo, quando le lingue saranno più di tre.
+Un testo tradotto dall'AI e un testo rivisto da una persona non sono la stessa cosa, e chi gestisce il prodotto deve poterli distinguere. La strada semplice è un campo `stato` per ogni chiave (`macchina` o `rivisto`), o un file a parte con la data della revisione. Il repository non lo implementa in questo capitolo: resta come passo successivo, quando le lingue saranno più di tre.
 
 ## Controlli
 
@@ -643,7 +650,7 @@ La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 
 4. Apri `http://localhost:6006/?path=/story/componenti-button--primario`. Nella barra degli strumenti trovi **Lingua**, con Italiano selezionato. Il pulsante dice "Salva".
 
-5. Cambia la lingua in **English**: il pulsante diventa "Save". Cambia in **Deutsch**: diventa "Speichern". Il componente è lo stesso: è cambiato solo il dizionario in cui si cerca la chiave. Nell'indirizzo della pagina compare `globals=lingua:de`; se lo cambi a mano in `lingua:fr`, una lingua che non abbiamo, la storia torna in italiano invece di rompersi.
+5. Cambia la lingua in **English**: il pulsante diventa "Save". Cambia in **Deutsch**: diventa "Speichern". Il componente è lo stesso: è cambiato solo il dizionario in cui si cerca la chiave. Nell'indirizzo della pagina compare `globals=lingua:de`; se lo cambi a mano in `lingua:fr`, una lingua che il repository non ha, la storia torna in italiano invece di rompersi.
 
 6. Apri `Componenti / Button / Testo Lungo` in Deutsch: la frase "Rückerstattungsantrag an den Kundenservice senden" deve stare nel pulsante senza uscire dal bordo.
 
@@ -661,21 +668,9 @@ La cartella `design-system/capitolo-09/` non cambia: resta la versione storica.
 
     Il controllo deve terminare senza errori. Compaiono gli stessi avvisi del capitolo 9 sulla dimensione dei file del catalogo: non sono errori.
 
-## Errori tipici
-
-- **Il testo è in italiano anche con l'inglese selezionato.** La storia scrive il testo a mano invece di passare una chiave. Cerca la stringa nella storia: deve diventare una chiave tradotta dal wrapper.
-- **Il compilatore dice che manca una chiave in `en`.** Hai aggiunto una chiave all'italiano e non alle altre lingue. Il tipo `Dizionario` lo segnala: aggiungi la traduzione, anche provvisoria, nello stesso commit.
-- **`check:i18n` segnala "variabili diverse".** La traduzione ha cambiato o tolto una variabile, per esempio `{n}` diventato `{numero}`. Correggi la traduzione, non la chiave.
-- **Il plurale non cambia.** Con `plurale()` la chiave deve esistere in entrambe le forme, `.one` e `.other`. Se manca `.one`, la funzione usa `.other` per tutti i numeri.
-- **Il compilatore rifiuta una chiave che esiste solo in una lingua.** Ogni lingua ha le chiavi dell'italiano e nessun'altra. Fanno eccezione solo le forme del plurale `.zero`, `.two`, `.few` e `.many` di un nome che ha già `.other`.
-- **Il pulsante con la traduzione lunga rompe il layout.** La larghezza è fissa. Togli la larghezza fissa dal componente o dal contenitore, e controlla con la storia `TestoLungo` in ogni lingua.
-- **La traduzione automatica ha cambiato un termine del prodotto.** Il glossario non era nel prompt, o il termine non c'era. Aggiungilo al glossario e rigenera la chiave.
-- **La combo box mostra "Nessun risultato." in inglese.** Il testo sta dentro il componente, non passa dalla pagina. È il caso della segnalazione descritta sopra: il componente va cambiato, con una proprietà in più, dopo la conferma.
-- **Una storia di `Table` o `Card` resta in italiano con un'altra lingua.** Non è un errore tuo: quelle storie non hanno ancora chiavi, e sono nel debito `testi` a cui rimanda la regola 12.
-
 ## Domande frequenti
 
-**Perché non usiamo i18next?**
+**Perché non usare i18next?**
 Perché aggiungere una dipendenza richiede la conferma, come dice la regola 7 di `CLAUDE.md`, e con tre lingue il meccanismo a mano basta. Con i18next la struttura è la stessa: chiavi, dizionari, una funzione `t()`. La sezione "Le librerie di i18n" elenca i segnali che dicono quando passare a una libreria.
 
 **Meglio i18next o FormatJS?**
@@ -702,6 +697,22 @@ Per i testi semplici e ripetitivi, quasi sempre sì, con il glossario e il conte
 **Perché le storie passano una chiave e non il testo?**
 Perché così la storia si vede in ogni lingua con il selettore, senza scrivere una storia per lingua. È anche il modo in cui la pagina dovrebbe usare il design system: una chiave, non una stringa.
 
+## Riepilogo
+
+Tradurre un'applicazione comincia dalla struttura, cioè dall'internazionalizzazione. Ogni sistema di i18n ha quattro pezzi: la lingua corrente, un dizionario per lingua, una funzione `t()` e i formati, che vengono da `Intl`. Le librerie come i18next e FormatJS organizzano questi pezzi e aggiungono la lingua di riserva e il caricamento a richiesta; qui il meccanismo è scritto a mano, e passare a una libreria non cambierebbe le chiavi né i componenti. Il codice conosce chiavi, non testi; i testi stanno in un dizionario per lingua, con l'italiano come lingua di partenza. Il tipo `Dizionario` impedisce di dimenticare una chiave, e `Intl` formatta date, numeri, valute e plurali secondo la lingua. Il selettore in Storybook mostra ogni storia in ogni lingua, e il controllo `check:i18n` verifica chiavi e variabili. L'AI traduce le chiavi mancanti con il glossario e il contesto di ogni chiave, ma una persona rivede i testi legali, i messaggi critici e il tono. I componenti del design system non cambiano: il `ComboBox` ha ancora testi in italiano, e la segnalazione è il prossimo passo.
+
+## Errori comuni
+
+- **Il testo è in italiano anche con l'inglese selezionato.** La storia scrive il testo a mano invece di passare una chiave. Cerca la stringa nella storia: deve diventare una chiave tradotta dal wrapper.
+- **Il compilatore dice che manca una chiave in `en`.** Hai aggiunto una chiave all'italiano e non alle altre lingue. Il tipo `Dizionario` lo segnala: aggiungi la traduzione, anche provvisoria, nello stesso commit.
+- **`check:i18n` segnala "variabili diverse".** La traduzione ha cambiato o tolto una variabile, per esempio `{n}` diventato `{numero}`. Correggi la traduzione, non la chiave.
+- **Il plurale non cambia.** Con `plurale()` la chiave deve esistere in entrambe le forme, `.one` e `.other`. Se manca `.one`, la funzione usa `.other` per tutti i numeri.
+- **Il compilatore rifiuta una chiave che esiste solo in una lingua.** Ogni lingua ha le chiavi dell'italiano e nessun'altra. Fanno eccezione solo le forme del plurale `.zero`, `.two`, `.few` e `.many` di un nome che ha già `.other`.
+- **Il pulsante con la traduzione lunga rompe il layout.** La larghezza è fissa. Togli la larghezza fissa dal componente o dal contenitore, e controlla con la storia `TestoLungo` in ogni lingua.
+- **La traduzione automatica ha cambiato un termine del prodotto.** Il glossario non era nel prompt, o il termine non c'era. Aggiungilo al glossario e rigenera la chiave.
+- **La combo box mostra "Nessun risultato." in inglese.** Il testo sta dentro il componente, non passa dalla pagina. È il caso della segnalazione descritta sopra: il componente va cambiato, con una proprietà in più, dopo la conferma.
+- **Una storia di `Table` o `Card` resta in italiano con un'altra lingua.** Non è un errore tuo: quelle storie non hanno ancora chiavi, e sono nel debito `testi` a cui rimanda la regola 12.
+
 ## Verifica
 
 Il capitolo è completo quando:
@@ -726,6 +737,9 @@ Poi scrivi la segnalazione per il `ComboBox`, come chiede la regola 10 di `CLAUD
 
 Come terzo passo, più lungo, aggiungi la pseudo-localizzazione: una funzione che trasforma il dizionario italiano nella lingua finta `en-XA`, senza toccare le variabili tra graffe, e una voce in più nel selettore di Storybook. Poi guarda le storie di `ComboBox` e `Table` con quella lingua: i testi rimasti senza accenti sono quelli ancora scritti nel codice.
 
-## Riepilogo
+## Fonti del capitolo
 
-Tradurre un'applicazione comincia dalla struttura, cioè dall'internazionalizzazione. Ogni sistema di i18n ha quattro pezzi: la lingua corrente, un dizionario per lingua, una funzione `t()` e i formati, che vengono da `Intl`. Le librerie come i18next e FormatJS organizzano questi pezzi e aggiungono la lingua di riserva e il caricamento a richiesta; qui il meccanismo è scritto a mano, e passare a una libreria non cambierebbe le chiavi né i componenti. Il codice conosce chiavi, non testi; i testi stanno in un dizionario per lingua, con l'italiano come lingua di partenza. Il tipo `Dizionario` impedisce di dimenticare una chiave, e `Intl` formatta date, numeri, valute e plurali secondo la lingua. Il selettore in Storybook mostra ogni storia in ogni lingua, e il controllo `check:i18n` verifica chiavi e variabili. L'AI traduce le chiavi mancanti con il glossario e il contesto di ogni chiave, ma una persona rivede i testi legali, i messaggi critici e il tono. I componenti del design system non cambiano: il `ComboBox` ha ancora testi in italiano, e la segnalazione è il prossimo passo.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
+
+- *CLDR, Common Locale Data Repository* (Unicode Consortium), `https://cldr.unicode.org/`.
+- *ECMA-402, la specifica di `Intl`* (TC39), `https://tc39.es/ecma402/`.

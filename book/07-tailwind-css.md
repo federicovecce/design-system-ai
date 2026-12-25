@@ -1,10 +1,17 @@
+<!--
+Livello: intermedio
+Dipendenze: capitoli 5 e 6
+Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+-->
 # Capitolo 7: Tailwind CSS
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai collegare Tailwind ai token con un tema generato, e decidere quando usare le utility e quando i componenti.
 
-Tailwind CSS è la libreria di classi di utilità più diffusa, e gli assistenti AI la conoscono molto bene. Proprio per questo va guidata. Senza un tema, un assistente che scrive `bg-blue-500` e `p-4` produce interfacce con i colori e le spaziature predefinite di Tailwind, non i nostri. È il problema del capitolo 1, di nuovo, in una forma più veloce.
+Tailwind CSS è la libreria di classi di utilità più diffusa, e gli assistenti AI la conoscono molto bene. Proprio per questo va guidata. Senza un tema, un assistente che scrive `bg-blue-500` e `p-4` produce interfacce con i colori e le spaziature predefinite di Tailwind, non quelli del sistema. È il problema del capitolo 1, di nuovo, in una forma più veloce.
 
-Questo capitolo collega Tailwind ai token. Il tema non lo scriviamo a mano: lo genera la build del capitolo 6, e Tailwind legge i nomi dei token come nomi di utility.
+Questo capitolo collega Tailwind ai token. Il tema non si scrive a mano: lo genera la build del capitolo 6, e Tailwind legge i nomi dei token come nomi di utility.
 
 Versione del design system: `design-system/capitolo-07/`.
 
@@ -29,7 +36,7 @@ Una pagina è quindi un elenco di classi, ognuna con un'unica responsabilità. P
 
 Il costo è la lunghezza del markup. Un elemento con dieci utility ha dieci nomi da leggere. Per questo il capitolo indica quando usare un componente invece di un'utility lunga.
 
-Le due strade non si escludono, e il capitolo le confronta alla fine. Qui il punto è un altro: perché l'AI le ama, e perché senza un tema diventano un problema. Le utility di Tailwind sono scritte in modo semplice e ripetitivo, quindi un modello le produce bene. Ma i nomi predefiniti (`blue-500`, `gray-200`, `p-4`) non sono i nostri. Un'interfaccia costruita con quei nomi funziona, e non assomiglia al design system.
+Le due strade non si escludono, e il capitolo le confronta alla fine. Qui il punto è un altro: perché l'AI le ama, e perché senza un tema diventano un problema. Le utility di Tailwind sono scritte in modo semplice e ripetitivo, quindi un modello le produce bene. Ma i nomi predefiniti (`blue-500`, `gray-200`, `p-4`) non sono quelli del sistema. Un'interfaccia costruita con quei nomi funziona, e non assomiglia al design system.
 
 ## Come funziona Tailwind
 
@@ -57,11 +64,11 @@ const coloreTesto = {
 <span className={coloreTesto[stato]}>…</span>
 ```
 
-Tailwind ha anche la direttiva `@source inline()`, che elenca nel CSS classi da generare comunque: con la mappa non serve, perché le classi sono già scritte nel codice. Il controllo delle classi che vediamo più avanti, però, legge solo gli attributi `class` e `className`: i valori di una mappa li verifica la revisione, non lo script.
+Tailwind ha anche la direttiva `@source inline()`, che elenca nel CSS classi da generare comunque: con la mappa non serve, perché le classi sono già scritte nel codice. Il controllo delle classi descritto più avanti, però, legge solo gli attributi `class` e `className`: i valori di una mappa li verifica la revisione, non lo script.
 
 ### 2. La generazione
 
-Per ogni stringa trovata, Tailwind verifica se corrisponde a una utility e a un valore esistente. Se sì, scrive la regola CSS. Se no, non scrive nulla. Nel nostro `dist/app.css` compaiono `.bg-action-primary` e `.bg-surface-subtle`, perché i valori esistono nel tema. Non compare `.bg-blue-500`: il valore non esiste, e la classe non genera niente. Un errore di battitura non rompe la build: la regola semplicemente manca, e l'elemento non ha lo stile.
+Per ogni stringa trovata, Tailwind verifica se corrisponde a una utility e a un valore esistente. Se sì, scrive la regola CSS. Se no, non scrive nulla. Nel `dist/app.css` del repository compaiono `.bg-action-primary` e `.bg-surface-subtle`, perché i valori esistono nel tema. Non compare `.bg-blue-500`: il valore non esiste, e la classe non genera niente. Un errore di battitura non rompe la build: la regola semplicemente manca, e l'elemento non ha lo stile.
 
 ### 3. Il tema come variabili
 
@@ -100,7 +107,7 @@ Il layer `properties` contiene solo valori di riserva per alcune variabili inter
 
 - `theme` contiene le variabili;
 - `base` contiene il reset (preflight): azzera margini e padding, imposta `box-sizing: border-box`, ed è la ragione per cui un `<h1>` non ha più il margine predefinito;
-- `components` è disponibile per i CSS di componente che vogliamo tenere in un layer;
+- `components` è disponibile per i CSS di componente da tenere in un layer;
 - `utilities` contiene le classi come `.p-md`.
 
 ![Cinque fasce di priorità: in cima il CSS senza layer, come tokens.css e button.css, che batte tutti i layer; sotto utilities, components, base e theme](images/07-02-layer-cascata.svg)
@@ -166,9 +173,9 @@ Il file di ingresso è `styles/app.css`:
 
 Quattro righe, con due differenze rispetto a Tailwind 3.
 
-La prima riga, `@import "tailwindcss"`, porta tre cose: il tema predefinito (variabili per colori, spaziature, font, ombre e molto altro), il reset (preflight) e le utility. Il tema predefinito lo svuotiamo nel passo successivo; il reset lo teniamo, perché serve a tutti gli elementi.
+La prima riga, `@import "tailwindcss"`, porta tre cose: il tema predefinito (variabili per colori, spaziature, font, ombre e molto altro), il reset (preflight) e le utility. Il tema predefinito si svuota nel passo successivo; il reset resta, perché serve a tutti gli elementi.
 
-La seconda riga, `@import "../tokens/theme.css"`, aggiunge il nostro tema. Arriva dopo il tema predefinito: la sua prima istruzione lo svuota, e il resto lo sostituisce con i token.
+La seconda riga, `@import "../tokens/theme.css"`, aggiunge il tema del sistema. Arriva dopo il tema predefinito: la sua prima istruzione lo svuota, e il resto lo sostituisce con i token.
 
 Le righe `@source` dicono dove cercare le classi. Tailwind genera solo le utility che trova in quei file: il resto non entra nel CSS finale. È il secondo punto della sezione "Come funziona Tailwind".
 
@@ -237,7 +244,7 @@ Con le larghezze la sorpresa è più grande. `max-w-md` non vale né 28rem né 4
 
 ### Togliere il tema predefinito
 
-Tailwind arriva con un tema completo: colori, spaziature, raggi, ombre, larghezze, ma anche pesi del font, spaziatura tra le lettere, sfocature, animazioni. Se lo lasciamo, `bg-blue-500` compila, e l'AI lo userà. Il tema generato lo svuota per intero prima di aggiungere i nostri token:
+Tailwind arriva con un tema completo: colori, spaziature, raggi, ombre, larghezze, ma anche pesi del font, spaziatura tra le lettere, sfocature, animazioni. Se resta, `bg-blue-500` compila, e l'AI lo userà. Il tema generato lo svuota per intero prima di aggiungere i token del sistema:
 
 ```css
 @theme {
@@ -256,7 +263,7 @@ Il risultato si verifica nel CSS compilato: non ci sono colori in formato `oklch
 
 Restano le utility che non leggono il tema: `flex`, `items-center`, `rounded-full`, `cursor-pointer`, `outline-offset-2`. Non hanno valori da scegliere, quindi non possono portare fuori dal sistema.
 
-Un dettaglio sulle soglie. Il valore predefinito di `sm` è 40rem; il nostro è 30rem. `md` e `lg` coincidono con i predefiniti (48rem e 64rem). Li scriviamo lo stesso, perché il sistema deve dichiarare da sé tutte le sue soglie.
+Un dettaglio sulle soglie. Il valore predefinito di `sm` è 40rem; quello del sistema è 30rem. `md` e `lg` coincidono con i predefiniti (48rem e 64rem). Si scrivono lo stesso, perché il sistema deve dichiarare da sé tutte le sue soglie.
 
 ### Il tema non contiene riferimenti
 
@@ -308,7 +315,7 @@ Ci sono tre strade:
 
 Il libro sceglie la terza. Le utility servono a disporre gli elementi: margini, colonne, allineamenti. I componenti servono a ciò che ha stati e varianti: un pulsante ha `primary`, `danger`, `hover`, `focus-visible`, `disabled`. Scriverli con sole utility vuol dire ripetere la stessa lista di classi in ogni pulsante della pagina, e cambiare il pulsante diventa una modifica in cento posti.
 
-La seconda strada, `@apply`, la scartiamo per una ragione precisa: i componenti devono funzionare anche senza Tailwind, con il solo `tokens.css`, come nella pagina di login. Un CSS di componente scritto con `@apply` esiste solo dopo la compilazione di Tailwind. I componenti React del capitolo 8 usano le stesse classi, quindi la scelta vale anche lì.
+La seconda strada, `@apply`, è scartata per una ragione precisa: i componenti devono funzionare anche senza Tailwind, con il solo `tokens.css`, come nella pagina di login. Un CSS di componente scritto con `@apply` esiste solo dopo la compilazione di Tailwind. I componenti React del capitolo 8 usano le stesse classi, quindi la scelta vale anche lì.
 
 Ecco il pulsante del capitolo 3, con Tailwind. Lo stesso aspetto, con le utility del tema:
 
@@ -354,7 +361,7 @@ Tailwind permette di scrivere un valore direttamente nella classe, tra parentesi
 
 È comodo, ed è il primo errore che un assistente AI fa. Il valore `#1f6f78` è il colore del token, ma non è collegato al token: se il token cambia, il pulsante resta com'è. `p-[13px]` non è nemmeno nella scala del sistema.
 
-Lo stesso vale per le spaziature numeriche: `p-4` e `gap-2` sono valori della scala predefinita di Tailwind, non i nostri. Con il tema, `p-4` non compare nel CSS compilato: la scala numerica passa per i namespace di spaziatura, che abbiamo svuotato. Il controllo resta come seconda linea: se qualcuno ripristina la scala, la regola sul testo delle classi continua a valere. Il sistema usa i nomi dei token, `p-md` e `gap-sm`.
+Lo stesso vale per le spaziature numeriche: `p-4` e `gap-2` sono valori della scala predefinita di Tailwind, non quelli del sistema. Con il tema, `p-4` non compare nel CSS compilato: la scala numerica passa per i namespace di spaziatura, che abbiamo svuotato. Il controllo resta come seconda linea: se qualcuno ripristina la scala, la regola sul testo delle classi continua a valere. Il sistema usa i nomi dei token, `p-md` e `gap-sm`.
 
 Il controllo è in `styles/lint.mjs`. Legge le classi dei file HTML e JavaScript in `examples/` e `components/`, scritte come `class="…"`, `class='…'` o `className`, e segnala quattro cose:
 
@@ -435,7 +442,29 @@ Apri un terminale nella cartella `design-system/capitolo-07/`.
 
 Poi cambia un token. In `tokens/tokens.json`, porta `semantic.color.action.primary` a `{color.brand.700}`, rigenera con `npm run build:tokens`, rilancia `npm run build:css`, e controlla che in `dist/app.css` la variabile `--color-action-primary` abbia il nuovo valore (la regola `.bg-action-primary` non cambia). Ripristina il valore originale.
 
-## Errori tipici
+## Domande frequenti
+
+**Perché non lasciare la palette predefinita e usare solo i nomi del sistema?** Perché l'AI la userebbe. Un modello che vede `blue-500` in tutti i suoi esempi lo scrive, anche se nel progetto non esiste. Toglierla rende l'errore impossibile.
+
+**Il tema deve contenere tutti i token?** No. Entrano solo i token che diventano utility: colori semantici, spaziature, raggi, font, soglie. `layout.column.min` è in `--container-*`, perché è una larghezza. `layout.list.max` resta fuori: è un'altezza, e il namespace dei contenitori lo trasformerebbe in una larghezza. I primitivi restano fuori per scelta. Tutti restano nel `tokens.css`.
+
+**Posso aggiungere una utility che il sistema non ha?** Non nel codice di un componente o di una pagina. Il token va aggiunto a `tokens.json`, con la sua `$description`, dopo la conferma prevista dal capitolo 2 e dal `CLAUDE.md`.
+
+**Cosa cambia se passo a Vite?** Il tema non cambia: `theme.css` resta uguale, e ad `app.css` si aggiungono solo le righe `@source` per le nuove cartelle da leggere. Alla build da riga di comando si affianca il plugin di Vite: lo fa il capitolo 8. È il passo naturale quando il progetto ha un bundler.
+
+## Riepilogo
+
+- Tailwind 4 si configura nel CSS, con `@theme`: non serve un file JavaScript.
+- `tokens/theme.css` è generato dalla build del capitolo 6: ogni token diventa una variabile del tema con il nome che la utility usa.
+- Il tema svuota per intero il tema predefinito con `--*: initial`: resta solo il sistema. Svuotare un namespace alla volta ne lascia fuori molti.
+- Le soglie di pagina diventano anche soglie di contenitore, così `md:` e `@md:` usano gli stessi valori, diversi da quelli predefiniti di Tailwind. `max-w-md` invece è una spaziatura: per le larghezze si scrive `max-w-(--container-md)`.
+- Alcuni token hanno due nomi: quelli di `tokens.css` per i componenti, quelli del tema per le utility.
+- I valori arbitrari, la scala numerica e le classi che non esistono sono vietati, e `npm run lint:css` lo controlla sul CSS compilato.
+- Le utility servono al layout; pulsanti e campi restano componenti, perché hanno stati e varianti che le utility devono ridire una per una.
+
+Nel prossimo capitolo i componenti diventano React, e il tema di questo capitolo entra nell'applicazione.
+
+## Errori comuni
 
 **Usare la palette predefinita.** `bg-blue-500` non esiste più nel tema. Se l'assistente lo scrive, la regola non compare nel CSS e il pulsante non ha colore. `npm run lint:css` lo segnala come classe che non esiste. Lo stesso vale per `shadow-sm` e `font-bold`, che sembrano innocui perché sono ovunque negli esempi di Tailwind.
 
@@ -459,16 +488,6 @@ Poi cambia un token. In `tokens/tokens.json`, porta `semantic.color.action.prima
 
 **Usare i nomi del tema nel CSS dei componenti.** Vedi la sezione sui due nomi per lo stesso token.
 
-## Domande frequenti
-
-**Perché non lasciare la palette predefinita e usare solo i nostri nomi?** Perché l'AI la userebbe. Un modello che vede `blue-500` in tutti i suoi esempi lo scrive, anche se nel progetto non esiste. Toglierla rende l'errore impossibile.
-
-**Il tema deve contenere tutti i token?** No. Entrano solo i token che diventano utility: colori semantici, spaziature, raggi, font, soglie. `layout.column.min` è in `--container-*`, perché è una larghezza. `layout.list.max` resta fuori: è un'altezza, e il namespace dei contenitori lo trasformerebbe in una larghezza. I primitivi restano fuori per scelta. Tutti restano nel `tokens.css`.
-
-**Posso aggiungere una utility che il sistema non ha?** Non nel codice di un componente o di una pagina. Il token va aggiunto a `tokens.json`, con la sua `$description`, dopo la conferma prevista dal capitolo 2 e dal `CLAUDE.md`.
-
-**Cosa cambia se passo a Vite?** Il tema non cambia: `theme.css` resta uguale, e ad `app.css` si aggiungono solo le righe `@source` per le nuove cartelle da leggere. Alla build da riga di comando si affianca il plugin di Vite: lo facciamo nel capitolo 8. È il passo naturale quando il progetto ha un bundler.
-
 ## Verifica
 
 - [ ] `theme.css` è generato dalla build e contiene solo token, senza primitivi.
@@ -489,15 +508,3 @@ Scrivi una pagina con un titolo, un paragrafo e due pulsanti: "Salva" (primario)
 2. aggiungi una classe `p-[13px]` a un elemento e controlla che il lint la segnali;
 3. aggiungi una variante `md:` che cambia la spaziatura e controlla in `dist/app.css` che sia dentro una media query da 48rem;
 4. aggiungi `font-bold` al titolo, che a un assistente sembrerebbe la scelta ovvia: controlla che il lint la segnali, e sostituiscila con il peso del sistema, `font-semibold`.
-
-## Riepilogo
-
-- Tailwind 4 si configura nel CSS, con `@theme`: non serve un file JavaScript.
-- `tokens/theme.css` è generato dalla build del capitolo 6: ogni token diventa una variabile del tema con il nome che la utility usa.
-- Il tema svuota per intero il tema predefinito con `--*: initial`: resta solo il sistema. Svuotare un namespace alla volta ne lascia fuori molti.
-- Le soglie di pagina diventano anche soglie di contenitore, così `md:` e `@md:` usano gli stessi valori, diversi da quelli predefiniti di Tailwind. `max-w-md` invece è una spaziatura: per le larghezze si scrive `max-w-(--container-md)`.
-- Alcuni token hanno due nomi: quelli di `tokens.css` per i componenti, quelli del tema per le utility.
-- I valori arbitrari, la scala numerica e le classi che non esistono sono vietati, e `npm run lint:css` lo controlla sul CSS compilato.
-- Le utility servono al layout; pulsanti e campi restano componenti, perché hanno stati e varianti che le utility devono ridire una per una.
-
-Nel prossimo capitolo i componenti diventano React, e il tema di questo capitolo entra nell'applicazione.

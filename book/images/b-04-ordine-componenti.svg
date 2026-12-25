@@ -4,31 +4,31 @@
   <rect width="800" height="430" fill="#ffffff"/>
   <rect x="30" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
   <text x="145" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">1. Pulsante</text>
-  <text x="145" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 3 e 8</text>
+  <text x="145" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capitoli 3 e 8</text>
   <text x="145" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
   <rect x="280" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
   <text x="395" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">2. Campo</text>
-  <text x="395" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 3 e 8</text>
+  <text x="395" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capitoli 3 e 8</text>
   <text x="395" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
   <rect x="530" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
   <text x="645" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">3. Casella di spunta</text>
-  <text x="645" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 15</text>
+  <text x="645" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capitolo 15</text>
   <text x="645" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
   <rect x="30" y="150" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
   <text x="145" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">4. Card</text>
-  <text x="145" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 3 e 8</text>
+  <text x="145" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capitoli 3 e 8</text>
   <text x="145" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
   <rect x="280" y="150" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
   <text x="395" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">5. Griglia</text>
-  <text x="395" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 4 e 8</text>
+  <text x="395" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capitoli 4 e 8</text>
   <text x="395" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
   <rect x="530" y="150" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
   <text x="645" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">6. Combo box</text>
-  <text x="645" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 4 e 8</text>
+  <text x="645" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capitoli 4 e 8</text>
   <text x="645" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
   <rect x="30" y="260" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
   <text x="145" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">7. Tabella</text>
-  <text x="145" y="310" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">cap. 4, 8 e 15</text>
+  <text x="145" y="310" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capitoli 4, 8 e 15</text>
   <text x="145" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">nel repository</text>
   <rect x="280" y="260" width="230" height="90" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
   <text x="395" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">8. Notifica</text>

@@ -1,4 +1,11 @@
+<!--
+Livello: base
+Dipendenze: nessuna
+Stato: bozza del 24/12/2026 alle ore 19:50, da rivedere
+-->
 # Capitolo 1: perché un design system aiuta l'AI
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: base.** Alla fine del capitolo saprai spiegare perché un assistente AI produce interfacce generiche e quali tre parti di un design system gli danno il contesto che manca.
 
@@ -14,7 +21,7 @@ Per seguire il libro ti servono:
 
 - un editor di testo, ad esempio Visual Studio Code;
 - un browser moderno, per aprire le pagine di esempio;
-- Node.js 22.18 o successiva (una versione LTS va bene), che useremo dal capitolo 6 con la build dei token e poi con l'applicazione di esempio;
+- Node.js 22.18 o successiva (una versione LTS va bene), che serve dal capitolo 6 per la build dei token e poi con l'applicazione di esempio;
 - una conoscenza di base di HTML e CSS. JavaScript e TypeScript servono dal capitolo 6, React dal capitolo 8, e il libro spiega quanto basta.
 
 Per questo capitolo non devi installare nulla. Basta il browser.
@@ -46,10 +53,10 @@ Questo non significa che l'AI sia inutile per l'interfaccia. Significa che le in
 
 ## Che cos'è un design system
 
-Un design system è l'insieme di regole e componenti che definiscono come si costruisce un'interfaccia. In questo libro ne consideriamo tre parti:
+Un design system è l'insieme di regole e componenti che definiscono come si costruisce un'interfaccia. Questo libro ne considera tre parti:
 
-1. **Token di design**: i valori base, come colori, spaziature, font e raggi. Sono dati, non codice. Li vedremo nel capitolo 2.
-2. **Componenti**: elementi riutilizzabili come bottoni, campi e card, con varianti e stati documentati. Li vedremo nel capitolo 3.
+1. **Token di design**: i valori base, come colori, spaziature, font e raggi. Sono dati, non codice. Li presenta il capitolo 2.
+2. **Componenti**: elementi riutilizzabili come bottoni, campi e card, con varianti e stati documentati. Li presenta il capitolo 3.
 3. **Regole d'uso**: cosa fare, cosa non fare e come usare token e componenti. Crescono capitolo dopo capitolo dentro `CLAUDE.md`; il capitolo 16 le riordina e spiega come scriverle in forma leggibile dall'AI.
 
 ![Tre blocchi collegati: token, componenti e regole d'uso, con il capitolo in cui vengono trattati](images/01-02-tre-parti-design-system.svg)
@@ -58,7 +65,7 @@ Un design system è l'insieme di regole e componenti che definiscono come si cos
 
 Non serve che il design system sia completo per iniziare. Un sistema piccolo e chiaro, tenuto aggiornato, funziona meglio di uno grande e ambiguo, e cresce insieme al prodotto.
 
-Il principio che seguiremo in tutto il libro è uno: il design system deve essere leggibile sia da una persona sia da un assistente AI. Per questo:
+Il principio che il libro segue dall'inizio alla fine è uno: il design system deve essere leggibile sia da una persona sia da un assistente AI. Per questo:
 
 - i valori sono in file semplici (JSON, Markdown, CSS), non in un database o in un tool proprietario;
 - ogni regola ha un motivo e un esempio;
@@ -80,7 +87,7 @@ Confronta due richieste.
 
 Nella seconda richiesta l'AI ha tre riferimenti precisi: un componente da riusare, una variante da usare, un insieme di valori da rispettare. Il risultato è più vicino al tuo prodotto, e le differenze rispetto alle altre schermate diventano più rare e più facili da notare.
 
-Riscrivere queste indicazioni a ogni richiesta, però, è scomodo e prima o poi ne dimentichi una. Per questo le mettiamo una volta sola in un file che l'assistente legge prima di lavorare: in questo libro è `CLAUDE.md`, nella radice del repository.
+Riscrivere queste indicazioni a ogni richiesta, però, è scomodo e prima o poi ne dimentichi una. Per questo si scrivono una volta sola in un file che l'assistente legge prima di lavorare: in questo libro è `CLAUDE.md`, nella radice del repository.
 
 **Claude Code o Codex.** Gli esempi del libro usano Claude Code, l'assistente di Anthropic, che legge `CLAUDE.md`. Se lavori con Codex, l'assistente per il codice di OpenAI che si usa anche da ChatGPT, il metodo è lo stesso: cambiano solo i nomi dei file. Codex legge `AGENTS.md` dove Claude Code legge `CLAUDE.md`, con lo stesso contenuto, nella stessa posizione. Ogni volta che il libro dice `CLAUDE.md`, con Codex leggi `AGENTS.md`. La tabella completa delle corrispondenze è nel capitolo 16, nella sezione "Se usi Codex". Altri strumenti hanno file equivalenti, come le regole di progetto dell'editor: il contenuto e il ragionamento non cambiano.
 
@@ -148,7 +155,7 @@ Saltare i primi tre passi per arrivare subito alle funzionalità significa costr
 > - **Quando un pattern diventa componente.** Una regola semplice: quando la stessa struttura compare in tre schermate con lo stesso comportamento.
 > - **Cosa resta fuori.** Il design system copre aspetto e comportamento dell'interfaccia. La logica di business resta nel codice dell'applicazione.
 >
-> Riprenderemo queste decisioni nei capitoli 16 (le regole) e 18 (chi decide, come arriva una richiesta).
+> I capitoli 16 (le regole) e 18 (chi decide, come arriva una richiesta) riprendono queste decisioni.
 
 ## Cosa trovi nel repository
 
@@ -199,7 +206,7 @@ Ogni cartella ha un ruolo preciso:
 
 Alcuni termini ricorreranno in tutto il libro:
 
-- **Token**: un valore di design dato per nome, come `color-brand-600`, `color-focus` o `space-md`. Il nome può indicare un gradino di una scala (`brand-600`, `space-md`) o un ruolo (`focus`); nel capitolo 2 vedremo perché conviene distinguere i due tipi.
+- **Token**: un valore di design dato per nome, come `color-brand-600`, `color-focus` o `space-md`. Il nome può indicare un gradino di una scala (`brand-600`, `space-md`) o un ruolo (`focus`); il capitolo 2 spiega perché conviene distinguere i due tipi.
 - **Componente**: un elemento d'interfaccia riutilizzabile, come un pulsante, con il suo aspetto e comportamento.
 - **Variante**: una versione di un componente con un aspetto o uno scopo diverso, come `primary` o `danger` per il pulsante.
 - **Stato**: la condizione di un elemento in un dato momento, come *hover*, *focus*, *disabilitato*.
@@ -214,12 +221,23 @@ Alcuni termini ricorreranno in tutto il libro:
 Puoi vedere il design system in azione senza installare nulla.
 
 1. Apri `design-system/capitolo-01/components/button/button.html` nel browser. Vedrai tutte le varianti del pulsante e i loro stati.
-2. Apri `design-system/capitolo-01/tokens/tokens.css` con l'editor e cambia `--color-brand-600` da `#1f6f78` a `#7c3aed` (un viola). Modifichiamo il CSS e non il JSON solo perché è il file che il browser legge: è una prova, e alla fine la annulliamo.
+2. Apri `design-system/capitolo-01/tokens/tokens.css` con l'editor e cambia `--color-brand-600` da `#1f6f78` a `#7c3aed` (un viola). Modifichi il CSS e non il JSON solo perché è il file che il browser legge: è una prova, e alla fine la annulli.
 3. Ricarica la pagina. Il pulsante `primary` diventa viola, senza che tu tocchi il componente.
-4. Passa il mouse sul pulsante: l'hover resta del colore originale, perché usa un token separato, `--color-brand-700`. Ecco cosa intendevamo con "cambi i token del brand": un colore di marca è fatto di più token, e vanno modificati insieme. Nel capitolo 2 vedremo come organizzarli perché sia facile farlo.
+4. Passa il mouse sul pulsante: l'hover resta del colore originale, perché usa un token separato, `--color-brand-700`. Ecco che cosa voleva dire "cambi i token del brand": un colore di marca è fatto di più token, e vanno modificati insieme. Il capitolo 2 mostra come organizzarli perché sia facile farlo.
 5. Rimetti il valore originale prima di passare oltre, così `tokens.css` torna uguale a `tokens.json`.
 
-## Errori tipici
+## Riepilogo
+
+- Senza informazioni sul tuo stile, l'AI produce codice generico.
+- Il problema cresce con ogni schermata generata, e senza token cambiare una decisione costa sempre di più.
+- Un design system fornisce all'AI token, componenti e regole da riusare.
+- Il design system viene prima delle funzionalità: token, componenti, regole, poi il resto.
+- Le regole devono essere scritte in file che l'AI può leggere, non solo in una chat.
+- Le regole riducono gli errori, ma il risultato va sempre controllato.
+
+Il prossimo capitolo definisce i token di design: colori, spaziature e tipografia come dati.
+
+## Errori comuni
 
 Chi lavora con un assistente AI per la prima volta tende a ripetere alcuni errori. Eccoli, con la correzione.
 
@@ -248,15 +266,15 @@ Prendi una schermata che hai generato con un assistente AI di recente. Annota:
 3. se i pulsanti hanno tutti lo stesso aspetto;
 4. se il focus da tastiera è visibile.
 
-Non serve correggere nulla ancora. Le tue risposte sono la misura del problema, e nei prossimi capitoli la ridurremo.
+Non serve correggere nulla ancora. Le tue risposte sono la misura del problema, e i prossimi capitoli la riducono.
 
-## Riepilogo
+## Fonti del capitolo
 
-- Senza informazioni sul tuo stile, l'AI produce codice generico.
-- Il problema cresce con ogni schermata generata, e senza token cambiare una decisione costa sempre di più.
-- Un design system fornisce all'AI token, componenti e regole da riusare.
-- Il design system viene prima delle funzionalità: token, componenti, regole, poi il resto.
-- Le regole devono essere scritte in file che l'AI può leggere, non solo in una chat.
-- Le regole riducono gli errori, ma il risultato va sempre controllato.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
 
-Nel prossimo capitolo definiremo i token di design: colori, spaziature e tipografia come dati.
+- *Direttiva (UE) 2019/882, European Accessibility Act* (Unione europea, 2019), `https://eur-lex.europa.eu/eli/dir/2019/882/oj`.
+- *Web Content Accessibility Guidelines (WCAG) 2.1* (W3C, 2018), `https://www.w3.org/TR/WCAG21/`.
+- *Web Content Accessibility Guidelines (WCAG) 2.2* (W3C, 2023), `https://www.w3.org/TR/WCAG22/`.
+- *EN 301 549 V3.2.1* (ETSI, CEN e CENELEC, 2021), `https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf`.
+- *EN 301 549 V4.1.1* (ETSI, CEN e CENELEC, 2026), `https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf`.
+- *OpenAI Codex, `AGENTS.md`* (OpenAI), `https://learn.chatgpt.com/docs/agent-configuration/agents-md`.

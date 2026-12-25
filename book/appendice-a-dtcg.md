@@ -315,7 +315,7 @@ Un controllo minimo, fatto con uno script, cerca queste cose:
 
 Non serve uno strumento complesso: è uno script breve, `tokens/validate.mjs`, introdotto nel capitolo 6. Al punto 2 lo script è più severo della specifica: accetta solo le chiavi `$value`, `$type`, `$description`, `$extensions`, `$deprecated` e `$schema`. Una chiave inventata, come `$colore`, è una "proprietà sconosciuta"; per `$root`, `$extends` e `$ref` il messaggio dice che la chiave "è prevista dallo standard, ma non è supportata da questo repository". Lo script controlla anche le regole del repository che lo standard non ha: i temi e i marchi del capitolo 14, e `$deprecated` come detto sopra.
 
-## Errori tipici
+## Errori comuni
 
 **Il valore come stringa.** `"$value": "#1f6f78"` al posto dell'oggetto colore, o `"16px"` al posto dell'oggetto dimensione. Le trasformazioni a volte funzionano lo stesso, ma il file non rispetta la specifica e un controllo lo rifiuta.
 

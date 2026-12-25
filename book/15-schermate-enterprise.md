@@ -1,4 +1,11 @@
+<!--
+Livello: intermedio
+Dipendenze: capitoli 4, 8, 11, 12, 13 e 14
+Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+-->
 # Capitolo 15: schermate enterprise
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai comporre una schermata con filtri, tabella, dettaglio e azioni di gruppo, gestirne gli stati e chiederla per intero all'AI.
 
@@ -276,22 +283,6 @@ La versione attiva del design system è `design-system/capitolo-15/`. Rispetto a
 
    Il controllo deve terminare senza errori. Verifica i token, i debiti, le traduzioni, i formati, le date e i fusi, poi compila il CSS, i tipi, le due pagine e Storybook.
 
-## Errori tipici
-
-- **Il pulsante di gruppo è grigio e non si preme.** Non è un errore: le azioni di gruppo sono disabilitate finché nessuna riga è selezionata, e "Segna come spediti" anche quando le righe selezionate sono già spedite. Il numero nel pulsante dice quanti ordini tocca l'azione.
-- **La selezione resta su righe che non si vedono.** Non deve succedere: la pagina deseleziona le righe nascoste quando il filtro cambia. Se la tua versione non lo fa, un'azione potrebbe toccare ordini invisibili.
-- **Il dettaglio resta aperto su un ordine eliminato.** Il pannello deve cercare l'ordine nella lista attuale, non tenere una copia. Se tieni una copia, la schermata mostra dati che non esistono più.
-- **La tabella ordina, ma il lettore di schermo non lo dice.** Controlla che l'intestazione abbia `aria-sort`: `Table` lo imposta da solo quando l'utente usa il pulsante dell'intestazione. Se la pagina cambia l'ordine per conto suo, lo stato va aggiornato a mano.
-- **Il lettore di schermo ripete il conteggio a ogni lettera.** La regione di stato si aggiorna a ogni tasto. L'annuncio della ricerca parte dopo una pausa nella digitazione, con un timer che il tasto successivo annulla.
-- **Il filtro nasconde tutto e l'utente non capisce perché.** Manca lo stato "Nessun risultato", o il testo di aiuto che spiega il filtro vuoto.
-- **Il focus si perde dopo la conferma.** Quando la card di conferma sparisce, il focus torna al `body`. Nell'esempio, dopo l'eliminazione il focus va al titolo "Elenco", e "Annulla" riporta il focus al pulsante che ha aperto la conferma. Lo stesso vale per ogni azione che fa sparire o disabilita il suo pulsante: "Rimuovi i filtri" sparisce con la card vuota, "Chiudi dettaglio" con il contenuto del pannello, e "Segna come spediti" si disabilita appena ha finito. Un pulsante che si disabilita mentre ha il focus lo perde come uno che sparisce.
-- **Su telefono clicco un cliente e non succede niente.** Il dettaglio si è aperto sotto l'elenco, fuori dallo schermo. Sposta il focus sul pannello quando si apre.
-- **Nel tema scuro la pagina ha un colore diverso dalle card.** Il `body` non ha `bg-surface-default`: lo sfondo che vedi è quello predefinito del browser.
-- **La card di conferma dice "Elimina 0 ordini".** La selezione è cambiata mentre la card era aperta. Chiudi la card quando la selezione si svuota.
-- **`check:i18n` segnala una chiave mancante.** Una chiave nuova va scritta in tutte e tre le lingue, con le stesse variabili. Se manca in tedesco, il compilatore lo dice prima ancora del controllo.
-- **"1 ordini eliminati."** La frase è costruita con una sola chiave. I conteggi hanno due chiavi, `.one` e `.other`, e si scrivono con `plurale()`.
-- **Una pagina manca nella build.** La voce in `rollupOptions.input` deve elencare ogni pagina HTML. Una pagina nuova senza voce funziona in sviluppo, ma la build non la genera e non dà errori: te ne accorgi solo cercandola in `dist-app/`.
-
 ## Domande frequenti
 
 **Perché la colonna dei numeri d'ordine non si ordina?**
@@ -308,6 +299,26 @@ Non c'è un numero magico. Quando la pagina diventa lenta da caricare, o quando 
 
 **Il filtro va nel browser o sul server?**
 Dipende dai dati. In memoria, nel browser. Dal database, sul server. Oggi `Table` ordina solo nel browser: con il server serve un cambio al componente, da proporre.
+
+## Riepilogo
+
+Una schermata enterprise è una composizione di componenti che già conosci: filtri in una pagina, una tabella che ordina, un pannello che mostra il dettaglio, azioni di gruppo con conferma. La parte difficile è tenere insieme gli stati, il focus, i testi tradotti e l'accessibilità in un punto solo, e dirlo all'AI con un modello documentato. Dove il sistema non ha un componente (la paginazione, il caricamento, l'errore, la notifica), il capitolo lo segnala e non lo inventa: è la regola 16 di `CLAUDE.md` applicata a una schermata intera. La casella di spunta, invece, è entrata nel sistema solo dopo la proposta e la conferma.
+
+## Errori comuni
+
+- **Il pulsante di gruppo è grigio e non si preme.** Non è un errore: le azioni di gruppo sono disabilitate finché nessuna riga è selezionata, e "Segna come spediti" anche quando le righe selezionate sono già spedite. Il numero nel pulsante dice quanti ordini tocca l'azione.
+- **La selezione resta su righe che non si vedono.** Non deve succedere: la pagina deseleziona le righe nascoste quando il filtro cambia. Se la tua versione non lo fa, un'azione potrebbe toccare ordini invisibili.
+- **Il dettaglio resta aperto su un ordine eliminato.** Il pannello deve cercare l'ordine nella lista attuale, non tenere una copia. Se tieni una copia, la schermata mostra dati che non esistono più.
+- **La tabella ordina, ma il lettore di schermo non lo dice.** Controlla che l'intestazione abbia `aria-sort`: `Table` lo imposta da solo quando l'utente usa il pulsante dell'intestazione. Se la pagina cambia l'ordine per conto suo, lo stato va aggiornato a mano.
+- **Il lettore di schermo ripete il conteggio a ogni lettera.** La regione di stato si aggiorna a ogni tasto. L'annuncio della ricerca parte dopo una pausa nella digitazione, con un timer che il tasto successivo annulla.
+- **Il filtro nasconde tutto e l'utente non capisce perché.** Manca lo stato "Nessun risultato", o il testo di aiuto che spiega il filtro vuoto.
+- **Il focus si perde dopo la conferma.** Quando la card di conferma sparisce, il focus torna al `body`. Nell'esempio, dopo l'eliminazione il focus va al titolo "Elenco", e "Annulla" riporta il focus al pulsante che ha aperto la conferma. Lo stesso vale per ogni azione che fa sparire o disabilita il suo pulsante: "Rimuovi i filtri" sparisce con la card vuota, "Chiudi dettaglio" con il contenuto del pannello, e "Segna come spediti" si disabilita appena ha finito. Un pulsante che si disabilita mentre ha il focus lo perde come uno che sparisce.
+- **Su telefono clicco un cliente e non succede niente.** Il dettaglio si è aperto sotto l'elenco, fuori dallo schermo. Sposta il focus sul pannello quando si apre.
+- **Nel tema scuro la pagina ha un colore diverso dalle card.** Il `body` non ha `bg-surface-default`: lo sfondo che vedi è quello predefinito del browser.
+- **La card di conferma dice "Elimina 0 ordini".** La selezione è cambiata mentre la card era aperta. Chiudi la card quando la selezione si svuota.
+- **`check:i18n` segnala una chiave mancante.** Una chiave nuova va scritta in tutte e tre le lingue, con le stesse variabili. Se manca in tedesco, il compilatore lo dice prima ancora del controllo.
+- **"1 ordini eliminati."** La frase è costruita con una sola chiave. I conteggi hanno due chiavi, `.one` e `.other`, e si scrivono con `plurale()`.
+- **Una pagina manca nella build.** La voce in `rollupOptions.input` deve elencare ogni pagina HTML. Una pagina nuova senza voce funziona in sviluppo, ma la build non la genera e non dà errori: te ne accorgi solo cercandola in `dist-app/`.
 
 ## Verifica
 
@@ -331,7 +342,3 @@ Il capitolo è completo quando:
 Nei dati di `enterprise.tsx` due ordini hanno lo stesso cliente, Rossi Srl. Ordina per `Cliente` e osserva in che ordine restano i due: l'ordinamento di `Table` usa solo il valore della colonna, quindi a parità di valore resta l'ordine di partenza. Poi ordina prima per `Totale` e poi per `Cliente`: l'ordine dei due cambia? Spiega perché, leggendo come `Table` tiene lo stato dell'ordinamento.
 
 Come variante più piccola, rendi ordinabile di nuovo la colonna dei numeri d'ordine, con la selezione in una colonna a parte. Per farlo, `Column` deve accettare una colonna senza chiave dei dati: scrivi la proposta (regola 10) prima di cambiare il tipo, e indica quale chiave useresti.
-
-## Riepilogo
-
-Una schermata enterprise è una composizione di componenti che già conosci: filtri in una pagina, una tabella che ordina, un pannello che mostra il dettaglio, azioni di gruppo con conferma. La parte difficile è tenere insieme gli stati, il focus, i testi tradotti e l'accessibilità in un punto solo, e dirlo all'AI con un modello documentato. Dove il sistema non ha un componente (la paginazione, il caricamento, l'errore, la notifica), il capitolo lo segnala e non lo inventa: è la regola 16 di `CLAUDE.md` applicata a una schermata intera. La casella di spunta, invece, è entrata nel sistema solo dopo la proposta e la conferma.

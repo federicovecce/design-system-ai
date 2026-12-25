@@ -1,12 +1,19 @@
+<!--
+Livello: avanzato
+Dipendenze: capitoli 2, 16 e 17, Appendici A e B
+Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+-->
 # Capitolo 18: evoluzione
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: avanzato.** Alla fine del capitolo saprai cambiare il design system senza rompere le applicazioni: aggiungere, rinominare, ritirare, avvisare e decidere chi approva.
 
-Un design system non è mai finito. Cambia un colore del marchio, nasce un componente che nessuno aveva previsto, un nome scelto all'inizio non va più bene, esce una versione nuova di uno strumento da cui dipendiamo. Ogni modifica tocca applicazioni che non si vedono dal repository del sistema, e alcune di queste applicazioni non le aggiorna nessuno per mesi.
+Un design system non è mai finito. Cambia un colore del marchio, nasce un componente che nessuno aveva previsto, un nome scelto all'inizio non va più bene, esce una versione nuova di uno strumento da cui il sistema dipende. Ogni modifica tocca applicazioni che non si vedono dal repository del sistema, e alcune di queste applicazioni non le aggiorna nessuno per mesi.
 
 Questo è soprattutto un capitolo di metodo. Non aggiunge componenti né token, e non cambia la versione attiva del design system, che resta `design-system/capitolo-15/`. Quello che spiega è come cambiare senza rompere: come aggiungere, come rinominare, come ritirare, come avvisare chi usa il sistema, e chi decide che cosa entra.
 
-Il capitolo non ha componenti nuovi, quindi non crea una cartella `design-system/capitolo-18/`: lo dichiarano anche il `design-system/README.md` e il testo qui sotto. Aggiunge invece tre controlli alla versione attiva, perché le regole di modifica che si possono verificare non restino sulla carta: la lettura di `$deprecated` in `tokens/validate.mjs` e in `tokens/usage.mjs`, e il file dei debiti dichiarati, `docs/debiti.md`, con il suo controllo. Le regole concrete di modifica sono già scritte altrove, nel repository e nell'Appendice B. Qui le richiamiamo per nome e spieghiamo il perché, senza copiarle.
+Il capitolo non ha componenti nuovi, quindi non crea una cartella `design-system/capitolo-18/`: lo dichiarano anche il `design-system/README.md` e il testo qui sotto. Aggiunge invece tre controlli alla versione attiva, perché le regole di modifica che si possono verificare non restino sulla carta: la lettura di `$deprecated` in `tokens/validate.mjs` e in `tokens/usage.mjs`, e il file dei debiti dichiarati, `docs/debiti.md`, con il suo controllo. Le regole concrete di modifica sono già scritte altrove, nel repository e nell'Appendice B. Qui sono richiamate per nome, con il loro perché, senza copiarle.
 
 ## Promesse da mantenere
 
@@ -18,7 +25,7 @@ Altri capitoli hanno rimandato a questo:
 
 ## Che cosa significa rompere
 
-Un design system ha un contratto: l'insieme di nomi e comportamenti su cui le applicazioni contano. Nel nostro repository il contratto è fatto di questi pezzi:
+Un design system ha un contratto: l'insieme di nomi e comportamenti su cui le applicazioni contano. Nel repository del libro il contratto è fatto di questi pezzi:
 
 - i nomi dei token, che diventano variabili CSS: `semantic.color.action.primary` è `--color-action-primary`, e si usa in ogni componente e in ogni pagina;
 - i nomi delle classi dei componenti e delle loro varianti, come `button--danger`;
@@ -40,7 +47,7 @@ Una rottura si scopre in posti diversi, e più è lontano il posto, più costa.
 
 Nel repository di riferimento i controlli di `npm run check` catturano molte rotture prima del commit. Il primo a fermarsi, quando si toglie un ruolo, è `tokens/validate.mjs`: se un tema o un marchio sostituisce ancora quel ruolo, la validazione si ferma prima della build. Dentro `check:tokens` girano anche `tokens/fixed-colors.mjs`, che trova i colori scritti a mano, e `tokens/contrast.mjs`, che ricalcola il contrasto quando un ruolo cambia valore. Il compilatore di TypeScript (`npm run typecheck`) segnala una proprietà tolta a un componente. `tokens/usage.mjs` segnala una variabile CSS che nei componenti non esiste più: il browser, da solo, ignorerebbe la regola senza dire nulla, come spiega il commento dello script. `styles/lint.mjs` (`npm run lint:css`) segnala una classe Tailwind che il tema non ha. `src/i18n/controlla.mjs` (`npm run check:i18n`) segnala una chiave di testo che manca in una lingua. Questi controlli girano solo dentro il repository del sistema.
 
-Nelle applicazioni la rottura arriva dopo: a una build, a un test visivo se c'è, o a un utente. Per questo il primo punto della procedura non è tecnico ma di avviso, e lo trattiamo nella sezione sui cambi che rompono. Il capitolo 17 elenca che cosa il sistema non controlla ancora.
+Nelle applicazioni la rottura arriva dopo: a una build, a un test visivo se c'è, o a un utente. Per questo il primo punto della procedura non è tecnico ma di avviso, e lo tratta la sezione sui cambi che rompono. Il capitolo 17 elenca che cosa il sistema non controlla ancora.
 
 Nel libro le versioni sono cartelle `capitolo-NN`. In un progetto vero sono numeri di versione, e il numero dice a chi usa il pacchetto quanto aspettarsi, come spiega l'Appendice B.
 
@@ -73,9 +80,9 @@ Il terzo tempo non si fa nello stesso commit del primo. Mettere insieme i tre te
 
 ### Il vecchio nome nei temi e nei marchi
 
-Il primo tempo sembra il più semplice: si copia il token con il nome nuovo. Nel nostro sistema non basta, perché un ruolo ha un valore per ogni tema e per ogni marchio.
+Il primo tempo sembra il più semplice: si copia il token con il nome nuovo. In questo sistema non basta, perché un ruolo ha un valore per ogni tema e per ogni marchio.
 
-Prendiamo un ruolo che si chiama `action.main` e che vogliamo rinominare in `action.primary`. Il marchio 2 sostituisce il ruolo: dopo la rinomina, la voce di `brands` sostituisce `action.primary`, e la build scrive il colore viola solo per `--color-action-primary`. Il vecchio nome resta al verde di base. Ogni schermata che non è ancora migrata perde il colore del marchio, proprio nel tempo in cui "nulla si rompe".
+Prendi un ruolo che si chiama `action.main` e che vuoi rinominare in `action.primary`. Il marchio 2 sostituisce il ruolo: dopo la rinomina, la voce di `brands` sostituisce `action.primary`, e la build scrive il colore viola solo per `--color-action-primary`. Il vecchio nome resta al verde di base. Ogni schermata che non è ancora migrata perde il colore del marchio, proprio nel tempo in cui "nulla si rompe".
 
 Far puntare il vecchio nome al nuovo, con `"$value": "{semantic.color.action.primary}"`, aiuta solo in parte. La validazione lo accetta, e la build scrive `--color-action-main: var(--color-action-primary)`. Ma il browser risolve una variabile una volta sola, nell'elemento in cui è dichiarata, e i figli ereditano il valore già calcolato. L'abbiamo provato in una pagina di prova, con la stessa regola CSS: con `data-brand` sull'elemento `html` il vecchio nome segue il marchio; con `data-brand` su un contenitore, come fa la storia di Storybook (il wrapper in `.storybook/preview.tsx`) e come fanno le pagine con un marchio annidato, resta verde.
 
@@ -117,7 +124,7 @@ L'Appendice B dice di tenere il vecchio e il nuovo insieme per almeno una versio
 
 ## Versioni e registro delle modifiche
 
-Il numero di versione ha tre parti, e il criterio per salire di una o dell'altra è in "Versioni e registro delle modifiche" dell'Appendice B: tre domande in fila, nell'ordine. Non lo ripetiamo qui.
+Il numero di versione ha tre parti, e il criterio per salire di una o dell'altra è in "Versioni e registro delle modifiche" dell'Appendice B: tre domande in fila, nell'ordine. Qui non si ripete.
 
 Quello che questo capitolo aggiunge è il lavoro attorno al numero:
 
@@ -150,7 +157,7 @@ Scritta così, la guida si può dare a un assistente AI senza riscriverla.
 
 ### Far fare la migrazione all'assistente
 
-Una migrazione è un lavoro che l'assistente fa bene se ha regole chiare, e male se gli si chiede "aggiorna tutto". Il metodo che consigliamo segue le regole già in `CLAUDE.md`, senza aggiungerne:
+Una migrazione è un lavoro che l'assistente fa bene se ha regole chiare, e male se gli si chiede "aggiorna tutto". Il metodo consigliato segue le regole già in `CLAUDE.md`, senza aggiungerne:
 
 1. **Prima l'elenco.** Chiedi all'assistente di cercare i punti da cambiare e di restituire un elenco, senza modificare nulla. È lo stesso schema del prompt di verifica in `ai/prompt-di-esempio.md`, che legge e non tocca.
 2. **Poi le modifiche, a piccoli gruppi.** Una schermata o una cartella alla volta, con il controllo dopo ogni gruppo.
@@ -319,7 +326,7 @@ Quando una revisione profonda è necessaria, due versioni maggiori convivono per
 
 ## Regole per l'AI
 
-`CLAUDE.md` non contiene ancora le regole di questo capitolo. Le proponiamo qui, senza averle aggiunte al file:
+`CLAUDE.md` non contiene ancora le regole di questo capitolo. Il capitolo le propone qui, senza averle aggiunte al file:
 
 - non rinominare e non togliere un token, un componente o una proprietà senza la procedura in tre tempi;
 - ogni modifica al contratto aggiorna storie e documentazione, e il registro quando esisterà;
@@ -327,7 +334,7 @@ Quando una revisione profonda è necessaria, due versioni maggiori convivono per
 
 Aggiungerle è una modifica di `CLAUDE.md`, che questo capitolo non fa: va decisa e fatta come ogni altra regola, e se il nuovo testo cita percorsi o comandi, li verifica il controllo dei rimandi, `node ai/controlla-regole.mjs`.
 
-Un prompt di esempio per la rinomina di un ruolo semantico in tutto il repository sarebbe il caso di `ai/prompt-di-esempio.md`. Non lo aggiungiamo in questo capitolo: la richiesta giusta è la stessa del passo "Prima l'elenco" di sopra, con l'elenco delle occorrenze come primo risultato e la modifica solo dopo la conferma.
+Un prompt di esempio per la rinomina di un ruolo semantico in tutto il repository sarebbe il caso di `ai/prompt-di-esempio.md`. Questo capitolo non lo aggiunge: la richiesta giusta è la stessa del passo "Prima l'elenco" di sopra, con l'elenco delle occorrenze come primo risultato e la modifica solo dopo la conferma.
 
 ## Il repository dopo questo capitolo
 
@@ -357,18 +364,6 @@ Questa prova non ha bisogno di modificare il sistema. Serve a vedere quanti punt
 
 Il confronto tra il tuo elenco e la ricerca è la lezione: chi rinomina a memoria dimentica sempre qualcosa. La seconda lezione è l'ordine dei controlli: il primo a fermarsi è il marchio, non il componente.
 
-## Errori tipici
-
-- **Togliere il vecchio nello stesso commit in cui si aggiunge il nuovo.** Non si lascia tempo per la migrazione, e un uso dimenticato si rompe in produzione.
-- **Copiare il token con il nome nuovo e dimenticare temi e marchi.** Il vecchio nome resta al valore di base, e le schermate non migrate perdono il colore del marchio. Durante la migrazione, ogni tema e ogni marchio sostituisce tutti e due i nomi.
-- **Cambiare il valore di un ruolo senza cercare dove è usato.** `CLAUDE.md` lo chiede in "Come lavorare": si cerca prima, poi si cambia.
-- **Segnare un token come ritirato solo nel README.** Il segnale deve essere dove chi scrive il codice lo legge: la `$description`, il `$deprecated` e il registro.
-- **Un'eccezione senza scadenza.** Diventa una variante non documentata, e prima o poi qualcuno la copia.
-- **Scrivere `$deprecated` nel JSON e credere che basti.** `usage.mjs` avvisa solo per il CSS dei componenti, e solo dentro il repository del sistema: le applicazioni non ricevono l'avviso, e lo leggono nel registro. Senza una riga in `docs/debiti.md`, poi, il vecchio nome non ha una data di uscita.
-- **Alzare il tetto di un debito per far passare il controllo.** Il controllo non è stato soddisfatto: è stato spento a metà. Un tetto si alza solo dopo averlo chiesto, e chi rivede la modifica deve poterlo vedere nel messaggio di commit.
-- **Chiedere all'assistente di "aggiornare tutto".** Senza un elenco e senza controlli, la modifica è un'ipotesi, non un lavoro.
-- **Non scrivere la quarta riga della richiesta.** Senza il cambiamento per chi usa il sistema non si può valutare nulla.
-
 ## Domande frequenti
 
 **Posso rinominare un token direttamente?**
@@ -385,6 +380,22 @@ Usa tutti e due, più una riga in `docs/debiti.md`. Il campo dello standard dice
 
 **Chi scrive il registro delle modifiche?**
 Chi possiede il sistema, con un contributo da chi ha fatto la modifica. Il registro è scritto per chi usa il sistema, non per chi lo costruisce.
+
+## Riepilogo
+
+Un design system evolve senza rompere ciò che esiste se ogni modifica è classificata (aggiunge, corregge, rompe), se chi rompe segue la procedura in tre tempi, e se chi usa il sistema sa che cosa cambia prima che cambi. Il repository ha i controlli che catturano molte rotture nel sistema stesso, compresi un nome ritirato dimenticato in un tema e un debito che cresce; le applicazioni le vedono dopo. Le regole concrete di modifica sono in `design-system/capitolo-15/docs/regole-d-uso.md`, nella sezione "Come cambiare il design system"; la numerazione delle versioni, il registro e i passi di migrazione sono nell'Appendice B. Questo capitolo dice perché, e lascia le decisioni a chi possiede il sistema.
+
+## Errori comuni
+
+- **Togliere il vecchio nello stesso commit in cui si aggiunge il nuovo.** Non si lascia tempo per la migrazione, e un uso dimenticato si rompe in produzione.
+- **Copiare il token con il nome nuovo e dimenticare temi e marchi.** Il vecchio nome resta al valore di base, e le schermate non migrate perdono il colore del marchio. Durante la migrazione, ogni tema e ogni marchio sostituisce tutti e due i nomi.
+- **Cambiare il valore di un ruolo senza cercare dove è usato.** `CLAUDE.md` lo chiede in "Come lavorare": si cerca prima, poi si cambia.
+- **Segnare un token come ritirato solo nel README.** Il segnale deve essere dove chi scrive il codice lo legge: la `$description`, il `$deprecated` e il registro.
+- **Un'eccezione senza scadenza.** Diventa una variante non documentata, e prima o poi qualcuno la copia.
+- **Scrivere `$deprecated` nel JSON e credere che basti.** `usage.mjs` avvisa solo per il CSS dei componenti, e solo dentro il repository del sistema: le applicazioni non ricevono l'avviso, e lo leggono nel registro. Senza una riga in `docs/debiti.md`, poi, il vecchio nome non ha una data di uscita.
+- **Alzare il tetto di un debito per far passare il controllo.** Il controllo non è stato soddisfatto: è stato spento a metà. Un tetto si alza solo dopo averlo chiesto, e chi rivede la modifica deve poterlo vedere nel messaggio di commit.
+- **Chiedere all'assistente di "aggiornare tutto".** Senza un elenco e senza controlli, la modifica è un'ipotesi, non un lavoro.
+- **Non scrivere la quarta riga della richiesta.** Senza il cambiamento per chi usa il sistema non si può valutare nulla.
 
 ## Verifica
 
@@ -411,6 +422,15 @@ Per vedere i controlli al lavoro, ripeti l'esercizio in una copia della cartella
 
 Se il punto 3 non ha una risposta, il nome non è ancora pronto per essere cambiato.
 
-## Riepilogo
+## Fonti del capitolo
 
-Un design system evolve senza rompere ciò che esiste se ogni modifica è classificata (aggiunge, corregge, rompe), se chi rompe segue la procedura in tre tempi, e se chi usa il sistema sa che cosa cambia prima che cambi. Il repository ha i controlli che catturano molte rotture nel sistema stesso, compresi un nome ritirato dimenticato in un tema e un debito che cresce; le applicazioni le vedono dopo. Le regole concrete di modifica sono in `design-system/capitolo-15/docs/regole-d-uso.md`, nella sezione "Come cambiare il design system"; la numerazione delle versioni, il registro e i passi di migrazione sono nell'Appendice B. Questo capitolo dice perché, e lascia le decisioni a chi possiede il sistema.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
+
+- *Design Tokens Community Group, specifica 2025.10* (Design Tokens Community Group, 2025), `https://www.designtokens.org/TR/2025.10/`.
+- *Semantic Versioning* (semver.org), `https://semver.org/`.
+- *node-semver*, gli intervalli di versione di npm (npm), `https://github.com/npm/node-semver`.
+- *npm publish* e *npm dist-tag* (npm), `https://docs.npmjs.com/cli/commands/npm-publish/` e `https://docs.npmjs.com/cli/commands/npm-dist-tag/`.
+- *Changesets* (Changesets), `https://github.com/changesets/changesets`.
+- *Conventional Commits* (Conventional Commits), `https://www.conventionalcommits.org/`.
+- *About code owners* (GitHub), `https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners`.
+- *About rulesets* e *About protected branches* (GitHub), `https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets` e `https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches`.

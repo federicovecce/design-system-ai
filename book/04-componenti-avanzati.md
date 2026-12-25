@@ -1,14 +1,21 @@
+<!--
+Livello: intermedio
+Dipendenze: capitoli 2 e 3
+Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+-->
 # Capitolo 4: componenti avanzati
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai costruire griglia, combo box e tabella di dati, con il loro comportamento da tastiera e i messaggi di stato.
 
-Nel capitolo 3 abbiamo costruito il pulsante, il campo e la card. Sono componenti semplici: fanno una cosa, e il loro comportamento si capisce in un attimo. In questo capitolo ne aggiungiamo tre che hanno più parti, più stati e un comportamento da tastiera che va oltre il clic:
+Nel capitolo 3 abbiamo costruito il pulsante, il campo e la card. Sono componenti semplici: fanno una cosa, e il loro comportamento si capisce in un attimo. Questo capitolo ne aggiunge tre che hanno più parti, più stati e un comportamento da tastiera che va oltre il clic:
 
 - la **griglia**, che dispone elementi uguali in colonne;
 - la **combo box**, un campo che suggerisce valori mentre si scrive, con i suoi messaggi di errore e la sua modalità a selezione multipla;
 - la **tabella di dati**, per confrontare valori riga per riga.
 
-Il codice è in `design-system/capitolo-04/components/`. I componenti del capitolo 3 non cambiano: li riusiamo dentro i nuovi.
+Il codice è in `design-system/capitolo-04/components/`. I componenti del capitolo 3 non cambiano: i nuovi li riusano.
 
 ## Quando un componente diventa avanzato
 
@@ -43,7 +50,7 @@ Una griglia dispone elementi uguali in colonne. Il caso tipico è una lista di c
 
 La griglia è un elenco (`ul`), e ogni card sta in un elemento dell'elenco (`li`). A occhio non cambia nulla, perché la griglia azzera gli stili dell'elenco. Per il lettore di schermo cambia molto: annuncia "elenco, 2 elementi", e l'utente sa subito quanti ordini ci sono e può saltare da uno all'altro. Se gli elementi non sono una serie dello stesso tipo, per esempio i riquadri eterogenei di un cruscotto, va bene anche un `div`.
 
-C'è un'eccezione da conoscere: Safari con VoiceOver toglie la semantica di elenco a un `ul` senza marcatori, cioè con `list-style: none`, proprio come la nostra griglia. Per non perderla si scrive il ruolo in modo esplicito, `<ul class="grid" role="list">`. La versione attiva e il pacchetto lo fanno, e il loro componente React `Grid` lo mette da solo; l'esempio di questo capitolo resta senza, per mostrare la forma più semplice, come il componente del capitolo 8. Non l'abbiamo potuto provare su VoiceOver: il comportamento è documentato, ma la verifica richiede un Mac.
+C'è un'eccezione da conoscere: Safari con VoiceOver toglie la semantica di elenco a un `ul` senza marcatori, cioè con `list-style: none`, proprio come la griglia del sistema. Per non perderla si scrive il ruolo in modo esplicito, `<ul class="grid" role="list">`. La versione attiva e il pacchetto lo fanno, e il loro componente React `Grid` lo mette da solo; l'esempio di questo capitolo resta senza, per mostrare la forma più semplice, come il componente del capitolo 8. Non l'abbiamo potuto provare su VoiceOver: il comportamento è documentato, ma la verifica richiede un Mac.
 
 ![La stessa griglia di card su schermo largo, con tre colonne affiancate, e su schermo stretto, con una colonna sola](images/04-01-griglia-colonne.svg)
 
@@ -228,7 +235,7 @@ Il simbolo è piccolo, ma il pulsante no: misura almeno 24 × 24 px, la dimensio
 
 Le scelte sono sempre visibili, anche quando l'elenco si chiude. Non nasconderle dietro un conteggio come "3 lingue": l'utente deve poter vedere quali sono, e toglierne una senza aprire nulla.
 
-### Errori tipici
+### Errori comuni
 
 **Il `datalist` al posto della combo box.** Un campo con un `datalist` sembra una combo box gratis, ma ha un comportamento diverso su ogni browser e su ogni sistema, e il suo aspetto non si può adattare ai token. Per poche opzioni usa un `select`; per un elenco lungo da filtrare, la combo box.
 
@@ -323,7 +330,7 @@ La tabella di questo capitolo serve a leggere e ordinare. I bisogni che la super
 - **navigazione con le frecce** da una cella all'altra: richiede un altro ruolo, come spiegato sotto;
 - **stati vuoto e caricamento**: capitolo 15 e Appendice C.
 
-Il criterio per scegliere: `table` per leggere dati, anche con un pulsante o una casella in qualche cella. Il ruolo `grid` (da non confondere con la nostra griglia di card) serve solo quando le celle sono interattive e ci si muove tra loro con le frecce, come in un foglio di calcolo. Allora è un componente nuovo, con la sua tastiera e il suo README: si propone, non si ottiene aggiungendo un attributo alla tabella.
+Il criterio per scegliere: `table` per leggere dati, anche con un pulsante o una casella in qualche cella. Il ruolo `grid` (da non confondere con la griglia di card del sistema) serve solo quando le celle sono interattive e ci si muove tra loro con le frecce, come in un foglio di calcolo. Allora è un componente nuovo, con la sua tastiera e il suo README: si propone, non si ottiene aggiungendo un attributo alla tabella.
 
 ### Regole della tabella
 
@@ -333,7 +340,7 @@ Il criterio per scegliere: `table` per leggere dati, anche con un pulsante o una
 - **Niente celle unite** (`colspan`, `rowspan`) nelle tabelle di dati. Rendono difficile seguire una colonna con il lettore di schermo. Se servono, la tabella probabilmente va divisa.
 - **Le righe non cambiano colore al passaggio del mouse.** È una scelta del sistema, come l'assenza di hover sul campo nel capitolo 3: meno stati, meno combinazioni da verificare. In tabelle molto larghe l'evidenziazione della riga aiuta a seguirla con lo sguardo; se serve, diventa una variante documentata, non una regola aggiunta in una pagina.
 
-### Errori tipici
+### Errori comuni
 
 **La tabella senza titolo.** Una tabella con solo colonne e valori sembra chiara, ma il lettore di schermo non sa di che cosa parla. Aggiungi sempre la `caption`.
 
@@ -353,7 +360,7 @@ La seconda: la tabella dentro una card deve scorrere nel suo contenitore. Il `.t
 
 Le due regole insieme hanno una conseguenza: una combo box non va messa dentro una tabella. Un contenitore che scorre taglia tutto ciò che esce dai suoi bordi, compreso l'elenco dei suggerimenti, che resterebbe nascosto a metà. Se una riga deve essere modificabile, la modifica avviene fuori dalla tabella, per esempio in un form sotto, o in una pagina di dettaglio.
 
-È un limite del nostro componente, non una regola del web. Un elenco mostrato con l'attributo `popover` sale nel *top layer*, un livello sopra la pagina che nessun contenitore taglia, e l'*anchor positioning* del CSS lo aggancia al campo (`anchor-name`). Il supporto c'è nei browser principali: `popover` da Chrome 114, Firefox 125 e Safari 17; `anchor-name` da Chrome 125, Firefox 147 e Safari 26 (verificato a dicembre 2026 sui dati di MDN). La nostra combo box non lo usa: finché non lo fa, la regola resta.
+È un limite di questo componente, non una regola del web. Un elenco mostrato con l'attributo `popover` sale nel *top layer*, un livello sopra la pagina che nessun contenitore taglia, e l'*anchor positioning* del CSS lo aggancia al campo (`anchor-name`). Il supporto c'è nei browser principali: `popover` da Chrome 114, Firefox 125 e Safari 17; `anchor-name` da Chrome 125, Firefox 147 e Safari 26 (verificato a dicembre 2026 sui dati di MDN). La combo box del sistema non lo usa: finché non lo fa, la regola resta.
 
 ## Il repository dopo questo capitolo
 
@@ -373,7 +380,7 @@ design-system/capitolo-04/
     └── regole-d-uso.md # una riga per ogni componente avanzato
 ```
 
-I due token nuovi sono i primi in `rem`. Le spaziature restano in `px`, perché sono la distanza tra elementi che conosciamo già; le misure di layout invece devono crescere quando l'utente ingrandisce il testo del browser. L'Appendice A riporta la differenza.
+I due token nuovi sono i primi in `rem`. Le spaziature restano in `px`, perché sono la distanza tra elementi già noti; le misure di layout invece devono crescere quando l'utente ingrandisce il testo del browser. L'Appendice A riporta la differenza.
 
 Il `CLAUDE.md` punta a `capitolo-04`. Le versioni dei capitoli precedenti restano come sono.
 
@@ -402,20 +409,6 @@ Se un passo non funziona, controlla che `combo-box.js` sia caricato (l'ultima ri
 
 Per la tabella, apri `table.html` e premi Tab: il contenitore riceve il focus, e con le frecce lo puoi scorrere se è più largo dello schermo. Premi ancora Tab fino al pulsante "Totale" e premi Invio: le righe si ordinano per totale crescente, il simbolo ▲ passa sulla colonna Totale e `aria-sort` si sposta con lui. Un secondo Invio inverte l'ordine. Con un lettore di schermo, entrando nell'intestazione senti "ordinato in modo crescente" o "decrescente".
 
-## Errori tipici
-
-Gli errori di ciascun componente sono elencati nella sua sezione: la combo box e la tabella hanno i loro. Qui ci sono quelli che riguardano i tre componenti insieme, e che l'assistente AI fa più spesso quando gli chiedi "una pagina con un elenco".
-
-**Una griglia con i breakpoint.** L'assistente scrive tre media query per passare da una a due a tre colonne. Funziona sullo schermo su cui l'ha provata, e si rompe quando la griglia finisce in una colonna laterale. La griglia del sistema ha una larghezza minima per colonna e nessuna soglia.
-
-**Card per dati da confrontare.** Ordini, importi e date in una griglia di card sono belli da vedere e difficili da confrontare: lo sguardo deve cercare lo stesso valore in posti diversi. Se l'utente confronta righe, serve una tabella.
-
-**Un componente riscritto nella pagina.** Una combo box "semplificata" scritta nella pagina perde la tastiera, i messaggi e la validazione. Si usa quella del sistema, con il suo script, o un `select` se le opzioni sono poche.
-
-**L'ordine visivo diverso da quello del codice.** `order` o `grid-row` spostano un elemento sullo schermo ma non nella lettura: il lettore di schermo e il Tab seguono il codice.
-
-**Un'altezza fissa per allineare le card.** Le card della stessa riga sembrano più ordinate, finché il font cresce o una traduzione è più lunga: allora il testo viene tagliato. Le regole della griglia lo vietano.
-
 ## Domande frequenti
 
 **La griglia non dovrebbe usare i breakpoint, come si fa di solito?** I breakpoint funzionano, ma richiedono di sapere in anticipo dove cambia il layout, e spesso ogni pagina ne definisce di propri. Con `auto-fit` la griglia reagisce alla larghezza del suo contenitore, che è quello che conta davvero.
@@ -429,6 +422,30 @@ Gli errori di ciascun componente sono elencati nella sua sezione: la combo box e
 **Perché la combo box ha la validazione nello script, e la tabella no?** Perché la regola della combo box non dipende dai dati: un valore è valido se è uno di quelli nell'elenco, sempre. È la stessa regola in ogni pagina, quindi sta nel componente. L'ordinamento della tabella cambia da una pagina all'altra, quindi sta nella pagina.
 
 **Un messaggio di errore può stare in un tooltip?** No, per le stesse ragioni del capitolo 3: il tooltip non è raggiungibile da tastiera e non è letto con certezza dal lettore di schermo.
+
+## Riepilogo
+
+- Un componente è avanzato quando ha più parti, un comportamento da tastiera o una forma che dipende dallo spazio.
+- La griglia si adatta da sola: le colonne hanno una larghezza minima, non breakpoint scritti a mano, e si restringono nei contenitori stretti. Una serie di elementi uguali è un elenco. Non sostituisce un form né una tabella.
+- Prima di una combo box, chiediti se basta un `select`. Se serve la combo box, tiene il focus sul campo e comunica l'opzione evidenziata con `aria-activedescendant`.
+- Il messaggio di nessun risultato è uno stato, in una regione sempre presente, annunciato mentre si scrive. L'errore è collegato al campo, compare all'invio e sparisce con una scelta valida. Non vanno confusi.
+- La selezione multipla è la stessa combo box con `data-multiple`: l'elenco resta aperto, le scelte sono chip con un pulsante con nome, e arrivano al server come campi nascosti.
+- La tabella ha un titolo, intestazioni `th` con `scope`, numeri allineati a destra, e un ordinamento dichiarato con `aria-sort`.
+- Ogni tasto ha un effetto preciso, e nessuno cambia il valore senza una scelta esplicita.
+
+## Errori comuni
+
+Gli errori di ciascun componente sono elencati nella sua sezione: la combo box e la tabella hanno i loro. Qui ci sono quelli che riguardano i tre componenti insieme, e che l'assistente AI fa più spesso quando gli chiedi "una pagina con un elenco".
+
+**Una griglia con i breakpoint.** L'assistente scrive tre media query per passare da una a due a tre colonne. Funziona sullo schermo su cui l'ha provata, e si rompe quando la griglia finisce in una colonna laterale. La griglia del sistema ha una larghezza minima per colonna e nessuna soglia.
+
+**Card per dati da confrontare.** Ordini, importi e date in una griglia di card sono belli da vedere e difficili da confrontare: lo sguardo deve cercare lo stesso valore in posti diversi. Se l'utente confronta righe, serve una tabella.
+
+**Un componente riscritto nella pagina.** Una combo box "semplificata" scritta nella pagina perde la tastiera, i messaggi e la validazione. Si usa quella del sistema, con il suo script, o un `select` se le opzioni sono poche.
+
+**L'ordine visivo diverso da quello del codice.** `order` o `grid-row` spostano un elemento sullo schermo ma non nella lettura: il lettore di schermo e il Tab seguono il codice.
+
+**Un'altezza fissa per allineare le card.** Le card della stessa riga sembrano più ordinate, finché il font cresce o una traduzione è più lunga: allora il testo viene tagliato. Le regole della griglia lo vietano.
 
 ## Verifica
 
@@ -458,12 +475,10 @@ Poi aggiungi una tabella con sei città e tre colonne (nome, provincia, abitanti
 
 Infine, chiedi gli stessi due componenti a un assistente AI, indicandogli i README, e confronta il risultato con la lista di verifica.
 
-## Riepilogo
+## Fonti del capitolo
 
-- Un componente è avanzato quando ha più parti, un comportamento da tastiera o una forma che dipende dallo spazio.
-- La griglia si adatta da sola: le colonne hanno una larghezza minima, non breakpoint scritti a mano, e si restringono nei contenitori stretti. Una serie di elementi uguali è un elenco. Non sostituisce un form né una tabella.
-- Prima di una combo box, chiediti se basta un `select`. Se serve la combo box, tiene il focus sul campo e comunica l'opzione evidenziata con `aria-activedescendant`.
-- Il messaggio di nessun risultato è uno stato, in una regione sempre presente, annunciato mentre si scrive. L'errore è collegato al campo, compare all'invio e sparisce con una scelta valida. Non vanno confusi.
-- La selezione multipla è la stessa combo box con `data-multiple`: l'elenco resta aperto, le scelte sono chip con un pulsante con nome, e arrivano al server come campi nascosti.
-- La tabella ha un titolo, intestazioni `th` con `scope`, numeri allineati a destra, e un ordinamento dichiarato con `aria-sort`.
-- Ogni tasto ha un effetto preciso, e nessuno cambia il valore senza una scelta esplicita.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
+
+- *WAI-ARIA 1.2* (W3C, 2023), `https://www.w3.org/TR/wai-aria-1.2/`.
+- *ARIA in HTML* (W3C), `https://www.w3.org/TR/html-aria/`.
+- *WAI-ARIA Authoring Practices Guide (APG)* (W3C WAI), `https://www.w3.org/WAI/ARIA/apg/`.

@@ -1,4 +1,11 @@
+<!--
+Livello: intermedio
+Dipendenze: capitolo 10
+Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+-->
 # Capitolo 11: formati e preferenze dell'utente
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai separare la lingua dal formato, raccogliere le preferenze dell'utente e formattare e leggere numeri, importi e date secondo la regione.
 
@@ -35,7 +42,7 @@ Chi decide che cosa, in sintesi:
 
 La tabella fa emergere un caso che sorprende: una pagina in inglese con il formato `it-IT` mostra il tempo relativo in italiano, "ieri", perché il tempo relativo appartiene alla regione e la regione porta con sé una lingua. La prossima sezione spiega perché.
 
-Il valore di `regione` è un codice di lingua nel formato BCP 47, lo stesso che Intl riceve: una lingua e un paese. `it-IT` è l'italiano dell'Italia, `it-CH` quello della Svizzera, `en-US` l'inglese degli Stati Uniti, `en-GB` quello del Regno Unito, `de-AT` il tedesco dell'Austria. Nel libro lo chiamiamo "regione" perché qui serve solo per i formati, ma contiene anche una lingua, e la prossima sezione spiega perché la cosa conta. Il repository supporta quattro regioni (`it-IT`, `en-GB`, `en-US`, `de-DE`), e l'elenco sta in `regioni`. Aggiungerne una significa aggiungere la voce e il suo valore predefinito, non riscrivere i componenti.
+Il valore di `regione` è un codice di lingua nel formato BCP 47, lo stesso che Intl riceve: una lingua e un paese. `it-IT` è l'italiano dell'Italia, `it-CH` quello della Svizzera, `en-US` l'inglese degli Stati Uniti, `en-GB` quello del Regno Unito, `de-AT` il tedesco dell'Austria. Nel libro si chiama "regione" perché qui serve solo per i formati, ma contiene anche una lingua, e la prossima sezione spiega perché la cosa conta. Il repository supporta quattro regioni (`it-IT`, `en-GB`, `en-US`, `de-DE`), e l'elenco sta in `regioni`. Aggiungerne una significa aggiungere la voce e il suo valore predefinito, non riscrivere i componenti.
 
 ### Il formato porta con sé una lingua
 
@@ -209,7 +216,7 @@ La difesa, in questo caso, è nell'interfaccia: il campo mostra il valore letto,
 
 Un numero digitato e un numero incollato non sono la stessa cosa. Chi copia da un foglio di calcolo porta con sé spazi non separabili, a volte un apostrofo come separatore delle migliaia, il segno meno tipografico o il simbolo della valuta. `leggiNumero` toglie gli spazi di ogni tipo, il simbolo e il meno tipografico; l'apostrofo no, perché nessuna delle quattro regioni lo usa. Con una regione svizzera andrebbe aggiunto, e Intl lo direbbe con `separatoriDi`.
 
-Non tutte le regioni scrivono le cifre come noi. In arabo egiziano `1234,5` si scrive `١٬٢٣٤٫٥`, con cifre e separatori diversi. Il repository non supporta regioni con cifre non latine, e `leggiNumero` le rifiuterebbe. Se il prodotto le aggiunge, la lettura deve convertire le cifre prima del controllo della forma; per la scrittura, Intl le gestisce già, e un codice come `ar-EG-u-nu-latn` chiede le cifre latine a chi le preferisce. Il capitolo 10 ha trattato le lingue da destra a sinistra; le cifre sono un problema diverso, e un'applicazione può avere l'uno senza l'altro.
+Non tutte le regioni scrivono le cifre come in italiano. In arabo egiziano `1234,5` si scrive `١٬٢٣٤٫٥`, con cifre e separatori diversi. Il repository non supporta regioni con cifre non latine, e `leggiNumero` le rifiuterebbe. Se il prodotto le aggiunge, la lettura deve convertire le cifre prima del controllo della forma; per la scrittura, Intl le gestisce già, e un codice come `ar-EG-u-nu-latn` chiede le cifre latine a chi le preferisce. Il capitolo 10 ha trattato le lingue da destra a sinistra; le cifre sono un problema diverso, e un'applicazione può avere l'uno senza l'altro.
 
 ![Lo stesso testo letto secondo la regione: 1.234,5 in italiano è 1234,5; 1,234.5 in inglese è lo stesso numero; 1,234.5 in italiano è rifiutato con un messaggio](images/11-02-leggere-numero-due-regioni.svg)
 
@@ -341,19 +348,6 @@ npm run storybook
 
 Nel catalogo apri `Traduzioni/Formati`. Con il selettore Lingua su inglese e Formato su `de-DE`, la data deve comparire come `13.12.2026`, e il numero con la virgola. Poi cambia Formato su `en-US`: la data diventa `Dec 13, 2026` e l'ora `5:05 PM`, mentre i testi restano in inglese. Infine riporta Formato su `it-IT` con la lingua inglese: la data è `13 dic 2026`, con il mese in italiano, come spiega la sezione sul formato che porta con sé una lingua.
 
-## Errori tipici
-
-- **Un `Intl.NumberFormat('it-IT')` nel componente.** Il formato è fissato nel codice, e cambiare regione richiede di cercarlo. Usa `useFormati()`, o passa il formattatore come proprietà se il componente non sta sotto un provider.
-- **Una data ordinata come testo.** Funziona finché le date sono nello stesso anno e nello stesso formato. Ordina il valore `Date`, come fa `confronta`.
-- **Un importo salvato come testo formattato.** `"1.120,00 €"` non si somma, non si confronta e non si legge in un'altra regione. Salva `1120` e la valuta.
-- **`parseFloat` su un input italiano.** `parseFloat('1.234,5')` vale `1.234`, senza errore: un numero sbagliato di un fattore mille che nessun controllo segnala. Usa `leggiNumero`.
-- **Il formato scelto dalla lingua.** Un codice `en` che porta con sé date americane: la lingua non dice il formato, e il provider serve proprio a separarli.
-- **Due decimali per ogni importo.** `toFixed(2)` o `numero(n, 2)` sbagliano con lo yen e con il dinaro kuwaitiano. Usa `importo`, che conosce i decimali della valuta.
-- **Gli importi calcolati con i numeri decimali di JavaScript.** `0.1 + 0.2` non è `0.3`. Il formato nasconde il difetto, ma il dato resta sbagliato. I calcoli si fanno in centesimi, o sul server.
-- **La mail con il formato del server.** Le preferenze valgono per tutto ciò che l'utente legge, non solo per la pagina.
-- **`toISOString()` su una data letta da `leggiData`.** In Italia il giorno salvato è quello prima. Il capitolo 12 spiega come salvare un giorno di calendario.
-- **Il tempo relativo in una pagina aperta a lungo.** "Oggi" resta "oggi" finché la pagina non si ridisegna. Ricalcolalo a intervalli, o mostra la data esatta.
-
 ## Domande frequenti
 
 **Perché `1.5` in italiano è rifiutato e non letto come 1,5?** Perché il sistema non può sapere se chi scrive intende 1,5 o 15. Un messaggio di errore con un esempio è meglio di un importo sbagliato.
@@ -367,6 +361,31 @@ Nel catalogo apri `Traduzioni/Formati`. Con il selettore Lingua su inglese e For
 **Se `1.234` è valido in due regioni, come si evita l'errore?** Non con la lettura, che non può sapere cosa intendeva l'utente, ma con l'interfaccia: il campo riscrive il valore letto nel formato dell'utente, e le operazioni importanti mostrano un riepilogo prima della conferma.
 
 **Serve una libreria per le date?** Non in questo capitolo. `Intl` copre la formattazione, la lettura con le regole della regione e il tempo relativo. I calcoli (giorni lavorativi, fusi orari, ricorrenze) sono il tema dei capitoli 12 e 13, che scelgono poche funzioni proprie al posto di una libreria, e dicono quando la scelta va rifatta.
+
+## Riepilogo
+
+- Lingua e formato sono due scelte separate, con due provider separati: `LinguaProvider` e `FormatoProvider`. Il formato porta con sé i nomi dei mesi della sua lingua.
+- Le preferenze di formato sono regione, ore, valuta e primo giorno; si scelgono in un ordine preciso e non si salvano dal browser.
+- Numeri, importi, date e ore passano da `formati.ts`, che usa Intl e non scrive i formati a mano.
+- Gli importi si salvano come numero e valuta, con i decimali della valuta; il design system li mostra, non li calcola.
+- Le date e i numeri digitati si leggono con la regione dell'utente, e quando non si leggono si rifiutano. Quando un testo è valido in due regioni, l'interfaccia mostra il valore letto.
+- Il tempo relativo vale per la settimana; oltre, la data.
+- L'ordinamento segue il valore per numeri e date, e la regione per i testi.
+- Le preferenze valgono anche fuori dallo schermo: nelle mail, nei PDF e nelle esportazioni.
+- `npm run check:formati` controlla l'uso di Intl e i test dei formati.
+
+## Errori comuni
+
+- **Un `Intl.NumberFormat('it-IT')` nel componente.** Il formato è fissato nel codice, e cambiare regione richiede di cercarlo. Usa `useFormati()`, o passa il formattatore come proprietà se il componente non sta sotto un provider.
+- **Una data ordinata come testo.** Funziona finché le date sono nello stesso anno e nello stesso formato. Ordina il valore `Date`, come fa `confronta`.
+- **Un importo salvato come testo formattato.** `"1.120,00 €"` non si somma, non si confronta e non si legge in un'altra regione. Salva `1120` e la valuta.
+- **`parseFloat` su un input italiano.** `parseFloat('1.234,5')` vale `1.234`, senza errore: un numero sbagliato di un fattore mille che nessun controllo segnala. Usa `leggiNumero`.
+- **Il formato scelto dalla lingua.** Un codice `en` che porta con sé date americane: la lingua non dice il formato, e il provider serve proprio a separarli.
+- **Due decimali per ogni importo.** `toFixed(2)` o `numero(n, 2)` sbagliano con lo yen e con il dinaro kuwaitiano. Usa `importo`, che conosce i decimali della valuta.
+- **Gli importi calcolati con i numeri decimali di JavaScript.** `0.1 + 0.2` non è `0.3`. Il formato nasconde il difetto, ma il dato resta sbagliato. I calcoli si fanno in centesimi, o sul server.
+- **La mail con il formato del server.** Le preferenze valgono per tutto ciò che l'utente legge, non solo per la pagina.
+- **`toISOString()` su una data letta da `leggiData`.** In Italia il giorno salvato è quello prima. Il capitolo 12 spiega come salvare un giorno di calendario.
+- **Il tempo relativo in una pagina aperta a lungo.** "Oggi" resta "oggi" finché la pagina non si ridisegna. Ricalcolalo a intervalli, o mostra la data esatta.
 
 ## Verifica
 
@@ -383,14 +402,9 @@ Nel catalogo apri `Traduzioni/Formati`. Con il selettore Lingua su inglese e For
 
 Aggiungi una colonna "Consegna" alla tabella degli ordini, con una data per riga. Mostrala in formato `medio`, e quando la data è entro sei giorni mostrala come tempo relativo. Ordina la colonna per data, non per testo, e verifica che la tabella funzioni con `Lingua` su tedesco e `Formato` su `en-US`. Poi aggiungi un test in `formati.test.mjs` per la data che attraversa l'anno (28 dicembre – 3 gennaio): che cosa stampa `intervallo`?
 
-## Riepilogo
+## Fonti del capitolo
 
-- Lingua e formato sono due scelte separate, con due provider separati: `LinguaProvider` e `FormatoProvider`. Il formato porta con sé i nomi dei mesi della sua lingua.
-- Le preferenze di formato sono regione, ore, valuta e primo giorno; si scelgono in un ordine preciso e non si salvano dal browser.
-- Numeri, importi, date e ore passano da `formati.ts`, che usa Intl e non scrive i formati a mano.
-- Gli importi si salvano come numero e valuta, con i decimali della valuta; il design system li mostra, non li calcola.
-- Le date e i numeri digitati si leggono con la regione dell'utente, e quando non si leggono si rifiutano. Quando un testo è valido in due regioni, l'interfaccia mostra il valore letto.
-- Il tempo relativo vale per la settimana; oltre, la data.
-- L'ordinamento segue il valore per numeri e date, e la regione per i testi.
-- Le preferenze valgono anche fuori dallo schermo: nelle mail, nei PDF e nelle esportazioni.
-- `npm run check:formati` controlla l'uso di Intl e i test dei formati.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
+
+- *CLDR, Common Locale Data Repository* (Unicode Consortium), `https://cldr.unicode.org/`.
+- *ECMA-402, la specifica di `Intl`* (TC39), `https://tc39.es/ecma402/`.

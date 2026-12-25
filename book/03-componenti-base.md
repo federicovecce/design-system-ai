@@ -1,8 +1,15 @@
+<!--
+Livello: base
+Dipendenze: capitoli 1 e 2
+Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+-->
 # Capitolo 3: componenti base
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: base.** Alla fine del capitolo saprai costruire e documentare pulsante, campo di testo e card, con varianti, stati e accessibilità.
 
-Nel capitolo 2 abbiamo definito i token: i colori hanno un nome, e i componenti li usano attraverso i ruoli semantici. In questo capitolo costruiamo i componenti che un'interfaccia usa ogni giorno: il pulsante, il campo di testo e la card. Per ognuno vediamo le regole d'uso, gli stati e le scelte di accessibilità, perché un componente è utile solo se chi lo usa, persona o AI, sa come comportarsi.
+Il capitolo 2 ha definito i token: i colori hanno un nome, e i componenti li usano attraverso i ruoli semantici. Questo capitolo costruisce i componenti che un'interfaccia usa ogni giorno: il pulsante, il campo di testo e la card. Per ognuno trovi le regole d'uso, gli stati e le scelte di accessibilità, perché un componente è utile solo se chi lo usa, persona o AI, sa come comportarsi.
 
 Il codice è in `design-system/capitolo-03/components/`. Il pulsante è lo stesso del capitolo 2, con la documentazione ampliata. I componenti nuovi sono `input` e `card`.
 
@@ -18,7 +25,7 @@ Le tre parti servono a persone diverse. Il codice serve al browser. Gli stati se
 
 ### Varianti e stati
 
-Due parole che useremo spesso, e che è facile confondere:
+Due parole che tornano spesso, e che è facile confondere:
 
 - una **variante** è una versione del componente scelta da chi scrive la pagina, e non cambia mentre l'utente la usa: `button--primary`, `button--danger`;
 - uno **stato** è una condizione che cambia durante l'uso: *hover*, focus, errore, disabilitato.
@@ -39,11 +46,11 @@ Tutti i componenti seguono la stessa convenzione di nomi, chiamata BEM (*Block, 
 
 La convenzione non è elegante da leggere, ma ha un vantaggio decisivo: dal nome di una classe capisci a quale componente appartiene, e se puoi usarla da sola. `card__title` fuori da una `.card` è un errore che si vede a occhio. Per l'AI vale lo stesso: un pattern regolare è più facile da rispettare di nomi scelti caso per caso, e rende evidente quando inventa una classe che non esiste.
 
-Le classi non hanno un prefisso: `button`, non `ds-button`. Va bene finché il sistema serve un'applicazione sola, che non ha altre classi con gli stessi nomi. Con più applicazioni, o accanto a una libreria di utility, un prefisso evita le collisioni: Tailwind, che arriva nel capitolo 7, ha una utility `grid` e una `table`, con gli stessi nomi di due nostri blocchi. Per questo il pacchetto npm dell'Appendice B chiama quei due blocchi `ds-grid` e `ds-table`.
+Le classi non hanno un prefisso: `button`, non `ds-button`. Va bene finché il sistema serve un'applicazione sola, che non ha altre classi con gli stessi nomi. Con più applicazioni, o accanto a una libreria di utility, un prefisso evita le collisioni: Tailwind, che arriva nel capitolo 7, ha una utility `grid` e una `table`, con gli stessi nomi di due blocchi del sistema. Per questo il pacchetto npm dell'Appendice B chiama quei due blocchi `ds-grid` e `ds-table`.
 
 ## Il componente button, rivisto
 
-Il pulsante esiste dal capitolo 1, ma finora abbiamo parlato solo dei suoi colori. Prima di aggiungere componenti nuovi, completiamo le sue regole: sono le stesse che ritroveremo nei campi e nelle card.
+Il pulsante esiste dal capitolo 1, ma finora il libro ha parlato solo dei suoi colori. Prima di aggiungere componenti nuovi, conviene completare le sue regole: sono le stesse che tornano nei campi e nelle card.
 
 ### Pulsante o link?
 
@@ -103,7 +110,7 @@ C'è poi una domanda prima di questa: il pulsante deve davvero essere disabilita
 
 ### La dimensione dei controlli toccabili
 
-Un pulsante deve essere abbastanza grande da premerlo con un dito senza colpire quello accanto. Le WCAG 2.2 chiedono un'area di almeno 24 × 24 px, o abbastanza spazio intorno. Il nostro pulsante è alto 42 px: una riga di testo alta 24 px (carattere da 16 px con interlinea 1,5), 8 px di padding sopra e sotto, e 1 px di bordo per lato. Il requisito è rispettato senza pensarci, ed è un altro vantaggio di costruire la dimensione con i token invece che caso per caso. I 24 px sono il minimo del livello AA (criterio 2.5.8). Per il tocco il livello AAA (criterio 2.5.5) e le linee guida di Apple chiedono 44 px, quelle di Android 48 dp: nel capitolo 5 il pulsante passa da 42 a 44 px, con il token `--target-min`.
+Un pulsante deve essere abbastanza grande da premerlo con un dito senza colpire quello accanto. Le WCAG 2.2 chiedono un'area di almeno 24 × 24 px, o abbastanza spazio intorno. Il pulsante del sistema è alto 42 px: una riga di testo alta 24 px (carattere da 16 px con interlinea 1,5), 8 px di padding sopra e sotto, e 1 px di bordo per lato. Il requisito è rispettato senza pensarci, ed è un altro vantaggio di costruire la dimensione con i token invece che caso per caso. I 24 px sono il minimo del livello AA (criterio 2.5.8). Per il tocco il livello AAA (criterio 2.5.5) e le linee guida di Apple chiedono 44 px, quelle di Android 48 dp: nel capitolo 5 il pulsante passa da 42 a 44 px, con il token `--target-min`.
 
 ## Il componente input
 
@@ -144,7 +151,7 @@ Il placeholder è il testo grigio dentro il campo vuoto. È tentante usarlo al p
 
 - scompare appena l'utente scrive, quindi non ricorda che cosa deve inserire;
 - molti lettori di schermo non lo leggono come nome del campo;
-- spesso ha un contrasto troppo basso. Il nostro usa `text.muted`, che sul bianco arriva a 4,76:1 e passa, ma molti stili predefiniti no.
+- spesso ha un contrasto troppo basso. Quello del sistema usa `text.muted`, che sul bianco arriva a 4,76:1 e passa, ma molti stili predefiniti no.
 
 Il componente quindi richiede l'etichetta visibile. Il placeholder resta un esempio di formato, per esempio `nome@esempio.it`.
 
@@ -202,7 +209,7 @@ Un errore mostrato troppo presto è fastidioso quanto uno mostrato troppo tardi.
 
 C'è un problema che si vede solo con un lettore di schermo. Il messaggio collegato con `aria-describedby` viene letto quando l'utente *entra* nel campo. Se l'errore compare mentre l'utente è altrove, nessuno glielo dice. Per questo, quando l'invio fallisce, il codice deve spostare il focus sul primo campo in errore: il lettore di schermo legge l'etichetta, lo stato "non valido" e il messaggio, tutto insieme. Con molti campi, si può mostrare anche un riepilogo degli errori in cima al form, con un link a ciascun campo.
 
-Lo stesso problema rende costoso il controllo all'uscita dal campo: l'errore compare quando il focus è già sul campo successivo, e il lettore di schermo non lo annuncia. Se lo usi, metti il messaggio anche in una regione di stato (`role="status"`, che equivale a `aria-live="polite"`), che lo fa leggere senza spostare il focus: la vediamo nel capitolo 4, con la combo box, e nel capitolo 15. Altrimenti, rimanda il controllo all'invio.
+Lo stesso problema rende costoso il controllo all'uscita dal campo: l'errore compare quando il focus è già sul campo successivo, e il lettore di schermo non lo annuncia. Se lo usi, metti il messaggio anche in una regione di stato (`role="status"`, che equivale a `aria-live="polite"`), che lo fa leggere senza spostare il focus: la usano il capitolo 4, con la combo box, e il capitolo 15. Altrimenti, rimanda il controllo all'invio.
 
 ### I campi obbligatori
 
@@ -236,7 +243,7 @@ Tre regole pratiche:
 
 Il bordo dei campi usa `border.input`, che è `neutral.500` (`#64748b`) e raggiunge 4,76:1 sul bianco. Abbiamo aggiunto questo token semantico apposta. Il bordo più chiaro dei componenti, `border.default` (`#cbd5e1`), ha un rapporto di 1,48:1: va bene per separare una card dallo sfondo, ma un campo con quel bordo sembra spento, e chi ha una visione ridotta non lo distingue.
 
-Nel capitolo 2 abbiamo visto che gli elementi non testuali necessari a capire l'interfaccia richiedono almeno 3:1, e che il bordo del pulsante secondario può non rispettarlo perché il pulsante è riconoscibile dal testo. Il campo è il caso opposto: un campo vuoto non ha testo, e il bordo è l'unico segno che lì si può scrivere. Per questo `border.input` deve superare 3:1, e la sua `$description` lo dice.
+Il capitolo 2 ha mostrato che gli elementi non testuali necessari a capire l'interfaccia richiedono almeno 3:1, e che il bordo del pulsante secondario può non rispettarlo perché il pulsante è riconoscibile dal testo. Il campo è il caso opposto: un campo vuoto non ha testo, e il bordo è l'unico segno che lì si può scrivere. Per questo `border.input` deve superare 3:1, e la sua `$description` lo dice.
 
 Anche il bordo di errore rispetta la soglia: `border.danger` è `danger.600`, a 4,83:1 sul bianco. Il testo dell'errore usa invece `text.danger`, cioè `danger.700`, più scuro, che arriva a 6,47:1: per il testo la soglia è 4,5:1, e un margine in più rende il messaggio leggibile anche su schermi poco contrastati.
 
@@ -266,7 +273,7 @@ La card non ha stati interattivi. Non cambia aspetto al passaggio del mouse, e n
 
 Il motivo è pratico. Se metti un `onclick` su un `div` che rappresenta una card, chi usa la tastiera non lo raggiunge con Tab, e il lettore di schermo non lo annuncia come azione. Un'azione va dentro la card, come pulsante o link, e ha i suoi stati.
 
-Esiste un modo accessibile di rendere cliccabile tutta la card: un link vero nel titolo, il cui pseudo-elemento `::after` si allarga a coprire la card. Funziona da tastiera e con il lettore di schermo, ma ha dei limiti: il testo della card non si può più selezionare, e se la card contiene anche un altro pulsante i due bersagli si sovrappongono. Il nostro sistema per ora non lo prevede. Se un giorno servirà, sarà una variante documentata, `card--link`, non un `onclick` aggiunto a una pagina: è esattamente il caso descritto più avanti in "Quando un componente non basta".
+Esiste un modo accessibile di rendere cliccabile tutta la card: un link vero nel titolo, il cui pseudo-elemento `::after` si allarga a coprire la card. Funziona da tastiera e con il lettore di schermo, ma ha dei limiti: il testo della card non si può più selezionare, e se la card contiene anche un altro pulsante i due bersagli si sovrappongono. Il sistema per ora non lo prevede. Se un giorno servirà, sarà una variante documentata, `card--link`, non un `onclick` aggiunto a una pagina: è esattamente il caso descritto più avanti in "Quando un componente non basta".
 
 ### Titoli, gerarchia e azioni
 
@@ -325,7 +332,7 @@ Un componente si verifica con il mouse, ma il test più utile si fa senza. Ecco 
 
 Su Windows c'è NVDA, gratuito; su Mac e iPhone c'è VoiceOver, già incluso nel sistema. Bastano pochi minuti per imparare i comandi di base.
 
-Questo test non sostituisce una verifica completa, ma scopre la maggior parte dei problemi che vediamo nel lavoro quotidiano. Il capitolo 17 lo trasforma in una checklist.
+Questo test non sostituisce una verifica completa, ma scopre la maggior parte dei problemi che si incontrano nel lavoro quotidiano. Il capitolo 17 lo trasforma in una checklist.
 
 ## Come si documenta un componente
 
@@ -377,7 +384,7 @@ Una proposta utile ha sempre la stessa forma:
 
 Spesso il punto 2 risolve tutto. Un'area di testo, per esempio, è quasi un `input`: stessa etichetta, stessi messaggi, stessi stati. Può diventare un elemento `<textarea class="input">` documentato nel README dell'input, invece di un componente nuovo.
 
-Altre volte serve davvero un componente nuovo, perché il comportamento è diverso: è il caso della combo box, che ha regole di tastiera proprie, e della griglia, che non è un elemento ma un modo di disporli. Li affronteremo nel capitolo 4.
+Altre volte serve davvero un componente nuovo, perché il comportamento è diverso: è il caso della combo box, che ha regole di tastiera proprie, e della griglia, che non è un elemento ma un modo di disporli. Li affronta il capitolo 4.
 
 ## Il repository dopo questo capitolo
 
@@ -412,7 +419,35 @@ Il secondo caso è il più insidioso, perché supera il controllo visivo. È il 
 
 Alla fine ripristina il file com'era.
 
-## Errori tipici
+## Domande frequenti
+
+**Perché l'hover non cambia il campo?** È una scelta del sistema, non una regola universale. Al passaggio del mouse, un pulsante segnala che premendolo succede qualcosa; un campo non ha niente di nuovo da dire, perché il bordo indica già che lì si scrive. Meno stati significa anche meno combinazioni da verificare. Molti sistemi scuriscono il bordo al passaggio del mouse, e non è un errore; se lo aggiungi, deve diventare uno stato documentato nel README.
+
+**Il messaggio di errore può stare in un tooltip?** No. Un tooltip compare solo al passaggio del mouse, e non è raggiungibile da tastiera né letto con certezza dal lettore di schermo. Il messaggio resta sotto il campo, sempre visibile.
+
+**Perché la card non ha ombra?** Il bordo basta a separarla dallo sfondo, e un'ombra richiederebbe un token nuovo, di tipo `shadow` (vedi l'Appendice A). Il sistema oggi non supporta quel tipo: per aggiungerlo andrebbero estesi il validatore, che ammette cinque tipi (capitolo 6), la build, e il tema di Tailwind, che blocca `shadow-sm` (capitolo 7). Si farà quando una pagina lo richiede davvero.
+
+**Un campo disabilitato va rispettato per il contrasto?** I componenti disabilitati sono esclusi dai requisiti di contrasto WCAG, perché non sono attivi. Il testo disabilitato usa `text.muted` su `surface.subtle`, con un rapporto di 4,34:1, sotto i 4,5:1 del testo normale. Va bene per un campo disabilitato, ma `text.muted` non va usato per testo che l'utente deve leggere o correggere. Un campo in sola lettura, che va letto, usa infatti `text.default`.
+
+**Perché `input` ha `width: 100%`?** Perché un campo si adatta al contenitore: la larghezza la decide il layout della pagina, non il componente. Il CSS usa anche `box-sizing: border-box`, così la larghezza include il padding e il bordo e il campo non esce dal contenitore.
+
+**Posso usare un componente di una libreria esterna?** Il sistema non lo vieta, ma `CLAUDE.md` chiede di non aggiungere dipendenze senza conferma. Una libreria porta i suoi colori, i suoi stati e le sue classi: andrebbe adattata ai token, e documentata come un componente del sistema.
+
+## Riepilogo
+
+- Un componente è codice, stati e documentazione, e vale solo se tutti e tre esistono. La documentazione segue sempre la stessa struttura.
+- Le varianti si scelgono con le classi; gli stati vengono dagli attributi e dal browser, così aspetto e accessibilità non possono divergere.
+- Un pulsante fa, un link porta. Ogni `<button>` ha un `type`.
+- Il campo ha sempre un'etichetta visibile: il placeholder non la sostituisce. Ogni messaggio è collegato con `aria-describedby`.
+- L'errore è detto in tre modi: il colore, il messaggio di testo e `aria-invalid`. Il messaggio dice come correggerlo, e compare quando l'utente invia, non mentre scrive.
+- Un valore da leggere è `readonly`; `disabled` è per ciò che ora non si può usare, con il motivo scritto.
+- Il bordo dei campi usa un token con contrasto di almeno 3:1, non il bordo decorativo.
+- La card non è cliccabile nel suo insieme: le azioni stanno dentro, come pulsanti o link, e rispettano la regola del primario unico.
+- Ciò che manca non si inventa: si propone, con il caso, la forma minima, i token e la documentazione.
+
+Il prossimo capitolo passa ai componenti avanzati: una griglia per disporre i componenti nella pagina, la combo box, per scegliere un valore da un elenco lungo, con le sue regole di tastiera, e la tabella di dati, per confrontare valori riga per riga.
+
+## Errori comuni
 
 **Il placeholder al posto dell'etichetta.** È l'errore più frequente, e l'AI lo fa spesso quando la richiesta dice "un campo email semplice". Il campo sembra pulito, ma chi lo riempie perde il promemoria appena scrive.
 
@@ -433,20 +468,6 @@ Alla fine ripristina il file com'era.
 **Il bordo del campo troppo chiaro.** Usare `border.default` per i campi fa sembrare disabilitati anche quelli attivi. Il bordo dei campi è `border.input`.
 
 **Un errore generico.** "Errore" o "Campo non valido" non dice all'utente che cosa fare. Il messaggio deve dire la correzione.
-
-## Domande frequenti
-
-**Perché l'hover non cambia il campo?** È una scelta del sistema, non una regola universale. Al passaggio del mouse, un pulsante segnala che premendolo succede qualcosa; un campo non ha niente di nuovo da dire, perché il bordo indica già che lì si scrive. Meno stati significa anche meno combinazioni da verificare. Molti sistemi scuriscono il bordo al passaggio del mouse, e non è un errore; se lo aggiungi, deve diventare uno stato documentato nel README.
-
-**Il messaggio di errore può stare in un tooltip?** No. Un tooltip compare solo al passaggio del mouse, e non è raggiungibile da tastiera né letto con certezza dal lettore di schermo. Il messaggio resta sotto il campo, sempre visibile.
-
-**Perché la card non ha ombra?** Il bordo basta a separarla dallo sfondo, e un'ombra richiederebbe un token nuovo, di tipo `shadow` (vedi l'Appendice A). Il sistema oggi non supporta quel tipo: per aggiungerlo andrebbero estesi il validatore, che ammette cinque tipi (capitolo 6), la build, e il tema di Tailwind, che blocca `shadow-sm` (capitolo 7). Lo faremo quando una pagina lo richiede davvero.
-
-**Un campo disabilitato va rispettato per il contrasto?** I componenti disabilitati sono esclusi dai requisiti di contrasto WCAG, perché non sono attivi. Il testo disabilitato usa `text.muted` su `surface.subtle`, con un rapporto di 4,34:1, sotto i 4,5:1 del testo normale. Va bene per un campo disabilitato, ma `text.muted` non va usato per testo che l'utente deve leggere o correggere. Un campo in sola lettura, che va letto, usa infatti `text.default`.
-
-**Perché `input` ha `width: 100%`?** Perché un campo si adatta al contenitore: la larghezza la decide il layout della pagina, non il componente. Il CSS usa anche `box-sizing: border-box`, così la larghezza include il padding e il bordo e il campo non esce dal contenitore.
-
-**Posso usare un componente di una libreria esterna?** Il sistema non lo vieta, ma `CLAUDE.md` chiede di non aggiungere dipendenze senza conferma. Una libreria porta i suoi colori, i suoi stati e le sue classi: andrebbe adattata ai token, e documentata come un componente nostro.
 
 ## Verifica
 
@@ -478,16 +499,8 @@ Scrivi il campo usando solo le classi di `input`. Non creare classi nuove. Se ti
 
 Poi chiedi lo stesso campo a un assistente AI, prima senza indicazioni e poi indicandogli il README di `input`. Confronta i tre risultati con la lista di verifica.
 
-## Riepilogo
+## Fonti del capitolo
 
-- Un componente è codice, stati e documentazione, e vale solo se tutti e tre esistono. La documentazione segue sempre la stessa struttura.
-- Le varianti si scelgono con le classi; gli stati vengono dagli attributi e dal browser, così aspetto e accessibilità non possono divergere.
-- Un pulsante fa, un link porta. Ogni `<button>` ha un `type`.
-- Il campo ha sempre un'etichetta visibile: il placeholder non la sostituisce. Ogni messaggio è collegato con `aria-describedby`.
-- L'errore è detto in tre modi: il colore, il messaggio di testo e `aria-invalid`. Il messaggio dice come correggerlo, e compare quando l'utente invia, non mentre scrive.
-- Un valore da leggere è `readonly`; `disabled` è per ciò che ora non si può usare, con il motivo scritto.
-- Il bordo dei campi usa un token con contrasto di almeno 3:1, non il bordo decorativo.
-- La card non è cliccabile nel suo insieme: le azioni stanno dentro, come pulsanti o link, e rispettano la regola del primario unico.
-- Ciò che manca non si inventa: si propone, con il caso, la forma minima, i token e la documentazione.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
 
-Nel prossimo capitolo passiamo ai componenti avanzati: una griglia per disporre i componenti nella pagina, la combo box, per scegliere un valore da un elenco lungo, con le sue regole di tastiera, e la tabella di dati, per confrontare valori riga per riga.
+- *Web Content Accessibility Guidelines (WCAG) 2.2* (W3C, 2023), `https://www.w3.org/TR/WCAG22/`.

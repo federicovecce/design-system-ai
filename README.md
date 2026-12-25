@@ -65,7 +65,7 @@ design-system-ai/
 9. **Storybook**: il catalogo dei componenti, con una storia per ogni stato, i controlli per cambiare le proprietà, le storie con test di interazione e il pannello di accessibilità.
 10. **Traduzioni e localizzazione**: testi in più lingue, plurali, date e valute, lingue da destra a sinistra, traduzione automatica con l'AI.
 11. **Formati e preferenze dell'utente**: numeri, valute, date e ore nel formato scelto dall'utente, distinto dalla lingua, e la lettura di ciò che l'utente digita.
-12. **Date: formato ISO e formato di visualizzazione**: come si salva e si scambia una data, come si mostra, e le conversioni tra le due forme.
+12. **Date, formato ISO e formato di visualizzazione**: come si salva e si scambia una data, come si mostra, e le conversioni tra le due forme.
 13. **Fusi orari**: salvare un istante, mostrarlo nel fuso dell'utente o dell'evento, ora legale e appuntamenti ricorrenti.
 14. **Temi e multi-brand**: tema scuro e più marchi dallo stesso sistema di token.
 15. **Schermate enterprise**: un elenco con filtri, tabella ordinabile, selezione e azioni di gruppo, pannello di dettaglio e stati della schermata.

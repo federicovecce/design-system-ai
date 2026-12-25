@@ -1,4 +1,11 @@
+<!--
+Livello: intermedio
+Dipendenze: capitolo 8
+Stato: bozza del 23/12/2026 alle ore 10:31, da rivedere
+-->
 # Capitolo 9: Storybook
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai documentare i componenti in Storybook con una storia per ogni stato, e provarne accessibilità e interazioni.
 
@@ -54,7 +61,7 @@ Storybook è installato nel pacchetto del design system, come la build dei token
 
 - `storybook`, il programma;
 - `@storybook/react-vite`, che gli dice come leggere i componenti React usando Vite, lo stesso strumento dell'applicazione;
-- `@storybook/addon-a11y`, il controllo di accessibilità (ne parliamo più avanti).
+- `@storybook/addon-a11y`, il controllo di accessibilità (se ne parla più avanti).
 
 Gli script nuovi sono:
 
@@ -86,10 +93,10 @@ Quando un componente ha bisogno di uno stato che cambia (un valore scelto, un te
 
 ### Configurazione globale
 
-`.storybook/preview.tsx` vale per tutte le storie. Nel nostro caso fa due cose:
+`.storybook/preview.tsx` vale per tutte le storie. Nel repository fa due cose:
 
 - importa `styles/app.css` e `tokens/tokens.css`, così ogni componente appare con gli stessi stili dell'applicazione. Se quel file perdesse un import, il catalogo mostrerebbe componenti senza colori e senza spaziature: l'errore sta nella configurazione, non nel componente;
-- definisce le larghezze del selettore Viewport, una per ogni soglia del capitolo 5. Ne parliamo nella sezione sulla barra degli strumenti.
+- definisce le larghezze del selettore Viewport, una per ogni soglia del capitolo 5. Se ne parla nella sezione sulla barra degli strumenti.
 
 ### Il ciclo di lavoro
 
@@ -159,9 +166,9 @@ argTypes: {
 
 Con `inline-radio` le tre varianti appaiono come scelte visibili, invece che come una casella a discesa. `text` dà una casella di testo, `boolean` un interruttore.
 
-Di solito Storybook ricava i controlli da solo, leggendo i tipi del componente. Nel nostro progetto non può farlo: usiamo TypeScript 7.0, che non offre l'interfaccia con cui Storybook legge i tipi. Secondo la pagina della documentazione di Storybook su TypeScript (sezione «TypeScript 7»), al momento della stesura (dicembre 2026) il supporto per React arriva con TypeScript 7.1, ancora in versione di prova; gli `argTypes` scritti a mano restano validi anche dopo. All'avvio di `npm run storybook` compare un avviso che lo dice (*Storybook found TypeScript 7.0.2 as the `typescript` package*), e senza `argTypes` il pannello mostrerebbe solo gli argomenti scritti in `args`, o il messaggio "This story has no controls".
+Di solito Storybook ricava i controlli da solo, leggendo i tipi del componente. In questo progetto non può farlo: il repository usa TypeScript 7.0, che non offre l'interfaccia con cui Storybook legge i tipi. Secondo la pagina della documentazione di Storybook su TypeScript (sezione «TypeScript 7»), al momento della stesura (dicembre 2026) il supporto per React arriva con TypeScript 7.1, ancora in versione di prova; gli `argTypes` scritti a mano restano validi anche dopo. All'avvio di `npm run storybook` compare un avviso che lo dice (*Storybook found TypeScript 7.0.2 as the `typescript` package*), e senza `argTypes` il pannello mostrerebbe solo gli argomenti scritti in `args`, o il messaggio "This story has no controls".
 
-Le strade sono due. La prima, suggerita dallo stesso avviso, è installare TypeScript 6 accanto al 7, solo per Storybook: è una dipendenza in più. La seconda, che usiamo qui, è dichiarare a mano in `argTypes` i controlli utili. Sono poche righe per componente, e hanno un vantaggio: il pannello mostra solo le proprietà che ha senso cambiare, non le centinaia che un `button` eredita dal browser.
+Le strade sono due. La prima, suggerita dallo stesso avviso, è installare TypeScript 6 accanto al 7, solo per Storybook: è una dipendenza in più. La seconda, scelta qui, è dichiarare a mano in `argTypes` i controlli utili. Sono poche righe per componente, e hanno un vantaggio: il pannello mostra solo le proprietà che ha senso cambiare, non le centinaia che un `button` eredita dal browser.
 
 ### Storie dei casi difficili
 
@@ -172,7 +179,7 @@ Le storie migliori non sono quelle felici. Ogni componente ha almeno una storia 
 - **Molte righe**: `Table/MolteRighe` ha quaranta righe. Serve a controllare lo scorrimento e l'ordinamento con più dati.
 - **Contenuti diversi**: `Grid/AltezzeDiverse` mette nella stessa riga card con testi di lunghezza diversa. Le celle della griglia prendono tutte l'altezza della più alta, ma ogni card resta alta quanto il suo testo: i bordi in fondo non si allineano. La storia non lo nasconde: se il design vuole card della stessa altezza, è una modifica del componente, da chiedere.
 - **Errore**: `Input/Errore` e `ComboBox/SingoloErrore` mostrano il messaggio e `aria-invalid`.
-- **Lista aperta**: `ComboBox/ListaAperta` apre la lista con la freccia in giù. Senza questa storia, il controllo di accessibilità non vedrebbe mai le opzioni (ne parliamo più avanti).
+- **Lista aperta**: `ComboBox/ListaAperta` apre la lista con la freccia in giù. Senza questa storia, il controllo di accessibilità non vedrebbe mai le opzioni (se ne parla più avanti).
 
 Le storie con stato usano un piccolo componente di appoggio. `ComboBox` è controllato: il valore sta fuori dal componente, quindi una storia che si limita a passare `value` non si può usare. Il componente di appoggio tiene lo stato:
 
@@ -197,13 +204,13 @@ Tre regole rendono il catalogo facile da leggere.
 
 Storybook può creare una pagina di documentazione per ogni componente, leggendo i tipi TypeScript e i commenti. Il tipo `ButtonProps` dice quali proprietà esistono, quali sono obbligatorie e quali valori sono ammessi: la pagina li mostra senza che nessuno li riscriva. Serve un pacchetto in più, e la lettura dei tipi ha lo stesso limite dei controlli: con TypeScript 7.0 la tabella delle proprietà resterebbe vuota.
 
-In questo capitolo non attiviamo la pagina di documentazione: il catalogo mostra le storie e il pannello dei controlli. Il motivo principale non è tecnico: la documentazione generata dice **cosa** accetta un componente, non **quando** usarlo. Per il quando servono frasi scritte a mano, e restano nel file `docs/regole-d-uso.md`. Il `README.md` di ogni componente resta come spiegazione per chi legge il repository, e in fondo ha una sezione "Storie" che indica il file delle storie e il gruppo del catalogo.
+Questo capitolo non attiva la pagina di documentazione: il catalogo mostra le storie e il pannello dei controlli. Il motivo principale non è tecnico: la documentazione generata dice **cosa** accetta un componente, non **quando** usarlo. Per il quando servono frasi scritte a mano, e restano nel file `docs/regole-d-uso.md`. Il `README.md` di ogni componente resta come spiegazione per chi legge il repository, e in fondo ha una sezione "Storie" che indica il file delle storie e il gruppo del catalogo.
 
-I token seguono lo stesso principio. I colori, le spaziature e i font vengono da `tokens.json` e sono già in `tokens.css`. Un catalogo dei token (una pagina con tutti i colori e tutte le spaziature) è utile e si può ottenere con una storia che legge i token, ma non lo costruiamo qui: il capitolo 6 ha già mostrato da dove vengono i valori.
+I token seguono lo stesso principio. I colori, le spaziature e i font vengono da `tokens.json` e sono già in `tokens.css`. Un catalogo dei token (una pagina con tutti i colori e tutte le spaziature) è utile e si può ottenere con una storia che legge i token, ma qui non si costruisce: il capitolo 6 ha già mostrato da dove vengono i valori.
 
 ## Test dentro Storybook
 
-Un catalogo è utile solo se le sue storie restano vere: quando un componente cambia, una storia deve dire se si è rotto. Storybook permette di verificare su quattro livelli, dal più automatico al più umano. In questo capitolo ne usiamo tre.
+Un catalogo è utile solo se le sue storie restano vere: quando un componente cambia, una storia deve dire se si è rotto. Storybook permette di verificare su quattro livelli, dal più automatico al più umano. Questo capitolo ne usa tre.
 
 | Livello | Che cosa verifica | Dove si vede | In questo capitolo |
 |---|---|---|---|
@@ -230,11 +237,11 @@ Il `satisfies Meta<typeof Button>` e gli argomenti delle storie sono controllati
 - **Passes**: le regole controllate e superate;
 - **Inconclusive**: controlli che axe non riesce a decidere da solo, da verificare a mano.
 
-Nel nostro catalogo tutte le storie mostrano zero violazioni. Il numero di regole superate cambia da storia a storia, e anche con la versione di axe: quello che conta è lo zero nelle violazioni.
+Nel catalogo del repository tutte le storie mostrano zero violazioni. Il numero di regole superate cambia da storia a storia, e anche con la versione di axe: quello che conta è lo zero nelle violazioni.
 
-Axe gira su ogni storia quando la si apre, non su tutte insieme. Per controllarle tutte in automatico serve un runner, come l'addon per Vitest di cui parliamo più avanti: è una decisione del capitolo 17. Con il runner, `parameters.a11y.test` dice per ogni storia che cosa fare delle violazioni: `'error'` fa fallire il test, `'todo'` le segnala senza fallire, `'off'` salta il controllo.
+Axe gira su ogni storia quando la si apre, non su tutte insieme. Per controllarle tutte in automatico serve un runner, come l'addon per Vitest descritto più avanti: è una decisione del capitolo 17. Con il runner, `parameters.a11y.test` dice per ogni storia che cosa fare delle violazioni: `'error'` fa fallire il test, `'todo'` le segnala senza fallire, `'off'` salta il controllo.
 
-Axe controlla solo quello che è nella pagina in quel momento. Nelle storie di ComboBox la lista è chiusa, quindi nascosta: i ruoli `listbox` e `option`, e il loro legame con il campo, non vengono controllati. Per questo esiste la storia `ListaAperta`: la sua funzione `play` (la vediamo tra poco) apre la lista, e il controllo di accessibilità gira dopo la funzione `play`, sulla lista visibile. In generale, uno stato che compare solo dopo un'azione ha bisogno di una storia che faccia quell'azione.
+Axe controlla solo quello che è nella pagina in quel momento. Nelle storie di ComboBox la lista è chiusa, quindi nascosta: i ruoli `listbox` e `option`, e il loro legame con il campo, non vengono controllati. Per questo esiste la storia `ListaAperta`: la sua funzione `play` (descritta più avanti) apre la lista, e il controllo di accessibilità gira dopo la funzione `play`, sulla lista visibile. In generale, uno stato che compare solo dopo un'azione ha bisogno di una storia che faccia quell'azione.
 
 Axe non vede tutto. Non sa se il testo di un pulsante è chiaro, se l'ordine con Tab ha senso o se l'annuncio per il lettore di schermo è quello giusto. Il controllo automatico verifica le regole; il giudizio resta alle persone: il capitolo 3 insegna a provare la tastiera a mano, e il capitolo 17 raccoglie i controlli manuali in una lista di verifica.
 
@@ -278,11 +285,11 @@ La lezione vale in generale. Prima di cambiare una storia che fallisce, fai la p
 
 #### Quando la funzione `play` gira
 
-Oggi `npm run check` non esegue le funzioni `play`: controlla i tipi e costruisce il catalogo, ma non recita le scene. Le scene girano quando apri la storia nel catalogo. Per eseguirle tutte insieme, senza aprirle una per una, Storybook usa l'addon per Vitest, che apre le storie in un browser di prova e riporta PASS o FAIL per ciascuna; lo stesso giro può eseguire anche il controllo di accessibilità. Servono l'addon, Vitest e un browser di prova: sono dipendenze in più, e non le installiamo in questo capitolo. Quando le installeremo, la regola di `CLAUDE.md` diventerà: ogni storia con una funzione `play` passa i test prima di una modifica.
+Oggi `npm run check` non esegue le funzioni `play`: controlla i tipi e costruisce il catalogo, ma non recita le scene. Le scene girano quando apri la storia nel catalogo. Per eseguirle tutte insieme, senza aprirle una per una, Storybook usa l'addon per Vitest, che apre le storie in un browser di prova e riporta PASS o FAIL per ciascuna; lo stesso giro può eseguire anche il controllo di accessibilità. Servono l'addon, Vitest e un browser di prova: sono dipendenze in più, e questo capitolo non le installa. Quando saranno installate, la regola di `CLAUDE.md` diventerà: ogni storia con una funzione `play` passa i test prima di una modifica.
 
 ### Quarto livello: test visivi (non in questo capitolo)
 
-Un test visivo fotografa ogni storia e confronta la foto con quella della versione precedente. Se un pixel cambia, il test segnala la differenza. Protegge da modifiche involontarie di colore, spaziatura e font, e per i token del capitolo 6 è il controllo naturale. Ha però un costo: le foto dipendono dal sistema operativo e dal browser, quindi servono un ambiente fisso e un servizio che confronti le immagini. Lo rimandiamo al capitolo 17.
+Un test visivo fotografa ogni storia e confronta la foto con quella della versione precedente. Se un pixel cambia, il test segnala la differenza. Protegge da modifiche involontarie di colore, spaziatura e font, e per i token del capitolo 6 è il controllo naturale. Ha però un costo: le foto dipendono dal sistema operativo e dal browser, quindi servono un ambiente fisso e un servizio che confronti le immagini. Il tema torna nel capitolo 17.
 
 ### Come scrivere un test in una storia
 
@@ -310,7 +317,7 @@ Nel capitolo 10 (traduzioni) e nel capitolo 14 (temi multi-brand) la barra avrà
 
 `npm run build:storybook` produce una cartella statica. Quella cartella è un sito: si può pubblicare su un server qualunque, o su un servizio che la ricostruisce a ogni modifica del ramo principale.
 
-Per il design system, il valore sta nell'anteprima per ogni proposta di modifica: chi apre una richiesta di modifica vede il catalogo com'è dopo la modifica, senza scaricare il codice. Il designer lo guarda, approva o chiede una correzione. Il passaggio si può automatizzare con un servizio di hosting, ma in questo repository lo facciamo a mano: il catalogo locale (`npm run storybook`) basta per imparare.
+Per il design system, il valore sta nell'anteprima per ogni proposta di modifica: chi apre una richiesta di modifica vede il catalogo com'è dopo la modifica, senza scaricare il codice. Il designer lo guarda, approva o chiede una correzione. Il passaggio si può automatizzare con un servizio di hosting, ma in questo repository si fa a mano: il catalogo locale (`npm run storybook`) basta per imparare.
 
 ## Storybook e l'AI
 
@@ -320,7 +327,7 @@ Tre cose rendono questo utile:
 
 1. **Regola in `CLAUDE.md`**: ogni componente ha un file di storie, ogni variante nuova ha la sua storia. La regola 11 del file dice esattamente questo.
 2. **Prompt di esempio**: chiedere all'assistente di scrivere le storie di un componente esistente. Il risultato va poi verificato con `npm run build:storybook` e con il pannello Accessibility.
-3. **Collegare l'assistente al catalogo**: esistono strumenti che permettono all'assistente di interrogare il catalogo invece di leggere i file, uno di questi è un server MCP. Non lo attiviamo in questo capitolo: il repository è piccolo e i file bastano. Diventa utile con un catalogo più grande.
+3. **Collegare l'assistente al catalogo**: esistono strumenti che permettono all'assistente di interrogare il catalogo invece di leggere i file, uno di questi è un server MCP. Questo capitolo non lo attiva: il repository è piccolo e i file bastano. Diventa utile con un catalogo più grande.
 
 ## Il repository dopo questo capitolo
 
@@ -381,16 +388,6 @@ La cartella `design-system/capitolo-08/` non cambia: resta la versione storica.
 
     Il controllo deve terminare senza errori, e l'ultimo passo deve essere la build di Storybook. Durante la build del catalogo compaiono due avvisi: quello su TypeScript 7, già visto, e uno su alcuni file più grandi di 500 kB. Il catalogo è un sito a parte e non entra nell'applicazione, che nella sua build non dà questo avviso. Nessuno dei due è un errore.
 
-## Errori tipici
-
-- **La storia non compare nella barra laterale.** Il file non si chiama `*.stories.tsx`, oppure non è dentro `src/`. Il percorso in `.storybook/main.ts` è `../src/**/*.stories.@(ts|tsx)`.
-- **Il componente appare senza stili.** Il file `preview.tsx` deve importare `../styles/app.css` e `../tokens/tokens.css`. Senza questi, il componente c'è ma non ha colori né spaziature.
-- **La storia `ComboBox` non cambia valore.** Il `ComboBox` è controllato: se la storia passa un valore fisso e non aggiorna lo stato, la scelta sembra non funzionare. Usa un componente di appoggio con `useState`, come in questo capitolo.
-- **`check` fallisce sulla storia ma non sull'applicazione.** La storia passa una proprietà che il componente non accetta. Il messaggio del compilatore dice quale. Non cambiare il componente per far passare la storia: correggi la storia.
-- **La funzione `play` segnala FAIL, con `Received: aria-expanded="false"`.** Le lettere sono nel campo, ma la lista non si è aperta: la digitazione simulata non è arrivata a React, di solito perché la pagina del catalogo non aveva il focus. Fai clic nell'anteprima e riesegui la storia; poi prova la tastiera vera nel browser: se funziona lì, il difetto non è nel componente.
-- **Il pannello Controls è vuoto, o mostra "This story has no controls".** Con TypeScript 7.0 Storybook non legge i tipi del componente. Dichiara i controlli in `argTypes`, come nelle storie di questo capitolo.
-- **Il pannello Accessibility segnala una violazione.** Leggi la descrizione: di solito manca un'etichetta, o un elemento ha un ruolo sbagliato. Correggi il componente, non la storia.
-
 ## Domande frequenti
 
 **Devo scrivere una storia per ogni componente?**
@@ -399,7 +396,7 @@ Sì, per i componenti che stanno in `src/ui/`. È una regola del repository, scr
 **Le storie sostituiscono i test?**
 No. Una storia mostra uno stato. Il controllo di accessibilità verifica le regole su quello stato. Una funzione `play` verifica una sequenza di azioni, come nella storia `SceltaDaTastiera`. Il test visivo, che confronta l'aspetto nel tempo, è rimandato al capitolo 17. E nessuno di questi controlli sostituisce la prova con la tastiera e con il lettore di schermo fatta da una persona.
 
-**Perché non usiamo la documentazione generata da Storybook?**
+**Perché non usare la documentazione generata da Storybook?**
 Perché genera solo ciò che il codice dice. Le indicazioni su quando usare un componente servono a chi legge il design system, e vanno scritte a mano.
 
 **Posso usare Storybook con un altro framework, come Vue?**
@@ -407,6 +404,20 @@ Sì, Storybook supporta più framework. Cambia il pacchetto `@storybook/react-vi
 
 **Perché il catalogo legge `app.css` e non un file separato?**
 Perché il catalogo deve mostrare gli stessi stili dell'applicazione. Un CSS separato per il catalogo si scosterebbe dall'applicazione, e il catalogo smetterebbe di essere una verifica.
+
+## Riepilogo
+
+Storybook è il catalogo del design system. Mostra ogni componente in ogni variante e stato, fuori dall'applicazione. Ogni componente ha un file di storie accanto a sé, con una storia per ogni stato. Il pannello Controls permette di provare le proprietà senza toccare il codice. Il controllo di accessibilità verifica ogni storia quando la apri (per verificarle tutte in automatico serve un runner, una decisione del capitolo 17), e la funzione `play` recita una sequenza di azioni e ne controlla il risultato. Lo script `check` compila anche il catalogo, così una storia rotta blocca il lavoro come un componente rotto. Le storie sono anche esempi per l'assistente AI, e per questo la regola 11 di `CLAUDE.md` chiede che ogni variante nuova abbia la sua storia.
+
+## Errori comuni
+
+- **La storia non compare nella barra laterale.** Il file non si chiama `*.stories.tsx`, oppure non è dentro `src/`. Il percorso in `.storybook/main.ts` è `../src/**/*.stories.@(ts|tsx)`.
+- **Il componente appare senza stili.** Il file `preview.tsx` deve importare `../styles/app.css` e `../tokens/tokens.css`. Senza questi, il componente c'è ma non ha colori né spaziature.
+- **La storia `ComboBox` non cambia valore.** Il `ComboBox` è controllato: se la storia passa un valore fisso e non aggiorna lo stato, la scelta sembra non funzionare. Usa un componente di appoggio con `useState`, come in questo capitolo.
+- **`check` fallisce sulla storia ma non sull'applicazione.** La storia passa una proprietà che il componente non accetta. Il messaggio del compilatore dice quale. Non cambiare il componente per far passare la storia: correggi la storia.
+- **La funzione `play` segnala FAIL, con `Received: aria-expanded="false"`.** Le lettere sono nel campo, ma la lista non si è aperta: la digitazione simulata non è arrivata a React, di solito perché la pagina del catalogo non aveva il focus. Fai clic nell'anteprima e riesegui la storia; poi prova la tastiera vera nel browser: se funziona lì, il difetto non è nel componente.
+- **Il pannello Controls è vuoto, o mostra "This story has no controls".** Con TypeScript 7.0 Storybook non legge i tipi del componente. Dichiara i controlli in `argTypes`, come nelle storie di questo capitolo.
+- **Il pannello Accessibility segnala una violazione.** Leggi la descrizione: di solito manca un'etichetta, o un elemento ha un ruolo sbagliato. Correggi il componente, non la storia.
 
 ## Verifica
 
@@ -425,6 +436,11 @@ Aggiungi una storia a `Button` per lo stato di caricamento: un pulsante che most
 
 Come variante più piccola, parti dalla storia `Table/SenzaDati`: oggi la tabella vuota mostra solo le intestazioni. Scrivi la segnalazione che faresti (regola 10): che cosa dovrebbe vedere chi usa la tabella, quale proprietà servirebbe al componente (per esempio un testo per lo stato vuoto) e come cambierebbe la storia. Non modificare il componente: la segnalazione è il risultato dell'esercizio.
 
-## Riepilogo
+## Fonti del capitolo
 
-Storybook è il catalogo del design system. Mostra ogni componente in ogni variante e stato, fuori dall'applicazione. Ogni componente ha un file di storie accanto a sé, con una storia per ogni stato. Il pannello Controls permette di provare le proprietà senza toccare il codice. Il controllo di accessibilità verifica ogni storia quando la apri (per verificarle tutte in automatico serve un runner, una decisione del capitolo 17), e la funzione `play` recita una sequenza di azioni e ne controlla il risultato. Lo script `check` compila anche il catalogo, così una storia rotta blocca il lavoro come un componente rotto. Le storie sono anche esempi per l'assistente AI, e per questo la regola 11 di `CLAUDE.md` chiede che ogni variante nuova abbia la sua storia.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
+
+- *axe-core* (Deque Systems), `https://github.com/dequelabs/axe-core`.
+- *Storybook e TypeScript* (Storybook), `https://storybook.js.org/docs/configure/integration/typescript`.
+- *Test di accessibilità in Storybook* (Storybook), `https://storybook.js.org/docs/writing-tests/accessibility-testing`.
+- *Addon per Vitest* (Storybook), `https://storybook.js.org/docs/writing-tests/integrations/vitest-addon`.

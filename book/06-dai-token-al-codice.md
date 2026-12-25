@@ -1,4 +1,11 @@
+<!--
+Livello: intermedio
+Dipendenze: capitoli 2 e 5
+Stato: bozza del 24/12/2026 alle ore 19:50, da rivedere
+-->
 # Capitolo 6: dai token al codice
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai generare `tokens.css` e `tokens.ts` da `tokens.json` con uno script di build, e controllare che restino allineati.
 
@@ -24,7 +31,7 @@ Cosa resta valido della prima parte: i token, la loro struttura in primitivi e r
 
 ## TypeScript
 
-Il codice che usa i token da JavaScript lo scriviamo in TypeScript. La scelta ha una ragione precisa: un tipo è una regola che il compilatore controlla. Se il token `semantic.color.action.primary` viene scritto `semantic.color.action.primay`, il compilatore segnala l'errore prima che la pagina sia pronta, non quando un utente vede il pulsante senza colore.
+Il codice che usa i token da JavaScript è scritto in TypeScript. La scelta ha una ragione precisa: un tipo è una regola che il compilatore controlla. Se il token `semantic.color.action.primary` viene scritto `semantic.color.action.primay`, il compilatore segnala l'errore prima che la pagina sia pronta, non quando un utente vede il pulsante senza colore.
 
 Il compilatore, però, va eseguito. Node.js sa eseguire un file `.ts`, ma lo fa togliendo i tipi senza controllarli: il file con il refuso gira tranquillo e stampa il valore. Il controllo lo fa solo `tsc`, il compilatore di TypeScript.
 
@@ -86,7 +93,7 @@ Un colore si scrive come esadecimale, calcolato da `components`. Nello standard 
 
 Un riferimento come `{color.brand.700}` diventa `var(--color-brand-700)`. Il CSS resta leggibile: chi guarda la variabile vede che è un ruolo che punta a un primitivo, e cambiare il primitivo cambia tutti i ruoli che lo usano.
 
-Il file generato ha gli stessi nomi e gli stessi valori del `tokens.css` scritto a mano nel capitolo 5: 48 variabili in tutto, nessuna mancante, nessuna diversa. Cambia solo l'ordine delle righe, perché la versione generata segue l'ordine di `tokens.json` e non quello con cui la scrivevamo a mano. Puoi controllarlo tu: ordina le righe dei due file e confrontale (lo facciamo nella prova).
+Il file generato ha gli stessi nomi e gli stessi valori del `tokens.css` scritto a mano nel capitolo 5: 48 variabili in tutto, nessuna mancante, nessuna diversa. Cambia solo l'ordine delle righe, perché la versione generata segue l'ordine di `tokens.json` e non quello con cui la scrivevamo a mano. Puoi controllarlo tu: ordina le righe dei due file e confrontale (è uno dei passi della prova).
 
 Tra le 48 ci sono le tre soglie del capitolo 5, `--layout-breakpoint-sm`, `-md` e `-lg`. Come variabili CSS restano inutilizzabili dentro `@media`, per il limite del linguaggio visto nel capitolo 5: il file `docs/breakpoint.md` resta il riferimento per le media query. Nel `tokens.ts`, invece, le soglie diventano utili: il codice JavaScript le può passare a `matchMedia`.
 
@@ -136,11 +143,11 @@ Resta una domanda pratica: i file generati si salvano nel repository oppure no?
 - **Salvarli**: il codice si può importare senza eseguire la build, e in una revisione si vede subito come è cambiato un valore. Il costo è che il repository contiene file che si possono rigenerare, e un cambiamento a `tokens.json` produce un diff anche nei file generati.
 - **Non salvarli**: il repository è più pulito, ma chi clona il progetto deve eseguire la build prima di usarlo, e chi non la esegue vede errori strani.
 
-Questo libro li salva. Il diff di una modifica al colore mostra il valore vecchio e quello nuovo, in `tokens.json` e nei file generati: è più facile da rivedere. Il controllo che i file siano aggiornati sta nello script stesso, come vediamo sotto.
+Questo libro li salva. Il diff di una modifica al colore mostra il valore vecchio e quello nuovo, in `tokens.json` e nei file generati: è più facile da rivedere. Il controllo che i file siano aggiornati sta nello script stesso, come si vede più avanti.
 
 ### Con più persone sullo stesso file
 
-Quando due persone cambiano token in rami diversi, il conflitto compare anche nei file generati, che nessuno ha scritto a mano. Non si risolve lì: si risolve in `tokens.json`, poi si rigenera, e i file generati tornano coerenti da soli. Se qualcuno dimentica di rigenerare, `npm run check:tokens` fallisce, e nella pipeline del capitolo 17 blocca la modifica prima che entri nel ramo principale. Con molte squadre sullo stesso sistema l'alternativa è non salvare i file generati e crearli nella pipeline o al momento della pubblicazione. Chi decide quale strada prendere, e chi approva un cambio ai token, lo vediamo nel capitolo 18.
+Quando due persone cambiano token in rami diversi, il conflitto compare anche nei file generati, che nessuno ha scritto a mano. Non si risolve lì: si risolve in `tokens.json`, poi si rigenera, e i file generati tornano coerenti da soli. Se qualcuno dimentica di rigenerare, `npm run check:tokens` fallisce, e nella pipeline del capitolo 17 blocca la modifica prima che entri nel ramo principale. Con molte squadre sullo stesso sistema l'alternativa è non salvare i file generati e crearli nella pipeline o al momento della pubblicazione. Chi decide quale strada prendere, e chi approva un cambio ai token, lo spiega il capitolo 18.
 
 Il comando di build è:
 
@@ -162,7 +169,7 @@ La copia a mano dei capitoli 2 e 5 scompare. Non scompare il bisogno di controll
 
 Prima di generare i file, `validate.mjs` legge `tokens.json` e controlla:
 
-- ogni token ha un tipo, scritto sul token o sul gruppo che lo contiene, come prevede lo standard, e il tipo è tra quelli che il nostro sistema usa (`color`, `dimension`, `fontFamily`, `fontWeight`, `number`). Lo standard ne ha altri, come `duration` o `shadow`: si aggiungono al validatore quando servono;
+- ogni token ha un tipo, scritto sul token o sul gruppo che lo contiene, come prevede lo standard, e il tipo è tra quelli che il sistema usa (`color`, `dimension`, `fontFamily`, `fontWeight`, `number`). Lo standard ne ha altri, come `duration` o `shadow`: si aggiungono al validatore quando servono;
 - ogni riferimento esiste, ha lo stesso tipo del token che lo usa, e non fa cicli;
 - ogni colore ha `colorSpace: "srgb"` e tre `components` tra 0 e 1; se ha anche un `hex`, deve corrispondere ai `components`, con la tolleranza dell'arrotondamento (ogni componente per 255, a meno di mezzo punto dal byte);
 - ogni dimensione ha un valore numerico e un'unità `px` o `rem`;
@@ -260,7 +267,30 @@ Ora prova tre errori, uno alla volta, rimettendo a posto ogni volta:
 
 Infine, se hai ancora la cartella del capitolo 5, confronta le variabili: ordinate, devono essere identiche. Su Linux o macOS, e su Windows in Git Bash, che si installa con Git: `diff <(grep -o -- '--[a-z0-9-]*:.*' ../capitolo-05/tokens/tokens.css | sort) <(grep -o -- '--[a-z0-9-]*:.*' tokens/tokens.css | sort)` non stampa nulla.
 
-## Errori tipici
+## Domande frequenti
+
+**Perché non usare solo Style Dictionary?** Può farlo, e per un progetto grande è una buona scelta. In questo libro lo script proprio mostra ogni passaggio, dalla lettura dei riferimenti alla scrittura del CSS. Quando il progetto cresce, la transizione è semplice: le regole di nomi restano le stesse.
+
+**Il `tokens.ts` serve se uso solo CSS?** Serve quando il codice JavaScript o TypeScript deve leggere un valore, per esempio per un grafico che usa il colore di marca, o una soglia da passare a `matchMedia`. Senza, il file può restare: costa poco e il tipo `TokenName` impedisce gli errori di battitura. Per il CSS il controllo equivalente è `usage.mjs`.
+
+**Perché una dipendenza, se gli script non ne hanno?** Perché il controllo dei tipi lo fa solo il compilatore, e scriverne uno non ha senso. La dipendenza è di sviluppo: non finisce nel codice che arriva al browser, e serve solo a `npm run typecheck`. Tutto il resto funziona anche senza `npm install`.
+
+**Posso cambiare i nomi delle variabili?** Sì, ma è una modifica che rompe tutti i componenti che le usano. Il nome viene dal percorso DTCG: se cambi il percorso, cambi la variabile. Per questo il capitolo 2 diceva di scegliere bene i nomi prima di costruire sopra di loro.
+
+**Il tipo `TokenName` cambia se aggiungo un token?** Sì, ed è il comportamento voluto: il codice che usa il nuovo nome compila, quello che usa un nome vecchio eliminato no.
+
+## Riepilogo
+
+- `tokens.json` è la fonte di verità: `tokens.css` e `tokens.ts` si generano da lui, e non si modificano a mano.
+- Lo script di build non ha dipendenze: legge il DTCG, risolve i riferimenti e scrive il CSS e il TypeScript. L'unica dipendenza, di sviluppo, è il compilatore TypeScript.
+- Il validatore controlla il JSON prima della build, e `check:tokens` fallisce se i file generati non sono aggiornati o se un componente usa una variabile che non esiste.
+- Il `tokens.css` generato ha le stesse 48 variabili del capitolo 5, con gli stessi valori.
+- Con `npm run typecheck`, il TypeScript rende impossibile usare un nome di token che non esiste. Node da solo esegue il file togliendo i tipi, senza controllarli.
+- Le regole per l'AI entrano in `CLAUDE.md`: modificare `tokens.json`, rigenerare, non toccare i file generati.
+
+Nel prossimo capitolo i token diventano il tema di Tailwind, generato dallo stesso `tokens.json`. I componenti tipizzati arrivano nel capitolo 8, con React.
+
+## Errori comuni
 
 **Modificare il CSS generato.** Sembra più veloce, ma la prossima build cancella la modifica, e nessuno se ne accorge finché il valore non torna quello vecchio. Modifica sempre `tokens.json`.
 
@@ -273,18 +303,6 @@ Infine, se hai ancora la cartella del capitolo 5, confronta le variabili: ordina
 **Dimenticare la build prima del commit.** Il `check` nella pipeline lo segnala, ma è meglio accorgersene prima: esegui `npm run build:tokens` in locale.
 
 **Aggiungere un ruolo semantico senza `$description`.** Il validatore lo rifiuta. Non è un capriccio: senza descrizione il token non dice dove si usa, e l'assistente AI lo userà dove capita.
-
-## Domande frequenti
-
-**Perché non usare solo Style Dictionary?** Può farlo, e per un progetto grande è una buona scelta. In questo libro lo script proprio mostra ogni passaggio, dalla lettura dei riferimenti alla scrittura del CSS. Quando il progetto cresce, la transizione è semplice: le regole di nomi restano le stesse.
-
-**Il `tokens.ts` serve se usiamo solo CSS?** Serve quando il codice JavaScript o TypeScript deve leggere un valore, per esempio per un grafico che usa il colore di marca, o una soglia da passare a `matchMedia`. Senza, il file può restare: costa poco e il tipo `TokenName` impedisce gli errori di battitura. Per il CSS il controllo equivalente è `usage.mjs`.
-
-**Perché una dipendenza, se gli script non ne hanno?** Perché il controllo dei tipi lo fa solo il compilatore, e scriverne uno non ha senso. La dipendenza è di sviluppo: non finisce nel codice che arriva al browser, e serve solo a `npm run typecheck`. Tutto il resto funziona anche senza `npm install`.
-
-**Posso cambiare i nomi delle variabili?** Sì, ma è una modifica che rompe tutti i componenti che le usano. Il nome viene dal percorso DTCG: se cambi il percorso, cambi la variabile. Per questo il capitolo 2 diceva di scegliere bene i nomi prima di costruire sopra di loro.
-
-**Il tipo `TokenName` cambia se aggiungo un token?** Sì, ed è il comportamento voluto: il codice che usa il nuovo nome compila, quello che usa un nome vecchio eliminato no.
 
 ## Verifica
 
@@ -307,13 +325,8 @@ Il pulsante `button--danger` usa per il testo `text.onAction`, cioè il bianco. 
 
 Un ruolo nuovo con lo stesso valore di un altro non è un doppione se i due servono a cose diverse: la `$description` è il posto dove dirlo.
 
-## Riepilogo
+## Fonti del capitolo
 
-- `tokens.json` è la fonte di verità: `tokens.css` e `tokens.ts` si generano da lui, e non si modificano a mano.
-- Lo script di build non ha dipendenze: legge il DTCG, risolve i riferimenti e scrive il CSS e il TypeScript. L'unica dipendenza, di sviluppo, è il compilatore TypeScript.
-- Il validatore controlla il JSON prima della build, e `check:tokens` fallisce se i file generati non sono aggiornati o se un componente usa una variabile che non esiste.
-- Il `tokens.css` generato ha le stesse 48 variabili del capitolo 5, con gli stessi valori.
-- Con `npm run typecheck`, il TypeScript rende impossibile usare un nome di token che non esiste. Node da solo esegue il file togliendo i tipi, senza controllarli.
-- Le regole per l'AI entrano in `CLAUDE.md`: modificare `tokens.json`, rigenerare, non toccare i file generati.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
 
-Nel prossimo capitolo i token diventano il tema di Tailwind, generato dallo stesso `tokens.json`. I componenti tipizzati arrivano nel capitolo 8, con React.
+- *Design Tokens Community Group, specifica 2025.10* (Design Tokens Community Group, 2025), `https://www.designtokens.org/TR/2025.10/`.

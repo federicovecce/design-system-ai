@@ -1,4 +1,11 @@
+<!--
+Livello: intermedio
+Dipendenze: capitoli 10 e 11
+Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+-->
 # Capitolo 12: date, formato ISO e formato di visualizzazione
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai scegliere il tipo di dato giusto per ogni data, salvarla in formato ISO, mostrarla e leggerla senza spostare il giorno.
 
@@ -462,7 +469,29 @@ Prova poi un fuso lontano. Su macOS o Linux, `TZ=Pacific/Kiritimati npm run chec
 
 Infine apri Storybook (`npm run storybook`) e cerca la storia `Componenti/Data`. Confronta `Giorno` con `FineAnno`: il 13 e il 31 dicembre. Cambia il formato dal selettore: il testo cambia, la data resta la stessa. Apri `Istante` e `OraLocale` con il formato `en-US` e poi `it-IT`: cambiano l'ordine di giorno e mese e il ciclo delle ore, e data e ora restano unite come vuole la regione.
 
-## Errori tipici
+## Domande frequenti
+
+**Perché non usare `Temporal`?** Perché Node 22, la versione minima del repository, non lo ha: è uno standard previsto in ES2027, arrivato in Node con la 26. Quando il supporto ci sarà dove serve, la scelta si rifà con l'utente; i tre tipi del repository corrispondono già ai tipi di `Temporal`.
+
+**Perché non una libreria di date?** Perché il repository ha bisogno di poche funzioni, e una dipendenza nuova va confermata (regola 7 di `CLAUDE.md`). Se i casi crescono, con fusi e calendari diversi, la libreria diventa la scelta giusta: la decisione è dell'utente.
+
+**Il campo nativo `type="date"` basta?** Per una data di nascita o una scadenza, sì, se va bene che il formato segua il browser e non le preferenze dell'utente. Non basta per un calendario con giorni disabilitati: lì serve un componente proprio, da proporre prima di costruirlo.
+
+**Perché `aggiungiMesi` tronca il giorno?** Perché il 31 febbraio non esiste. La data più vicina che il calendario ha è il 28 febbraio, o il 29 negli anni bisestili.
+
+**`giorniLavorativi` conta il giorno di partenza?** Sì, perché conta i giorni di un intervallo, estremi inclusi. `aggiungiGiorniLavorativi` invece non lo conta, perché risponde a "tre giorni lavorativi dopo". Sono due domande diverse.
+
+**Il componente `Data` mostra l'ora locale o UTC?** Per l'istante mostra l'ora locale di chi guarda. Per la data e ora locali mostra l'ora com'è scritta, senza conversioni. Il capitolo 13 spiega come si sceglie il fuso dell'utente rispetto a quello dell'evento.
+
+**Devo ordinare sul testo visualizzato per coerenza?** No. Il testo cambia con la regione, e l'ordine cambierebbe con l'utente. L'ordinamento sul dato ISO dà lo stesso risultato per tutti.
+
+**Un `DataIso` è sicuro anche se arriva da un `as DataIso`?** No. Il compilatore si fida della forzatura. Fuori da `iso.ts` una data si ottiene solo dalle funzioni che la controllano.
+
+## Riepilogo
+
+Le date hanno due forme: il dato, sempre ISO, e il testo per la persona, che dipende dalla regione. Il tipo di dato si sceglie per ogni campo: giorno di calendario, istante con fuso, data e ora locali, ognuno con il suo tipo in TypeScript e la sua funzione di lettura. `Date` serve a mostrare, non a calcolare sui giorni né a scambiare dati: `new Date(stringa)`, `toISOString()`, `valueAsDate` e `JSON.stringify` spostano il giorno, e il repository li controlla dove può. La validazione controlla ogni parte, perché `Date.parse` accetta date che non esistono. Le conversioni passano da poche funzioni, in entrambe le direzioni, e i test le provano in più fusi. Data e ora si uniscono con `dataOra`, non concatenando testi. Il componente `Data` scrive l'elemento `time` con l'attributo ISO, che serve ai programmi; per le persone conta il testo. Il capitolo 13 riprende il problema dei fusi, dove il tipo dell'istante diventa decisivo.
+
+## Errori comuni
 
 **Usare `new Date('2026-12-13')` per un giorno.** È mezzanotte UTC, e a ovest di Greenwich è il giorno prima. Il bug compare solo per alcuni utenti. La soluzione è `dateDaDataIso`.
 
@@ -490,24 +519,6 @@ Infine apri Storybook (`npm run storybook`) e cerca la storia `Componenti/Data`.
 
 **Mettere le festività nel codice.** Cambiano per paese e per azienda. Vanno passate come lista.
 
-## Domande frequenti
-
-**Perché non usiamo `Temporal`?** Perché Node 22, la versione minima del repository, non lo ha: è uno standard previsto in ES2027, arrivato in Node con la 26. Quando il supporto ci sarà dove serve, la scelta si rifà con l'utente; i tre tipi del repository corrispondono già ai tipi di `Temporal`.
-
-**Perché non una libreria di date?** Perché il repository ha bisogno di poche funzioni, e una dipendenza nuova va confermata (regola 7 di `CLAUDE.md`). Se i casi crescono, con fusi e calendari diversi, la libreria diventa la scelta giusta: la decisione è dell'utente.
-
-**Il campo nativo `type="date"` basta?** Per una data di nascita o una scadenza, sì, se va bene che il formato segua il browser e non le preferenze dell'utente. Non basta per un calendario con giorni disabilitati: lì serve un componente proprio, da proporre prima di costruirlo.
-
-**Perché `aggiungiMesi` tronca il giorno?** Perché il 31 febbraio non esiste. La data più vicina che il calendario ha è il 28 febbraio, o il 29 negli anni bisestili.
-
-**`giorniLavorativi` conta il giorno di partenza?** Sì, perché conta i giorni di un intervallo, estremi inclusi. `aggiungiGiorniLavorativi` invece non lo conta, perché risponde a "tre giorni lavorativi dopo". Sono due domande diverse.
-
-**Il componente `Data` mostra l'ora locale o UTC?** Per l'istante mostra l'ora locale di chi guarda. Per la data e ora locali mostra l'ora com'è scritta, senza conversioni. Il capitolo 13 spiega come si sceglie il fuso dell'utente rispetto a quello dell'evento.
-
-**Devo ordinare sul testo visualizzato per coerenza?** No. Il testo cambia con la regione, e l'ordine cambierebbe con l'utente. L'ordinamento sul dato ISO dà lo stesso risultato per tutti.
-
-**Un `DataIso` è sicuro anche se arriva da un `as DataIso`?** No. Il compilatore si fida della forzatura. Fuori da `iso.ts` una data si ottiene solo dalle funzioni che la controllano.
-
 ## Verifica
 
 - Un campo data salva un `DataIso`, non un testo nel formato dell'utente e non un `Date`?
@@ -525,6 +536,12 @@ Infine apri Storybook (`npm run storybook`) e cerca la storia `Componenti/Data`.
 
 Aggiungi al form di un ordine il campo "data di consegna prevista", che deve cadere almeno tre giorni lavorativi dopo la data dell'ordine. Il campo salva un `DataIso`. Il limite si calcola con `aggiungiGiorniLavorativi`, con la lista delle festività passata come parametro; la data dell'ordine viene da `oggi()`, con un orologio fisso nei test. Il valore `31/02/2026` e il valore `13/12/26` producono il messaggio della chiave `campo.dataErrore`. Scrivi un test per un ordine del 23 dicembre, con Natale e Santo Stefano tra le festività, e uno per un ordine del venerdì.
 
-## Riepilogo
+## Fonti del capitolo
 
-Le date hanno due forme: il dato, sempre ISO, e il testo per la persona, che dipende dalla regione. Il tipo di dato si sceglie per ogni campo: giorno di calendario, istante con fuso, data e ora locali, ognuno con il suo tipo in TypeScript e la sua funzione di lettura. `Date` serve a mostrare, non a calcolare sui giorni né a scambiare dati: `new Date(stringa)`, `toISOString()`, `valueAsDate` e `JSON.stringify` spostano il giorno, e il repository li controlla dove può. La validazione controlla ogni parte, perché `Date.parse` accetta date che non esistono. Le conversioni passano da poche funzioni, in entrambe le direzioni, e i test le provano in più fusi. Data e ora si uniscono con `dataOra`, non concatenando testi. Il componente `Data` scrive l'elemento `time` con l'attributo ISO, che serve ai programmi; per le persone conta il testo. Il capitolo 13 riprende il problema dei fusi, dove il tipo dell'istante diventa decisivo.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
+
+- *ISO 8601-1:2019* (ISO, 2019), con la modifica Amd 1:2022: scheda nel catalogo ISO, `https://www.iso.org/standard/70907.html`, e pagina del comitato ISO/TC 154, `https://www.isotc154.org/standards/iso-8601-1-2019/`.
+- *RFC 3339, Date and Time on the Internet: Timestamps* (IETF, 2002), `https://www.rfc-editor.org/rfc/rfc3339`.
+- *CLDR, Common Locale Data Repository* (Unicode Consortium), `https://cldr.unicode.org/`.
+- *ECMA-402, la specifica di `Intl`* (TC39), `https://tc39.es/ecma402/`.
+- *Temporal*, documentazione della proposta (TC39), `https://tc39.es/proposal-temporal/docs/`, e supporto nei browser e in Node (MDN Web Docs), `https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal`.

@@ -1,4 +1,11 @@
+<!--
+Livello: intermedio
+Dipendenze: capitoli 2, 3 e 4
+Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+-->
 # Capitolo 5: design system responsive
+
+> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai scegliere tra container query, soglia di pagina e nessuna delle due, e rendere testi e controlli adatti allo zoom e al tocco.
 
@@ -41,7 +48,7 @@ Le container query sono in tutti i browser principali dal 2023: Chrome 105, Fire
 
 ## Una soglia non entra in una media query
 
-Qui il libro incontra un limite concreto. Nel capitolo 2 abbiamo detto che i valori devono stare nei token. Proviamo a scrivere un breakpoint come token:
+Qui il libro incontra un limite concreto. Il capitolo 2 ha detto che i valori devono stare nei token. Prova a scrivere un breakpoint come token:
 
 ```css
 :root {
@@ -105,7 +112,7 @@ Le strade sono tre, e nessuna è perfetta:
 - **Un'estensione.** `$extensions` può contenere i dati dello strumento, ma il valore fluido resterebbe fuori dal formato e nessuno strumento lo leggerebbe in modo standard.
 - **`clamp()` scritto a mano.** Rompe la regola "usa solo token" e ogni pagina può inventare la propria curva.
 
-Se un giorno il testo fluido servirà, la forma accessibile combina un valore in `rem` con uno in `cqi` o `vw`, come nell'esempio sopra: con i soli `vw` il testo segue la finestra e non lo zoom, e chi ingrandisce il testo non vede cambiare nulla (WCAG 1.4.4). Il nostro sistema, per ora, non ne ha bisogno: la scala dei font è una sola a ogni larghezza, e chi vuole il testo più grande lo ottiene con il carattere del browser o con lo zoom, perché i font sono in `rem` (lo vediamo tra poco). Il giorno in cui servirà, i passi fissi avranno un costo: cambiano a scatti, e la scala va pensata con cura. Ma tengono la regola del sistema, e il file dei token resta la fonte di verità.
+Se un giorno il testo fluido servirà, la forma accessibile combina un valore in `rem` con uno in `cqi` o `vw`, come nell'esempio sopra: con i soli `vw` il testo segue la finestra e non lo zoom, e chi ingrandisce il testo non vede cambiare nulla (WCAG 1.4.4). Il sistema, per ora, non ne ha bisogno: la scala dei font è una sola a ogni larghezza, e chi vuole il testo più grande lo ottiene con il carattere del browser o con lo zoom, perché i font sono in `rem` (se ne parla tra poco). Il giorno in cui servirà, i passi fissi avranno un costo: cambiano a scatti, e la scala va pensata con cura. Ma tengono la regola del sistema, e il file dei token resta la fonte di verità.
 
 ## Dai px ai rem
 
@@ -196,7 +203,7 @@ Portare a 44 px anche gli altri è una decisione da prendere caso per caso, non 
 
 ## Le regole che ne derivano
 
-Queste regole entrano in `CLAUDE.md` nel capitolo 16. Le anticipiamo qui perché spiegano le scelte del capitolo:
+Queste regole entrano in `CLAUDE.md` nel capitolo 16. Sono anticipate qui perché spiegano le scelte del capitolo:
 
 - Un componente non scrive soglie di schermo. Se ha bisogno di cambiare, usa una container query, con la soglia nel suo CSS.
 - Una pagina usa le soglie di `docs/breakpoint.md`, mai numeri scritti a caso.
@@ -239,7 +246,28 @@ Alla fine riporta `1rem` com'era.
 
 Poi apri `components/grid/grid.html` e restringi la finestra a 320 px, o usa la vista per dispositivi del browser. Le card passano a una colonna e non c'è scorrimento orizzontale. Apri `components/table/table.html` alla stessa larghezza: la tabella scorre dentro il suo contenitore, che riceve il focus con Tab. È l'eccezione dichiarata nel README.
 
-## Errori tipici
+## Domande frequenti
+
+**Perché le soglie usano `min-width`?** Perché la versione stretta è quella di partenza, e le soglie aggiungono struttura quando lo spazio cresce. È più facile aggiungere colonne a una pagina che funziona in una colonna che toglierle a una pagina pensata larga.
+
+**Perché 44 px e non 48?** Le due misure circolano entrambe: 44 viene dal criterio WCAG 2.5.5 e dalle linee guida di molte piattaforme, 48 da altre. Il sistema ne sceglie una e la dichiara in un token, con la sua descrizione. Cambiarla è una modifica di un valore solo.
+
+**Le container query funzionano anche con Tailwind?** Sì: dal capitolo 7 le varianti `@sm:`, `@md:` e `@lg:` usano le soglie del sistema, come `sm:`, `md:` e `lg:` per le media query.
+
+**Serve una tabella che diventa schede sui telefoni?** Solo se gli utenti la usano davvero dal telefono, e allora è un componente nuovo, da proporre. Lo scorrimento dentro `.table-wrap` resta la scelta predefinita, perché la tabella resta una tabella per il lettore di schermo.
+
+## Riepilogo
+
+- Un componente reagisce allo spazio che ha, non allo schermo: per questo usa container query.
+- Le media query non leggono le variabili CSS. Le soglie di pagina stanno in `docs/breakpoint.md` e si copiano a mano, come i colori.
+- Lo standard DTCG non ha valori fluidi. Oggi la scala dei font è una sola; se servirà una scala per schermo, saranno passi fissi a una soglia, in un punto solo.
+- Le dimensioni del testo sono in `rem`, per rispettare le preferenze dell'utente e lo zoom.
+- Quando cambia la struttura (menu, colonna laterale) serve una soglia. Quando cambia solo il numero di elementi, basta la griglia.
+- I controlli toccabili hanno una dimensione minima dichiarata come token.
+
+Nel prossimo capitolo inizia la seconda parte del libro: il design system diventa codice, e `tokens.css` smette di essere una copia fatta a mano. Le regole per l'AI le riprende il capitolo 16, con queste decisioni già prese: l'assistente sa quando usare una container query, quando una soglia di pagina e quando non serve nessuna delle due.
+
+## Errori comuni
 
 **Una variabile dentro `@media`.** `@media (min-width: var(--bp-md))` sembra la scelta coerente, ma il browser ignora la regola senza dare errori. La soglia si copia, con il commento che nomina il token.
 
@@ -256,16 +284,6 @@ Poi apri `components/grid/grid.html` e restringi la finestra a 320 px, o usa la 
 **L'altezza fissa del pulsante.** `height: 44px` taglia il testo quando va a capo. Il pulsante ha `min-height`, e cresce.
 
 **Lo scorrimento nascosto.** `overflow-x: hidden` sulla pagina toglie la barra di scorrimento, non il problema: il contenuto oltre il bordo diventa irraggiungibile.
-
-## Domande frequenti
-
-**Perché le soglie usano `min-width`?** Perché la versione stretta è quella di partenza, e le soglie aggiungono struttura quando lo spazio cresce. È più facile aggiungere colonne a una pagina che funziona in una colonna che toglierle a una pagina pensata larga.
-
-**Perché 44 px e non 48?** Le due misure circolano entrambe: 44 viene dal criterio WCAG 2.5.5 e dalle linee guida di molte piattaforme, 48 da altre. Il sistema ne sceglie una e la dichiara in un token, con la sua descrizione. Cambiarla è una modifica di un valore solo.
-
-**Le container query funzionano anche con Tailwind?** Sì: dal capitolo 7 le varianti `@sm:`, `@md:` e `@lg:` usano le soglie del sistema, come `sm:`, `md:` e `lg:` per le media query.
-
-**Serve una tabella che diventa schede sui telefoni?** Solo se gli utenti la usano davvero dal telefono, e allora è un componente nuovo, da proporre. Lo scorrimento dentro `.table-wrap` resta la scelta predefinita, perché la tabella resta una tabella per il lettore di schermo.
 
 ## Verifica
 
@@ -287,13 +305,10 @@ Prendi la card del capitolo 3 e inseriscila in due contenitori: una colonna late
 
 Poi metti in un file tuo il form del capitolo 3 (la sezione "Mettere insieme i componenti") e la card, e controllali con lo zoom al 200%. Annota ogni punto in cui il testo viene tagliato o si sovrappone.
 
-## Riepilogo
+## Fonti del capitolo
 
-- Un componente reagisce allo spazio che ha, non allo schermo: per questo usa container query.
-- Le media query non leggono le variabili CSS. Le soglie di pagina stanno in `docs/breakpoint.md` e si copiano a mano, come i colori.
-- Lo standard DTCG non ha valori fluidi. Oggi la scala dei font è una sola; se servirà una scala per schermo, saranno passi fissi a una soglia, in un punto solo.
-- Le dimensioni del testo sono in `rem`, per rispettare le preferenze dell'utente e lo zoom.
-- Quando cambia la struttura (menu, colonna laterale) serve una soglia. Quando cambia solo il numero di elementi, basta la griglia.
-- I controlli toccabili hanno una dimensione minima dichiarata come token.
+Indirizzi controllati a dicembre 2026. L'elenco completo, con i capitoli che usano ogni fonte, è nell'Appendice D.
 
-Nel prossimo capitolo inizia la seconda parte del libro: il design system diventa codice, e `tokens.css` smette di essere una copia fatta a mano. Le regole per l'AI le riprenderemo nel capitolo 16, con queste decisioni già prese: l'assistente sa quando usare una container query, quando una soglia di pagina e quando non serve nessuna delle due.
+- *Web Content Accessibility Guidelines (WCAG) 2.2* (W3C, 2023), `https://www.w3.org/TR/WCAG22/`.
+- *Container queries* (MDN Web Docs), `https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries`.
+- *Design Tokens Community Group, specifica 2025.10* (Design Tokens Community Group, 2025), `https://www.designtokens.org/TR/2025.10/`.
