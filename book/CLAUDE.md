@@ -10,6 +10,7 @@ Norma completa: `Linee guida editoriali e di impaginazione.md` nella radice del 
 - Italiano corretto con tutti gli accenti. Frasi corte, un'idea per frase, paragrafi di 2-5 frasi. Niente trattino lungo come inciso: virgole, due punti o parentesi. Nessun tono da marketing.
 - Seconda persona singolare ("se chiedi all'agente", "ti serve"); la forma impersonale è ammessa. La prima persona plurale solo per raccontare ciò che è stato eseguito davvero ("abbiamo lanciato", "ci siamo accorti"). Mai "voi".
 - Termini: in italiano quando esiste una parola chiara; l'inglese tra parentesi alla prima comparsa se è ciò che il lettore trova negli strumenti. Ogni termine si definisce alla prima comparsa e va nel glossario. Si usano le forme della serie: container, test instabile (flaky), consumatore, modello finto, dataset di valutazione, fedeltà alla fonte (faithfulness), mutation testing, mutation score, prompt injection, cache dei prompt, automation bias, stanchezza da conferme, portatore di interesse (stakeholder), anti-corruption layer, canary, sotto-agente, consistenza eventuale, chiave di idempotenza, email. Deploy (installare in un ambiente) e rilascio (rendere disponibile agli utenti) sono due cose diverse; agente (esegue comandi e modifica file) e assistente (risponde senza strumenti) anche.
+- "Spec-Driven Development", con le iniziali maiuscole, è un nome proprio: il metodo e il titolo del libro *Spec-Driven Development con l'AI*. "spec-driven", minuscolo, è un aggettivo ("un flusso spec-driven").
 
 ### Struttura del capitolo
 - File `book/NN-titolo-breve.md`; appendici `book/appendice-<lettera>-<tema>.md`.
@@ -22,7 +23,9 @@ Norma completa: `Linee guida editoriali e di impaginazione.md` nella radice del 
 - Tabelle: intestazione obbligatoria, celle brevi, didascalia sotto, in corsivo, in una riga: `*Tabella N.k: che cosa mostra.*` (nelle appendici `*Tabella A.k: ...*`).
 - Figure: solo SVG in `book/images/` (`NN-MM-descrizione.svg`), con `<title>`, `<desc>`, `role="img"` e `aria-labelledby`, testo alternativo che descrive il contenuto e didascalia sotto: `*Figura N.k: ...*`. Al massimo una per capitolo. Niente Mermaid.
 - Codice in blocchi con il linguaggio indicato. Negli esempi: nomi del dominio in italiano, parti tecniche in inglese.
-- Rimandi: "(capitolo 5)", "(capitoli 3 e 5)", "(Appendice A)"; mai "cap.", "App.", "sopra" o "sotto". Un altro libro: titolo in corsivo la prima volta, poi la sigla: "(MAO, capitolo 5)". Nella scheda HTML sono ammessi i rimandi brevi ("MAO 3").
+- Rimandi interni: "(capitolo 5)", "(capitoli 3 e 5)", "(Appendice A)"; mai "cap.", "App.", "sopra" o "sotto".
+- Rimandi ad altri libri (decisione dell'autore del 25/12/2026): sempre "*Titolo*, capitolo N" (o "capitoli N e M", "capitoli N-M") dentro la frase, con la virgola: "come spiega *Contract testing e test per microservizi*, capitolo 3, ...". Le parentesi solo se il rimando è già dentro una parentesi o in un elenco dove la virgola creerebbe ambiguità. Mai la sigla del libro (MAO, SDD, AM...), nemmeno nella scheda HTML: sempre il titolo in corsivo, anche quando il libro è indicato per argomento ("il libro su IAM" diventa *IAM e sicurezza dei microservizi*); le sigle restano solo come termini tecnici (DDD come metodo, CI, API).
+- Rimandi al Percorso: "*Da 0 a Enterprise con l'AI*, capitolo 1.13"; dopo la prima occorrenza nello stesso capitolo è ammesso "il Percorso, capitolo 1.13".
 
 ### Fatti, fonti, prove
 - Nessun fatto inventato. Versioni, comandi, numeri, nomi di funzioni e citazioni vengono da documentazione ufficiale letta davvero, con la data, o da esecuzioni reali. Se non puoi verificare: frase prudente e `<!-- DA VERIFICARE: motivo -->`. Nessun numero senza fonte e metodo.
