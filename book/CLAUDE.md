@@ -25,7 +25,7 @@ Norma completa: `Linee guida editoriali e di impaginazione.md` nella radice del 
 - Codice in blocchi con il linguaggio indicato. Negli esempi: nomi del dominio in italiano, parti tecniche in inglese.
 - Rimandi interni: "(capitolo 5)", "(capitoli 3 e 5)", "(Appendice A)"; mai "cap.", "App.", "sopra" o "sotto".
 - Rimandi ad altri libri (decisione dell'autore del 25/12/2026): sempre "*Titolo*, capitolo N" (o "capitoli N e M", "capitoli N-M") dentro la frase, con la virgola: "come spiega *Contract testing e test per microservizi*, capitolo 3, ...". Le parentesi solo se il rimando è già dentro una parentesi o in un elenco dove la virgola creerebbe ambiguità. Mai la sigla del libro (MAO, SDD, AM...), nemmeno nella scheda HTML: sempre il titolo in corsivo, anche quando il libro è indicato per argomento ("il libro su IAM" diventa *IAM e sicurezza dei microservizi*); le sigle restano solo come termini tecnici (DDD come metodo, CI, API).
-- Rimandi al Percorso: "*Da 0 a Enterprise con l'AI*, capitolo 1.13"; dopo la prima occorrenza nello stesso capitolo è ammesso "il Percorso, capitolo 1.13".
+- Rimandi al Percorso: "*Da 0 a Enterprise con l'AI*, capitolo 1.13"; dopo la prima occorrenza nello stesso capitolo è ammesso "il Percorso, capitolo 1.13". Unica eccezione, solo nella scheda HTML iniziale: la forma breve "Percorso 1.13".
 
 ### Fatti, fonti, prove
 - Nessun fatto inventato. Versioni, comandi, numeri, nomi di funzioni e citazioni vengono da documentazione ufficiale letta davvero, con la data, o da esecuzioni reali. Se non puoi verificare: frase prudente e `<!-- DA VERIFICARE: motivo -->`. Nessun numero senza fonte e metodo.
