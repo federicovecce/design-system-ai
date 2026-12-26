@@ -91,8 +91,6 @@ I componenti data di React Aria formattano in base alla lingua o regione del lor
 
 ## Fonti
 
-Indirizzi consultati il 24 dicembre 2026.
-
 - **React Aria, ComboBox** (Adobe): `https://react-aria.adobe.com/ComboBox`.
 - **React Aria, PortalProvider** (Adobe): `https://react-aria.adobe.com/PortalProvider`.
 - **React Aria 1.16.0**, combo box a scelta multipla: `https://react-aria.adobe.com/releases/v1-16-0`.
