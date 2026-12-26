@@ -70,6 +70,8 @@ function inline(testo) {
     return metti(`<code>${esc(codice)}</code>`);
   });
   s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, (_, c) => metti(esc(c)));
+  // Commenti HTML dentro un paragrafo: non si stampano.
+  s = s.replace(/<!--[\s\S]*?-->/g, '');
   s = esc(s);
   // Virgolette tipografiche, fuori dal codice.
   s = s.replace(/"([^"\n]*(?:\n[^"\n]*)*)"/g, '\u201c$1\u201d').replace(/'/g, '\u2019');
@@ -98,7 +100,7 @@ function iniziaBlocco(righe, i) {
   const l = righe[i];
   return (
     RE_FENCE.test(l) || RE_TITOLO.test(l) || RE_HR.test(l) || /^\s*>/.test(l) ||
-    RE_VOCE.test(l) || (/^\s*\|/.test(l) && i + 1 < righe.length && /^\s*\|?\s*:?-{2,}/.test(righe[i + 1]))
+    RE_VOCE.test(l) || /^\s*<!--/.test(l) || (/^\s*\|/.test(l) && i + 1 < righe.length && /^\s*\|?\s*:?-{2,}/.test(righe[i + 1]))
   );
 }
 
@@ -126,6 +128,13 @@ function blocchi(righe, ctx) {
   while (i < righe.length) {
     const l = righe[i];
     if (vuota(l)) { i++; continue; }
+
+    // Commenti HTML a blocco (scheda del capitolo, note di lavoro): non si stampano.
+    if (/^\s*<!--/.test(l)) {
+      while (i < righe.length && !righe[i].includes('-->')) i++;
+      i++;
+      continue;
+    }
 
     let m;
     if ((m = l.match(RE_FENCE))) {
