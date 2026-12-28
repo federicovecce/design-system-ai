@@ -249,9 +249,9 @@ Un design system senza chi decide diventa una raccolta di eccezioni. Il libro di
 
 ### Chi possiede il sistema
 
-Ogni sistema ha un responsabile, e il suo nome va scritto nelle decisioni iniziali, come prevede la lista di controllo dell'Appendice B. Il libro non può indicarlo. Un nome che manca produce richieste senza risposta, e la prima conseguenza è che le squadre fanno da sé.
+Ogni sistema ha un responsabile, e il suo nome va scritto nelle decisioni iniziali, come prevede la lista di controllo dell'Appendice B. Il libro non può indicarlo. Un nome che manca produce richieste senza risposta, e la prima conseguenza è che i team fanno da sé.
 
-Su GitHub il responsabile si può scrivere anche in un file, `CODEOWNERS`, nella radice del repository o in `.github/`. Ogni riga associa un percorso a una persona o a una squadra:
+Su GitHub il responsabile si può scrivere anche in un file, `CODEOWNERS`, nella radice del repository o in `.github/`. Ogni riga associa un percorso a una persona o a un team:
 
 ```text
 /design-system/capitolo-15/tokens/  @acme/design-system
@@ -273,9 +273,9 @@ L'Appendice B elenca tre domande, in quest'ordine:
 
 Una richiesta arriva scritta in quattro righe: il problema, con la schermata in cui nasce; che cosa si aggiunge; perché quello che c'è non basta; che cosa cambia per chi già usa il sistema. La quarta riga è quella che molte richieste non scrivono, e senza di essa la valutazione non si può fare.
 
-### Contributi dalle squadre
+### Contributi dai team
 
-Una squadra che costruisce una schermata può proporre un componente o un token. Perché la proposta sia accettata servono: la richiesta nelle quattro righe; la schermata che la motiva; le storie della nuova parte, nel tema chiaro e in quello scuro; la documentazione, con i casi da evitare; e, per i testi, le chiavi nelle tre lingue. Un contributo senza questi pezzi è una bozza, e va trattato come tale.
+Un team che costruisce una schermata può proporre un componente o un token. Perché la proposta sia accettata servono: la richiesta nelle quattro righe; la schermata che la motiva; le storie della nuova parte, nel tema chiaro e in quello scuro; la documentazione, con i casi da evitare; e, per i testi, le chiavi nelle tre lingue. Un contributo senza questi pezzi è una bozza, e va trattato come tale.
 
 ### Le eccezioni
 
@@ -293,7 +293,7 @@ Un design system ha valore se è usato. Il repository non misura l'uso: nessuno 
 
 I segnali che indicano un uso debole sono quelli dell'Appendice B: colori e misure fissi nelle applicazioni, pulsanti e campi ricreati nelle pagine, un assistente che ignora i componenti, applicazioni ferme a una versione vecchia, richieste che smettono di arrivare. L'ultimo è il più serio, e nessuno script lo trova.
 
-Per misurare senza farne una classifica, conviene contare per applicazione, nel tempo, tre cose: i valori fuori dai token, i componenti ricreati, la versione del sistema installata. Un numero che sale o scende dice se il sistema si sta allontanando dalle applicazioni. Un confronto tra squadre, scritto in pubblico, le spinge a nascondere i problemi invece che a risolverli.
+Per misurare senza farne una classifica, conviene contare per applicazione, nel tempo, tre cose: i valori fuori dai token, i componenti ricreati, la versione del sistema installata. Un numero che sale o scende dice se il sistema si sta allontanando dalle applicazioni. Un confronto tra team, scritto in pubblico, le spinge a nascondere i problemi invece che a risolverli.
 
 Una prima misura non chiede strumenti. Queste righe, eseguite nella cartella di un'applicazione, contano i file che importano il pacchetto, le righe con un colore fisso (le stesse ricerche di `tokens/fixed-colors.mjs`, per esadecimali e funzioni di colore) e la versione installata:
 

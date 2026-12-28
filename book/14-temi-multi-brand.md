@@ -308,7 +308,7 @@ Un no motivato è una risposta valida. Un sì si dà quando il bisogno è dello 
 > **Quando serve un terzo livello.** Il sistema ha due livelli di token, primitivi e semantici (capitolo 2). Molti sistemi grandi ne hanno un terzo, i token di componente, come `button.primary.background`. Serve quando compaiono questi segnali:
 >
 > - un marchio vuole cambiare un componente senza cambiare il ruolo condiviso: il pulsante viola, ma i link del colore di prima;
-> - due squadre sovrascrivono lo stesso componente in modi diversi;
+> - due team sovrascrivono lo stesso componente in modi diversi;
 > - un ruolo è usato da un solo componente, e quindi è già un token di componente con un altro nome.
 >
 > La decisione la prende chi possiede il sistema, come nel capitolo 18, non chi ha il problema. E la regola resta quella dei temi: un token di componente punta sempre a un semantico, mai a un primitivo né a un valore fisso, così il tema e il contrasto continuano a valere.

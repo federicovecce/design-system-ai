@@ -25,6 +25,8 @@ design-system-ai/
 ├── CLAUDE.md        # Istruzioni per l'assistente AI, lette prima di ogni modifica
 ├── LICENSE          # Licenza del codice (GPL v3)
 ├── LICENSE-TESTO    # Licenza del testo e delle figure (CC BY-NC 4.0)
+├── .gitattributes   # Fine riga uniforme (LF) per tutti i file
+├── .gitignore       # File generati in stampa/ (PDF interno, EPUB, copertina ebook)
 ├── .githooks/       # Controlli prima del commit e sul messaggio (capitolo 17), da attivare con git config core.hooksPath .githooks
 ├── book/            # Capitoli del libro in Markdown (figure in book/images/)
 ├── example-app/     # Rimando: dal capitolo 8 l'applicazione di esempio è in design-system/capitolo-NN/example-app/
@@ -47,7 +49,7 @@ design-system-ai/
 │   └── capitolo-15/ # Versione completa alla fine del capitolo 15 (attiva)
 ├── pacchetto/       # Il design system come pacchetto npm (appendice B, passo 6; appendice C)
 ├── applicazione/    # L'applicazione di gestione ordini dell'appendice C, con il suo CLAUDE.md
-├── stampa/          # Script per il PDF di stampa del libro
+├── stampa/          # Script per il PDF di stampa e per l'ebook EPUB (i file generati non sono nel repository)
 ├── .github/         # Controlli su pull request e main (check.yml, capitolo 17) e pubblicazione su GitHub Pages (pages.yml, appendice C)
 └── ai/              # Prompt di esempio, richieste di prova, controllo dei rimandi di CLAUDE.md e dei commit che toccano i controlli
 ```
@@ -72,12 +74,14 @@ design-system-ai/
 16. **Regole per l'AI**: scrivere il file di istruzioni, con esempi di cosa fare e cosa non fare.
 17. **Verifica**: come controllare che il codice generato rispetti il sistema: i controlli di `npm run check`, il contrasto per tema, la checklist di rilettura, e che cosa resta da decidere, come i test visivi.
 18. **Evoluzione**: come aggiornare il design system senza rompere ciò che esiste.
-19. **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
-20. **Appendice B: un design system da zero**: da una cartella vuota e dalla versione del capitolo 15 a un design system proprio, pubblicato come pacchetto e pronto per le applicazioni future.
-21. **Appendice C: un'applicazione con il design system e l'AI**: un'applicazione intera costruita sul pacchetto dell'Appendice B, con più pagine, dati dal server, form, lingue, preferenze e temi.
-22. **Appendice D: fonti e riferimenti**: gli indirizzi delle fonti esterne citate dal libro, dagli standard di accessibilità a RFC 3339, dall'archivio IANA alla documentazione degli assistenti AI.
-23. **Appendice E: glossario**: i termini usati nel libro, con il capitolo che li spiega.
-24. **Appendice F: adottare una libreria di comportamento**: quando mettere una libreria sotto un componente, con una prova sulla combo box e React Aria (bozza).
+Le appendici si leggono quando servono:
+
+- **Appendice A: lo standard DTCG**: il formato dei token spiegato per intero, tipo per tipo, con esempi e con gli errori più comuni.
+- **Appendice B: un design system da zero**: da una cartella vuota e dalla versione del capitolo 15 a un design system proprio, pubblicato come pacchetto e pronto per le applicazioni future.
+- **Appendice C: un'applicazione con il design system e l'AI**: un'applicazione intera costruita sul pacchetto dell'Appendice B, con più pagine, dati dal server, form, lingue, preferenze e temi.
+- **Appendice D: fonti e riferimenti**: gli indirizzi delle fonti esterne citate dal libro, dagli standard di accessibilità a RFC 3339, dall'archivio IANA alla documentazione degli assistenti AI.
+- **Appendice E: glossario**: i termini usati nel libro, con il capitolo che li spiega.
+- **Appendice F: adottare una libreria di comportamento**: quando mettere una libreria sotto un componente, con una prova sulla combo box e React Aria.
 
 ## Come iniziare
 
@@ -94,7 +98,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 
 ## Stato del progetto
 
-✅ Completo. Capitoli, appendici e codice sono pubblicati. L'Appendice F è una bozza da rileggere.
+Tutti i capitoli, le appendici e il codice sono nel repository. Il libro è in revisione: ogni capitolo porta la riga BOZZA finché il testo non è approvato.
 
 - [x] [Capitolo 1: perché un design system aiuta l'AI](book/01-perche-un-design-system.md) · design system: [`capitolo-01`](design-system/capitolo-01/)
 - [x] [Capitolo 2: token di design](book/02-token-di-design.md) · design system: [`capitolo-02`](design-system/capitolo-02/)
@@ -119,7 +123,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 - [x] [Appendice C: un'applicazione con il design system e l'AI](book/appendice-c-applicazione.md)
 - [x] [Appendice D: fonti e riferimenti](book/appendice-d-fonti.md)
 - [x] [Appendice E: glossario](book/appendice-e-glossario.md)
-- [ ] [Appendice F: adottare una libreria di comportamento](book/appendice-f-libreria-di-comportamento.md) (bozza, da rileggere)
+- [x] [Appendice F: adottare una libreria di comportamento](book/appendice-f-libreria-di-comportamento.md)
 
 ## Come viene usata l'intelligenza artificiale
 
