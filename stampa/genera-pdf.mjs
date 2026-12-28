@@ -48,7 +48,7 @@ const CAPITOLI = [
 const TITOLO = 'Design system per sviluppare con l\u2019AI';
 const SOTTOTITOLO = 'Token, componenti e regole perché l\u2019assistente scriva interfacce coerenti, accessibili e manutenibili';
 const AUTORE = 'Federico Vecce';
-const ANNO = '2026';
+const ANNO = '2027';
 const REPOSITORY = 'github.com/federicovecce/design-system-ai';
 const ISBN = '9798155329060';
 // QR code del repository, generato una volta con il pacchetto npm qrcode (correzione M).

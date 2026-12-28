@@ -1,7 +1,5 @@
 # Appendice F: adottare una libreria di comportamento
 
-> **BOZZA** - prima stesura del 24/12/2026, da rivedere.
-
 **Livello: avanzato.** Alla fine saprai decidere se mettere una libreria sotto un componente del design system, e che cosa controllare prima di farlo.
 
 Il capitolo 8 scrive la combo box a mano per mostrare il contratto, e dice che in un progetto reale la scelta giusta è spesso una libreria di comportamento. Qui la scelta si mette alla prova: la combo box della versione del capitolo 15 è stata riscritta, in una copia di lavoro, sopra React Aria. Il repository del libro non usa la libreria.
