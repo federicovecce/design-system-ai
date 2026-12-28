@@ -26,6 +26,7 @@ design-system-ai/
 ├── LICENSE          # Licenza del codice (GPL v3)
 ├── LICENSE-TESTO    # Licenza del testo e delle figure (CC BY-NC 4.0)
 ├── .gitattributes   # Fine riga uniforme (LF) per tutti i file
+├── .gitignore       # File generati in stampa/ (PDF interno, EPUB, copertina ebook)
 ├── .githooks/       # Controlli prima del commit e sul messaggio (capitolo 17), da attivare con git config core.hooksPath .githooks
 ├── book/            # Capitoli del libro in Markdown (figure in book/images/)
 ├── example-app/     # Rimando: dal capitolo 8 l'applicazione di esempio è in design-system/capitolo-NN/example-app/
@@ -48,7 +49,7 @@ design-system-ai/
 │   └── capitolo-15/ # Versione completa alla fine del capitolo 15 (attiva)
 ├── pacchetto/       # Il design system come pacchetto npm (appendice B, passo 6; appendice C)
 ├── applicazione/    # L'applicazione di gestione ordini dell'appendice C, con il suo CLAUDE.md
-├── stampa/          # Script per il PDF di stampa del libro
+├── stampa/          # Script per il PDF di stampa e per l'ebook EPUB (i file generati non sono nel repository)
 ├── .github/         # Controlli su pull request e main (check.yml, capitolo 17) e pubblicazione su GitHub Pages (pages.yml, appendice C)
 └── ai/              # Prompt di esempio, richieste di prova, controllo dei rimandi di CLAUDE.md e dei commit che toccano i controlli
 ```
