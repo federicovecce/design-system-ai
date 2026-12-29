@@ -1,6 +1,16 @@
 # Design system per sviluppare con l'AI
 
-Un libro pratico e un repository di esempio per costruire un **design system** che guidi l'intelligenza artificiale nella scrittura di interfacce coerenti, accessibili e manutenibili.
+Libro e repository di esempio, in italiano, per costruire un **design system** che guidi l'intelligenza artificiale nella scrittura di interfacce coerenti, accessibili e manutenibili: l'assistente segue le regole perché sono scritte, controllate e verificabili.
+
+*English: a free Italian book and example repository on building a design system that guides AI coding assistants (tokens, React components, Storybook, themes, i18n, rules files and automatic checks).*
+
+## Da dove cominciare
+
+- **Hai cinque minuti:** leggi il [capitolo 1](book/01-perche-un-design-system.md), poi il [capitolo 16](book/16-regole-per-ai.md) sulle regole per l'assistente.
+- **Vuoi provare il codice:** vai a [Come iniziare](#come-iniziare).
+- **Vuoi seguire il libro:** parti dal [percorso di lettura](#percorso-di-lettura).
+
+## Il punto di partenza
 
 Il punto di partenza è semplice: se dai a un assistente AI una richiesta generica ("fammi una pagina di login"), ottieni un risultato generico. Se gli fornisci regole, componenti e token di design chiari, ottieni codice che somiglia al tuo prodotto. Questo progetto mostra come costruire quelle regole.
 
