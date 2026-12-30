@@ -6,6 +6,7 @@ Libro e repository di esempio, in italiano, per costruire un **design system** c
 
 ## Da dove cominciare
 
+- **Vuoi il libro in PDF:** [scarica il PDF](https://github.com/federicovecce/design-system-ai/releases/latest/download/design-system-ai-interno.pdf) (458 pagine, 17 × 24 cm), oppure vedi la [release](https://github.com/federicovecce/design-system-ai/releases/latest).
 - **Hai cinque minuti:** leggi il [capitolo 1](book/01-perche-un-design-system.md), poi il [capitolo 16](book/16-regole-per-ai.md) sulle regole per l'assistente.
 - **Vuoi provare il codice:** vai a [Come iniziare](#come-iniziare).
 - **Vuoi seguire il libro:** parti dal [percorso di lettura](#percorso-di-lettura).
@@ -108,7 +109,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 
 ## Stato del progetto
 
-Tutti i capitoli, le appendici e il codice sono nel repository. Il libro è in revisione: ogni capitolo porta la riga BOZZA finché il testo non è approvato.
+Tutti i capitoli, le appendici e il codice sono nel repository. Il PDF del libro non è nel repository, perché è un file generato: si scarica dalla [release](https://github.com/federicovecce/design-system-ai/releases/latest) e si rifà con `node stampa/genera-pdf.mjs`. Il libro è in revisione: ogni capitolo porta la riga BOZZA finché il testo non è approvato.
 
 - [x] [Capitolo 1: perché un design system aiuta l'AI](book/01-perche-un-design-system.md) · design system: [`capitolo-01`](design-system/capitolo-01/)
 - [x] [Capitolo 2: token di design](book/02-token-di-design.md) · design system: [`capitolo-02`](design-system/capitolo-02/)
