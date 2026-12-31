@@ -1,0 +1,26 @@
+/* Tailwind con il tema del design system: le utility nascono dai token. */
+@import "tailwindcss";
+@import "@federicovecce/design-system/theme.css";
+
+/* Lo sfondo e il testo della pagina sono ruoli del tema: nel tema scuro senza questa riga
+   il testo chiaro cadrebbe sullo sfondo bianco del browser (regola 15, contrasto per tema). */
+body {
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+}
+
+/* Gerarchia dei titoli delle pagine. Il reset di Tailwind toglie dimensione e peso ai titoli:
+   li rimettiamo con i token. I titoli dei componenti (per esempio .card__title) hanno la loro classe
+   e restano come sono. */
+@layer base {
+  h1 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-default);
+  }
+  h2 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-default);
+  }
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t55 d55">
+  <title id="t55">Lo stesso istante in tre fusi: Milano, Londra e New York</title>
+  <desc id="d55">In alto, un istante salvato come 2026-12-13T08:00:00Z. Sotto, tre riquadri: Milano legge 09:00 con scostamento +01:00, Londra legge 08:00 con +00:00, New York legge 03:00 con -05:00. Il dato è uno solo; cambia solo l'orologio con cui si legge.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <rect x="200" y="20" width="400" height="56" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="400" y="43" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15" fill="#0f172a">salvato in UTC: 2026-12-13T08:00:00Z</text>
+  <text x="400" y="62" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">un solo valore nel database</text>
+  <line x1="400" y1="76" x2="130" y2="120" stroke="#1f6f78" stroke-width="1.5"/>
+  <line x1="400" y1="76" x2="400" y2="120" stroke="#1f6f78" stroke-width="1.5"/>
+  <line x1="400" y1="76" x2="670" y2="120" stroke="#1f6f78" stroke-width="1.5"/>
+  <rect x="40" y="120" width="180" height="130" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="130" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Milano</text>
+  <text x="130" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="22" fill="#0f172a">09:00</text>
+  <text x="130" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Europe/Rome, +01:00</text>
+  <rect x="310" y="120" width="180" height="130" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="400" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Londra</text>
+  <text x="400" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="22" fill="#0f172a">08:00</text>
+  <text x="400" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Europe/London, +00:00</text>
+  <rect x="580" y="120" width="180" height="130" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="670" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">New York</text>
+  <text x="670" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="22" fill="#0f172a">03:00</text>
+  <text x="670" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#334155">America/New_York, -05:00</text>
+  <text x="400" y="282" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">Il dato non cambia: cambia solo l'orologio con cui lo si legge.</text>
+</svg>

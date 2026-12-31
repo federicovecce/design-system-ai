@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t19 d19">
+  <title id="t19">Dimensione del testo: passi fissi contro curva fluida</title>
+  <desc id="d19">Grafico con la larghezza dello schermo in orizzontale e la dimensione del testo in verticale. Una linea tratteggiata grigia sale in modo continuo, come una curva clamp(). Una linea verde a gradini resta ferma per tratti e cambia solo a una soglia: a schermo piccolo 1 rem, a schermo grande 1,125 rem. Il libro sceglie i passi fissi.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Testo fluido: curva o passi</text>
+
+  <line x1="90" y1="280" x2="740" y2="280" stroke="#64748b" stroke-width="2"/>
+  <line x1="90" y1="280" x2="90" y2="70" stroke="#64748b" stroke-width="2"/>
+  <text x="100" y="66" font-family="system-ui, sans-serif" font-size="14" fill="#334155">dimensione del testo</text>
+  <text x="415" y="308" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">larghezza dello schermo</text>
+
+  <path d="M90 240 C 300 225, 500 170, 740 110" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <path d="M90 240 H300 V200 H480 V140 H740" fill="none" stroke="#1f6f78" stroke-width="4"/>
+
+  <text x="150" y="226" font-family="system-ui, sans-serif" font-size="14" fill="#1f6f78">1 rem</text>
+  <text x="560" y="126" font-family="system-ui, sans-serif" font-size="14" fill="#1f6f78">1,125 rem</text>
+
+  <line x1="100" y1="92" x2="134" y2="92" stroke="#1f6f78" stroke-width="4"/>
+  <text x="144" y="97" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">Passi fissi: il cambio avviene a una soglia</text>
+  <line x1="100" y1="120" x2="134" y2="120" stroke="#64748b" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="144" y="125" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">Curva con clamp(): non è nel formato DTCG</text>
+
+  <text x="40" y="332" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Il libro sceglie i passi: la regola «usa solo token» resta valida.</text>
+</svg>

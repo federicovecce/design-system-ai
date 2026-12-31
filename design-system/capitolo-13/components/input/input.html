@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Input - esempi</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="input.css">
+</head>
+<body>
+  <!-- Campo normale: etichetta visibile, placeholder solo come esempio -->
+  <div class="field">
+    <label class="field__label" for="email">Email</label>
+    <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="nome@esempio.it" aria-describedby="email-aiuto">
+    <p class="field__message" id="email-aiuto">Ti scriviamo solo per l'ordine.</p>
+  </div>
+
+  <!-- Campo in errore: aria-invalid, messaggio collegato con aria-describedby -->
+  <div class="field">
+    <label class="field__label" for="password">Password</label>
+    <input class="input" id="password" name="password" type="password" autocomplete="new-password" aria-invalid="true" aria-describedby="password-errore">
+    <p class="field__message field__message--error" id="password-errore">La password deve avere almeno 8 caratteri.</p>
+  </div>
+
+  <!-- Campo in sola lettura: un valore da leggere o copiare, non da modificare -->
+  <div class="field">
+    <label class="field__label" for="codice">Codice cliente</label>
+    <input class="input" id="codice" name="codice" type="text" value="CL-0042" readonly>
+  </div>
+
+  <!-- Campo disabilitato: non disponibile in questo momento, con il motivo scritto sotto -->
+  <div class="field">
+    <label class="field__label" for="sconto">Codice sconto</label>
+    <input class="input" id="sconto" name="sconto" type="text" disabled aria-describedby="sconto-aiuto">
+    <p class="field__message" id="sconto-aiuto">Non disponibile per gli ordini già pagati.</p>
+  </div>
+</body>
+</html>

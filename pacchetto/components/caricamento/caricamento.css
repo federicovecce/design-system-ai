@@ -1,0 +1,14 @@
+/*
+ * Componente: Caricamento (segnaposto). Colori: solo token semantici.
+ * La barra non ha animazione: il movimento è escluso per chi lo chiede nelle preferenze.
+ */
+.caricamento {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.caricamento__barra {
+  min-height: var(--space-md);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+}

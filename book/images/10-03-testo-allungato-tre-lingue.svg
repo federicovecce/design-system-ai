@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 330" role="img" aria-labelledby="t35 d35">
+  <title id="t35">Lo stesso pulsante in tre lingue, con larghezza fissa e con larghezza flessibile</title>
+  <desc id="d35">Sopra, tre pulsanti con larghezza fissa: in tedesco il testo Speichern esce dal bordo e in inglese il testo lungo spezza il layout. Sotto, gli stessi pulsanti con larghezza flessibile: il testo si adatta alla lingua e il contenitore resta pulito.</desc>
+  <rect width="800" height="330" fill="#ffffff"/>
+  <text x="30" y="36" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Larghezza fissa: il testo esce dal pulsante</text>
+  <rect x="30" y="50" width="120" height="40" rx="6" fill="#1f6f78"/>
+  <text x="90" y="75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">Salva</text>
+  <rect x="170" y="50" width="120" height="40" rx="6" fill="#1f6f78"/>
+  <text x="230" y="75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">Save</text>
+  <rect x="310" y="50" width="120" height="40" rx="6" fill="#1f6f78"/>
+  <text x="318" y="75" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">Speichern</text>
+  <rect x="438" y="50" width="120" height="40" rx="6" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="444" y="75" font-family="system-ui, sans-serif" font-size="11" fill="#b91c1c">Rückerstattung…</text>
+  <text x="30" y="124" font-family="system-ui, sans-serif" font-size="12" fill="#b91c1c">Il testo tedesco supera il bordo: la larghezza fissa non regge.</text>
+  <text x="30" y="170" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Larghezza flessibile: il testo decide la misura</text>
+  <rect x="30" y="184" width="130" height="40" rx="6" fill="#1f6f78"/>
+  <text x="95" y="209" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">Salva</text>
+  <rect x="180" y="184" width="150" height="40" rx="6" fill="#1f6f78"/>
+  <text x="255" y="209" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">Speichern</text>
+  <rect x="350" y="184" width="420" height="40" rx="6" fill="#1f6f78"/>
+  <text x="560" y="209" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">Rückerstattungsantrag an den Kundenservice senden</text>
+  <text x="30" y="262" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Il tedesco è spesso il testo più lungo: progetta il layout sul testo più lungo, non sul tuo.</text>
+  <text x="30" y="284" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Nelle storie c'è il caso TestoLungo: lo si guarda in ogni lingua dal selettore.</text>
+</svg>

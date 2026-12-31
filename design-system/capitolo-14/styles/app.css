@@ -1,0 +1,10 @@
+/* Entrata di Tailwind: le utility nascono dal tema generato dai token. */
+@import "tailwindcss";
+@import "../tokens/theme.css";
+
+/* Dove Tailwind cerca le classi usate. */
+@source "../examples";
+@source "../components";
+@source "../src";
+@source "../example-app";
+@source "../.storybook";

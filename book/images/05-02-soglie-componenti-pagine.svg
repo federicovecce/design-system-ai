@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 320" role="img" aria-labelledby="t18 d18">
+  <title id="t18">Due strade per una soglia: container query nei componenti, media query nelle pagine</title>
+  <desc id="d18">Due riquadri affiancati. A sinistra, nei componenti: una container query con la soglia nel CSS del componente, che resta autonomo. A destra, nelle pagine e nel layout: una media query con la soglia copiata da docs/breakpoint.md.</desc>
+  <rect width="800" height="320" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Due strade per una soglia</text>
+
+  <rect x="40" y="60" width="360" height="230" rx="12" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+  <text x="220" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Nei componenti</text>
+  <rect x="70" y="120" width="300" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="220" y="150" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#0f172a">@container (min-width: 28rem)</text>
+  <text x="220" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">La soglia sta nel CSS del componente</text>
+  <text x="220" y="230" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Il componente resta autonomo</text>
+  <text x="220" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Card, pulsante, campo</text>
+
+  <rect x="420" y="60" width="340" height="230" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="590" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Nelle pagine e nel layout</text>
+  <rect x="450" y="120" width="280" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="590" y="150" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#0f172a">@media (min-width: 48rem)</text>
+  <text x="590" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">La soglia è in docs/breakpoint.md</text>
+  <text x="590" y="230" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">e si copia a mano nel CSS</text>
+  <text x="590" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Navigazione, colonne laterali</text>
+
+  <text x="40" y="312" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Le variabili CSS non si possono usare dentro @media: le soglie di pagina restano scritte a mano.</text>
+</svg>

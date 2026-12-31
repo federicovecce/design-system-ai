@@ -1,0 +1,39 @@
+{
+  "name": "applicazione",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Applicazione di esempio del design system (appendice C): gestione ordini",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build --base /design-system-ai/",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint:css": "vite build --outDir dist/controllo-css && node scripts/controlla-classi.mjs",
+    "check:i18n": "node scripts/controlla-testi.mjs",
+    "check:formati": "node scripts/controlla-formati.mjs",
+    "check": "npm run typecheck && npm run lint:css && npm run check:i18n && npm run check:formati && npm run test && npm run build",
+    "test": "node --test scripts/richiesta.test.ts scripts/confine.test.ts scripts/filtri.test.ts scripts/ordineSchema.test.ts scripts/eliminazione.test.ts scripts/preferenze.test.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@federicovecce/design-system": "file:../pacchetto/federicovecce-design-system-1.1.0.tgz",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

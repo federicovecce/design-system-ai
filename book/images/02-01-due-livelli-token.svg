@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t4 d4">
+  <title id="t4">I due livelli di token e chi li usa: primitivi, semantici, componenti</title>
+  <desc id="d4">Tre blocchi collegati da frecce che seguono il percorso del valore. I primitivi indicano quale colore è, i semantici a cosa serve, i componenti usano i semantici per i colori.</desc>
+  <defs>
+    <marker id="freccia4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="300" fill="#ffffff"/>
+
+  <rect x="30" y="60" width="220" height="200" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="140" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#0f172a">Primitivi</text>
+  <text x="140" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#334155">brand.600 = #1f6f78</text>
+  <text x="140" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#334155">neutral.900 = #0f172a</text>
+  <text x="140" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#64748b">quale colore è</text>
+
+  <rect x="290" y="60" width="220" height="200" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="400" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#1e3a8a">Semantici</text>
+  <text x="400" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#334155">action.primary</text>
+  <text x="400" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#334155">text.default</text>
+  <text x="400" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#64748b">a cosa serve</text>
+
+  <rect x="550" y="60" width="220" height="200" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="660" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#14532d">Componenti</text>
+  <text x="660" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#334155">button--primary</text>
+  <text x="660" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#334155">semantici per i colori</text>
+  <text x="660" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#64748b">chi li usa</text>
+
+  <line x1="256" y1="160" x2="284" y2="160" stroke="#64748b" stroke-width="3" marker-end="url(#freccia4)"/>
+  <line x1="516" y1="160" x2="544" y2="160" stroke="#64748b" stroke-width="3" marker-end="url(#freccia4)"/>
+</svg>

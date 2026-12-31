@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 320" role="img" aria-labelledby="t53 d53">
+  <title id="t53">Le due forme della stessa data</title>
+  <desc id="d53">Due colonne a confronto. A sinistra, nei dati e negli scambi, la data è 2026-12-13: una sola forma, ordinabile come testo. A destra, sullo schermo, la stessa data diventa 13 dicembre 2026 o 13/12/26, secondo la regione dell'utente. Una freccia indica che il passaggio va sempre dal dato al testo, mai il contrario.</desc>
+  <rect width="800" height="320" fill="#ffffff"/>
+  <rect x="30" y="40" width="320" height="220" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="50" y="70" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Nei dati e negli scambi</text>
+  <text x="50" y="96" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Una forma sola, sempre uguale</text>
+  <rect x="50" y="120" width="280" height="50" rx="6" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="190" y="151" text-anchor="middle" font-family="ui-monospace, monospace" font-size="18" fill="#0f172a">2026-12-13</text>
+  <text x="50" y="200" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Si ordina come testo: 2026-02-01 viene prima di 2026-12-01.</text>
+  <text x="50" y="222" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Non dipende dal fuso né dalla lingua.</text>
+  <line x1="370" y1="150" x2="430" y2="150" stroke="#1f6f78" stroke-width="2"/>
+  <polygon points="430,144 442,150 430,156" fill="#1f6f78"/>
+  <text x="406" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">solo così</text>
+  <rect x="450" y="40" width="320" height="220" rx="10" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="470" y="70" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Sullo schermo</text>
+  <text x="470" y="96" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Il formato dell'utente, mai quello del dato</text>
+  <rect x="470" y="120" width="280" height="50" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="610" y="151" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">13 dicembre 2026</text>
+  <rect x="470" y="182" width="280" height="36" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="610" y="205" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">13/12/26</text>
+  <text x="470" y="244" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Il testo si salva? No: si rifà dal dato.</text>
+</svg>

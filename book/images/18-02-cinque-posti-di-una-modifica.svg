@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 880 320" role="img" aria-labelledby="t60 d60">
+  <title id="t60">Una modifica al sistema tocca cinque posti</title>
+  <desc id="d60">Al centro un riquadro con la modifica: un token o un componente. Da lì partono cinque frecce verso cinque riquadri: storie, documentazione, testi, regole, e l'applicazione che usa il sistema. Accanto a ciascun riquadro è scritto chi lo controlla: il build e i controlli per token e componenti, il pannello Accessibility per le storie, la lettura per la documentazione, il controllo delle chiavi per i testi, il controllo dei percorsi per le regole, e il registro con la sezione da fare per le applicazioni.</desc>
+  <rect width="880" height="320" fill="#ffffff"/>
+  <text x="30" y="34" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Dove tocca una modifica al sistema</text>
+
+  <rect x="40" y="130" width="180" height="60" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="130" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Token o componente</text>
+  <text x="130" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">tokens.json, components/, src/ui/</text>
+
+  <line x1="220" y1="160" x2="330" y2="50" stroke="#1f6f78" stroke-width="1.2"/>
+  <line x1="220" y1="160" x2="330" y2="110" stroke="#1f6f78" stroke-width="1.2"/>
+  <line x1="220" y1="160" x2="330" y2="170" stroke="#1f6f78" stroke-width="1.2"/>
+  <line x1="220" y1="160" x2="330" y2="230" stroke="#1f6f78" stroke-width="1.2"/>
+  <line x1="220" y1="160" x2="330" y2="290" stroke="#1f6f78" stroke-width="1.2"/>
+
+  <rect x="330" y="30" width="520" height="40" rx="6" fill="#ffffff" stroke="#475569"/>
+  <text x="344" y="55" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Storie: build di Storybook, pannello Accessibility senza violazioni</text>
+  <rect x="330" y="90" width="520" height="40" rx="6" fill="#ffffff" stroke="#475569"/>
+  <text x="344" y="115" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Documentazione: README del componente, docs/regole-d-uso.md (si legge)</text>
+  <rect x="330" y="150" width="520" height="40" rx="6" fill="#ffffff" stroke="#475569"/>
+  <text x="344" y="175" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Testi: src/i18n/messaggi.ts in italiano, inglese e tedesco (check:i18n)</text>
+  <rect x="330" y="210" width="520" height="40" rx="6" fill="#ffffff" stroke="#475569"/>
+  <text x="344" y="235" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Regole: CLAUDE.md, controllo dei percorsi (ai/controlla-regole.mjs)</text>
+  <rect x="330" y="270" width="520" height="40" rx="6" fill="#f8fafc" stroke="#475569" stroke-dasharray="4 3"/>
+  <text x="344" y="295" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Applicazioni: registro delle modifiche, sezione da fare nelle applicazioni</text>
+</svg>

@@ -1,0 +1,74 @@
+/*
+ * Componente: Table (tabella di dati).
+ * Usa solo token da tokens.css. La tabella sta dentro un contenitore che scorre
+ * in orizzontale su schermi stretti: il contenitore è focusabile, così la tastiera lo raggiunge.
+ * Vedi README.md per quando usarla e per l'ordinamento.
+ */
+.ds-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-body);
+  color: var(--color-text-default);
+}
+
+.ds-table__caption {
+  padding: var(--space-sm) var(--space-md);
+  text-align: start;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-default);
+}
+
+.ds-table th,
+.ds-table td {
+  padding: var(--space-sm) var(--space-md);
+  text-align: start;
+  border-top: 1px solid var(--color-border-default);
+  vertical-align: top;
+}
+
+.ds-table thead th {
+  background-color: var(--color-surface-subtle);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+/* Colonna numerica: allineata a destra, così le cifre si confrontano */
+.ds-table__cell--num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pulsante di ordinamento dentro l'intestazione: stessa larghezza del testo */
+.ds-table__sort {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+/* Focus da tastiera: il contenitore che scorre e il pulsante di ordinamento */
+.ds-table-wrap:focus-visible,
+.ds-table__sort:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.ds-table__sort:focus-visible {
+  border-radius: var(--radius-sm);
+}
+
+.ds-table__sort-mark {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}

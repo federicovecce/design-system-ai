@@ -1,0 +1,10 @@
+#!/bin/sh
+# Controllo del messaggio di commit (capitolo 17). Si attiva insieme a pre-commit:
+#   git config core.hooksPath .githooks
+# Se il commit modifica uno script di controllo, il messaggio deve dirlo con una riga
+# "Controllo-modificato: <motivo>". Si può saltare con git commit --no-verify: per questo
+# lo stesso controllo gira anche nella pipeline, sui commit della pull request.
+set -e
+radice=$(git rev-parse --show-toplevel)
+cd "$radice"
+node ai/controlla-controlli.mjs --messaggio "$1"

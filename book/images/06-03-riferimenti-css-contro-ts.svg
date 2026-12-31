@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 310" role="img" aria-labelledby="t24 d24">
+  <title id="t24">Lo stesso token in tokens.css e in tokens.ts</title>
+  <desc id="d24">In alto, il token semantic.color.action.primary, che vale il riferimento color.brand.600. Da lì partono due frecce. A sinistra, tokens.css conserva il riferimento var(--color-brand-600), che il browser risolve. A destra, tokens.ts contiene già il valore finale, il colore esadecimale, pronto per il codice.</desc>
+  <defs>
+    <marker id="freccia24" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="310" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Lo stesso token, due output</text>
+
+  <rect x="230" y="50" width="340" height="70" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="400" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">semantic.color.action.primary</text>
+  <text x="400" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">vale {color.brand.600}</text>
+
+  <line x1="330" y1="120" x2="215" y2="164" stroke="#64748b" stroke-width="3" marker-end="url(#freccia24)"/>
+  <line x1="470" y1="120" x2="585" y2="164" stroke="#64748b" stroke-width="3" marker-end="url(#freccia24)"/>
+
+  <rect x="30" y="165" width="370" height="120" rx="10" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+  <text x="50" y="194" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">tokens.css</text>
+  <text x="50" y="224" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#0f172a">--color-action-primary:</text>
+  <text x="50" y="246" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#0f172a">  var(--color-brand-600);</text>
+  <text x="50" y="272" font-family="system-ui, sans-serif" font-size="14" fill="#334155">Il riferimento resta: il browser lo risolve</text>
+
+  <rect x="430" y="165" width="340" height="120" rx="10" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+  <text x="450" y="194" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">tokens.ts</text>
+  <text x="450" y="224" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#0f172a">'semantic.color.action.primary':</text>
+  <text x="450" y="246" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="#0f172a">  '#1f6f78',</text>
+  <text x="450" y="272" font-family="system-ui, sans-serif" font-size="14" fill="#334155">Il valore è già risolto, pronto per il codice</text>
+
+  <text x="40" y="302" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Le due versioni vengono dalla stessa funzione di lettura, quindi restano coerenti.</text>
+</svg>

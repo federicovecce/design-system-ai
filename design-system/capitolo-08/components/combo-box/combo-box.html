@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combo box - esempi</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="../input/input.css">
+  <link rel="stylesheet" href="../button/button.css">
+  <link rel="stylesheet" href="combo-box.css">
+</head>
+<body>
+  <!-- novalidate: i messaggi sono quelli del design system, non le nuvolette del browser -->
+  <form novalidate>
+    <!-- 1. Scelta singola obbligatoria: messaggio di nessun risultato ed errore all'invio -->
+    <div class="field">
+      <label class="field__label" for="paese">Paese di residenza</label>
+      <div class="combo-box" data-required>
+        <input class="input combo-box__input" id="paese" name="paese" type="text"
+               role="combobox" autocomplete="off"
+               aria-autocomplete="list" aria-expanded="false" aria-controls="paese-elenco">
+        <ul class="combo-box__list" id="paese-elenco" role="listbox" aria-label="Paesi suggeriti" hidden>
+          <li class="combo-box__option" id="paese-it" role="option" aria-selected="false">Italia</li>
+          <li class="combo-box__option" id="paese-fr" role="option" aria-selected="false">Francia</li>
+          <li class="combo-box__option" id="paese-de" role="option" aria-selected="false">Germania</li>
+          <li class="combo-box__option" id="paese-es" role="option" aria-selected="false">Spagna</li>
+        </ul>
+        <!-- Regione di stato sempre presente e vuota: lo script la riempie quando non ci sono risultati -->
+        <p class="combo-box__empty" role="status" data-message="Nessun paese trovato. Prova con le prime lettere."></p>
+      </div>
+      <p class="field__message field__message--error" id="paese-errore" hidden>Scegli un paese dall'elenco.</p>
+    </div>
+
+    <!-- 2. Selezione multipla: data-multiple sul contenitore, aria-multiselectable sull'elenco.
+         Le scelte vengono inviate come campi nascosti con il nome "lingue". -->
+    <div class="field">
+      <label class="field__label" for="lingue">Lingue parlate</label>
+      <div class="combo-box" data-multiple>
+        <input class="input combo-box__input" id="lingue" name="lingue" type="text"
+               role="combobox" autocomplete="off"
+               aria-autocomplete="list" aria-expanded="false" aria-controls="lingue-elenco"
+               aria-describedby="lingue-aiuto">
+        <ul class="combo-box__list" id="lingue-elenco" role="listbox" aria-multiselectable="true"
+            aria-label="Lingue suggerite" hidden>
+          <li class="combo-box__option" id="lingua-it" role="option" aria-selected="true">Italiano</li>
+          <li class="combo-box__option" id="lingua-en" role="option" aria-selected="false">Inglese</li>
+          <li class="combo-box__option" id="lingua-fr" role="option" aria-selected="false">Francese</li>
+          <li class="combo-box__option" id="lingua-de" role="option" aria-selected="false">Tedesco</li>
+        </ul>
+        <p class="combo-box__empty" role="status" data-message="Nessuna lingua trovata."></p>
+        <ul class="combo-box__chips" aria-label="Lingue scelte"></ul>
+      </div>
+      <p class="field__message" id="lingue-aiuto">Scrivi per filtrare. Invio aggiunge o toglie una lingua.</p>
+    </div>
+
+    <button class="button button--primary" type="submit">Salva</button>
+  </form>
+
+  <script src="combo-box.js"></script>
+</body>
+</html>

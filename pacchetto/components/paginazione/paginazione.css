@@ -1,0 +1,16 @@
+/*
+ * Componente: Paginazione. Colori: nessuno (usa il pulsante secondary).
+ * Spaziature e tipografia: token di scala. Nessun valore fisso.
+ */
+.paginazione {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.paginazione__stato {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t13 d13">
+  <title id="t13">Dal token alla utility: tre esempi attraverso la variabile nel tema</title>
+  <desc id="d13">Tre righe. Primo: semantic.color.action.primary diventa la variabile --color-action-primary e la utility bg-action-primary. Secondo: space.md diventa --spacing-md e p-md. Terzo: layout.breakpoint.md diventa --breakpoint-md e --container-md, usate da md: e @md:.</desc>
+  <defs>
+    <marker id="a13" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="800" height="300" fill="#ffffff"/>
+
+  <text x="30" y="24" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">tokens.json</text>
+  <text x="320" y="24" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">variabile nel tema</text>
+  <text x="620" y="24" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">utility</text>
+
+  <rect x="30" y="40" width="250" height="60" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="155" y="76" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">semantic.color.action.primary</text>
+  <rect x="320" y="40" width="260" height="60" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="450" y="76" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">--color-action-primary</text>
+  <rect x="620" y="40" width="160" height="60" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="700" y="76" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">bg-action-primary</text>
+
+  <rect x="30" y="120" width="250" height="60" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="155" y="156" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">space.md</text>
+  <rect x="320" y="120" width="260" height="60" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="450" y="156" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">--spacing-md</text>
+  <rect x="620" y="120" width="160" height="60" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="700" y="156" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">p-md</text>
+
+  <rect x="30" y="200" width="250" height="60" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="155" y="236" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">layout.breakpoint.md</text>
+  <rect x="320" y="200" width="260" height="60" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="450" y="236" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">--breakpoint-md, --container-md</text>
+  <rect x="620" y="200" width="160" height="60" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="700" y="236" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">md:, @md:</text>
+
+  <line x1="282" y1="70" x2="316" y2="70" stroke="#64748b" stroke-width="1.5" marker-end="url(#a13)"/>
+  <line x1="582" y1="70" x2="616" y2="70" stroke="#64748b" stroke-width="1.5" marker-end="url(#a13)"/>
+  <line x1="282" y1="150" x2="316" y2="150" stroke="#64748b" stroke-width="1.5" marker-end="url(#a13)"/>
+  <line x1="582" y1="150" x2="616" y2="150" stroke="#64748b" stroke-width="1.5" marker-end="url(#a13)"/>
+  <line x1="282" y1="230" x2="316" y2="230" stroke="#64748b" stroke-width="1.5" marker-end="url(#a13)"/>
+  <line x1="582" y1="230" x2="616" y2="230" stroke="#64748b" stroke-width="1.5" marker-end="url(#a13)"/>
+</svg>

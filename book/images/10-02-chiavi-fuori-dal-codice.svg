@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 330" role="img" aria-labelledby="t33 d33">
+  <title id="t33">Un testo scritto nel codice contro una chiave con i testi per lingua</title>
+  <desc id="d33">A sinistra il testo "Salva" scritto direttamente nel pulsante, in un solo file: per tradurlo bisogna cercarlo nel codice. A destra la chiave azione.salva nel componente, e tre file di testi, uno per lingua, con la traduzione di quella chiave.</desc>
+  <rect width="800" height="330" fill="#ffffff"/>
+  <text x="200" y="36" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Testo nel codice</text>
+  <text x="600" y="36" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Chiave e dizionari</text>
+  <rect x="30" y="56" width="340" height="250" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="50" y="86" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#334155">&lt;Button&gt;Salva&lt;/Button&gt;</text>
+  <text x="50" y="112" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#334155">&lt;Input label="Email" /&gt;</text>
+  <text x="50" y="138" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#334155">&lt;p&gt;Ordini aperti: 3&lt;/p&gt;</text>
+  <text x="50" y="200" font-family="system-ui, sans-serif" font-size="13" fill="#b45309">Ogni lingua richiede una copia</text>
+  <text x="50" y="220" font-family="system-ui, sans-serif" font-size="13" fill="#b45309">del codice. Chi cambia un testo</text>
+  <text x="50" y="240" font-family="system-ui, sans-serif" font-size="13" fill="#b45309">deve cercarlo ovunque sia scritto.</text>
+  <rect x="410" y="56" width="360" height="66" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="430" y="84" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">t('azione.salva')</text>
+  <text x="430" y="106" font-family="system-ui, sans-serif" font-size="12" fill="#334155">il codice conosce solo la chiave, mai il testo</text>
+  <rect x="410" y="142" width="360" height="144" rx="8" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="430" y="168" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">it  'azione.salva': 'Salva'</text>
+  <text x="430" y="196" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">en  'azione.salva': 'Save'</text>
+  <text x="430" y="224" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">de  'azione.salva': 'Speichern'</text>
+  <text x="430" y="262" font-family="system-ui, sans-serif" font-size="12" fill="#334155">stesse chiavi in ogni lingua: il controllo le confronta</text>
+</svg>
