@@ -1,14 +1,23 @@
 // Copertina KDP del cartaceo: retro + dorso + fronte in un solo PDF, con abbondanza.
-// Uso, dalla radice del repository:  node stampa/genera-copertina.mjs [pagine]   (predefinito 435, nero su carta bianca)
-// Risultato: stampa/design-system-ai-copertina.pdf, misure del calcolatore copertina di KDP per 6,69 × 9,61 pollici.
-import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+// Uso, dalla radice del repository:  node stampa/genera-copertina.mjs [pagine] [--lingua it|en|de|es|fr]   (nero su carta bianca)
+// Senza [pagine] il numero si legge dal PDF dell'interno della stessa lingua: va generato prima con genera-pdf.mjs.
+// Risultato: stampa/design-system-ai-copertina.pdf (italiano) o stampa/<lingua>/design-system-ai-<lingua>-cover.pdf,
+// misure del calcolatore copertina di KDP per 6,69 × 9,61 pollici. Testi di ogni lingua: stampa/lingue.mjs.
+import { writeFileSync, mkdtempSync, rmSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { lingua } from './lingue.mjs';
 
-const qui = dirname(fileURLToPath(import.meta.url));
-const pagine = Number(process.argv[2] ?? 435);
+const L = lingua();
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function pagineDelPdf(file) {
+  if (!existsSync(file)) throw new Error(`Manca ${file}: generalo con genera-pdf.mjs o passa il numero di pagine.`);
+  return (readFileSync(file, 'latin1').match(/\/Type\s*\/Page(?![s\w])/g) || []).length;
+}
+const pagine = L.argomenti.length ? Number(L.argomenti[0]) : pagineDelPdf(L.file.interno);
+if (!Number.isInteger(pagine) || pagine < 24) throw new Error(`Numero di pagine non valido: ${pagine}`);
 const POLLICE = 25.4;
 const abb = 0.125 * POLLICE;               // abbondanza 3,175 mm
 const rifW = 6.69 * POLLICE;               // 169,93 mm
@@ -24,7 +33,7 @@ const sicuro = 9; // margine di sicurezza dal taglio, in mm (KDP chiede almeno 3
 // Campioni dei token (brand e slate del design system del libro).
 const campioni = ['#e6f2f3', '#b9dcdf', '#7fbfc5', '#3f949c', '#1f6f78', '#185a62', '#cbd5e1', '#64748b', '#334155'];
 
-const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><style>
+const html = `<!doctype html><html lang="${L.codice}"><head><meta charset="utf-8"><style>
 @page { size: ${mm(W)} ${mm(H)}; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: ${mm(W)}; height: ${mm(H)}; }
@@ -62,27 +71,33 @@ body { position: relative; background: #0f172a; color: #f8fafc; font-family: 'Se
   <div class="griglia">
     ${campioni.map((c) => `<div style="background:${c}"></div>`).join('')}
   </div>
-  <div class="titolo">Design system<br>per sviluppare<br><em>con l\u2019AI</em></div>
-  <div class="sotto">Token, componenti e regole perché l\u2019assistente scriva interfacce coerenti, accessibili e manutenibili</div>
-  <div class="autore">Federico Vecce</div>
+  <div class="titolo">${L.copertina.titolo}</div>
+  <div class="sotto">${esc(L.sottotitolo)}</div>
+  <div class="autore">${esc(L.autore)}</div>
 </div>
-<div class="box dorso"><div class="scritta"><span>Design system per sviluppare con l\u2019AI</span><span>Federico Vecce</span></div></div>
+<div class="box dorso"><div class="scritta"><span>${esc(L.titolo)}</span><span>${esc(L.autore)}</span></div></div>
 <div class="box retro">
   <div class="testo">
-    <p class="apre">Chiedi a un assistente AI «fammi una pagina di login» e ottieni una pagina qualunque. Dagli regole, componenti e token chiari e ottieni codice che somiglia al tuo prodotto.</p>
-    <p>Questo libro mostra come costruire quelle regole: un design system che guida l\u2019intelligenza artificiale nella scrittura di interfacce coerenti, accessibili e facili da mantenere.</p>
-    <p>Dai token di design nello standard DTCG ai componenti base e avanzati, con tastiera e accessibilità; poi TypeScript, CSS generato dai token, Tailwind CSS, React e Storybook con i test.</p>
-    <p>Traduzioni e plurali, formati di numeri e valute, date ISO e fusi orari, tema scuro e più marchi, schermate enterprise. E infine il file di istruzioni per l\u2019assistente, la verifica automatica del codice generato e l\u2019evoluzione del sistema senza rompere ciò che esiste.</p>
-    <p>Per sviluppatori front-end, designer e product builder che lavorano con l\u2019AI ogni giorno.</p>
+    <p class="apre">${esc(L.copertina.apre)}</p>
+${L.copertina.retro.map((p) => `    <p>${esc(p)}</p>`).join('\n')}
   </div>
-  <div class="repo">Codice e design system capitolo per capitolo:<br><b>github.com/federicovecce/design-system-ai</b></div>
+  <div class="repo">${esc(L.copertina.repository)}<br><b>${esc(L.repository)}</b></div>
 </div>
+<script>
+// Un titolo tradotto più lungo dell'originale si rimpicciolisce finché ogni riga sta nella larghezza.
+const t = document.querySelector('.titolo');
+t.style.whiteSpace = 'nowrap';
+let pt = 33;
+while (t.scrollWidth > t.clientWidth && pt > 20) t.style.fontSize = (pt -= 0.5) + 'pt';
+t.style.whiteSpace = '';
+</script>
 </body></html>`;
 
 const lavoro = mkdtempSync(join(tmpdir(), 'copertina-'));
 const fileHtml = join(lavoro, 'copertina.html');
 writeFileSync(fileHtml, html);
-const uscita = join(qui, 'design-system-ai-copertina.pdf');
+const uscita = L.file.copertina;
+mkdirSync(L.uscite, { recursive: true });
 const r = spawnSync('C:/Program Files/Google/Chrome/Application/chrome.exe', [
   '--headless=new', '--no-first-run', `--user-data-dir=${join(lavoro, 'profilo')}`,
   '--no-pdf-header-footer', `--print-to-pdf=${uscita}`, pathToFileURL(fileHtml).href,

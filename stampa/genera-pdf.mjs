@@ -4,53 +4,28 @@
 // Due passate: la prima misura le pagine dei titoli (dal segnalibro del PDF),
 // la seconda scrive i numeri di pagina nell'indice.
 //
-// Uso, dalla radice del repository:  node stampa/genera-pdf.mjs
-// Risultato: stampa/design-system-ai-interno.pdf
+// Uso, dalla radice del repository:  node stampa/genera-pdf.mjs [--lingua it|en|de|es|fr]
+// Risultato: stampa/design-system-ai-interno.pdf (italiano) o stampa/<lingua>/design-system-ai-<lingua>-interior.pdf.
+// Testi ed etichette di ogni lingua: stampa/lingue.mjs.
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { lingua } from './lingue.mjs';
 
 const qui = dirname(fileURLToPath(import.meta.url));
-const radice = resolve(qui, '..');
-const libro = join(radice, 'book');
-const uscita = join(qui, 'design-system-ai-interno.pdf');
-
-const CAPITOLI = [
-  '01-perche-un-design-system.md',
-  '02-token-di-design.md',
-  '03-componenti-base.md',
-  '04-componenti-avanzati.md',
-  '05-responsive.md',
-  '06-dai-token-al-codice.md',
-  '07-tailwind-css.md',
-  '08-componenti-react.md',
-  '09-storybook.md',
-  '10-traduzioni.md',
-  '11-formati-preferenze-utente.md',
-  '12-date-formato-iso.md',
-  '13-fusi-orari.md',
-  '14-temi-multi-brand.md',
-  '15-schermate-enterprise.md',
-  '16-regole-per-ai.md',
-  '17-verifica.md',
-  '18-evoluzione.md',
-  'appendice-a-dtcg.md',
-  'appendice-b-design-system-da-zero.md',
-  'appendice-c-applicazione.md',
-  'appendice-d-fonti.md',
-  'appendice-e-glossario.md',
-  'appendice-f-libreria-di-comportamento.md',
-];
-
-const TITOLO = 'Design system per sviluppare con l\u2019AI';
-const SOTTOTITOLO = 'Token, componenti e regole perché l\u2019assistente scriva interfacce coerenti, accessibili e manutenibili';
-const AUTORE = 'Federico Vecce';
-const ANNO = '2027';
-const REPOSITORY = 'github.com/federicovecce/design-system-ai';
-const ISBN = '9798155329060';
+const L = lingua();
+const libro = L.cartella;
+const uscita = L.file.interno;
+const CAPITOLI = L.capitoli;
+const TITOLO = L.titolo;
+const SOTTOTITOLO = L.sottotitolo;
+const AUTORE = L.autore;
+const ANNO = L.anno;
+const REPOSITORY = L.repository;
+const ISBN = L.isbn;
 // QR code del repository, generato una volta con il pacchetto npm qrcode (correzione M).
 const QR_REPOSITORY = readFileSync(join(qui, 'qr-repository.svg'), 'utf8');
 
@@ -74,7 +49,7 @@ function inline(testo) {
   s = s.replace(/<!--[\s\S]*?-->/g, '');
   s = esc(s);
   // Virgolette tipografiche, fuori dal codice.
-  s = s.replace(/"([^"\n]*(?:\n[^"\n]*)*)"/g, '\u201c$1\u201d').replace(/'/g, '\u2019');
+  s = s.replace(/"([^"\n]*(?:\n[^"\n]*)*)"/g, `${L.virgolette[0]}$1${L.virgolette[1]}`).replace(/'/g, '\u2019');
   // Immagini e collegamenti: in stampa resta il testo.
   s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => metti(`<img src="${attr(src)}" alt="${attr(alt)}">`));
   s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t) => `<span class="collegamento">${t}</span>`);
@@ -163,7 +138,7 @@ function blocchi(righe, ctx) {
       const livello = m[1].length;
       const testo = m[2];
       if (livello === 1) {
-        const c = testo.match(/^((?:Capitolo \d+)|(?:Appendice [A-Z])):\s*(.*)$/);
+        const c = testo.match(L.reTitolo);
         const etichetta = c ? c[1] : '';
         const titolo = c ? c[2].charAt(0).toUpperCase() + c[2].slice(1) : testo;
         ctx.titoli.push({ livello, testo: titolo, etichetta });
@@ -246,7 +221,7 @@ function blocchi(righe, ctx) {
       let j = i;
       while (j < righe.length && vuota(righe[j])) j++;
       let didascalia = '';
-      if (j < righe.length && /^\s*\*(Figura|Figure)\b.*\*\s*$/.test(righe[j])) {
+      if (j < righe.length && L.reFigura.test(righe[j])) {
         didascalia = righe[j].trim().replace(/^\*/, '').replace(/\*$/, '');
         i = j + 1;
       }
@@ -262,7 +237,7 @@ function blocchi(righe, ctx) {
     // un'introduzione più corta segue il blocco che introduce, e si porta dietro il titolo.
     const testo = par.join(' ').trim();
     const sospeso = /<\/h[2-6]>\n$/.test(html) && testo.length <= 360 && !/[.!?][*_`"”»)]*$/.test(testo);
-    const classe = /^\*Tabella [\dA-Z]+\.\d+:/.test(par[0]) ? ' class="didascalia"' : sospeso ? ' class="introduce"' : '';
+    const classe = L.reTabella.test(par[0]) ? ' class="didascalia"' : sospeso ? ' class="introduce"' : '';
     html += `<p${classe}>${inline(par.join('\n'))}</p>\n`;
   }
   return html;
@@ -367,7 +342,7 @@ function costruisciHtml(pagine, bianche = new Set()) {
     return `<li class="liv${t.livello}"><span class="voce">${inline(testo)}</span><span class="riempi"></span><span class="pagina">${n}</span></li>`;
   });
   const html = `<!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>${esc(TITOLO)}</title><style>${CSS}</style></head>
+<html lang="${L.codice}"><head><meta charset="utf-8"><title>${esc(TITOLO)}</title><style>${CSS}</style></head>
 <body>
 <div class="iniziale">
   <div class="frontespizio">
@@ -375,16 +350,17 @@ function costruisciHtml(pagine, bianche = new Set()) {
     <div class="autore">${esc(AUTORE)}</div>
   </div>
   <div class="colophon">
-    <div class="qr">${QR_REPOSITORY}<p><strong>Il codice degli esempi</strong><br>Inquadra il QR code per aprire il repository del libro: il design system capitolo per capitolo, gli esempi e l\u2019applicazione dell\u2019appendice C.<br>${esc(REPOSITORY)}</p></div>
+    <div class="qr">${QR_REPOSITORY}<p><strong>${esc(L.colophon.codiceTitolo)}</strong><br>${esc(L.colophon.codicePdf)}<br>${esc(REPOSITORY)}</p></div>
     <p><strong>${esc(TITOLO)}</strong><br>${esc(AUTORE)}</p>
-    <p>© ${ANNO} ${esc(AUTORE)}. Tutti i diritti riservati, salvo quanto indicato qui sotto.</p>
-    <p>Il testo e le figure sono distribuiti anche con licenza Creative Commons Attribuzione - Non commerciale 4.0 Internazionale (CC BY-NC 4.0). Il codice di esempio è distribuito con licenza GNU General Public License v3.0.</p>
-    <p>ISBN ${ISBN}</p>
-    <p>Prima edizione: ${ANNO}.</p>
+    <p>${esc(L.colophon.diritti)}</p>
+    <p>${esc(L.colophon.licenza)}</p>${L.colophon.traduzione ? `
+    <p>${L.colophon.traduzione}</p>` : ''}${ISBN ? `
+    <p>ISBN ${ISBN}</p>` : ''}
+    <p>${esc(L.colophon.edizione)}</p>
   </div>
 </div>
 <div class="indice iniziale">
-  <div class="titolo-indice">Indice</div>
+  <div class="titolo-indice">${esc(L.indice)}</div>
   <ol>${voci.join('\n')}</ol>
 </div>
 ${corpo}
@@ -402,6 +378,14 @@ const CHROME = [
 async function avviaChrome() {
   const profilo = join(tmpdir(), `pdf-libro-${process.pid}`);
   const porta = 9400 + (process.pid % 400);
+  // Sillabazione: un profilo nuovo non ha i dizionari, che Chrome scarica a parte. Per le traduzioni
+  // si copiano quelli dell'installazione locale. L'italiano resta com'è stato pubblicato (senza),
+  // perché la sillabazione cambierebbe l'impaginazione dell'edizione già in vendita.
+  const dizionari = join(process.env.LOCALAPPDATA ?? '', 'Google', 'Chrome', 'User Data', 'hyphen-data');
+  if (L.codice !== 'it') {
+    if (existsSync(dizionari)) cpSync(dizionari, join(profilo, 'hyphen-data'), { recursive: true });
+    else console.warn(`Attenzione: dizionari di sillabazione non trovati in ${dizionari}: il testo non sarà sillabato.`);
+  }
   const proc = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${porta}`, `--user-data-dir=${profilo}`, '--no-first-run', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });
   let info;
   for (let k = 0; k < 100; k++) {
@@ -503,6 +487,7 @@ function pagineDeiSegnalibri(pdf) {
 
 const lavoro = join(tmpdir(), `pdf-libro-html-${process.pid}`);
 mkdirSync(lavoro, { recursive: true });
+mkdirSync(L.uscite, { recursive: true });
 const fileHtml = join(lavoro, 'libro.html');
 const chrome = await avviaChrome();
 const misura = async (pagine, bianche) => {
@@ -535,7 +520,7 @@ try {
   // Il quarto di punto tolto è margine bianco.
   const testoPdf = m.pdf.toString('latin1').replaceAll('/MediaBox [0 0 481.91998 691.91998]', '/MediaBox [0 0 481.68000 691.91998]');
   writeFileSync(uscita, Buffer.from(testoPdf, 'latin1'));
-  writeFileSync(join(qui, 'libro.html'), m.html);
+  writeFileSync(L.file.html, m.html);
   console.log(`PDF: ${uscita}`);
   console.log(`Pagine: ${m.totale}. Indice ${coerente ? 'coerente' : 'NON coerente'} con le pagine. Capitoli su pagina destra: ${dispari ? 'sì' : 'NO'}.`);
   console.log(`Aperture: ${aperture(m).join(', ')}`);

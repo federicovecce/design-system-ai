@@ -2,12 +2,13 @@
 // Nessun pacchetto npm: Markdown → XHTML, figure SVG → PNG con Chrome già installato, archivio ZIP scritto qui.
 // Kindle non supporta gli SVG (Kindle Publishing Guidelines, 11.4.1): le figure diventano PNG, senza trasparenza.
 //
-// Uso, dalla radice del repository:  node stampa/genera-epub.mjs
-// Risultato: stampa/design-system-ai.epub e stampa/copertina-ebook.jpg (il fronte, da caricare su KDP)
+// Uso, dalla radice del repository:  node stampa/genera-epub.mjs [--lingua it|en|de|es|fr]
+// Risultato: stampa/design-system-ai.epub e stampa/copertina-ebook.jpg (il fronte, da caricare su KDP);
+// per una traduzione stampa/<lingua>/design-system-ai-<lingua>.epub e stampa/<lingua>/cover-ebook-<lingua>.jpg.
 //
 // Il parser del Markdown segue quello di genera-pdf.mjs, con tre differenze: l'uscita è XHTML ben formato,
 // i collegamenti sono veri (tra i file dell'EPUB, verso il repository o verso l'esterno), le figure sono PNG.
-// L'elenco dei capitoli e i dati del libro sono ripetuti da genera-pdf.mjs: se cambiano là, cambiano anche qui.
+// L'elenco dei capitoli, i dati del libro e i testi di ogni lingua stanno in stampa/lingue.mjs.
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, join, relative, basename, sep } from 'node:path';
@@ -15,53 +16,27 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { deflateRawSync, deflateSync, inflateSync, crc32 } from 'node:zlib';
+import { lingua, radice } from './lingue.mjs';
 
 const qui = dirname(fileURLToPath(import.meta.url));
-const radice = resolve(qui, '..');
-const libro = join(radice, 'book');
-const uscitaEpub = join(qui, 'design-system-ai.epub');
-const uscitaCopertina = join(qui, 'copertina-ebook.jpg');
-
-const CAPITOLI = [
-  '01-perche-un-design-system.md',
-  '02-token-di-design.md',
-  '03-componenti-base.md',
-  '04-componenti-avanzati.md',
-  '05-responsive.md',
-  '06-dai-token-al-codice.md',
-  '07-tailwind-css.md',
-  '08-componenti-react.md',
-  '09-storybook.md',
-  '10-traduzioni.md',
-  '11-formati-preferenze-utente.md',
-  '12-date-formato-iso.md',
-  '13-fusi-orari.md',
-  '14-temi-multi-brand.md',
-  '15-schermate-enterprise.md',
-  '16-regole-per-ai.md',
-  '17-verifica.md',
-  '18-evoluzione.md',
-  'appendice-a-dtcg.md',
-  'appendice-b-design-system-da-zero.md',
-  'appendice-c-applicazione.md',
-  'appendice-d-fonti.md',
-  'appendice-e-glossario.md',
-  'appendice-f-libreria-di-comportamento.md',
-];
-
-const TITOLO = 'Design system per sviluppare con l\u2019AI';
-const SOTTOTITOLO = 'Token, componenti e regole perché l\u2019assistente scriva interfacce coerenti, accessibili e manutenibili';
-const AUTORE = 'Federico Vecce';
-const ANNO = '2027';
-const REPOSITORY = 'github.com/federicovecce/design-system-ai';
+const L = lingua();
+const libro = L.cartella;
+const uscitaEpub = L.file.epub;
+const uscitaCopertina = L.file.copertinaEbook;
+const CAPITOLI = L.capitoli;
+const TITOLO = L.titolo;
+const SOTTOTITOLO = L.sottotitolo;
+const AUTORE = L.autore;
+const ANNO = L.anno;
+const REPOSITORY = L.repository;
 const URL_REPOSITORY = `https://${REPOSITORY}`;
-const IDENTIFICATORE = 'urn:uuid:5d0c8a52-3f64-4b0e-9f0a-6d6e2a1b7c41';
+const IDENTIFICATORE = L.epub.identificatore;
 
-// Nome del file XHTML di un capitolo: cap-01 … cap-18, app-a … app-f.
+// Nome del file XHTML di un capitolo: cap-01 … cap-18, app-a … app-f (appendice-a-…, appendix-a-…, anhang-a-…).
 const idFile = (md) => {
   const c = md.match(/^(\d\d)-/);
   if (c) return `cap-${c[1]}`;
-  return `app-${md.match(/^appendice-([a-f])-/)[1]}`;
+  return `app-${md.match(/^[^\d][^-]*-([a-f])-/i)[1].toLowerCase()}`;
 };
 
 // ---------------------------------------------------------------- Markdown → XHTML
@@ -111,7 +86,7 @@ function inline(testo, ctx) {
   s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, (_, c) => metti(esc(c)));
   s = s.replace(/<!--[\s\S]*?-->/g, '');
   s = esc(s);
-  s = s.replace(/"([^"\n]*(?:\n[^"\n]*)*)"/g, '\u201c$1\u201d').replace(/'/g, '\u2019');
+  s = s.replace(/"([^"\n]*(?:\n[^"\n]*)*)"/g, `${L.virgolette[0]}$1${L.virgolette[1]}`).replace(/'/g, '\u2019');
   s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => metti(`<img src="${attr(immagine(disescapa(src), ctx))}" alt="${attr(disescapa(alt))}"/>`));
   s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, url) => {
     const h = collegamento(disescapa(url), ctx);
@@ -195,7 +170,7 @@ function blocchi(righe, ctx) {
       const livello = m[1].length;
       const testo = m[2];
       if (livello === 1) {
-        const c = testo.match(/^((?:Capitolo \d+)|(?:Appendice [A-Z])):\s*(.*)$/);
+        const c = testo.match(L.reTitolo);
         const etichetta = c ? c[1] : '';
         const titolo = c ? c[2].charAt(0).toUpperCase() + c[2].slice(1) : testo;
         ctx.titoli.push({ livello, testo: testoSemplice(inline(titolo, ctx)), etichetta, id: null });
@@ -280,7 +255,7 @@ function blocchi(righe, ctx) {
       let j = i;
       while (j < righe.length && vuota(righe[j])) j++;
       let didascalia = '';
-      if (j < righe.length && /^\s*\*(Figura|Figure)\b.*\*\s*$/.test(righe[j])) {
+      if (j < righe.length && L.reFigura.test(righe[j])) {
         didascalia = righe[j].trim().replace(/^\*/, '').replace(/\*$/, '');
         i = j + 1;
       }
@@ -291,7 +266,7 @@ function blocchi(righe, ctx) {
     const par = [l];
     i++;
     while (i < righe.length && !vuota(righe[i]) && !iniziaBlocco(righe, i)) { par.push(righe[i]); i++; }
-    const classe = /^\*Tabella [\dA-Z]+\.\d+:/.test(par[0]) ? ' class="didascalia"' : '';
+    const classe = L.reTabella.test(par[0]) ? ' class="didascalia"' : '';
     html += `<p${classe}>${inline(par.join('\n'), ctx)}</p>\n`;
   }
   return html;
@@ -301,7 +276,7 @@ function blocchi(righe, ctx) {
 
 const pagina = (titolo, corpo) => `<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="it" xml:lang="it">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="${L.codice}" xml:lang="${L.codice}">
 <head>
 <meta charset="utf-8"/>
 <title>${esc(titolo)}</title>
@@ -356,12 +331,13 @@ const frontespizio = () => pagina(TITOLO, `<section epub:type="titlepage" class=
 <div class="autore">${esc(AUTORE)}</div>
 </section>`);
 
-const colophon = () => pagina('Colophon', `<section epub:type="copyright-page" class="colophon">
+const colophon = () => pagina(L.epub.colophon, `<section epub:type="copyright-page" class="colophon">
 <p><strong>${esc(TITOLO)}</strong><br/>${esc(AUTORE)}</p>
-<p>\u00a9 ${ANNO} ${esc(AUTORE)}. Tutti i diritti riservati, salvo quanto indicato qui sotto.</p>
-<p>Il testo e le figure sono distribuiti anche con licenza Creative Commons Attribuzione - Non commerciale 4.0 Internazionale (CC BY-NC 4.0). Il codice di esempio \u00e8 distribuito con licenza GNU General Public License v3.0.</p>
-<p>Prima edizione: ${ANNO}. Edizione ebook.</p>
-<p><strong>Il codice degli esempi</strong><br/>Il repository del libro contiene il design system capitolo per capitolo, gli esempi e l\u2019applicazione dell\u2019appendice C: <a href="${URL_REPOSITORY}">${esc(REPOSITORY)}</a></p>
+<p>${esc(L.colophon.diritti)}</p>
+<p>${esc(L.colophon.licenza)}</p>${L.colophon.traduzione ? `
+<p>${L.colophon.traduzione}</p>` : ''}
+<p>${esc(L.colophon.edizioneEbook)}</p>
+<p><strong>${esc(L.colophon.codiceTitolo)}</strong><br/>${esc(L.colophon.codiceEpub)} <a href="${URL_REPOSITORY}">${esc(REPOSITORY)}</a></p>
 </section>`);
 
 // ---------------------------------------------------------------- Chrome (figure e copertina)
@@ -477,7 +453,7 @@ function pngSenzaAlfa(png) {
 // ---------------------------------------------------------------- copertina del fronte (1600 × 2560)
 
 const campioni = ['#e6f2f3', '#b9dcdf', '#7fbfc5', '#3f949c', '#1f6f78', '#185a62', '#cbd5e1', '#64748b', '#334155'];
-const htmlCopertina = `<!doctype html><html lang="it"><head><meta charset="utf-8"><style>
+const htmlCopertina = `<!doctype html><html lang="${L.codice}"><head><meta charset="utf-8"><style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 1600px; height: 2560px; }
 body { position: relative; background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', sans-serif; overflow: hidden; }
@@ -491,9 +467,17 @@ body { position: relative; background: #0f172a; color: #f8fafc; font-family: 'Se
 </style></head><body>
 <div class="fascia"></div>
 <div class="griglia">${campioni.map((c) => `<div style="background:${c}"></div>`).join('')}</div>
-<div class="titolo">Design system<br>per sviluppare<br><em>con l\u2019AI</em></div>
+<div class="titolo">${L.copertina.titolo}</div>
 <div class="sotto">${esc(SOTTOTITOLO)}</div>
 <div class="autore">${esc(AUTORE)}</div>
+<script>
+// Un titolo tradotto più lungo dell'originale si rimpicciolisce finché ogni riga sta nella larghezza.
+const t = document.querySelector('.titolo');
+t.style.whiteSpace = 'nowrap';
+let px = parseFloat(getComputedStyle(t).fontSize);
+while (t.scrollWidth > t.clientWidth && px > 80) t.style.fontSize = (px -= 2) + 'px';
+t.style.whiteSpace = '';
+</script>
 </body></html>`;
 
 // ---------------------------------------------------------------- ZIP
@@ -532,6 +516,7 @@ function zip(voci) {
 
 const lavoro = join(tmpdir(), `epub-libro-html-${process.pid}`);
 mkdirSync(lavoro, { recursive: true });
+mkdirSync(L.uscite, { recursive: true });
 
 // 1. Capitoli.
 const capitoli = CAPITOLI.map((md) => {
@@ -571,20 +556,20 @@ writeFileSync(uscitaCopertina, copertina);
 // 3. Indici di navigazione.
 const href = (c, v) => `${c.id}.xhtml${v ? `#${v.id}` : ''}`;
 const navVoci = capitoli.map((c) => `<li><a href="${href(c)}">${esc(c.titolo)}</a>${c.voci.length ? `<ol>${c.voci.map((v) => `<li><a href="${href(c, v)}">${esc(v.testo)}</a></li>`).join('')}</ol>` : ''}</li>`).join('\n');
-const nav = pagina('Indice', `<nav epub:type="toc" id="toc">
-<h1>Indice</h1>
+const nav = pagina(L.indice, `<nav epub:type="toc" id="toc">
+<h1>${esc(L.indice)}</h1>
 <ol>
-<li><a href="frontespizio.xhtml">Frontespizio</a></li>
-<li><a href="colophon.xhtml">Colophon</a></li>
+<li><a href="frontespizio.xhtml">${esc(L.epub.frontespizio)}</a></li>
+<li><a href="colophon.xhtml">${esc(L.epub.colophon)}</a></li>
 ${navVoci}
 </ol>
 </nav>
 <nav epub:type="landmarks" hidden="hidden">
-<h2>Punti di riferimento</h2>
+<h2>${esc(L.epub.riferimenti)}</h2>
 <ol>
-<li><a epub:type="titlepage" href="frontespizio.xhtml">Frontespizio</a></li>
-<li><a epub:type="toc" href="nav.xhtml">Indice</a></li>
-<li><a epub:type="bodymatter" href="${capitoli[0].id}.xhtml">Inizio</a></li>
+<li><a epub:type="titlepage" href="frontespizio.xhtml">${esc(L.epub.frontespizio)}</a></li>
+<li><a epub:type="toc" href="nav.xhtml">${esc(L.indice)}</a></li>
+<li><a epub:type="bodymatter" href="${capitoli[0].id}.xhtml">${esc(L.epub.inizio)}</a></li>
 </ol>
 </nav>`);
 
@@ -594,7 +579,7 @@ const punto = (c, v, livello) => {
   return `<navPoint id="np${n}" playOrder="${n}"><navLabel><text>${esc(v ? v.testo : c.titolo)}</text></navLabel><content src="${href(c, v)}"/>`;
 };
 const ncx = `<?xml version="1.0" encoding="utf-8"?>
-<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="it">
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="${L.codice}">
 <head>
 <meta name="dtb:uid" content="${IDENTIFICATORE}"/>
 <meta name="dtb:depth" content="2"/>
@@ -621,7 +606,7 @@ const manifesto = [
   ...immaginiPng.map((im, n) => `<item id="img${n + 1}" href="immagini/${im.nome}" media-type="image/png"/>`),
 ].join('\n');
 const opf = `<?xml version="1.0" encoding="utf-8"?>
-<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id-libro" xml:lang="it" prefix="schema: http://schema.org/">
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id-libro" xml:lang="${L.codice}" prefix="schema: http://schema.org/">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
 <dc:identifier id="id-libro">${IDENTIFICATORE}</dc:identifier>
 <dc:title id="titolo">${esc(TITOLO)}</dc:title>
@@ -630,9 +615,9 @@ const opf = `<?xml version="1.0" encoding="utf-8"?>
 <meta refines="#sottotitolo" property="title-type">subtitle</meta>
 <dc:creator id="autore">${esc(AUTORE)}</dc:creator>
 <meta refines="#autore" property="role" scheme="marc:relators">aut</meta>
-<dc:language>it</dc:language>
+<dc:language>${L.codice}</dc:language>
 <dc:publisher>${esc(AUTORE)}</dc:publisher>
-<dc:rights>\u00a9 ${ANNO} ${esc(AUTORE)}. Testo e figure: CC BY-NC 4.0. Codice: GPL v3.0.</dc:rights>
+<dc:rights>\u00a9 ${ANNO} ${esc(AUTORE)}. ${esc(L.epub.dirittiBrevi)}</dc:rights>
 <meta property="dcterms:modified">${modificato}</meta>
 <meta name="cover" content="copertina-img"/>
 <meta property="schema:accessMode">textual</meta>
@@ -642,7 +627,7 @@ const opf = `<?xml version="1.0" encoding="utf-8"?>
 <meta property="schema:accessibilityFeature">alternativeText</meta>
 <meta property="schema:accessibilityFeature">readingOrder</meta>
 <meta property="schema:accessibilityHazard">none</meta>
-<meta property="schema:accessibilitySummary">Testo con indice navigabile, figure con testo alternativo e didascalia, tabelle con intestazioni.</meta>
+<meta property="schema:accessibilitySummary">${esc(L.epub.accessibilita)}</meta>
 </metadata>
 <manifest>
 ${manifesto}

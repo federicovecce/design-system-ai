@@ -3,3 +3,6 @@ stampa/design-system-ai-interno.pdf
 stampa/design-system-ai.epub
 stampa/copertina-ebook.jpg
 stampa/libro.html
+# Edizioni tradotte, in stampa/<lingua>/: si committa solo la copertina del cartaceo, come per l'italiano.
+stampa/*/*
+!stampa/*/design-system-ai-*-cover.pdf
