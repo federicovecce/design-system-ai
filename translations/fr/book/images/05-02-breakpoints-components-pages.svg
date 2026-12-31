@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 320" role="img" aria-labelledby="t18 d18">
+  <title id="t18">Deux chemins pour un point de rupture : container queries dans les composants, media queries dans les pages</title>
+  <desc id="d18">Deux cadres côte à côte. À gauche, dans les composants : une container query avec le point de rupture dans le CSS du composant, qui reste ainsi autonome. À droite, dans les pages et la mise en page : une media query avec le point de rupture copié depuis docs/breakpoint.md.</desc>
+  <rect width="800" height="320" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Deux chemins pour un point de rupture</text>
+
+  <rect x="40" y="60" width="360" height="230" rx="12" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+  <text x="220" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Composants</text>
+  <rect x="70" y="120" width="300" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="220" y="150" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#0f172a">@container (min-width: 28rem)</text>
+  <text x="220" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Point de rupture dans le CSS du composant</text>
+  <text x="220" y="230" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Le composant reste autonome</text>
+  <text x="220" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Carte, bouton, champ</text>
+
+  <rect x="420" y="60" width="340" height="230" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="590" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Pages et mise en page</text>
+  <rect x="450" y="120" width="280" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="590" y="150" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#0f172a">@media (min-width: 48rem)</text>
+  <text x="590" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Valeur dans docs/breakpoint.md</text>
+  <text x="590" y="230" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">et copiée à la main dans le CSS</text>
+  <text x="590" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Navigation, colonnes latérales</text>
+
+  <text x="40" y="312" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Pas de variable CSS dans @media : les points de rupture de page sont écrits à la main.</text>
+</svg>

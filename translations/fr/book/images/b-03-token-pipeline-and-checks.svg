@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 330" role="img" aria-labelledby="tb03 db03">
+  <title id="tb03">Du fichier de tokens aux vérifications de npm run check</title>
+  <desc id="db03">Rangée du haut : tokens.json passe par validate, puis par le build qui écrit les fichiers générés. Rangée du bas : check:tokens vérifie que les fichiers sont à jour, que les variables existent, qu'il n'y a pas de couleurs écrites à la main et que les paires de rôles passent le contraste ; check combine ces vérifications avec celles des dettes, des dictionnaires, des formats, des dates et des fuseaux horaires, le lint CSS, tsc, le build de l'application et le build de Storybook.</desc>
+  <rect width="800" height="330" fill="#ffffff"/>
+  <text x="30" y="34" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#475569">Génération des tokens</text>
+
+  <rect x="30" y="50" width="160" height="62" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="110" y="76" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">tokens.json</text>
+  <text x="110" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">le fichier à modifier</text>
+
+  <rect x="230" y="50" width="160" height="62" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="310" y="76" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">validate:tokens</text>
+  <text x="310" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">erreurs avant le build</text>
+
+  <rect x="430" y="50" width="160" height="62" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="510" y="76" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">build:tokens</text>
+  <text x="510" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">écrit les fichiers générés</text>
+
+  <rect x="630" y="50" width="140" height="62" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="700" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">fichiers générés</text>
+  <text x="700" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">tokens.css, .ts, theme</text>
+
+  <line x1="190" y1="81" x2="228" y2="81" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="390" y1="81" x2="428" y2="81" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="590" y1="81" x2="628" y2="81" stroke="#64748b" stroke-width="1.5"/>
+
+  <text x="30" y="164" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#475569">Vérifications</text>
+
+  <rect x="30" y="180" width="200" height="72" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="130" y="206" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">check:tokens</text>
+  <text x="130" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">fichiers à jour, variables</text>
+  <text x="130" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">existantes, couleurs, contraste</text>
+
+  <rect x="270" y="180" width="500" height="72" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="520" y="206" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">check</text>
+  <text x="520" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">tokens, dettes, textes, formats, dates, fuseaux, lint:css, typecheck, les deux builds</text>
+  <text x="520" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">la vérification complète à lancer avant chaque modification</text>
+
+  <line x1="230" y1="216" x2="268" y2="216" stroke="#64748b" stroke-width="1.5"/>
+  <text x="30" y="296" font-family="system-ui, sans-serif" font-size="11" fill="#475569">La commande check n'exécute pas les fonctions play des stories : les tests d'interaction</text>
+  <text x="30" y="312" font-family="system-ui, sans-serif" font-size="11" fill="#475569">demandent un addon qui n'est pas installé (chapitre 9).</text>
+</svg>

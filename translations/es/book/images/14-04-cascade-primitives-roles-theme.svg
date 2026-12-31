@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t46 d46">
+  <title id="t46">De los primitivos al componente: el tema sustituye solo roles</title>
+  <desc id="d46">Cuatro pasos de izquierda a derecha. Primitivos: los valores fijos, como neutral 900. Roles semánticos: el tema claro asigna surface.default al blanco (color.white). Bloque del tema: [data-theme="dark"] sustituye solo los roles que cambian. Componente: lee var(--color-surface-default) y no sabe qué tema está activo.</desc>
+  <defs>
+    <marker id="f46" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <rect x="20" y="60" width="170" height="150" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="105" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Primitivos</text>
+  <text x="105" y="118" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">neutral.900</text>
+  <text x="105" y="136" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">= #0f172a</text>
+  <text x="105" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">valores fijos, iguales</text>
+  <text x="105" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">en todos los temas</text>
+  <line x1="190" y1="135" x2="212" y2="135" stroke="#64748b" stroke-width="1.5" marker-end="url(#f46)"/>
+  <rect x="214" y="60" width="170" height="150" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="299" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Roles</text>
+  <text x="299" y="118" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">surface.default</text>
+  <text x="299" y="136" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">= color.white (claro)</text>
+  <text x="299" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">un rol para cada propósito</text>
+  <text x="299" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">el tema oscuro lo cambia</text>
+  <line x1="384" y1="135" x2="406" y2="135" stroke="#64748b" stroke-width="1.5" marker-end="url(#f46)"/>
+  <rect x="408" y="60" width="170" height="150" rx="8" fill="#1f6f78"/>
+  <text x="493" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Bloque del tema</text>
+  <text x="493" y="118" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#ffffff">[data-theme="dark"]</text>
+  <text x="493" y="136" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#ffffff">--color-surface-default</text>
+  <text x="493" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ffffff">solo los roles que cambian</text>
+  <text x="493" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ffffff">el resto hereda el claro</text>
+  <line x1="578" y1="135" x2="600" y2="135" stroke="#64748b" stroke-width="1.5" marker-end="url(#f46)"/>
+  <rect x="602" y="60" width="170" height="150" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="687" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Componente</text>
+  <text x="687" y="118" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0f172a">background-color:</text>
+  <text x="687" y="136" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#0f172a">var(--color-surface-default)</text>
+  <text x="687" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">no sabe qué tema</text>
+  <text x="687" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">está activo</text>
+  <rect x="20" y="236" width="760" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="400" y="263" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">El componente nunca escribe un valor del tema: solo lee el rol.</text>
+</svg>

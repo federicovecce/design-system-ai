@@ -76,7 +76,7 @@ The design system does not copy the database into the code: it asks the runtime 
 
 ## Daylight saving time
 
-Twice a year the clock of many countries changes. In the European Union, Italy included, the clock goes from 02:00 to 03:00 on the last Sunday of March, and back from 03:00 to 02:00 on the last Sunday of October. The United States changes on other dates: in 2026, on March 8 and November 1. The day of the change has strange hours, and software must take them into account in three ways.
+Twice a year the clock of many countries changes. In Italy, as in the rest of Central Europe, the clock goes from 02:00 to 03:00 on the last Sunday of March, and back from 03:00 to 02:00 on the last Sunday of October. The United States changes on other dates: in 2026, on March 8 and November 1. The day of the change has strange hours, and software must take them into account in three ways.
 
 **The time that does not exist.** On March 29, 2026, 02:30 is not there: the clock jumps from 02:00 to 03:00. A field that accepts "02:30" and saves it as an instant does not know where to place it. The design system distinguishes three cases with `localTimeStatus`: the time is normal, does not exist, or repeats.
 
@@ -389,7 +389,7 @@ To verify that the chapter works, you do four tests.
 
 **Is the offset really not enough?** It is enough for an instant, not for a place. To know the time in Milan six months from now, you need to know that Milan is `Europe/Rome`, that is, the rule, not today's offset.
 
-**Then why not save the instant with its offset, like `2026-12-13T09:00:00+01:00`?** Because the offset does not tell the place: `+01:00` is Rome, Paris, and Lagos, and only one of the three changes time in March. For a past instant the offset adds nothing to UTC; for a future event it is not enough. If the place is needed, the time zone is saved in a separate field.
+**Then why not save the instant with its offset, like `2026-12-13T09:00:00+01:00`?** Because the offset does not tell the place: `+01:00` is Rome, Paris, and Lagos, and only two of the three change time in March. For a past instant the offset adds nothing to UTC; for a future event it is not enough. If the place is needed, the time zone is saved in a separate field.
 
 **Doesn't the browser already have everything?** It has the computer's clock and the system time zone. The system time zone is not the customer's, and there is nothing about the customer in the staff's browser. The design system reads the browser's time zone as the default, and lets users choose others.
 

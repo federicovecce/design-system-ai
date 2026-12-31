@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="t11 d11">
+  <title id="t11">Sélection multiple dans la combo box : les choix apparaissent comme des pastilles avec un bouton pour les retirer</title>
+  <desc id="d11">Un champ « Languages spoken » avec deux pastilles en dessous, Italian et English, chacune avec un petit X pour la retirer. Sous le champ, une liste où Italian et English sont marqués d'une coche, et French sans coche. À droite, les touches : Entrée ajoute ou retire, Retour arrière sur un champ vide retire la dernière pastille.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <text x="40" y="32" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Languages spoken</text>
+  <rect x="40" y="48" width="380" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="58" y="78" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">Type to filter</text>
+
+  <rect x="40" y="108" width="120" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="56" y="131" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Italian  ×</text>
+  <rect x="172" y="108" width="110" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="186" y="131" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">English  ×</text>
+
+  <rect x="40" y="158" width="380" height="132" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="62" y="192" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Italian</text>
+  <text x="392" y="192" text-anchor="end" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">✓</text>
+  <text x="62" y="234" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">English</text>
+  <text x="392" y="234" text-anchor="end" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">✓</text>
+  <text x="62" y="276" font-family="system-ui, sans-serif" font-size="16" fill="#334155">French</text>
+
+  <text x="470" y="72" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Touches</text>
+  <rect x="470" y="88" width="290" height="50" rx="8" fill="#f1f5f9"/>
+  <text x="488" y="118" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">Entrée : ajoute ou retire</text>
+  <rect x="470" y="148" width="290" height="50" rx="8" fill="#f1f5f9"/>
+  <text x="488" y="178" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">Retour arrière, champ vide :</text>
+  <text x="488" y="192" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">retire la dernière pastille</text>
+
+  <text x="40" y="330" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Les choix restent visibles en pastilles, même quand la liste se ferme.</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="tb08 db08">
+  <title id="tb08">Quelle partie du numéro de version monte</title>
+  <desc id="db08">Trois questions à la suite, à partir de la version 1.4.2. La modification casse-t-elle le code de ceux qui utilisent le système ? Si oui, la version devient 2.0.0. Sinon : ajoute-t-elle quelque chose, ou change-t-elle l'aspect ? Si oui, elle devient 1.5.0. Sinon, c'est une correction et elle devient 1.4.3.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+
+  <rect x="30" y="30" width="220" height="70" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="140" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Cela casse-t-il le code</text>
+  <text x="140" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">de ceux qui l'utilisent ?</text>
+
+  <rect x="290" y="30" width="220" height="70" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="400" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Ajoute-t-on quelque chose,</text>
+  <text x="400" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">ou l'aspect change-t-il ?</text>
+
+  <rect x="550" y="30" width="220" height="70" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="660" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Alors c'est une correction,</text>
+  <text x="660" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">le contrat reste le même</text>
+
+  <!-- no -->
+  <line x1="250" y1="65" x2="278" y2="65" stroke="#64748b" stroke-width="1.5"/>
+  <polygon points="286,65 276,60 276,70" fill="#64748b"/>
+  <text x="268" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">non</text>
+  <line x1="510" y1="65" x2="538" y2="65" stroke="#64748b" stroke-width="1.5"/>
+  <polygon points="546,65 536,60 536,70" fill="#64748b"/>
+  <text x="528" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">non</text>
+
+  <!-- yes -->
+  <line x1="140" y1="100" x2="140" y2="152" stroke="#64748b" stroke-width="1.5"/>
+  <polygon points="140,160 135,150 145,150" fill="#64748b"/>
+  <text x="150" y="134" font-family="system-ui, sans-serif" font-size="11" fill="#475569">oui</text>
+  <line x1="400" y1="100" x2="400" y2="152" stroke="#64748b" stroke-width="1.5"/>
+  <polygon points="400,160 395,150 405,150" fill="#64748b"/>
+  <text x="410" y="134" font-family="system-ui, sans-serif" font-size="11" fill="#475569">oui</text>
+  <line x1="660" y1="100" x2="660" y2="152" stroke="#64748b" stroke-width="1.5"/>
+  <polygon points="660,160 655,150 665,150" fill="#64748b"/>
+
+  <rect x="30" y="162" width="220" height="100" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="140" y="192" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="18" font-weight="600" fill="#0f172a">2.0.0</text>
+  <text x="140" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">supprimé ou renommé : composant,</text>
+  <text x="140" y="232" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">propriété, token, valeur par défaut</text>
+  <text x="140" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">avec les étapes de migration</text>
+
+  <rect x="290" y="162" width="220" height="100" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="400" y="192" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="18" font-weight="600" fill="#0f172a">1.5.0</text>
+  <text x="400" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">nouveau composant, variante</text>
+  <text x="400" y="232" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">ou token ; valeur d'un token</text>
+  <text x="400" y="248" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">modifiée</text>
+
+  <rect x="550" y="162" width="220" height="100" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="660" y="192" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="18" font-weight="600" fill="#0f172a">1.4.3</text>
+  <text x="660" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">erreur de focus corrigée,</text>
+  <text x="660" y="232" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">coquille dans une description</text>
+
+  <text x="30" y="288" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Point de départ : version 1.4.2.</text>
+</svg>

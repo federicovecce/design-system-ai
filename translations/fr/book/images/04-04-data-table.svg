@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 330" role="img" aria-labelledby="t10 d10">
+  <title id="t10">Anatomie d'un tableau de données : légende, en-têtes triables, colonne numérique à droite</title>
+  <desc id="d10">Un tableau avec la légende « Orders this month » au-dessus. L'en-tête a trois colonnes : Order avec une flèche de tri, Customer et Total. La colonne Total est alignée à droite. À côté et en dessous, des notes signalent la légende, la flèche aria-sort et la colonne numérique.</desc>
+  <rect width="800" height="330" fill="#ffffff"/>
+
+  <text x="40" y="32" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Orders this month</text>
+  <rect x="40" y="48" width="520" height="150" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="48" width="520" height="40" rx="8" fill="#f1f5f9"/>
+  <line x1="40" y1="88" x2="560" y2="88" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="74" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Order ▲</text>
+  <text x="230" y="74" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Customer</text>
+  <text x="540" y="74" text-anchor="end" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Total</text>
+  <text x="60" y="122" font-family="system-ui, sans-serif" font-size="15" fill="#334155">1042</text>
+  <text x="230" y="122" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Northwind Ltd</text>
+  <text x="540" y="122" text-anchor="end" font-family="system-ui, sans-serif" font-size="15" fill="#334155">249,00 €</text>
+  <line x1="40" y1="138" x2="560" y2="138" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="60" y="172" font-family="system-ui, sans-serif" font-size="15" fill="#334155">1043</text>
+  <text x="230" y="172" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Harper</text>
+  <text x="540" y="172" text-anchor="end" font-family="system-ui, sans-serif" font-size="15" fill="#334155">38,50 €</text>
+
+  <text x="600" y="72" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Notes</text>
+  <text x="600" y="98" font-family="system-ui, sans-serif" font-size="14" fill="#334155">L'élément &lt;caption&gt; :</text>
+  <text x="600" y="116" font-family="system-ui, sans-serif" font-size="14" fill="#334155">dit ce qu'il contient.</text>
+  <text x="600" y="150" font-family="system-ui, sans-serif" font-size="14" fill="#334155">aria-sort : l'état</text>
+  <text x="600" y="168" font-family="system-ui, sans-serif" font-size="14" fill="#334155">du tri.</text>
+
+  <text x="40" y="240" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Les chiffres de la colonne Total, à droite, se comparent d'un coup d'œil.</text>
+  <text x="40" y="270" font-family="system-ui, sans-serif" font-size="16" fill="#334155">La flèche ▲ est décorative : le lecteur d'écran lit l'état dans aria-sort.</text>
+  <text x="40" y="300" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Sur écran étroit, le tableau défile à l'horizontale dans son conteneur.</text>
+</svg>

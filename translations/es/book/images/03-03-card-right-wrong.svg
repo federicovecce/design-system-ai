@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="t7 d7">
+  <title id="t7">Tarjeta incorrecta y tarjeta correcta: la acción tiene que ser un botón dentro de la tarjeta</title>
+  <desc id="d7">A la izquierda, una tarjeta con todo el recuadro clicable y una señal de error: no se llega a ella con el teclado. A la derecha, la tarjeta correcta, con el título, el texto y un botón dentro, accesible con Tab.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <!-- Wrong -->
+  <text x="40" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#b91c1c">Evitar</text>
+  <rect x="40" y="56" width="340" height="200" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="64" y="104" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Pedido n.º 1042</text>
+  <text x="64" y="138" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Entrega prevista el jueves.</text>
+  <text x="64" y="200" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">Tarjeta clicable (div con onclick)</text>
+  <text x="64" y="224" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">No se llega con Tab</text>
+
+  <!-- Right -->
+  <text x="420" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#15803d">Hacer</text>
+  <rect x="420" y="56" width="340" height="200" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="444" y="104" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Pedido n.º 1042</text>
+  <text x="444" y="138" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Entrega prevista el jueves.</text>
+  <rect x="444" y="162" width="150" height="42" rx="8" fill="#1f6f78"/>
+  <text x="519" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff">Ver detalles</text>
+  <rect x="440" y="158" width="158" height="50" rx="10" fill="none" stroke="#1f6f78" stroke-width="3"/>
+  <text x="444" y="240" font-family="system-ui, sans-serif" font-size="15" fill="#15803d">Se llega al botón con Tab</text>
+
+  <text x="40" y="310" font-family="system-ui, sans-serif" font-size="16" fill="#334155">El título es un h2: el lector de pantalla lo encuentra en la lista de encabezados.</text>
+  <text x="40" y="336" font-family="system-ui, sans-serif" font-size="16" fill="#334155">La tarjeta no cambia de aspecto con el hover: no es un elemento que pulsar.</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 330" role="img" aria-labelledby="tc04 dc04">
+  <title id="tc04">Die Löschbestätigung mit der Card im Ton danger</title>
+  <desc id="dc04">Links die Listenseite, ohne Overlay: die Buttons Mark as shipped und Delete selected, darunter eine Card mit dem roten Rand des Tons danger. Der Titel fragt "Confirm deletion?", der Text sagt, wie viele Bestellungen, und die Buttons sind "Delete 2 orders", mit dem Fokusrahmen, und "Cancel". Rechts vier Regeln: Der Fokus geht auf den Bestätigungsbutton, der den Text mit aria-describedby angibt; Cancel bringt den Fokus zurück auf Delete selected; die Bestätigung schließt sich von selbst, wenn die Auswahl leer wird; nach dem Löschen geht der Fokus auf den Titel, und das Ergebnis erscheint in einem Notice.</desc>
+  <rect width="800" height="330" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif">
+    <rect x="20" y="20" width="420" height="290" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="40" y="50" font-size="16" font-weight="600" fill="#0f172a">Orders</text>
+
+    <rect x="40" y="66" width="150" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="115" y="87" text-anchor="middle" font-size="12" fill="#334155">Mark as shipped</text>
+    <rect x="198" y="66" width="150" height="32" rx="8" fill="#dc2626"/>
+    <text x="273" y="87" text-anchor="middle" font-size="12" fill="#ffffff">Delete selected</text>
+
+    <line x1="40" y1="116" x2="420" y2="116" stroke="#e2e8f0"/>
+    <line x1="40" y1="136" x2="420" y2="136" stroke="#e2e8f0"/>
+    <line x1="40" y1="156" x2="420" y2="156" stroke="#e2e8f0"/>
+
+    <!-- danger card -->
+    <rect x="40" y="176" width="380" height="118" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="58" y="204" font-size="14" font-weight="600" fill="#0f172a">Confirm deletion?</text>
+    <text x="58" y="222" font-size="12" fill="#334155">2 selected orders will be deleted.</text>
+    <text x="58" y="236" font-size="12" fill="#334155">This cannot be undone.</text>
+    <rect x="54" y="244" width="128" height="40" rx="10" fill="none" stroke="#185a62" stroke-width="2"/>
+    <rect x="58" y="248" width="120" height="32" rx="8" fill="#dc2626"/>
+    <text x="118" y="269" text-anchor="middle" font-size="12" fill="#ffffff">Delete 2 orders</text>
+    <rect x="190" y="248" width="80" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="230" y="269" text-anchor="middle" font-size="12" fill="#334155">Cancel</text>
+
+    <text x="470" y="50" font-size="13" font-weight="600" fill="#0f172a">Das Verhalten</text>
+    <text x="470" y="82" font-size="12" fill="#0f172a">1. Der Fokus geht auf den Bestätigungsbutton,</text>
+    <text x="486" y="100" font-size="12" fill="#0f172a">der den Text angibt (aria-describedby).</text>
+    <text x="470" y="132" font-size="12" fill="#0f172a">2. Cancel bringt den Fokus zurück auf</text>
+    <text x="486" y="150" font-size="12" fill="#0f172a">"Delete selected".</text>
+    <text x="470" y="182" font-size="12" fill="#0f172a">3. Wird die Auswahl leer, schließt sich</text>
+    <text x="486" y="200" font-size="12" fill="#0f172a">die Bestätigung von selbst.</text>
+    <text x="470" y="232" font-size="12" fill="#0f172a">4. Nach dem Löschen: Fokus auf dem</text>
+    <text x="486" y="250" font-size="12" fill="#0f172a">Titel und Ergebnis in einem Notice.</text>
+    <text x="470" y="290" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">&lt;Card tone="danger" level={2}&gt;</text>
+  </g>
+</svg>

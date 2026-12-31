@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="t7 d7">
+  <title id="t7">Carte incorrecte et carte correcte : l'action doit être un bouton à l'intérieur de la carte</title>
+  <desc id="d7">À gauche, une carte entièrement cliquable, avec un signal d'erreur : inaccessible au clavier. À droite, la carte correcte, avec le titre, le texte et un bouton à l'intérieur, accessible avec Tab.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <!-- Wrong -->
+  <text x="40" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#b91c1c">À éviter</text>
+  <rect x="40" y="56" width="340" height="200" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="64" y="104" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Commande n° 1042</text>
+  <text x="64" y="138" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Livraison prévue jeudi.</text>
+  <text x="64" y="192" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">Toute la carte est cliquable</text>
+  <text x="64" y="214" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">(div avec onclick)</text>
+  <text x="64" y="236" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">Inaccessible avec Tab</text>
+
+  <!-- Right -->
+  <text x="420" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#15803d">À faire</text>
+  <rect x="420" y="56" width="340" height="200" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="444" y="104" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Commande n° 1042</text>
+  <text x="444" y="138" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Livraison prévue jeudi.</text>
+  <rect x="444" y="162" width="150" height="42" rx="8" fill="#1f6f78"/>
+  <text x="519" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#ffffff">Voir les détails</text>
+  <rect x="440" y="158" width="158" height="50" rx="10" fill="none" stroke="#1f6f78" stroke-width="3"/>
+  <text x="444" y="240" font-family="system-ui, sans-serif" font-size="15" fill="#15803d">Le bouton s'atteint avec Tab</text>
+
+  <text x="40" y="310" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Le titre est un h2 : le lecteur d'écran le trouve dans la liste des titres.</text>
+  <text x="40" y="336" font-family="system-ui, sans-serif" font-size="16" fill="#334155">La carte ne change pas d'aspect au survol : ce n'est pas un élément à activer.</text>
+</svg>

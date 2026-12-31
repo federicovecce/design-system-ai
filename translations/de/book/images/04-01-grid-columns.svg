@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="t8 d8">
+  <title id="t8">Das Grid passt sich der Breite an: drei Spalten auf einem breiten Bildschirm, eine auf einem schmalen</title>
+  <desc id="d8">Zwei Anordnungen desselben Grids aus Cards. Oben, auf einem breiten Bildschirm, drei Spalten nebeneinander. Unten, auf einem schmalen Bildschirm, dieselben Cards untereinander. Die Mindestbreite einer Spalte entscheidet, wann das Grid von drei Spalten auf eine wechselt.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <!-- Wide screen -->
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Breiter Bildschirm: drei Spalten</text>
+  <rect x="40" y="50" width="220" height="110" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="290" y="50" width="220" height="110" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="540" y="50" width="220" height="110" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="150" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Order 1042</text>
+  <text x="400" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Order 1043</text>
+  <text x="650" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Order 1044</text>
+
+  <!-- Narrow screen -->
+  <text x="40" y="200" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Schmaler Bildschirm: eine Spalte</text>
+  <rect x="40" y="216" width="720" height="40" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="40" y="266" width="720" height="40" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="40" y="316" width="720" height="40" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="60" y="242" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Order 1042</text>
+  <text x="60" y="292" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Order 1043</text>
+  <text x="60" y="342" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Order 1044</text>
+</svg>

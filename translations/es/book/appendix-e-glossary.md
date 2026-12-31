@@ -1,0 +1,82 @@
+<!--
+Estado: traducido de la primera edición italiana (tag it-1.0)
+-->
+# Apéndice E: glosario
+
+Este glosario recoge, en orden alfabético, los términos técnicos que aparecen a lo largo del libro. Cada entrada da una definición breve y remite al capítulo o al apéndice que la explica. Donde es útil, entre paréntesis está el término inglés.
+
+- **AGENTS.md**: el archivo de instrucciones de Codex, el equivalente de `CLAUDE.md`; también otras herramientas lo leen (capítulo 16).
+- **`aria-activedescendant`**: el atributo que, en el combo box, indica al lector de pantalla qué opción está resaltada, mientras el foco se queda en el campo (capítulo 4).
+- **`aria-describedby`**: el atributo que vincula un campo con su mensaje, de ayuda o de error, para que el lector de pantalla lo lea (capítulo 3).
+- **`aria-invalid`**: el atributo que declara no válido el valor de un campo. Por sí solo no basta: hace falta también un mensaje de texto vinculado (capítulo 3).
+- **`aria-sort`**: el atributo del encabezado de columna que declara si la tabla está ordenada y cómo (capítulo 4).
+- **axe**: el motor de reglas de accesibilidad que Storybook ejecuta sobre las historias con un addon. Encuentra las violaciones conocidas, pero no juzga si los textos y el orden de tabulación tienen sentido (capítulo 9).
+- **Base de datos de zonas horarias de la IANA**: la lista pública de las zonas horarias y de su historia, que usan sistemas operativos, bases de datos y navegadores (capítulo 13).
+- **Biblioteca de comportamiento**: una biblioteca que da a los componentes el manejo del teclado, el foco, los atributos ARIA y la posición de las listas, sin imponer un estilo (apéndice F).
+- **Build**: la ejecución de un script que produce los archivos que usa el código a partir de una fuente, por ejemplo `tokens.css` y `tokens.ts` a partir de `tokens.json` (capítulo 6).
+- **Capa** (layer): la capa de CSS (`@layer`) que decide qué reglas ganan; Tailwind usa, entre otras, `theme`, `base`, `components` y `utilities` (capítulo 7).
+- **Clase de utilidad** (utility class): una clase CSS que hace una sola cosa, como fijar un margen o el color de un texto (capítulo 7).
+- **CLAUDE.md**: el archivo de instrucciones que Claude Code lee como contexto antes de escribir código. No lo ejecuta ni lo verifica: por eso las reglas deben escribirse con precisión (capítulo 16).
+- **Clave** (de traducción): el nombre con el que el código se refiere a un texto, elegido según el rol del texto; los textos están en un diccionario por idioma (capítulo 10).
+- **Combo box**: un campo de texto que sugiere valores y filtra la lista mientras el usuario escribe (capítulo 4).
+- **Componente**: una pieza de interfaz reutilizable con un comportamiento definido, hecha de código, estados y variantes, y documentación (capítulo 3).
+- **Container query**: una regla CSS que mira el ancho del contenedor del componente, no el de la ventana (capítulo 5).
+- **Contraste**: la relación entre un color y aquel sobre el que se sitúa. El nivel AA de las WCAG pide, por ejemplo, 4,5:1 para el texto normal (capítulo 2).
+- **Contrato** (de un componente): el conjunto de variantes, estados y accesibilidad que puede esperar quien usa el componente, con independencia del framework (capítulo 8).
+- **Cuadrícula** (grid): el componente que dispone elementos iguales en columnas y reduce el número de columnas cuando no hay espacio suficiente (capítulo 4).
+- **`data-theme`**: el atributo con el que la aplicación fija el tema en un contenedor o en el elemento `html`; el CSS lo lee con un selector (capítulo 14).
+- **Densidad**: la elección entre una interfaz cómoda o compacta, que cambia el espaciado. El libro la describe, pero el repositorio no la implementa (capítulo 14).
+- **`$deprecated`**: la propiedad del formato DTCG que marca un token que ya no debe usarse; el valor se queda, así las referencias no se rompen (capítulo 18).
+- **Desfase** (offset): la diferencia respecto a UTC en un instante preciso, como `+01:00`; no basta para describir un lugar (capítulo 13).
+- **Deuda declarada**: algo que todavía no está hecho, escrito en un archivo con el lugar, el rol que lo cierra y el plazo, en vez de dejarlo implícito (capítulo 18).
+- **DTCG** (Design Tokens Community Group): el grupo de trabajo, alojado por el W3C, que definió el formato JSON común para los tokens. La especificación no es un estándar del W3C (capítulo 2).
+- **ESM** (ECMAScript Modules): el formato de módulos que usa `import` y `export`; el paquete del apéndice B se distribuye solo en esta forma (apéndice B).
+- **Estado** (state): una condición de un elemento que cambia durante el uso, como *hover*, foco, error o deshabilitado (capítulo 3).
+- **Fecha de calendario**: una fecha sin hora ni zona horaria, como un vencimiento o un cumpleaños; no se convierte de una zona horaria a otra (capítulo 12).
+- **Foco visible**: la indicación visual que muestra qué elemento está seleccionado con el teclado. Nunca debe eliminarse (capítulo 1).
+- **Fuente de verdad** (source of truth): el archivo en el que un valor está definido con autoridad; todo lo demás lo copia, lo usa o se genera a partir de él (capítulo 6).
+- **Función `play`**: la secuencia de acciones y comprobaciones de una historia, que Storybook ejecuta cuando se abre la historia (capítulo 9).
+- **Historia** (story): un componente en un estado preciso, con los argumentos que recibe, mostrado en el catálogo (capítulo 9).
+- **Horario de verano** (daylight saving time): el desplazamiento estacional del reloj de un lugar, que produce horas que no existen o que se repiten (capítulo 13).
+- **i18n** (internacionalización, internationalization): preparar el código para que pueda hablar varios idiomas (capítulo 10).
+- **ICU MessageFormat**: el formato, muy difundido, para escribir en un solo texto todas las formas de un mensaje con plurales (capítulo 10).
+- **Idioma de reserva** (fallback): el idioma en el que se busca un texto cuando la clave falta en el idioma pedido (capítulo 10).
+- **Instante**: un punto preciso en el tiempo, escrito con la `Z` o con el desfase respecto a UTC; el día en que cae depende de la zona horaria de quien lo mira (capítulo 12).
+- **`Intl`**: la API del lenguaje JavaScript que formatea fechas, números y monedas y aplica las reglas de los plurales, sin instalar nada (capítulo 10).
+- **Inyección de prompts** (prompt injection): un texto escrito como una orden y oculto en los datos, los archivos o las páginas que lee el asistente; hay que tratarlo como dato y señalarlo, no ejecutarlo (capítulo 16).
+- **ISO 8601**: el estándar internacional para escribir fechas y horas; el día se escribe `YYYY-MM-DD` (capítulo 12).
+- **IsoDate**: el tipo TypeScript del repositorio para una fecha de calendario en forma ISO, distinto del de un instante (capítulo 12).
+- **l10n** (localización, localization): adaptar el producto a un mercado, con traducción, formatos, monedas, unidades y más (capítulo 10).
+- **Lint**: una comprobación que lee el código sin ejecutar la aplicación y rechaza formas prohibidas; `lint:css`, por ejemplo, rechaza los valores arbitrarios y las clases que no existen (capítulo 17).
+- **Locale**: el par de idioma y país, como `de-CH`; las bibliotecas de traducción usan este nombre también para el código de idioma solo (capítulo 10).
+- **Marca** (brand): la identidad de un producto o de un cliente, que puede cambiar los colores de marca, las fuentes y los radios sin cambiar el comportamiento de los componentes (capítulo 14).
+- **Media query**: una regla CSS que mira el ancho de la ventana; en el sistema se usa para las páginas y el layout (capítulo 5).
+- **Paquete** (package): la forma publicada e instalable del sistema de diseño, con los componentes compilados, los tipos y los demás archivos que necesitan las aplicaciones (apéndice B).
+- **Patrón de pantalla** (screen pattern): una solución que se repite en varias pantallas, hecha de varios componentes colocados en un orden determinado (capítulo 15).
+- **Pipeline de CI** (CI pipeline): las comprobaciones que se ejecutan automáticamente en un servidor con cada pull request o cambio, las mismas que se lanzan en local (capítulo 17).
+- **Portal**: un elemento que React dibuja en un punto del documento distinto del del componente, normalmente al final de `<body>` (apéndice F).
+- **Preferencias del usuario**: las elecciones de idioma, formato, zona horaria y similares, reunidas en un solo lugar y usadas también fuera de la pantalla, por ejemplo en correos electrónicos y documentos (capítulo 11).
+- **Prueba visual** (visual test): una comparación entre la captura de una historia y la de la versión anterior, para señalar cambios de aspecto. El repositorio no tiene ninguna (capítulo 17).
+- **Pseudolocalización**: un idioma falso generado por un programa, con acentos, texto alargado y corchetes, para encontrar textos fijos en el código y problemas de layout (capítulo 10).
+- **Referencia** (alias): el valor de un token que apunta a otro token, escrito como una ruta entre llaves, por ejemplo `{color.brand.600}` (apéndice A).
+- **Región de estado** (status region): un elemento con `role="status"` cuyo texto, cuando cambia, lo lee el lector de pantalla sin mover el foco (capítulo 15).
+- **Registro de cambios** (changelog): la lista, versión por versión, de lo que ha cambiado y de lo que deben hacer las aplicaciones (capítulo 18).
+- **Regla de uso**: una indicación sobre cómo usar el sistema de diseño, con un motivo y un ejemplo (capítulo 1).
+- **`rem`**: una unidad de medida ligada al tamaño de fuente base del navegador; en el sistema las fuentes están en `rem`, con 16 px igual a 1 rem (capítulo 5).
+- **Resolver**: el módulo de la especificación DTCG que dice cómo combinar conjuntos de tokens para temas y modos; el repositorio no lo usa (apéndice A).
+- **RFC 3339**: un perfil de ISO 8601 pensado para Internet, con pocas formas obligatorias y la zona horaria obligatoria para los instantes (capítulo 12).
+- **Sistema de diseño** (design system): el conjunto de reglas y componentes que definen cómo se construye una interfaz; en el libro tiene tres partes: tokens, componentes y reglas de uso (capítulo 1).
+- **Storybook**: el catálogo que muestra cada historia de los componentes en una página separada de la aplicación (capítulo 9).
+- **Tailwind CSS**: una biblioteca de clases de utilidad que escribe solo el CSS de las clases que encuentra en el código; en el libro su tema se genera a partir de los tokens (capítulo 7).
+- **Tema** (theme): un conjunto de valores distintos para los mismos tokens semánticos, por ejemplo el tema oscuro (capítulo 14).
+- **Tipo** (TypeScript): una regla que el compilador comprueba antes de la ejecución, por ejemplo qué variantes acepta un componente (capítulo 8).
+- **Token**: un valor de diseño con un nombre, como `color-brand-600` o `space-md` (capítulo 2).
+- **Token primitivo** (primitive token): un token que dice qué valor hay, por ejemplo `color.brand.600`; lo usan los tokens semánticos (capítulo 2).
+- **Token semántico** (semantic token): un token que dice para qué sirve un valor, por ejemplo `action.primary`, apuntando a un token primitivo; es el que usan los componentes para los colores (capítulo 2).
+- **UTC**: la referencia horaria universal, sin horario de verano y sin países (capítulo 13).
+- **Valor arbitrario** (arbitrary value): en Tailwind, un valor escrito directamente en la clase entre corchetes, como `bg-[#1f6f78]`; no sigue el token y está prohibido (capítulo 7).
+- **Variante**: una versión de un componente que elige quien escribe la página, como `primary` o `danger` para el botón (capítulo 3).
+- **Versionado semántico** (semantic versioning): el número de versión en tres partes, que dice a quien usa el paquete si un cambio rompe, añade o corrige (apéndice B).
+- **Virtualización**: mostrar solo las filas visibles de una lista muy larga; el sistema no la incluye, porque hay que verificarla con un lector de pantalla (capítulo 15).
+- **WCAG** (Web Content Accessibility Guidelines): las pautas internacionales para la accesibilidad de los contenidos web (capítulo 2).
+- **Zona horaria** (time zone): un lugar con sus reglas, por ejemplo `Europe/Rome`, del que se obtiene el desfase respecto a UTC en cada instante (capítulo 13).

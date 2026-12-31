@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 280" role="img" aria-labelledby="t12 d12">
+  <title id="t12">Cómo produce Tailwind el CSS: escaneo, generación, archivo final</title>
+  <desc id="d12">Cuatro cajas en fila: páginas y componentes, escaneo, generación, dist/app.css. theme.css, generado a partir de los tokens, alimenta la generación desde abajo. La generación escribe solo las utilidades que tienen un valor en el tema.</desc>
+  <defs>
+    <marker id="a12" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="800" height="280" fill="#ffffff"/>
+
+  <rect x="30" y="40" width="170" height="80" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="115" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Páginas y componentes</text>
+  <text x="115" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">clases en el</text>
+  <text x="115" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">marcado</text>
+
+  <rect x="230" y="40" width="170" height="80" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="315" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Escaneo</text>
+  <text x="315" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">busca texto que</text>
+  <text x="315" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">parece una clase</text>
+
+  <rect x="430" y="40" width="170" height="80" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="515" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Generación</text>
+  <text x="515" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">solo utilidades</text>
+  <text x="515" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">con un valor</text>
+
+  <rect x="610" y="40" width="160" height="80" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="690" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">dist/app.css</text>
+  <text x="690" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">solo las reglas</text>
+  <text x="690" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">en uso</text>
+
+  <line x1="200" y1="80" x2="226" y2="80" stroke="#64748b" stroke-width="1.5" marker-end="url(#a12)"/>
+  <line x1="400" y1="80" x2="426" y2="80" stroke="#64748b" stroke-width="1.5" marker-end="url(#a12)"/>
+  <line x1="600" y1="80" x2="606" y2="80" stroke="#64748b" stroke-width="1.5" marker-end="url(#a12)"/>
+
+  <rect x="430" y="180" width="170" height="60" rx="8" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="515" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">theme.css</text>
+  <text x="515" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">desde los tokens</text>
+  <line x1="515" y1="176" x2="515" y2="126" stroke="#64748b" stroke-width="1.5" marker-end="url(#a12)"/>
+
+  <text x="30" y="200" font-family="system-ui, sans-serif" font-size="13" fill="#334155">El tema viene de</text>
+  <text x="30" y="218" font-family="system-ui, sans-serif" font-size="13" fill="#334155">tokens.json, como en el capítulo 6.</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 420" role="img" aria-labelledby="t6 d6">
+  <title id="t6">Quatre états du champ de texte : par défaut, focus, erreur, désactivé</title>
+  <desc id="d6">Quatre champs dans une grille de 2 sur 2. Par défaut a une bordure grise. Focus a un contour bleu canard bien visible. Erreur a une bordure rouge et un message en dessous. Désactivé a un fond gris clair et un texte atténué.</desc>
+  <rect width="800" height="420" fill="#ffffff"/>
+
+  <!-- Default -->
+  <text x="40" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Par défaut</text>
+  <rect x="40" y="52" width="320" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="58" y="82" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">name@example.com</text>
+
+  <!-- Focus -->
+  <text x="440" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Focus clavier</text>
+  <rect x="440" y="52" width="320" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="436" y="48" width="328" height="56" rx="10" fill="none" stroke="#1f6f78" stroke-width="3"/>
+  <text x="458" y="82" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">name@</text>
+
+  <!-- Error -->
+  <text x="40" y="158" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Erreur</text>
+  <rect x="40" y="174" width="320" height="48" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <text x="58" y="204" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">abc</text>
+  <text x="40" y="248" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">Saisissez une adresse e-mail valide.</text>
+
+  <!-- Disabled -->
+  <text x="440" y="158" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Désactivé</text>
+  <rect x="440" y="174" width="320" height="48" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="458" y="204" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">WELCOME10</text>
+
+  <text x="40" y="312" font-family="system-ui, sans-serif" font-size="16" fill="#334155">L'erreur utilise trois signaux : la bordure, le message texte et aria-invalid.</text>
+  <text x="40" y="340" font-family="system-ui, sans-serif" font-size="15" fill="#334155">La bordure seule ne suffit pas : sans voir la couleur, on doit savoir ce qui ne va pas.</text>
+  <text x="40" y="380" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Le champ désactivé est exempté de l'exigence de contraste, mais il reste lisible.</text>
+</svg>

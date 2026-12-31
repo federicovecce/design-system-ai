@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t56 d56">
+  <title id="t56">El horario de verano en Roma: el salto del 29 de marzo y la repetición del 25 de octubre de 2026</title>
+  <desc id="d56">Dos líneas de tiempo del reloj de Roma. El 29 de marzo de 2026, a las 02:00 el reloj salta a las 03:00: la hora 02:30 no existe. El 25 de octubre de 2026, a las 03:00 vuelve a las 02:00: la hora 02:30 existe dos veces, la primera a las 00:30 UTC y la segunda a las 01:30 UTC.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <text x="40" y="40" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">29 de marzo de 2026: el reloj se adelanta</text>
+  <line x1="60" y1="90" x2="740" y2="90" stroke="#64748b" stroke-width="2"/>
+  <text x="60" y="118" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">02:00</text>
+  <text x="740" y="118" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">03:00</text>
+  <rect x="200" y="76" width="400" height="28" fill="#fde68a" opacity="0.6"/>
+  <text x="400" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#7c2d12">Las 02:30 no existen: el calendario las pasa a las 03:30</text>
+  <text x="40" y="170" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">25 de octubre de 2026: el reloj se atrasa</text>
+  <line x1="60" y1="220" x2="740" y2="220" stroke="#64748b" stroke-width="2"/>
+  <text x="60" y="248" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">02:00</text>
+  <text x="740" y="248" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">03:00</text>
+  <rect x="200" y="206" width="400" height="28" fill="#bfdbfe" opacity="0.7"/>
+  <text x="400" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e3a8a">Las 02:30 existen dos veces: 00:30 UTC y 01:30 UTC</text>
+  <text x="400" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">Una hora introducida se señala si no existe; si se repite, hay que elegir una de las dos.</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="t7 d7">
+  <title id="t7">Falsche und richtige Card: Die Aktion muss ein Button in der Card sein</title>
+  <desc id="d7">Links eine Card, deren ganzer Kasten klickbar ist, mit einem Fehlerhinweis: nicht per Tastatur erreichbar. Rechts die richtige Card, mit dem Titel, dem Text und einem Button darin, der mit Tab erreichbar ist.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <!-- Wrong -->
+  <text x="40" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#b91c1c">Vermeiden</text>
+  <rect x="40" y="56" width="340" height="200" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="64" y="104" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Order no. 1042</text>
+  <text x="64" y="138" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Delivery expected on Thursday.</text>
+  <text x="64" y="200" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">Ganze Card klickbar (div mit onclick)</text>
+  <text x="64" y="224" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">Nicht mit Tab erreichbar</text>
+
+  <!-- Right -->
+  <text x="420" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#15803d">Richtig</text>
+  <rect x="420" y="56" width="340" height="200" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="444" y="104" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Order no. 1042</text>
+  <text x="444" y="138" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Delivery expected on Thursday.</text>
+  <rect x="444" y="162" width="150" height="42" rx="8" fill="#1f6f78"/>
+  <text x="519" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff">View details</text>
+  <rect x="440" y="158" width="158" height="50" rx="10" fill="none" stroke="#1f6f78" stroke-width="3"/>
+  <text x="444" y="240" font-family="system-ui, sans-serif" font-size="15" fill="#15803d">Der Button ist mit Tab erreichbar</text>
+
+  <text x="40" y="310" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Der Titel ist ein h2: Der Screenreader findet ihn in der Liste der Überschriften.</text>
+  <text x="40" y="336" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Beim Überfahren mit der Maus bleibt die Card gleich: Sie ist nicht zum Drücken da.</text>
+</svg>

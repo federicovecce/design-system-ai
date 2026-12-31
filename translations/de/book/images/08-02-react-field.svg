@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t27 d27">
+  <title id="t27">Aufbau der Komponente Input: Beschriftung, Feld, Hinweistext und Fehler, verknüpft über useId</title>
+  <desc id="d27">Ein Feld mit der Beschriftung oben, dem Feld mit aria-invalid und darunter Hinweistext und Fehlermeldung. Rechts die Regeln, die die Komponente anwendet: eine eindeutige id aus useId, aria-describedby mit Hinweistext und Fehler, aria-invalid nur bei einem Fehler.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Input</text>
+  <text x="40" y="66" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Email</text>
+  <rect x="40" y="76" width="360" height="44" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="58" y="104" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#64748b">aria-invalid="true"</text>
+  <text x="40" y="146" font-family="system-ui, sans-serif" font-size="12" fill="#334155">We only write to you about your order.   (id: …-hint)</text>
+  <text x="40" y="172" font-family="system-ui, sans-serif" font-size="13" fill="#7f1d1d">Enter a valid email address.   (id: …-error)</text>
+  <rect x="440" y="30" width="330" height="240" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="58" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Die Komponente verknüpft</text>
+  <text x="460" y="92" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">id = useId()  (eindeutig pro Feld)</text>
+  <text x="460" y="120" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">aria-describedby = hint error</text>
+  <text x="460" y="148" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">aria-invalid = true nur bei Fehler</text>
+  <text x="460" y="190" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Wer sie verwendet, schreibt nur</text>
+  <text x="460" y="210" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Beschriftung, Hinweis und Fehler.</text>
+</svg>

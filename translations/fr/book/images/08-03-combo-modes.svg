@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t28 d28">
+  <title id="t28">Combo box : mode unique avec une valeur, mode multiple avec une liste de valeurs</title>
+  <desc id="d28">Deux panneaux. À gauche le mode unique : la valeur est une chaîne ou null, et le choix ferme la liste. À droite le mode multiple : la valeur est une liste, les choix deviennent des pastilles, et la liste reste ouverte.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <rect x="30" y="20" width="360" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="50" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Choix unique</text>
+  <text x="50" y="84" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">value: string | null</text>
+  <text x="50" y="106" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">onChange(value: string | null)</text>
+  <rect x="50" y="130" width="320" height="40" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="66" y="155" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">France</text>
+  <text x="50" y="196" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Entrée choisit et ferme la liste.</text>
+  <text x="50" y="218" font-family="system-ui, sans-serif" font-size="13" fill="#7f1d1d">Modifier le texte efface le choix.</text>
+  <rect x="410" y="20" width="360" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="50" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Choix multiple</text>
+  <text x="430" y="84" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">value: string[]</text>
+  <text x="430" y="106" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">onChange(values: string[])</text>
+  <rect x="430" y="130" width="320" height="40" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <rect x="442" y="138" width="92" height="24" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="452" y="155" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Italian ×</text>
+  <text x="430" y="196" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Entrée ajoute ou retire ; liste ouverte.</text>
+  <text x="430" y="218" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Retour arrière (vide) retire la dernière.</text>
+</svg>

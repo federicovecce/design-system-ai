@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 880 300" role="img" aria-labelledby="t59 d59">
+  <title id="t59">Le renommage en trois étapes : ajouter, migrer, supprimer</title>
+  <desc id="d59">Trois cadres en ligne, de gauche à droite. Première étape : le nouveau nom apparaît à côté de l'ancien, avec la même valeur, y compris dans les thèmes et les marques. Deuxième étape : les écrans passent de l'ancien nom au nouveau, l'ancien étant toujours présent. Troisième étape : l'ancien nom est supprimé, mais seulement quand la recherche ne trouve plus d'usages. Sous le troisième cadre, une note avertit que la troisième étape ne va pas dans le même commit que la première.</desc>
+  <rect width="880" height="300" fill="#ffffff"/>
+  <text x="30" y="34" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Renommer un token en trois étapes</text>
+
+  <rect x="24" y="56" width="264" height="180" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="156" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">1. Ajouter le nouveau</text>
+  <rect x="48" y="104" width="216" height="34" rx="6" fill="#ffffff" stroke="#475569"/>
+  <text x="156" y="126" text-anchor="middle" font-family="monospace" font-size="11" fill="#0f172a">--color-action-main</text>
+  <rect x="48" y="150" width="216" height="34" rx="6" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="156" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#0f172a">--color-action-primary</text>
+  <text x="156" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">même valeur dans chaque thème et marque</text>
+
+  <rect x="308" y="56" width="264" height="180" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="440" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">2. Migrer les écrans</text>
+  <rect x="332" y="104" width="216" height="34" rx="6" fill="#ffffff" stroke="#475569" stroke-dasharray="4 3"/>
+  <text x="440" y="126" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">--color-action-main</text>
+  <rect x="332" y="150" width="216" height="34" rx="6" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="440" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#0f172a">--color-action-primary</text>
+  <text x="440" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">l'ancien et le nouveau coexistent</text>
+
+  <rect x="592" y="56" width="264" height="180" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="724" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">3. Supprimer l'ancien</text>
+  <rect x="616" y="104" width="216" height="34" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-dasharray="4 3"/>
+  <text x="724" y="126" text-anchor="middle" font-family="monospace" font-size="11" fill="#b91c1c">--color-action-main</text>
+  <text x="724" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">seulement si la recherche ne trouve rien</text>
+  <text x="724" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">version qui casse</text>
+
+  <text x="24" y="268" font-family="system-ui, sans-serif" font-size="11" fill="#0f172a">Chaque étape a son propre commit ou sa propre version : ajouter et supprimer ensemble efface le seul signal d'un usage oublié.</text>
+</svg>

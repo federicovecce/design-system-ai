@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 420" role="img" aria-labelledby="t6 d6">
+  <title id="t6">Cuatro estados del campo de texto: predeterminado, foco, error, deshabilitado</title>
+  <desc id="d6">Cuatro campos en una cuadrícula de 2 por 2. El predeterminado tiene un borde gris. El foco tiene un contorno verde petróleo bien visible. El error tiene un borde rojo y un mensaje debajo. El deshabilitado tiene un fondo gris claro y el texto atenuado.</desc>
+  <rect width="800" height="420" fill="#ffffff"/>
+
+  <!-- Default -->
+  <text x="40" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Predeterminado</text>
+  <rect x="40" y="52" width="320" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="58" y="82" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">name@example.com</text>
+
+  <!-- Focus -->
+  <text x="440" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Foco de teclado</text>
+  <rect x="440" y="52" width="320" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="436" y="48" width="328" height="56" rx="10" fill="none" stroke="#1f6f78" stroke-width="3"/>
+  <text x="458" y="82" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">name@</text>
+
+  <!-- Error -->
+  <text x="40" y="158" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Error</text>
+  <rect x="40" y="174" width="320" height="48" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <text x="58" y="204" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">abc</text>
+  <text x="40" y="248" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">Escribe un correo electrónico válido.</text>
+
+  <!-- Disabled -->
+  <text x="440" y="158" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Deshabilitado</text>
+  <rect x="440" y="174" width="320" height="48" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="458" y="204" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">WELCOME10</text>
+
+  <text x="40" y="312" font-family="system-ui, sans-serif" font-size="16" fill="#334155">El estado de error usa tres señales: el borde, el mensaje de texto y aria-invalid.</text>
+  <text x="40" y="340" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Solo el borde no basta: quien no ve el color también debe saber qué falla.</text>
+  <text x="40" y="380" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">El campo deshabilitado está exento del requisito de contraste, pero sigue siendo legible.</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 380" role="img" aria-labelledby="t9 d9">
+  <title id="t9">Combobox: Der Fokus bleibt im Feld, die hervorgehobene Option wechselt mit den Pfeiltasten</title>
+  <desc id="d9">Ein Feld, in das "I" getippt wurde, und darunter eine gefilterte Liste mit drei Ländern: Italy, Israel, Ireland. Italy ist mit den Pfeiltasten hervorgehoben. Daneben die Folge der Tasten: Pfeil nach unten verschiebt die Hervorhebung, die Eingabetaste wählt, Esc schließt.</desc>
+  <rect width="800" height="380" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Country of residence</text>
+  <rect x="40" y="50" width="380" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="58" y="80" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">I</text>
+  <rect x="36" y="46" width="388" height="56" rx="10" fill="none" stroke="#185a62" stroke-width="3"/>
+
+  <rect x="40" y="108" width="380" height="150" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="42" y="118" width="376" height="40" fill="#f1f5f9"/>
+  <text x="62" y="144" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">Italy</text>
+  <text x="62" y="186" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Israel</text>
+  <text x="62" y="228" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Ireland</text>
+
+  <text x="470" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Tasten</text>
+  <rect x="470" y="50" width="290" height="46" rx="8" fill="#f1f5f9"/>
+  <text x="488" y="79" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Pfeil nach unten: abwärts</text>
+  <rect x="470" y="106" width="290" height="46" rx="8" fill="#f1f5f9"/>
+  <text x="488" y="135" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Eingabetaste: wählt aus</text>
+  <rect x="470" y="162" width="290" height="46" rx="8" fill="#f1f5f9"/>
+  <text x="488" y="191" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Esc: schließt, Wert bleibt</text>
+
+  <text x="40" y="312" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Der Fokus bleibt im Feld: Die hervorgehobene Option setzt aria-activedescendant.</text>
+  <text x="40" y="340" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Der Screenreader kündigt jede hervorgehobene Option an, ohne den Fokus zu bewegen.</text>
+</svg>

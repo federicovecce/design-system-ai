@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t32 d32">
+  <title id="t32">Die vier Prüfebenen einer Story</title>
+  <desc id="d32">Vier Zeilen von der automatischsten zur menschlichsten Ebene: Typen (typecheck, blockiert check), Barrierefreiheit (Panel Accessibility, ja), Interaktion (Panel Interactions mit der play-Funktion, ja), visuell (Bildvergleich, nein, Kapitel 17).</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <rect x="30" y="20" width="740" height="56" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="50" y="45" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Typen</text>
+  <text x="50" y="64" font-family="system-ui, sans-serif" font-size="12" fill="#334155">npm run typecheck: Eine Story mit falscher Eigenschaft kompiliert nicht</text>
+  <text x="700" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1f6f78">in diesem Kapitel</text>
+  <rect x="30" y="92" width="740" height="56" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="50" y="117" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Barrierefreiheit</text>
+  <text x="50" y="136" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Panel Accessibility, axe: Verstöße, bestandene und offene Regeln</text>
+  <text x="700" y="117" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1f6f78">in diesem Kapitel</text>
+  <rect x="30" y="164" width="740" height="56" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="50" y="189" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Interaktion</text>
+  <text x="50" y="208" font-family="system-ui, sans-serif" font-size="12" fill="#334155">play-Funktion: Klick, Tippen, Eingabetaste, dann Prüfungen, Schritt für Schritt</text>
+  <text x="700" y="189" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1f6f78">in diesem Kapitel</text>
+  <rect x="30" y="236" width="740" height="56" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="50" y="261" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Visuell</text>
+  <text x="50" y="280" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Bildvergleich zwischen zwei Versionen: braucht eine feste Umgebung</text>
+  <text x="700" y="261" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#64748b">Kapitel 17</text>
+  <text x="400" y="322" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Von der automatischsten zur menschlichsten Ebene: Keine ersetzt den Test mit Tastatur und Screenreader.</text>
+</svg>

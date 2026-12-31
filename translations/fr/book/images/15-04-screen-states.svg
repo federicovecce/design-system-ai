@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t43 d43">
+  <title id="t43">Les états de l'écran : ce qui existe et ce qui manque</title>
+  <desc id="d43">Quatre rangées, une par état. Plein et aucun résultat sont dans l'exemple, avec le composant Card et un bouton pour sortir de l'état. Chargement et erreur n'ont pas de composant dans le système : il faut les signaler, pas les inventer. L'accès refusé est laissé à une décision de produit.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <rect x="30" y="20" width="740" height="56" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="50" y="45" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Plein</text>
+  <text x="50" y="64" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Tableau avec les lignes filtrées, panneau de détail, actions groupées</text>
+  <text x="700" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1f6f78">dans l'exemple</text>
+  <rect x="30" y="92" width="740" height="56" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="50" y="117" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Aucun résultat</text>
+  <text x="50" y="136" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Carte avec la raison et le bouton Remove filters, à la place du tableau</text>
+  <text x="700" y="117" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1f6f78">dans l'exemple</text>
+  <rect x="30" y="164" width="740" height="56" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="50" y="189" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Chargement et erreur</text>
+  <text x="50" y="208" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Aucun composant pour un indicateur de chargement ou un message d'erreur : à proposer, règle 16</text>
+  <text x="700" y="189" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#b42318">composant manquant</text>
+  <rect x="30" y="236" width="740" height="46" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="50" y="256" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Accès refusé</text>
+  <text x="50" y="274" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Masquer ou désactiver l'action : une décision de produit, pas de composant</text>
+  <text x="700" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#475569">reporté</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 430" role="img" aria-labelledby="tb04 db04">
+  <title id="tb04">Orden de los componentes: cuáles existen ya en el repositorio y cuáles escribes tú</title>
+  <desc id="db04">Ocho componentes en el orden recomendado, numerados, en tres filas. Botón, campo, casilla de verificación, tarjeta, cuadrícula, combo box y tabla ya tienen componentes e historias en la carpeta de referencia, con el capítulo que los explica. El aviso tiene el borde discontinuo: no existe en la carpeta de referencia, el capítulo 15 lo incluye entre los componentes que faltan, y su código está en este apéndice, con el mismo contrato que el Notice que el paquete del repositorio tiene desde la versión 1.1.0.</desc>
+  <rect width="800" height="430" fill="#ffffff"/>
+  <rect x="30" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="145" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">1. Botón</text>
+  <text x="145" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capítulos 3 y 8</text>
+  <text x="145" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">en el repositorio</text>
+  <rect x="280" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="395" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">2. Campo</text>
+  <text x="395" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capítulos 3 y 8</text>
+  <text x="395" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">en el repositorio</text>
+  <rect x="530" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="645" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">3. Casilla de verificación</text>
+  <text x="645" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capítulo 15</text>
+  <text x="645" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">en el repositorio</text>
+  <rect x="30" y="150" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="145" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">4. Tarjeta</text>
+  <text x="145" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capítulos 3 y 8</text>
+  <text x="145" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">en el repositorio</text>
+  <rect x="280" y="150" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="395" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">5. Cuadrícula</text>
+  <text x="395" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capítulos 4 y 8</text>
+  <text x="395" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">en el repositorio</text>
+  <rect x="530" y="150" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="645" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">6. Combo box</text>
+  <text x="645" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capítulos 4 y 8</text>
+  <text x="645" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">en el repositorio</text>
+  <rect x="30" y="260" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="145" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">7. Tabla</text>
+  <text x="145" y="310" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">capítulos 4, 8 y 15</text>
+  <text x="145" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">en el repositorio</text>
+  <rect x="280" y="260" width="230" height="90" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="395" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">8. Aviso</text>
+  <text x="395" y="310" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">código en este apéndice</text>
+  <text x="395" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">por añadir</text>
+  <text x="30" y="384" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Verde: componente e historias presentes en design-system/chapter-15/. Discontinuo: por añadir con el mismo esquema:</text>
+  <text x="30" y="402" font-family="system-ui, sans-serif" font-size="11" fill="#475569">tipos, estados, README, CSS, historias y, donde basta, HTML de ejemplo. Variantes por acordar (reglas 3 y 10).</text>
+</svg>

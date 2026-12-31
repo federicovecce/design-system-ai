@@ -1,0 +1,82 @@
+<!--
+Statut : traduit de la première édition italienne (tag it-1.0)
+-->
+# Annexe E : glossaire
+
+Ce glossaire réunit, par ordre alphabétique, les termes techniques qui reviennent dans le livre. Chaque entrée donne une définition courte et renvoie au chapitre ou à l'annexe qui l'explique. Là où c'est utile, le terme anglais est indiqué entre parenthèses.
+
+- **AGENTS.md** : le fichier d'instructions de Codex, l'équivalent de `CLAUDE.md` ; d'autres outils le lisent aussi (chapitre 16).
+- **`aria-activedescendant`** : l'attribut qui, dans la combo box, indique au lecteur d'écran quelle option est en surbrillance, tandis que le focus reste sur le champ (chapitre 4).
+- **`aria-describedby`** : l'attribut qui relie un champ à son message, d'aide ou d'erreur, pour que le lecteur d'écran le lise (chapitre 3).
+- **`aria-invalid`** : l'attribut qui déclare non valide la valeur d'un champ. Seul, il ne suffit pas : il faut aussi un message texte relié au champ (chapitre 3).
+- **`aria-sort`** : l'attribut de l'en-tête de colonne qui déclare si le tableau est trié, et comment (chapitre 4).
+- **axe** : le moteur de règles d'accessibilité que Storybook exécute sur les stories avec un addon. Il trouve les violations connues, mais il ne juge pas si les textes et l'ordre de tabulation ont un sens (chapitre 9).
+- **Base de données des fuseaux horaires de l'IANA** (IANA time zone database) : la liste publique des fuseaux horaires et de leur histoire, utilisée par les systèmes d'exploitation, les bases de données et les navigateurs (chapitre 13).
+- **Bibliothèque de comportement** (behavior library) : une bibliothèque qui donne aux composants la gestion du clavier, le focus, les attributs ARIA et le positionnement des listes, sans imposer de style (annexe F).
+- **Build** : l'exécution d'un script qui produit, à partir d'une source, les fichiers utilisés par le code, par exemple `tokens.css` et `tokens.ts` à partir de `tokens.json` (chapitre 6).
+- **Classe utilitaire** (utility class) : une classe CSS qui fait une seule chose, comme définir une marge ou la couleur d'un texte (chapitre 7).
+- **CLAUDE.md** : le fichier d'instructions que Claude Code lit comme contexte avant d'écrire du code. Il ne l'exécute pas et ne le vérifie pas : c'est pourquoi les règles doivent être écrites avec précision (chapitre 16).
+- **Clé** (de traduction) : le nom par lequel le code désigne un texte, choisi selon le rôle du texte ; les textes se trouvent dans un dictionnaire par langue (chapitre 10).
+- **Combo box** : un champ de texte qui suggère des valeurs et filtre la liste pendant que l'utilisateur tape (chapitre 4).
+- **Composant** : un élément d'interface réutilisable avec un comportement défini, fait de code, d'états et de variantes, et de documentation (chapitre 3).
+- **Container query** : une règle CSS qui regarde la largeur du conteneur du composant, et non celle de la fenêtre (chapitre 5).
+- **Contraste** : le rapport entre une couleur et celle sur laquelle elle se trouve. Le niveau AA des WCAG exige par exemple 4,5:1 pour le texte normal (chapitre 2).
+- **Contrat** (d'un composant) : l'ensemble des variantes, des états et de l'accessibilité auxquels peut s'attendre celui qui utilise le composant, quel que soit le framework (chapitre 8).
+- **Couche** (layer) : la couche CSS (`@layer`) qui décide quelles règles l'emportent ; Tailwind utilise, entre autres, `theme`, `base`, `components` et `utilities` (chapitre 7).
+- **`data-theme`** : l'attribut par lequel l'application définit le thème sur un conteneur ou sur l'élément `html` ; le CSS le lit avec un sélecteur (chapitre 14).
+- **Date calendaire** (calendar date) : une date sans heure ni fuseau horaire, comme une échéance ou un anniversaire ; elle ne se convertit pas d'un fuseau horaire à l'autre (chapitre 12).
+- **Décalage** (offset) : la différence par rapport à UTC à un instant précis, comme `+01:00` ; il ne suffit pas à décrire un lieu (chapitre 13).
+- **Densité** : le choix entre une interface confortable ou compacte, qui change les espacements. Le livre la décrit, mais le dépôt ne l'implémente pas (chapitre 14).
+- **`$deprecated`** : la propriété du format DTCG qui marque un token à ne plus utiliser ; la valeur reste, pour que les références ne se cassent pas (chapitre 18).
+- **Design system** : l'ensemble des règles et des composants qui définissent comment se construit une interface ; dans le livre, il a trois parties : tokens, composants et règles d'usage (chapitre 1).
+- **Dette déclarée** : une chose pas encore faite, écrite dans un fichier avec l'endroit, le rôle qui la règle et l'échéance, au lieu d'être laissée implicite (chapitre 18).
+- **DTCG** (Design Tokens Community Group) : le groupe de travail, hébergé par le W3C, qui a défini le format JSON commun pour les tokens. La spécification n'est pas un standard du W3C (chapitre 2).
+- **ESM** (ECMAScript Modules) : le format de modules qui utilise `import` et `export` ; le paquet de l'annexe B est distribué uniquement sous cette forme (annexe B).
+- **État** : une condition d'un élément qui change pendant l'utilisation, comme *hover*, focus, erreur ou désactivé (chapitre 3).
+- **Focus visible** : l'indication visuelle qui montre quel élément est sélectionné au clavier. Elle ne doit jamais être supprimée (chapitre 1).
+- **Fonction `play`** : la séquence d'actions et de vérifications d'une story, que Storybook exécute quand la story est ouverte (chapitre 9).
+- **Fuseau horaire** (time zone) : un lieu avec ses règles, par exemple `Europe/Rome`, dont on déduit le décalage par rapport à UTC à chaque instant (chapitre 13).
+- **Grille** (grid) : le composant qui dispose des éléments égaux en colonnes et réduit le nombre de colonnes quand l'espace ne suffit pas (chapitre 4).
+- **Heure d'été** : le changement saisonnier de l'heure d'un lieu, qui produit des heures qui n'existent pas ou qui se répètent (chapitre 13).
+- **i18n** (internationalisation) : préparer le code pour qu'il puisse parler plusieurs langues (chapitre 10).
+- **ICU MessageFormat** : le format répandu pour écrire dans un seul texte toutes les formes d'un message avec des pluriels (chapitre 10).
+- **Injection de prompt** (prompt injection) : un texte écrit comme une commande et caché dans les données, les fichiers ou les pages que l'assistant lit ; il doit être traité comme une donnée et signalé, pas exécuté (chapitre 16).
+- **Instant** : un point précis dans le temps, écrit avec le `Z` ou avec le décalage par rapport à UTC ; le jour où il tombe dépend du fuseau horaire de celui qui le regarde (chapitre 12).
+- **`Intl`** : l'API du langage JavaScript qui formate les dates, les nombres et les devises et applique les règles des pluriels, sans rien installer (chapitre 10).
+- **ISO 8601** : le standard international pour écrire les dates et les heures ; le jour s'écrit `YYYY-MM-DD` (chapitre 12).
+- **IsoDate** : le type TypeScript du dépôt pour une date calendaire sous forme ISO, distinct de celui d'un instant (chapitre 12).
+- **Journal des modifications** (changelog) : la liste, version par version, de ce qui a changé et de ce que les applications doivent faire (chapitre 18).
+- **l10n** (localisation) : adapter le produit à un marché, avec la traduction, les formats, les devises, les unités et plus encore (chapitre 10).
+- **Langue de repli** (fallback) : la langue dans laquelle on cherche un texte quand la clé manque dans la langue demandée (chapitre 10).
+- **Lint** : une vérification qui lit le code sans exécuter l'application et rejette les formes interdites ; `lint:css`, par exemple, rejette les valeurs arbitraires et les classes qui n'existent pas (chapitre 17).
+- **Locale** : la paire langue et pays, comme `de-CH` ; les bibliothèques de traduction utilisent aussi ce nom pour le seul code de langue (chapitre 10).
+- **Marque** (brand) : l'identité d'un produit ou d'un client, qui peut changer les couleurs de marque, les polices et les rayons sans changer le comportement des composants (chapitre 14).
+- **Media query** : une règle CSS qui regarde la largeur de la fenêtre ; dans le système, elle sert aux pages et à la mise en page (chapitre 5).
+- **Modèle d'écran** (screen pattern) : une solution qui revient dans plusieurs écrans, faite de plusieurs composants placés dans un certain ordre (chapitre 15).
+- **Paquet** (package) : la forme publiée et installable du design system, avec les composants compilés, les types et les autres fichiers dont les applications ont besoin (annexe B).
+- **Pipeline de CI** : les vérifications exécutées automatiquement sur un serveur à chaque pull request ou modification, les mêmes que celles qu'on lance en local (chapitre 17).
+- **Portail** (portal) : un élément que React affiche à un autre endroit du document que celui du composant, en général à la fin de `<body>` (annexe F).
+- **Préférences de l'utilisateur** : les choix de langue, de format, de fuseau horaire et autres, réunis en un seul endroit et utilisés aussi hors de l'écran, par exemple dans les e-mails et les documents (chapitre 11).
+- **Pseudo-localisation** : une fausse langue générée par un programme, avec des accents, un texte allongé et des crochets, pour trouver les textes écrits en dur et les problèmes de mise en page (chapitre 10).
+- **Référence** (alias) : la valeur d'un token qui pointe vers un autre token, écrite comme un chemin entre accolades, par exemple `{color.brand.600}` (annexe A).
+- **Région d'état** (status region) : un élément avec `role="status"` dont le texte, quand il change, est lu par le lecteur d'écran sans déplacer le focus (chapitre 15).
+- **Règle d'usage** : une indication sur la façon d'utiliser le design system, avec une raison et un exemple (chapitre 1).
+- **`rem`** : une unité de mesure liée à la taille de police de base du navigateur ; dans le système, les polices sont en `rem`, avec 16 px égal à 1 rem (chapitre 5).
+- **Resolver** : le module de la spécification DTCG qui dit comment combiner des ensembles de tokens pour les thèmes et les modes ; le dépôt ne l'utilise pas (annexe A).
+- **RFC 3339** : un profil d'ISO 8601 conçu pour Internet, avec peu de formes obligatoires et le fuseau horaire exigé pour les instants (chapitre 12).
+- **Source de vérité** (source of truth) : le fichier dans lequel une valeur est définie avec autorité ; tout le reste le copie, l'utilise ou en est généré (chapitre 6).
+- **Story** : un composant dans un état précis, avec les arguments qu'il reçoit, montré dans le catalogue (chapitre 9).
+- **Storybook** : le catalogue qui montre chaque story des composants dans une page séparée de l'application (chapitre 9).
+- **Tailwind CSS** : une bibliothèque de classes utilitaires qui n'écrit que le CSS des classes trouvées dans le code ; dans le livre, son thème est généré à partir des tokens (chapitre 7).
+- **Test visuel** : une comparaison entre l'image d'une story et celle de la version précédente, pour signaler les changements d'apparence. Le dépôt n'en a pas (chapitre 17).
+- **Thème** (theme) : un ensemble de valeurs différentes pour les mêmes tokens sémantiques, par exemple le thème sombre (chapitre 14).
+- **Token** : une valeur de design avec un nom, comme `color-brand-600` ou `space-md` (chapitre 2).
+- **Token primitif** : un token qui dit quelle valeur il y a, par exemple `color.brand.600` ; les tokens sémantiques l'utilisent (chapitre 2).
+- **Token sémantique** : un token qui dit à quoi sert une valeur, par exemple `action.primary`, en pointant vers un token primitif ; c'est lui que les composants utilisent pour les couleurs (chapitre 2).
+- **Type** (TypeScript) : une règle que le compilateur vérifie avant l'exécution, par exemple quelles variantes un composant accepte (chapitre 8).
+- **UTC** : la référence horaire universelle, sans heure d'été et sans pays (chapitre 13).
+- **Valeur arbitraire** (arbitrary value) : dans Tailwind, une valeur écrite directement dans la classe entre crochets, comme `bg-[#1f6f78]` ; elle ne suit pas le token et elle est interdite (chapitre 7).
+- **Variante** : une version d'un composant choisie par celui qui écrit la page, comme `primary` ou `danger` pour le bouton (chapitre 3).
+- **Versionnage sémantique** (semantic versioning) : le numéro de version en trois parties, qui dit à celui qui utilise le paquet si une modification casse, ajoute ou corrige (annexe B).
+- **Virtualisation** : n'afficher que les lignes visibles d'une liste très longue ; le système ne l'inclut pas, parce qu'elle doit être vérifiée avec un lecteur d'écran (chapitre 15).
+- **WCAG** (Web Content Accessibility Guidelines) : les lignes directrices internationales pour l'accessibilité des contenus web (chapitre 2).

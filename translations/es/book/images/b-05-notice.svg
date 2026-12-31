@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="tb05 db05">
+  <title id="tb05">El aviso: dice qué ha pasado y se queda en la página</title>
+  <desc id="db05">El aviso en sus dos tonos y vacío. Info, con role status: "3 orders deleted." Error, con borde y texto de peligro y role alert: "The deletion failed." Sin texto se queda en la página sin ocupar espacio. A la derecha, las reglas: no desaparece al cabo de un tiempo, existe siempre para que el texto se anuncie, no pide decisiones.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+
+  <text x="30" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Aviso: dice qué ha pasado</text>
+
+  <text x="30" y="66" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">tone="info", role="status"</text>
+  <rect x="30" y="76" width="400" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="46" y="101" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">3 orders deleted.</text>
+
+  <text x="30" y="152" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">tone="error", role="alert"</text>
+  <rect x="30" y="162" width="400" height="40" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1"/>
+  <text x="46" y="187" font-family="system-ui, sans-serif" font-size="12" fill="#b91c1c">The deletion failed.</text>
+
+  <text x="30" y="238" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">sin texto</text>
+  <line x1="30" y1="254" x2="430" y2="254" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <rect x="470" y="60" width="300" height="194" rx="8" fill="#f1f5f9"/>
+  <text x="490" y="88" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Las reglas</text>
+  <text x="490" y="116" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Se queda en la página:</text>
+  <text x="490" y="132" font-family="system-ui, sans-serif" font-size="11" fill="#334155">no desaparece al cabo de un tiempo.</text>
+  <text x="490" y="160" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Existe siempre, aunque esté vacío:</text>
+  <text x="490" y="176" font-family="system-ui, sans-serif" font-size="11" fill="#334155">así el texto se anuncia.</text>
+  <text x="490" y="204" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Sin decisiones: la confirmación sigue</text>
+  <text x="490" y="220" font-family="system-ui, sans-serif" font-size="11" fill="#334155">siendo una Card en la página (capítulo 15).</text>
+</svg>

@@ -1,6 +1,6 @@
 {
   "page.notFound": "Seite nicht gefunden",
-  "page.notFoundText": "Die Adresse, die du geöffnet hast, gibt es in der Anwendung nicht.",
+  "page.notFoundText": "Die Adresse, die Sie geöffnet haben, gibt es in der Anwendung nicht.",
   "menu.preferences": "Einstellungen",
   "error.loading": "Die Bestellungen konnten nicht geladen werden.",
   "action.retry": "Erneut versuchen",
@@ -45,11 +45,11 @@
   "preferences.clock24": "24 Stunden",
   "preferences.timeZoneField": "Zeitzone",
   "preferences.timeZoneHint": "Gilt für Uhrzeiten und Zeitpunkte, die in der Anwendung angezeigt werden.",
-  "preferences.themeField": "Design",
+  "preferences.themeField": "Theme",
   "preferences.themeLight": "Hell",
   "preferences.themeDark": "Dunkel",
   "brand.name": "Acme Inc.",
-  "signIn.prototype": "Prototyp: Es gibt keinen Anmeldeserver und kein Passwort. Gib deinen Namen ein, um dich anzumelden.",
+  "signIn.prototype": "Prototyp: Es gibt keinen Anmeldeserver und kein Passwort. Geben Sie Ihren Namen ein, um sich anzumelden.",
   "signIn.nameField": "Vor- und Nachname",
-  "signIn.error.nameEmpty": "Gib deinen Namen ein."
+  "signIn.error.nameEmpty": "Geben Sie Ihren Namen ein."
 }

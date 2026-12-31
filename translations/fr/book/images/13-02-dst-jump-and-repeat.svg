@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t56 d56">
+  <title id="t56">L'heure d'été à Rome : le saut du 29 mars et la répétition du 25 octobre 2026</title>
+  <desc id="d56">Deux lignes du temps de l'horloge de Rome. Le 29 mars 2026, à 02:00, l'horloge saute à 03:00 : l'heure 02:30 n'existe pas. Le 25 octobre 2026, à 03:00, elle revient à 02:00 : l'heure 02:30 existe deux fois, la première à 00:30 UTC et la seconde à 01:30 UTC.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <text x="40" y="40" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">29 mars 2026 : l'horloge avance</text>
+  <line x1="60" y1="90" x2="740" y2="90" stroke="#64748b" stroke-width="2"/>
+  <text x="60" y="118" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">02:00</text>
+  <text x="740" y="118" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">03:00</text>
+  <rect x="200" y="76" width="400" height="28" fill="#fde68a" opacity="0.6"/>
+  <text x="400" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#7c2d12">02:30 n'existe pas : le calendrier la déplace à 03:30</text>
+  <text x="40" y="170" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">25 octobre 2026 : l'horloge recule</text>
+  <line x1="60" y1="220" x2="740" y2="220" stroke="#64748b" stroke-width="2"/>
+  <text x="60" y="248" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">02:00</text>
+  <text x="740" y="248" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">03:00</text>
+  <rect x="200" y="206" width="400" height="28" fill="#bfdbfe" opacity="0.7"/>
+  <text x="400" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e3a8a">02:30 existe deux fois : 00:30 UTC et 01:30 UTC</text>
+  <text x="400" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">Une heure saisie qui n'existe pas se signale ; si elle se répète, on choisit l'une des deux.</text>
+</svg>

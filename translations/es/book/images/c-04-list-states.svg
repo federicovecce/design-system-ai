@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="tc05 dc05">
+  <title id="tc05">Los estados de la pantalla de lista y los componentes que los muestran</title>
+  <desc id="dc05">Cinco filas, una por estado. Carga: el componente Loading, sin texto, con el escenario lento del servidor falso. Error: Notice con el tono de error y el botón secundario Retry, con el escenario de error. Vacío con filtros: el texto "No orders match the filters" y el botón Remove filters. Vacío sin pedidos: un texto que no habla de filtros, sin botón. Con datos: Table con selección, Pagination y el resultado de las acciones en un Notice.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="20" y="28" font-size="12" font-weight="600" fill="#475569">Estado</text>
+    <text x="210" y="28" font-size="12" font-weight="600" fill="#475569">Qué muestra</text>
+    <text x="560" y="28" font-size="12" font-weight="600" fill="#475569">Cómo probarlo</text>
+    <line x1="20" y1="38" x2="780" y2="38" stroke="#cbd5e1"/>
+
+    <text x="20" y="66" font-size="13" font-weight="600" fill="#0f172a">Carga</text>
+    <text x="210" y="66" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">&lt;Loading /&gt;</text>
+    <text x="560" y="66" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">?scenario=slow</text>
+    <line x1="20" y1="82" x2="780" y2="82" stroke="#e2e8f0"/>
+
+    <text x="20" y="110" font-size="13" font-weight="600" fill="#0f172a">Error</text>
+    <text x="210" y="110" font-size="12" fill="#0f172a">Notice tono error + Retry (secundario)</text>
+    <text x="560" y="110" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">?scenario=error</text>
+    <line x1="20" y1="126" x2="780" y2="126" stroke="#e2e8f0"/>
+
+    <text x="20" y="154" font-size="13" font-weight="600" fill="#0f172a">Vacío con filtros</text>
+    <text x="210" y="154" font-size="12" fill="#0f172a">texto + Remove filters</text>
+    <text x="560" y="154" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">?q=nobody</text>
+    <line x1="20" y1="170" x2="780" y2="170" stroke="#e2e8f0"/>
+
+    <text x="20" y="198" font-size="13" font-weight="600" fill="#0f172a">Vacío, sin pedidos</text>
+    <text x="210" y="198" font-size="12" fill="#0f172a">texto, sin botón</text>
+    <text x="560" y="198" font-size="12" fill="#475569">eliminar todos los pedidos</text>
+    <line x1="20" y1="214" x2="780" y2="214" stroke="#e2e8f0"/>
+
+    <text x="20" y="242" font-size="13" font-weight="600" fill="#0f172a">Con datos</text>
+    <text x="210" y="242" font-size="12" fill="#0f172a">Table, selección, Pagination, resultado en Notice</text>
+    <text x="560" y="242" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">/orders</text>
+
+    <rect x="20" y="262" width="760" height="28" rx="6" fill="#e0f2f1"/>
+    <text x="400" y="281" text-anchor="middle" font-size="11" fill="#0f172a">Loading, Notice y Pagination están en el paquete desde la versión 1.1.0 (paso C4)</text>
+  </g>
+</svg>

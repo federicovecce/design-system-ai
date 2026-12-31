@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 430" role="img" aria-labelledby="tb04 db04">
+  <title id="tb04">Reihenfolge der Komponenten: welche es im Repository schon gibt und welche du schreibst</title>
+  <desc id="db04">Acht Komponenten in der empfohlenen Reihenfolge, nummeriert, in drei Reihen. Button, Feld, Kontrollkästchen, Card, Grid, Combobox und Tabelle haben im Referenzordner schon Komponenten und Storys, mit dem Kapitel, das sie erklärt. Der Hinweis ist gestrichelt: Es gibt ihn im Referenzordner nicht, Kapitel 15 führt ihn unter den fehlenden Komponenten auf, und sein Code steht in diesem Anhang, mit demselben Vertrag wie der Notice, den das Paket des Repositorys seit Version 1.1.0 hat.</desc>
+  <rect width="800" height="430" fill="#ffffff"/>
+  <rect x="30" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="145" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">1. Button</text>
+  <text x="145" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Kapitel 3 und 8</text>
+  <text x="145" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">im Repository</text>
+  <rect x="280" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="395" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">2. Feld</text>
+  <text x="395" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Kapitel 3 und 8</text>
+  <text x="395" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">im Repository</text>
+  <rect x="530" y="40" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="645" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">3. Kontrollkästchen</text>
+  <text x="645" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Kapitel 15</text>
+  <text x="645" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">im Repository</text>
+  <rect x="30" y="150" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="145" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">4. Card</text>
+  <text x="145" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Kapitel 3 und 8</text>
+  <text x="145" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">im Repository</text>
+  <rect x="280" y="150" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="395" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">5. Grid</text>
+  <text x="395" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Kapitel 4 und 8</text>
+  <text x="395" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">im Repository</text>
+  <rect x="530" y="150" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="645" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">6. Combobox</text>
+  <text x="645" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Kapitel 4 und 8</text>
+  <text x="645" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">im Repository</text>
+  <rect x="30" y="260" width="230" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="145" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">7. Tabelle</text>
+  <text x="145" y="310" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Kapitel 4, 8 und 15</text>
+  <text x="145" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#047857">im Repository</text>
+  <rect x="280" y="260" width="230" height="90" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="395" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">8. Hinweis</text>
+  <text x="395" y="310" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Code in diesem Anhang</text>
+  <text x="395" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">hinzuzufügen</text>
+  <text x="30" y="384" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Grün: Komponente und Storys in design-system/chapter-15/ vorhanden. Gestrichelt: hinzuzufügen, nach demselben Schema:</text>
+  <text x="30" y="402" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Typen, Zustände, README, CSS, Storys und, wo es genügt, Beispiel-HTML. Varianten abzustimmen (Regeln 3 und 10).</text>
+</svg>

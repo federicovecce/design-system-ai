@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 330" role="img" aria-labelledby="t49 d49">
+  <title id="t49">Die Teile eines Internationalisierungssystems</title>
+  <desc id="d49">Vier Teile in einer Reihe führen zum Text auf dem Bildschirm: die aktuelle Sprache, zum Beispiel de; der Nachrichtenkatalog, ein Wörterbuch pro Sprache; die Übersetzungsfunktion t, die einen Schlüssel und Variablen erhält; das Format, das den Plural wählt und Zahlen und Datum mit Intl formatiert. Unter jedem Teil sein Name im Repository, in i18next und in react-intl.</desc>
+  <rect width="800" height="330" fill="#ffffff"/>
+  <defs>
+    <marker id="freccia49" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#1f6f78"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, sans-serif">
+    <rect x="20" y="30" width="160" height="84" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+    <text x="100" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Aktuelle Sprache</text>
+    <text x="100" y="80" text-anchor="middle" font-size="12" fill="#334155">ein Code: en, it, de-CH</text>
+    <text x="100" y="98" text-anchor="middle" font-size="12" fill="#334155">vom Benutzer gewählt</text>
+    <rect x="220" y="30" width="160" height="84" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+    <text x="300" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Katalog</text>
+    <text x="300" y="80" text-anchor="middle" font-size="12" fill="#334155">Wörterbuch je Sprache:</text>
+    <text x="300" y="98" text-anchor="middle" font-size="12" fill="#334155">Schlüssel → Text</text>
+    <rect x="420" y="30" width="160" height="84" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+    <text x="500" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Übersetzung</text>
+    <text x="500" y="80" text-anchor="middle" font-size="12" fill="#334155">t(Schlüssel, Variablen)</text>
+    <text x="500" y="98" text-anchor="middle" font-size="12" fill="#334155">sucht und ersetzt</text>
+    <rect x="620" y="30" width="160" height="84" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+    <text x="700" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Format</text>
+    <text x="700" y="80" text-anchor="middle" font-size="12" fill="#334155">Plurale, Zahlen, Datum:</text>
+    <text x="700" y="98" text-anchor="middle" font-size="12" fill="#334155">Regeln der Sprache</text>
+    <line x1="180" y1="72" x2="218" y2="72" stroke="#1f6f78" stroke-width="1.5" marker-end="url(#freccia49)"/>
+    <line x1="380" y1="72" x2="418" y2="72" stroke="#1f6f78" stroke-width="1.5" marker-end="url(#freccia49)"/>
+    <line x1="580" y1="72" x2="618" y2="72" stroke="#1f6f78" stroke-width="1.5" marker-end="url(#freccia49)"/>
+    <text x="20" y="156" font-size="12" font-weight="600" fill="#0f172a">Im Repository</text>
+    <text x="20" y="176" font-size="12" fill="#334155">LanguageProvider</text>
+    <text x="220" y="176" font-size="12" fill="#334155">messages.ts</text>
+    <text x="420" y="176" font-size="12" fill="#334155">useTranslator(): t()</text>
+    <text x="620" y="176" font-size="12" fill="#334155">plural() und Intl</text>
+    <line x1="20" y1="192" x2="780" y2="192" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="20" y="214" font-size="12" font-weight="600" fill="#0f172a">In i18next</text>
+    <text x="20" y="234" font-size="12" fill="#334155">lng, changeLanguage()</text>
+    <text x="220" y="234" font-size="12" fill="#334155">resources, namespaces</text>
+    <text x="420" y="234" font-size="12" fill="#334155">useTranslation(): t()</text>
+    <text x="620" y="234" font-size="12" fill="#334155">count, Suffixe wie _one</text>
+    <line x1="20" y1="250" x2="780" y2="250" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="20" y="272" font-size="12" font-weight="600" fill="#0f172a">In react-intl (FormatJS)</text>
+    <text x="20" y="292" font-size="12" fill="#334155">IntlProvider locale</text>
+    <text x="220" y="292" font-size="12" fill="#334155">messages</text>
+    <text x="420" y="292" font-size="12" fill="#334155">formatMessage()</text>
+    <text x="620" y="292" font-size="12" fill="#334155">ICU-Nachrichten</text>
+  </g>
+</svg>

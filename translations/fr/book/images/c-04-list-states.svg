@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="tc05 dc05">
+  <title id="tc05">Les états de l'écran de liste et les composants qui les affichent</title>
+  <desc id="dc05">Cinq lignes, une par état. Chargement&#160;: le composant Loading, sans texte, avec le scénario lent (slow) du serveur factice. Erreur&#160;: Notice avec le ton d'erreur et le bouton secondaire Retry, avec le scénario error. Vide avec filtres&#160;: le texte «&#8239;No orders match the filters&#8239;» et le bouton Remove filters. Vide sans commandes&#160;: un texte qui ne parle pas de filtres, sans bouton. Rempli&#160;: Table avec sélection, Pagination et le résultat des actions dans un Notice.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="20" y="28" font-size="12" font-weight="600" fill="#475569">État</text>
+    <text x="210" y="28" font-size="12" font-weight="600" fill="#475569">Ce qu'il affiche</text>
+    <text x="560" y="28" font-size="12" font-weight="600" fill="#475569">Comment l'essayer</text>
+    <line x1="20" y1="38" x2="780" y2="38" stroke="#cbd5e1"/>
+
+    <text x="20" y="66" font-size="13" font-weight="600" fill="#0f172a">Chargement</text>
+    <text x="210" y="66" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">&lt;Loading /&gt;</text>
+    <text x="560" y="66" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">?scenario=slow</text>
+    <line x1="20" y1="82" x2="780" y2="82" stroke="#e2e8f0"/>
+
+    <text x="20" y="110" font-size="13" font-weight="600" fill="#0f172a">Erreur</text>
+    <text x="210" y="110" font-size="12" fill="#0f172a">Notice ton erreur + Retry (secondaire)</text>
+    <text x="560" y="110" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">?scenario=error</text>
+    <line x1="20" y1="126" x2="780" y2="126" stroke="#e2e8f0"/>
+
+    <text x="20" y="154" font-size="13" font-weight="600" fill="#0f172a">Vide avec filtres</text>
+    <text x="210" y="154" font-size="12" fill="#0f172a">texte + Remove filters</text>
+    <text x="560" y="154" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">?q=nobody</text>
+    <line x1="20" y1="170" x2="780" y2="170" stroke="#e2e8f0"/>
+
+    <text x="20" y="198" font-size="13" font-weight="600" fill="#0f172a">Vide, sans commandes</text>
+    <text x="210" y="198" font-size="12" fill="#0f172a">texte, sans bouton</text>
+    <text x="560" y="198" font-size="12" fill="#475569">supprimer toutes les commandes</text>
+    <line x1="20" y1="214" x2="780" y2="214" stroke="#e2e8f0"/>
+
+    <text x="20" y="242" font-size="13" font-weight="600" fill="#0f172a">Rempli</text>
+    <text x="210" y="242" font-size="12" fill="#0f172a">Table + sélection, Pagination, résultat en Notice</text>
+    <text x="560" y="242" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#475569">/orders</text>
+
+    <rect x="20" y="262" width="760" height="28" rx="6" fill="#e0f2f1"/>
+    <text x="400" y="281" text-anchor="middle" font-size="11" fill="#0f172a">Loading, Notice et Pagination sont dans le paquet depuis la version 1.1.0 (étape C4)</text>
+  </g>
+</svg>

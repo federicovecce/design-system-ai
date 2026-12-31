@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 410" role="img" aria-labelledby="t36 d36">
+  <title id="t36">Sieben Prüfungen einer Token-Datei: gültiges JSON, Namen, Struktur, Typen, Werte, Referenzen und Hex</title>
+  <desc id="d36">Eine nummerierte Liste mit sieben Zeilen, jede mit einem Kästchen zum Abhaken: Die Datei ist gültiges JSON; kein Name beginnt mit $ oder enthält Punkte oder geschweifte Klammern; kein Objekt hat zugleich $value und Kinder; jeder Token hat einen Typ; jeder Wert hat die Form seines Typs; jede Referenz zeigt ohne Zyklen auf einen existierenden Token; der Hex-Wert passt zu den components.</desc>
+  <rect width="800" height="410" fill="#ffffff"/>
+  <text x="40" y="36" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Sieben Prüfungen einer Token-Datei</text>
+  <rect x="40" y="56" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="81" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">1</text>
+  <rect x="84" y="68" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="81" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Die Datei ist gültiges JSON.</text>
+  <rect x="40" y="102" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="127" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">2</text>
+  <rect x="84" y="114" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="127" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Kein Name beginnt mit $ oder enthält ., { oder }.</text>
+  <rect x="40" y="148" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="173" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">3</text>
+  <rect x="84" y="160" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="173" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Kein Objekt hat zugleich $value und Kinder.</text>
+  <rect x="40" y="194" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="219" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">4</text>
+  <rect x="84" y="206" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="219" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Jeder Token hat einen Typ: einen eigenen, geerbten oder von der Referenz.</text>
+  <rect x="40" y="240" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="265" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">5</text>
+  <rect x="84" y="252" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="265" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Jeder Wert hat die Form seines Typs: Farben und Abmessungen sind Objekte.</text>
+  <rect x="40" y="286" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="311" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">6</text>
+  <rect x="84" y="298" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="311" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Jede Referenz {...} zeigt auf einen existierenden Token, ohne Zyklen.</text>
+  <rect x="40" y="332" width="720" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="357" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#1f6f78">7</text>
+  <rect x="84" y="344" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b"/>
+  <text x="116" y="357" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Wo es einen hex gibt, passt er zu den components.</text>
+  <text x="40" y="398" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Kapitel 6 führt ein Skript ein, das diese Prüfungen der Reihe nach ausführt.</text>
+</svg>

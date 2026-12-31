@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="tc03 dc03">
+  <title id="tc03">Les couches de l'application et le paquet</title>
+  <desc id="dc03">À gauche, de haut en bas, les couches de l'application&#160;: les pages dans src/pages&#160;; les actions et les requêtes dans src/data/orders.ts&#160;; la frontière dans src/data/boundary.ts, qui transforme le texte du serveur en IsoDate, IsoInstant et OrderStatus&#160;; le serveur factice dans src/data/server.ts, qui parle en texte ISO. Les flèches descendent des pages vers le serveur, et les données remontent déjà typées. À droite, le paquet du design system&#160;: composants, tokens et thème, textes communs, formats et dates. Les pages utilisent le paquet pour l'apparence&#160;; la frontière utilise ses fonctions de lecture des dates. Les pages ne touchent jamais le serveur.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <defs>
+    <marker id="fc03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, sans-serif">
+    <text x="20" y="28" font-size="13" font-weight="600" fill="#0f172a">Application</text>
+
+    <rect x="20" y="40" width="420" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="36" y="62" font-size="12" font-weight="600" fill="#0f172a">Pages</text>
+    <text x="36" y="80" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">src/pages/ — ni texte, ni couleur, ni règle</text>
+
+    <rect x="20" y="112" width="420" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="36" y="134" font-size="12" font-weight="600" fill="#0f172a">Actions et requêtes</text>
+    <text x="36" y="152" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">src/data/orders.ts, useRequest, filtres, schéma</text>
+
+    <rect x="20" y="184" width="420" height="52" rx="8" fill="#e0f2f1" stroke="#185a62"/>
+    <text x="36" y="206" font-size="12" font-weight="600" fill="#0f172a">Frontière</text>
+    <text x="36" y="224" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">src/data/boundary.ts — texte ISO → IsoDate, IsoInstant</text>
+
+    <rect x="20" y="256" width="420" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+    <text x="36" y="278" font-size="12" font-weight="600" fill="#0f172a">Serveur factice</text>
+    <text x="36" y="296" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#475569">src/data/server.ts — quatre scénarios, via ?scenario</text>
+
+    <path d="M200 92 V110 M200 164 V182 M200 236 V254" stroke="#64748b" stroke-width="1.5" marker-end="url(#fc03)"/>
+    <path d="M260 254 V238 M260 182 V166 M260 110 V94" stroke="#185a62" stroke-width="1.5" marker-end="url(#fc03)"/>
+    <text x="272" y="246" font-size="10" fill="#185a62">données typées</text>
+
+    <text x="540" y="28" font-size="13" font-weight="600" fill="#0f172a">Paquet du design system</text>
+    <rect x="540" y="40" width="240" height="196" rx="8" fill="#ffffff" stroke="#185a62" stroke-width="1.5"/>
+    <text x="556" y="66" font-size="12" fill="#0f172a">Composants (Button, Table, Card…)</text>
+    <text x="556" y="94" font-size="12" fill="#0f172a">Tokens, thème clair et sombre</text>
+    <text x="556" y="122" font-size="12" fill="#0f172a">Textes communs en cinq langues</text>
+    <text x="556" y="150" font-size="12" fill="#0f172a">Formats&#160;: useFormatters, DateText</text>
+    <text x="556" y="178" font-size="12" fill="#0f172a">Dates&#160;: parseIsoDate, parseDate</text>
+    <text x="556" y="206" font-size="12" fill="#0f172a">Modèles d'écran</text>
+
+    <path d="M440 66 H538" stroke="#185a62" stroke-width="1.5" marker-end="url(#fc03)"/>
+    <text x="448" y="60" font-size="10" fill="#185a62">apparence</text>
+    <path d="M440 210 H538" stroke="#185a62" stroke-width="1.5" marker-end="url(#fc03)"/>
+    <text x="448" y="204" font-size="10" fill="#185a62">lecture des dates</text>
+
+    <text x="540" y="276" font-size="11" fill="#475569">Les pages n'importent pas server.ts&#160;:</text>
+    <text x="540" y="294" font-size="11" fill="#475569">tout passe par orders.ts et la frontière.</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t20 d20">
+  <title id="t20">Welche Lösung man wählt, wenn sich die Breite ändert</title>
+  <desc id="d20">Von einer Frage oben, "Was ändert sich?", zweigen drei Wege ab. Wenn sich ändert, wie viele Elemente nebeneinander stehen, reicht ein Grid oder ein flex-wrap, ohne Breakpoints. Wenn sich ändert, wo ein Element steht, brauchst du einen Layout-Breakpoint aus docs/breakpoint.md. Wenn sich ändert, was das Element ist, brauchst du eine neue Komponente mit ihrer README.</desc>
+  <defs>
+    <marker id="freccia20" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="340" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Welche Lösung wählen</text>
+
+  <rect x="250" y="50" width="300" height="50" rx="10" fill="#1f6f78"/>
+  <text x="400" y="81" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff">Was ändert sich mit dem Platz?</text>
+
+  <line x1="400" y1="100" x2="400" y2="130" stroke="#64748b" stroke-width="2"/>
+  <line x1="140" y1="130" x2="660" y2="130" stroke="#64748b" stroke-width="2"/>
+  <line x1="140" y1="130" x2="140" y2="158" stroke="#64748b" stroke-width="2" marker-end="url(#freccia20)"/>
+  <line x1="400" y1="130" x2="400" y2="158" stroke="#64748b" stroke-width="2" marker-end="url(#freccia20)"/>
+  <line x1="660" y1="130" x2="660" y2="158" stroke="#64748b" stroke-width="2" marker-end="url(#freccia20)"/>
+
+  <rect x="20" y="160" width="240" height="150" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="140" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Wie viele Elemente</text>
+  <text x="140" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Spalten, Cards, Chips</text>
+  <text x="140" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#1f6f78">Grid oder flex-wrap</text>
+  <text x="140" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">kein Breakpoint</text>
+
+  <rect x="280" y="160" width="240" height="150" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="400" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Wo ein Element steht</text>
+  <text x="400" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Menü, Seitenspalte</text>
+  <text x="400" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#1f6f78">Layout-Breakpoint</text>
+  <text x="400" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">aus docs/breakpoint.md</text>
+
+  <rect x="540" y="160" width="240" height="150" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="660" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Was das Element ist</text>
+  <text x="660" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Tabelle, die zu Cards wird</text>
+  <text x="660" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#1f6f78">Neue Komponente</text>
+  <text x="660" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#334155">mit ihrer README</text>
+
+  <text x="40" y="330" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Prüfe vor einer Media Query, ob ein Grid oder ein flex-wrap reicht.</text>
+</svg>

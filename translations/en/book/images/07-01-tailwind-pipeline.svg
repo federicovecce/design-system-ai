@@ -12,7 +12,7 @@
 
   <rect x="230" y="40" width="170" height="80" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="315" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Scanning</text>
-  <text x="315" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">finds text that looks like a class</text>
+  <text x="315" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#334155">finds class-like text</text>
 
   <rect x="430" y="40" width="170" height="80" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
   <text x="515" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Generation</text>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t5 d5">
+  <title id="t5">Anatomie eines Textfelds: Beschriftung, Feld und Meldung</title>
+  <desc id="d5">Ein Textfeld mit drei Teilen in einer Spalte: die Beschriftung oben, das Eingabefeld in der Mitte und ein Hinweistext darunter. Neben jedem Teil sagt eine Notiz, wozu er dient.</desc>
+  <defs>
+    <marker id="freccia5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="340" fill="#ffffff"/>
+
+  <text x="60" y="50" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Email</text>
+  <rect x="60" y="72" width="380" height="52" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="80" y="104" font-family="system-ui, sans-serif" font-size="18" fill="#64748b">name@example.com</text>
+  <text x="60" y="150" font-family="system-ui, sans-serif" font-size="16" fill="#334155">We only write to you about the order.</text>
+
+  <line x1="470" y1="42" x2="530" y2="42" stroke="#64748b" stroke-width="2" marker-end="url(#freccia5)"/>
+  <text x="545" y="38" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Beschriftung</text>
+  <text x="545" y="60" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Immer sichtbar.</text>
+  <text x="545" y="80" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Mit for an das Feld gebunden.</text>
+
+  <line x1="470" y1="98" x2="530" y2="98" stroke="#64748b" stroke-width="2" marker-end="url(#freccia5)"/>
+  <text x="545" y="94" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Feld</text>
+  <text x="545" y="116" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Rahmen border.input (3:1).</text>
+
+  <line x1="470" y1="152" x2="530" y2="152" stroke="#64748b" stroke-width="2" marker-end="url(#freccia5)"/>
+  <text x="545" y="148" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Meldung</text>
+  <text x="545" y="170" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Hinweis oder Fehler,</text>
+  <text x="545" y="190" font-family="system-ui, sans-serif" font-size="15" fill="#334155">immer sichtbar.</text>
+
+  <rect x="60" y="210" width="680" height="96" rx="12" fill="#f1f5f9"/>
+  <text x="80" y="242" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Der Platzhalter ist keine Beschriftung</text>
+  <text x="80" y="268" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Er verschwindet, sobald du tippst, und viele Screenreader lesen ihn</text>
+  <text x="80" y="290" font-family="system-ui, sans-serif" font-size="15" fill="#334155">nicht als Namen des Felds vor.</text>
+</svg>

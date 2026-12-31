@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 380" role="img" aria-labelledby="t54 d54">
+  <title id="t54">Die Umwandlungen zwischen Text und Daten, in beide Richtungen</title>
+  <desc id="d54">Schema mit zwei Wegen. Oben, von der Anzeige zu den Daten: Der vom Benutzer eingetippte Text läuft mit der Region durch parseDate, wird zu einem Date um lokale Mitternacht, dann zu einem ISO-Datum, das ins System kommt. Unten, von den Daten zur Anzeige: Das ISO-Datum wird zu einem Date um lokale Mitternacht, dann zeigt der Formatierer der Region es als Text, im Element time mit dem Attribut datetime. Die gestrichelte Linie in der Mitte markiert die Grenze zwischen Benutzer und System.</desc>
+  <rect width="800" height="380" fill="#ffffff"/>
+  <text x="30" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Vom eingetippten Text zu den Daten</text>
+  <rect x="30" y="44" width="170" height="56" rx="8" fill="#f8fafc" stroke="#64748b"/>
+  <text x="115" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Text des Benutzers</text>
+  <text x="115" y="86" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#475569">13.12.2026</text>
+  <line x1="200" y1="72" x2="240" y2="72" stroke="#1f6f78" stroke-width="2"/><polygon points="240,66 250,72 240,78" fill="#1f6f78"/>
+  <rect x="250" y="44" width="170" height="56" rx="8" fill="#e6f0f1" stroke="#1f6f78"/>
+  <text x="335" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">parseDate (Region)</text>
+  <text x="335" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">null, wenn nicht existent</text>
+  <line x1="420" y1="72" x2="460" y2="72" stroke="#1f6f78" stroke-width="2"/><polygon points="460,66 470,72 460,78" fill="#1f6f78"/>
+  <rect x="470" y="44" width="300" height="56" rx="8" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="620" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">isoDateFromDate(d)</text>
+  <text x="620" y="86" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0f172a">2026-12-13</text>
+  <line x1="30" y1="150" x2="770" y2="150" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+  <text x="400" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">Grenze: oben der Benutzer, unten das System</text>
+  <text x="30" y="186" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Von den Daten zur Anzeige</text>
+  <rect x="30" y="200" width="170" height="56" rx="8" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="115" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">ISO-Daten</text>
+  <text x="115" y="242" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0f172a">2026-12-13</text>
+  <line x1="200" y1="228" x2="240" y2="228" stroke="#1f6f78" stroke-width="2"/><polygon points="240,222 250,228 240,234" fill="#1f6f78"/>
+  <rect x="250" y="200" width="170" height="56" rx="8" fill="#f8fafc" stroke="#64748b"/>
+  <text x="335" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">dateFromIsoDate</text>
+  <text x="335" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">lokale Mitternacht</text>
+  <line x1="420" y1="228" x2="460" y2="228" stroke="#1f6f78" stroke-width="2"/><polygon points="460,222 470,228 460,234" fill="#1f6f78"/>
+  <rect x="470" y="200" width="300" height="56" rx="8" fill="#e6f0f1" stroke="#1f6f78"/>
+  <text x="620" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">formatters.date (Region)</text>
+  <text x="620" y="242" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0f172a">&lt;time datetime="2026-12-13"&gt;</text>
+  <text x="30" y="320" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Jede Umwandlung: eine Funktion pro Richtung. Keine Zeichenkette wird von Hand umgeschrieben.</text>
+</svg>

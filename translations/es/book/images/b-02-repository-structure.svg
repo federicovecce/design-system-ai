@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="tb02 db02">
+  <title id="tb02">La estructura del repositorio, carpeta por carpeta</title>
+  <desc id="db02">De la raíz del repositorio salen ocho carpetas o archivos: CLAUDE.md, tokens, components, src, docs, example-app, styles y .storybook. Cada uno tiene una línea de explicación: los tokens, el CSS de los componentes, los componentes React con las historias, los diccionarios y los formatos, las fechas y las zonas horarias, las reglas de uso, la aplicación de prueba, el punto de entrada de Tailwind y la configuración de Storybook.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <rect x="290" y="12" width="220" height="32" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="400" y="33" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">raíz del repositorio</text>
+
+  <!-- row 1 -->
+  <rect x="30" y="70" width="170" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="115" y="96" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">CLAUDE.md</text>
+  <text x="115" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">reglas que la IA lee</text>
+  <text x="115" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">antes de cada cambio</text>
+  <text x="115" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">y antes del código</text>
+
+  <rect x="220" y="70" width="170" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="305" y="96" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">tokens/</text>
+  <text x="305" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">tokens.json y los scripts</text>
+  <text x="305" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">que generan los archivos</text>
+  <text x="305" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">archivos CSS y TS generados</text>
+
+  <rect x="410" y="70" width="170" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="495" y="96" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">components/</text>
+  <text x="495" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">CSS y HTML de cada</text>
+  <text x="495" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">componente, con README</text>
+
+  <rect x="600" y="70" width="170" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="685" y="96" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">src/</text>
+  <text x="685" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">componentes React e</text>
+  <text x="685" y="129" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">historias en ui/, idiomas</text>
+  <text x="685" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">y formatos en i18n/, fechas</text>
+  <text x="685" y="159" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">y zonas horarias en date/</text>
+
+  <!-- row 2 -->
+  <rect x="30" y="200" width="170" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="115" y="226" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">docs/</text>
+  <text x="115" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">reglas de uso y</text>
+  <text x="115" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">puntos de corte de página</text>
+
+  <rect x="220" y="200" width="170" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="305" y="226" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">example-app/</text>
+  <text x="305" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">aplicación de prueba</text>
+  <text x="305" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">que usa solo src/</text>
+
+  <rect x="410" y="200" width="170" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="495" y="226" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">styles/</text>
+  <text x="495" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">entrada de Tailwind</text>
+  <text x="495" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">y comprobación de clases</text>
+
+  <rect x="600" y="200" width="170" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="685" y="226" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">.storybook/</text>
+  <text x="685" y="248" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">configuración del catálogo:</text>
+  <text x="685" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">selectores de idioma, zona</text>
+  <text x="685" y="280" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">horaria, formato, tema</text>
+  <text x="685" y="296" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">y marca</text>
+</svg>

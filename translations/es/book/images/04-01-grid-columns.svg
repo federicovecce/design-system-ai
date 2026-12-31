@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="t8 d8">
+  <title id="t8">La cuadrícula se adapta al ancho: tres columnas en una pantalla ancha, una en una pantalla estrecha</title>
+  <desc id="d8">Dos disposiciones de la misma cuadrícula de tarjetas. Arriba, en una pantalla ancha, tres columnas una al lado de otra. Abajo, en una pantalla estrecha, las mismas tarjetas una debajo de otra. El ancho mínimo de una columna decide cuándo la cuadrícula pasa de tres columnas a una.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <!-- Pantalla ancha -->
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Pantalla ancha: tres columnas</text>
+  <rect x="40" y="50" width="220" height="110" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="290" y="50" width="220" height="110" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="540" y="50" width="220" height="110" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="150" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Order 1042</text>
+  <text x="400" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Order 1043</text>
+  <text x="650" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Order 1044</text>
+
+  <!-- Pantalla estrecha -->
+  <text x="40" y="200" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Pantalla estrecha: una columna</text>
+  <rect x="40" y="216" width="720" height="40" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="40" y="266" width="720" height="40" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="40" y="316" width="720" height="40" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="60" y="242" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Order 1042</text>
+  <text x="60" y="292" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Order 1043</text>
+  <text x="60" y="342" font-family="system-ui, sans-serif" font-size="16" fill="#334155">Order 1044</text>
+</svg>

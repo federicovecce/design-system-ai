@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 420" role="img" aria-labelledby="t6 d6">
+  <title id="t6">Vier Zustände des Textfelds: Standard, Fokus, Fehler, deaktiviert</title>
+  <desc id="d6">Vier Felder in einem Raster von 2 mal 2. Standard hat einen grauen Rahmen. Fokus hat einen deutlich sichtbaren petrolfarbenen Umriss. Fehler hat einen roten Rahmen und darunter eine Meldung. Deaktiviert hat einen hellgrauen Hintergrund und abgeschwächten Text.</desc>
+  <rect width="800" height="420" fill="#ffffff"/>
+
+  <!-- Default -->
+  <text x="40" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Standard</text>
+  <rect x="40" y="52" width="320" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="58" y="82" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">name@example.com</text>
+
+  <!-- Focus -->
+  <text x="440" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Tastaturfokus</text>
+  <rect x="440" y="52" width="320" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="436" y="48" width="328" height="56" rx="10" fill="none" stroke="#1f6f78" stroke-width="3"/>
+  <text x="458" y="82" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">name@</text>
+
+  <!-- Error -->
+  <text x="40" y="158" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Fehler</text>
+  <rect x="40" y="174" width="320" height="48" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <text x="58" y="204" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">abc</text>
+  <text x="40" y="248" font-family="system-ui, sans-serif" font-size="15" fill="#b91c1c">Enter a valid email address.</text>
+
+  <!-- Disabled -->
+  <text x="440" y="158" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Deaktiviert</text>
+  <rect x="440" y="174" width="320" height="48" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="458" y="204" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">WELCOME10</text>
+
+  <text x="40" y="312" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Der Fehlerzustand nutzt drei Signale: den Rahmen, die Textmeldung und aria-invalid.</text>
+  <text x="40" y="340" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Der Rahmen allein genügt nicht: Auch wer keine Farben sieht, muss den Fehler erkennen.</text>
+  <text x="40" y="380" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Das deaktivierte Feld ist von der Kontrastanforderung ausgenommen, bleibt aber lesbar.</text>
+</svg>

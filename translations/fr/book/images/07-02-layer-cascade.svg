@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t14 d14">
+  <title id="t14">Ordre des couches de Tailwind et place du CSS hors de toute couche</title>
+  <desc id="d14">Cinq bandes, de la plus forte à la plus faible. En haut, le CSS hors de toute couche, comme tokens.css et button.css, qui l'emporte sur toutes les couches. Puis, dans l'ordre : utilities, components, base avec le reset, theme avec les variables.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+
+  <text x="30" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">Gagne</text>
+  <text x="30" y="318" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">Perd</text>
+
+  <rect x="150" y="44" width="620" height="48" rx="8" fill="#1f6f78"/>
+  <text x="170" y="74" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#ffffff">CSS sans couche</text>
+  <text x="400" y="74" font-family="system-ui, sans-serif" font-size="14" fill="#ffffff">tokens.css, button.css : bat toutes les couches</text>
+
+  <rect x="150" y="104" width="620" height="48" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="170" y="134" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">utilities</text>
+  <text x="400" y="134" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#0f172a">.p-md, .bg-action-primary</text>
+
+  <rect x="150" y="164" width="620" height="48" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="170" y="194" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">components</text>
+  <text x="400" y="194" font-family="system-ui, sans-serif" font-size="14" fill="#334155">CSS de composant écrit dans une couche</text>
+
+  <rect x="150" y="224" width="620" height="48" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="170" y="254" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">base</text>
+  <text x="400" y="254" font-family="system-ui, sans-serif" font-size="14" fill="#334155">preflight : reset des marges et du padding</text>
+
+  <rect x="150" y="284" width="620" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="170" y="314" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">theme</text>
+  <text x="400" y="314" font-family="system-ui, sans-serif" font-size="14" fill="#334155">variables dans :root</text>
+</svg>

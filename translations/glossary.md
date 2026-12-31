@@ -138,7 +138,7 @@ Dove il termine dipende dal titolo ancora da scegliere (0.1), la voce lo dice.
 | ora legale | daylight saving time | Sommerzeit | horario de verano | heure d'été | |
 | archivio dei fusi IANA | IANA time zone database | IANA-Zeitzonendatenbank | base de datos de zonas horarias de la IANA | base de données des fuseaux horaires de l'IANA | |
 | ricorrenza | recurrence | Wiederholung | recurrencia | récurrence | |
-| giorni lavorativi | business days | Werktage | días hábiles | jours ouvrés | |
+| giorni lavorativi | business days | Arbeitstage | días hábiles | jours ouvrés | DE: non "Werktage", che comprende il sabato (correzione C in fase 5) |
 | festività | holidays | Feiertage | días festivos | jours fériés | |
 
 *Tabella 5: lingua, formati, date e fusi.*

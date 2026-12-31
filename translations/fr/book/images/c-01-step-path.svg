@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="tc01 dc01">
+  <title id="tc01">Les étapes de l'annexe C en cinq phases</title>
+  <desc id="dc01">Cinq colonnes, de gauche à droite. Fondations&#160;: C1 projet, C2 le CLAUDE.md de l'application, C3 vérifications, C4 composants manquants dans le paquet, C5 textes. Données et structure&#160;: C6 serveur factice et états de la requête, C7 dates à la frontière, C8 barre supérieure, barre latérale et connexion. Écrans&#160;: C9 liste et détail, C10 formulaire, C11 actions destructives, C12 préférences et thèmes. IA et vérification&#160;: C13 demande complète, C14 clavier et tests. Mise en production&#160;: C15 publication, C16 mise à jour du paquet, C17 clôture et test avec l'assistant. En dessous, une bande&#160;: avant les phases, les décisions&#160;; C4 est la seule étape qui revient au paquet, avec la version 1.1.0.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <rect x="20" y="20" width="760" height="34" rx="8" fill="#f1f5f9"/>
+  <text x="400" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Avant de commencer&#160;: les décisions (nom et version du paquet, router, validation, serveur, publication)</text>
+
+  <g font-family="system-ui, sans-serif">
+    <!-- column 1 -->
+    <text x="92" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">1. Fondations</text>
+    <rect x="20" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="34" y="124" font-size="12" fill="#0f172a">C1 Projet</text>
+    <text x="34" y="152" font-size="12" fill="#0f172a">C2 CLAUDE.md</text>
+    <text x="34" y="180" font-size="12" fill="#0f172a">C3 Vérifications</text>
+    <rect x="28" y="190" width="128" height="26" rx="6" fill="#e0f2f1" stroke="#185a62"/>
+    <text x="34" y="208" font-size="12" fill="#0f172a">C4 Composants</text>
+    <text x="34" y="236" font-size="12" fill="#0f172a">C5 Textes</text>
+
+    <!-- column 2 -->
+    <text x="246" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">2. Données et structure</text>
+    <rect x="174" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="188" y="124" font-size="12" fill="#0f172a">C6 Serveur factice</text>
+    <text x="188" y="152" font-size="11" fill="#0f172a">C7 Dates, frontière</text>
+    <text x="188" y="180" font-size="12" fill="#0f172a">C8 Barres et menu</text>
+
+    <!-- column 3 -->
+    <text x="400" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">3. Écrans</text>
+    <rect x="328" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="342" y="124" font-size="11" fill="#0f172a">C9 Liste, détail</text>
+    <text x="342" y="152" font-size="12" fill="#0f172a">C10 Formulaire</text>
+    <text x="342" y="180" font-size="12" fill="#0f172a">C11 Suppression</text>
+    <text x="342" y="208" font-size="12" fill="#0f172a">C12 Préférences</text>
+
+    <!-- column 4 -->
+    <text x="554" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">4. IA, vérification</text>
+    <rect x="482" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="496" y="124" font-size="12" fill="#0f172a">C13 Prompt complet</text>
+    <text x="496" y="152" font-size="12" fill="#0f172a">C14 Clavier, tests</text>
+
+    <!-- column 5 -->
+    <text x="708" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">5. Mise en production</text>
+    <rect x="636" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="650" y="124" font-size="12" fill="#0f172a">C15 Publication</text>
+    <text x="650" y="152" font-size="12" fill="#0f172a">C16 Mise à jour</text>
+    <text x="650" y="180" font-size="12" fill="#0f172a">C17 Clôture</text>
+
+    <!-- arrows between columns -->
+    <path d="M164 270 h10 M318 270 h10 M472 270 h10 M626 270 h10" stroke="#64748b" stroke-width="1.5"/>
+
+    <rect x="20" y="312" width="760" height="34" rx="8" fill="#e0f2f1"/>
+    <text x="400" y="334" text-anchor="middle" font-size="12" fill="#0f172a">En vert, l'étape qui revient au paquet&#160;: C4, avec la version 1.1.0</text>
+  </g>
+</svg>
