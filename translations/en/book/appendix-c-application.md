@@ -117,7 +117,7 @@ Every choice in the table was made by the user, on the assistant's proposal. No 
 
 **Goal.** A Vite project with React, TypeScript, and Tailwind that installs the package and uses its theme.
 
-The English code base includes only package 1.1.0, which the application uses. The 1.0.0 steps tell how the application was built, and step C16 tells what changed.
+The English code base includes both packages, 1.0.0 and 1.1.0, in the `package/` folder. The application uses 1.1.0; the 1.0.0 steps can be redone with the first archive, and step C16 moves to 1.1.0.
 
 **The request.**
 

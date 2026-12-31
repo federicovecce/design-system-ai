@@ -117,7 +117,7 @@ Jede Wahl in der Tabelle hat der Benutzer getroffen, auf Vorschlag des Assistent
 
 **Ziel.** Ein Vite-Projekt mit React, TypeScript und Tailwind, das das Paket installiert und dessen Theme verwendet.
 
-Die englische Codebasis enthält nur das Paket 1.1.0, das die Anwendung verwendet. Die Schritte mit 1.0.0 erzählen, wie die Anwendung gebaut wurde, und Schritt C16 erzählt, was sich geändert hat.
+Die englische Codebasis enthält beide Pakete, 1.0.0 und 1.1.0, im Ordner `package/`. Die Anwendung verwendet 1.1.0; die Schritte mit 1.0.0 lassen sich mit dem ersten Archiv wiederholen, und Schritt C16 wechselt auf 1.1.0.
 
 **Die Anfrage.**
 

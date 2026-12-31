@@ -24,10 +24,11 @@ const TITOLO = L.titolo;
 const SOTTOTITOLO = L.sottotitolo;
 const AUTORE = L.autore;
 const ANNO = L.anno;
-const REPOSITORY = L.repository;
+const REPOSITORY = L.indirizzoCodice;
 const ISBN = L.isbn;
-// QR code del repository, generato una volta con il pacchetto npm qrcode (correzione M).
-const QR_REPOSITORY = readFileSync(join(qui, 'qr-repository.svg'), 'utf8');
+// QR code del repository, generato una volta con il pacchetto npm qrcode (correzione M):
+// qr-repository.svg per l'italiano, qr-repository-translations.svg (translations/code) per le traduzioni.
+const QR_REPOSITORY = readFileSync(L.qr, 'utf8');
 
 // ---------------------------------------------------------------- Markdown
 

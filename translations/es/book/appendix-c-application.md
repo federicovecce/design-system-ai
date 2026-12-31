@@ -117,7 +117,7 @@ Cada elección de la tabla la tomó el usuario, a propuesta del asistente. Ningu
 
 **Objetivo.** Un proyecto Vite con React, TypeScript y Tailwind que instala el paquete y usa su tema.
 
-La base de código en inglés incluye solo el paquete 1.1.0, el que usa la aplicación. Los pasos con la 1.0.0 cuentan cómo se construyó la aplicación, y el paso C16 cuenta qué cambió.
+La base de código en inglés incluye los dos paquetes, 1.0.0 y 1.1.0, en la carpeta `package/`. La aplicación usa la 1.1.0; los pasos con la 1.0.0 se pueden repetir con el primer archivo, y el paso C16 pasa a la 1.1.0.
 
 **La petición.**
 

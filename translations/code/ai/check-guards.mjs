@@ -59,20 +59,21 @@ const touchedChecks = (files) =>
 
 const [mode, value] = process.argv.slice(2);
 const errors = [];
+const checkFiles = (n) => `${n} check ${n === 1 ? 'file' : 'files'}`;
 
 if (mode === '--message' && value) {
   // Lines that start with # are git comments, not the message.
   const message = readFileSync(value, 'utf8').split('\n').filter((r) => !r.startsWith('#')).join('\n');
   const touched = touchedChecks(git('diff', '--cached', '--name-only'));
   if (touched.length && !LINE.test(message)) {
-    errors.push(`the commit modifies ${touched.length} check files:\n${touched.map((f) => `    ${f}`).join('\n')}`);
+    errors.push(`the commit modifies ${checkFiles(touched.length)}:\n${touched.map((f) => `    ${f}`).join('\n')}`);
   }
 } else if (mode === '--from' && value) {
   const commits = git('rev-list', '--no-merges', `${value}..HEAD`).split('\n').filter(Boolean);
   for (const c of commits) {
     const touched = touchedChecks(git('diff-tree', '--no-commit-id', '--name-only', '-r', c));
     if (touched.length && !LINE.test(git('log', '-1', '--format=%B', c))) {
-      errors.push(`${c.slice(0, 7)} modifies ${touched.length} check files:\n${touched.map((f) => `    ${f}`).join('\n')}`);
+      errors.push(`${c.slice(0, 7)} modifies ${checkFiles(touched.length)}:\n${touched.map((f) => `    ${f}`).join('\n')}`);
     }
   }
 } else {

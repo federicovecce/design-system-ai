@@ -6,7 +6,8 @@
 // Senza file controlla tutti i capitoli tradotti. Esce con 1 se c'è almeno un errore; gli avvisi non bloccano.
 //
 // Errori: struttura diversa (titoli, tabelle, figure, blocchi di codice, didascalie e loro numeri),
-// URL diversi, nomi italiani nei blocchi di codice, percorsi citati che non esistono nella base inglese,
+// URL diversi (esclusi gli indirizzi localhost, che la base inglese cambia: parametri e nomi delle storie),
+// nomi italiani nei blocchi di codice, percorsi citati che non esistono nella base inglese,
 // immagini o capitoli collegati che mancano, paragrafi con italiano rimasto, scheda HTML assente,
 // lunghezza complessiva fuori soglia.
 // Avvisi: numeri dell'originale che mancano, termini da non usare del glossario, sezioni con
@@ -72,7 +73,10 @@ function analizza(testo) {
   const num = (re) => [...tutto.matchAll(re)].map((m) => m[1]);
   r.didascalieFig = num(/^\s*\*(?:Figura|Figure|Abbildung)\s+([\dA-Z]+\.\d+)\s*:/gm);
   r.didascalieTab = num(/^\s*\*(?:Tabella|Table|Tabelle|Tabla|Tableau)\s+([\dA-Z]+\.\d+)\s*:/gm);
-  r.url = [...testo.matchAll(/https?:\/\/[^\s)>\]`"'*]+/g)].map((m) => m[0].replace(/[.,;:]+$/, '')).sort();
+  r.url = [...testo.matchAll(/https?:\/\/[^\s)>\]`"'*]+/g)]
+    .map((m) => m[0].replace(/[.,;:]+$/, ''))
+    .filter((u) => !/^https?:\/\/localhost[:/]/.test(u))
+    .sort();
   r.numeri = [...r.prosa.map((p) => p.pulito).join(' ').matchAll(/\d+/g)].map((m) => m[0]);
   r.inline = [...testo.matchAll(/`([^`\n]+)`/g)].map((m) => m[1]);
   r.parole = r.sezioni.reduce((s, x) => s + x.parole, 0);

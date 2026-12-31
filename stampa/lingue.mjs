@@ -293,6 +293,10 @@ export function lingua(argv = process.argv.slice(2)) {
     autore: AUTORE,
     anno: ANNO,
     repository: REPOSITORY,
+    // Indirizzo stampato (colophon, copertina) e QR: le traduzioni portano alla base di codice inglese.
+    // `repository` resta la radice, da cui l'EPUB costruisce i collegamenti ai file.
+    indirizzoCodice: originale ? REPOSITORY : `${REPOSITORY}/tree/main/translations/code`,
+    qr: join(qui, originale ? 'qr-repository.svg' : 'qr-repository-translations.svg'),
     cartella,
     capitoli,
     uscite,

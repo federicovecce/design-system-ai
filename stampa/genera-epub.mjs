@@ -337,7 +337,7 @@ const colophon = () => pagina(L.epub.colophon, `<section epub:type="copyright-pa
 <p>${esc(L.colophon.licenza)}</p>${L.colophon.traduzione ? `
 <p>${L.colophon.traduzione}</p>` : ''}
 <p>${esc(L.colophon.edizioneEbook)}</p>
-<p><strong>${esc(L.colophon.codiceTitolo)}</strong><br/>${esc(L.colophon.codiceEpub)} <a href="${URL_REPOSITORY}">${esc(REPOSITORY)}</a></p>
+<p><strong>${esc(L.colophon.codiceTitolo)}</strong><br/>${esc(L.colophon.codiceEpub)} <a href="https://${L.indirizzoCodice}">${esc(L.indirizzoCodice)}</a></p>
 </section>`);
 
 // ---------------------------------------------------------------- Chrome (figure e copertina)

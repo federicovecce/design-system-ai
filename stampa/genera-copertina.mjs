@@ -81,7 +81,7 @@ body { position: relative; background: #0f172a; color: #f8fafc; font-family: 'Se
     <p class="apre">${esc(L.copertina.apre)}</p>
 ${L.copertina.retro.map((p) => `    <p>${esc(p)}</p>`).join('\n')}
   </div>
-  <div class="repo">${esc(L.copertina.repository)}<br><b>${esc(L.repository)}</b></div>
+  <div class="repo">${esc(L.copertina.repository)}<br><b>${esc(L.indirizzoCodice)}</b></div>
 </div>
 <script>
 // Un titolo tradotto più lungo dell'originale si rimpicciolisce finché ogni riga sta nella larghezza.
