@@ -1,11 +1,9 @@
 <!--
 Livello: intermedio
 Dipendenze: capitolo 10
-Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+Stato: pubblicato nella prima edizione (v1.0.0, 28/12/2026)
 -->
 # Capitolo 11: formati e preferenze dell'utente
-
-> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai separare la lingua dal formato, raccogliere le preferenze dell'utente e formattare e leggere numeri, importi e date secondo la regione.
 

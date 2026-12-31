@@ -110,7 +110,7 @@ Poi apri il [capitolo 1](book/01-perche-un-design-system.md) e segui i capitoli 
 
 ## Stato del progetto
 
-Tutti i capitoli, le appendici e il codice sono nel repository. Il PDF del libro non è nel repository, perché è un file generato: si scarica dalla [release](https://github.com/federicovecce/design-system-ai/releases/latest) e si rifà con `node stampa/genera-pdf.mjs`. Il libro è in revisione: ogni capitolo porta la riga BOZZA finché il testo non è approvato.
+Tutti i capitoli, le appendici e il codice sono nel repository. Il PDF del libro non è nel repository, perché è un file generato: si scarica dalla [release](https://github.com/federicovecce/design-system-ai/releases/latest) e si rifà con `node stampa/genera-pdf.mjs`. Il libro è alla prima edizione (release v1.0.0): le correzioni arrivano dal repository.
 
 - [x] [Capitolo 1: perché un design system aiuta l'AI](book/01-perche-un-design-system.md) · design system: [`capitolo-01`](design-system/capitolo-01/)
 - [x] [Capitolo 2: token di design](book/02-token-di-design.md) · design system: [`capitolo-02`](design-system/capitolo-02/)

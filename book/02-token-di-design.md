@@ -1,11 +1,9 @@
 <!--
 Livello: base
 Dipendenze: capitolo 1
-Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+Stato: pubblicato nella prima edizione (v1.0.0, 28/12/2026)
 -->
 # Capitolo 2: token di design
-
-> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: base.** Alla fine del capitolo saprai definire i token in formato DTCG, distinguere primitivi e semantici, dare loro un nome e controllare il contrasto delle coppie di colori.
 

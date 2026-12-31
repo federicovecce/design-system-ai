@@ -1,11 +1,9 @@
 <!--
 Livello: base
 Dipendenze: capitoli 1 e 2
-Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+Stato: pubblicato nella prima edizione (v1.0.0, 28/12/2026)
 -->
 # Capitolo 3: componenti base
-
-> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: base.** Alla fine del capitolo saprai costruire e documentare pulsante, campo di testo e card, con varianti, stati e accessibilità.
 

@@ -1,11 +1,9 @@
 <!--
 Livello: avanzato
 Dipendenze: capitoli 6-16, Appendice B
-Stato: bozza del 23/12/2026 alle ore 10:31, da rivedere
+Stato: pubblicato nella prima edizione (v1.0.0, 28/12/2026)
 -->
 # Capitolo 17: verifica
-
-> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: avanzato.** Alla fine del capitolo saprai dire che cosa controllano davvero i controlli automatici, provarli rompendoli e rileggere a mano ciò che non coprono.
 

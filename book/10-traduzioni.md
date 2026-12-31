@@ -1,11 +1,9 @@
 <!--
 Livello: intermedio
 Dipendenze: capitoli 8 e 9
-Stato: bozza del 24/12/2026 alle ore 19:50, da rivedere
+Stato: pubblicato nella prima edizione (v1.0.0, 28/12/2026)
 -->
 # Capitolo 10: traduzioni e localizzazione
-
-> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai togliere i testi dal codice usando chiavi e dizionari, gestire plurali e formati, e tradurre le chiavi mancanti con l'AI sotto il tuo controllo.
 

@@ -1,11 +1,9 @@
 <!--
 Livello: intermedio
 Dipendenze: capitoli 2 e 5
-Stato: bozza del 24/12/2026 alle ore 19:50, da rivedere
+Stato: pubblicato nella prima edizione (v1.0.0, 28/12/2026)
 -->
 # Capitolo 6: dai token al codice
-
-> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai generare `tokens.css` e `tokens.ts` da `tokens.json` con uno script di build, e controllare che restino allineati.
 

@@ -1,11 +1,9 @@
 <!--
 Livello: intermedio
 Dipendenze: capitoli 4, 8, 11, 12, 13 e 14
-Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+Stato: pubblicato nella prima edizione (v1.0.0, 28/12/2026)
 -->
 # Capitolo 15: schermate enterprise
-
-> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai comporre una schermata con filtri, tabella, dettaglio e azioni di gruppo, gestirne gli stati e chiederla per intero all'AI.
 

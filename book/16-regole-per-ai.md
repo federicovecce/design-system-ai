@@ -1,11 +1,9 @@
 <!--
 Livello: intermedio
 Dipendenze: capitoli 1-15, Appendice B
-Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+Stato: pubblicato nella prima edizione (v1.0.0, 28/12/2026)
 -->
 # Capitolo 16: regole per l'AI
-
-> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai scrivere regole che l'assistente segue, metterle ognuna al suo posto e verificare che funzionino.
 

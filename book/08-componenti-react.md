@@ -1,11 +1,9 @@
 <!--
 Livello: intermedio
 Dipendenze: capitoli 3, 4, 6 e 7
-Stato: bozza del 24/12/2026 alle ore 11:52, da rivedere
+Stato: pubblicato nella prima edizione (v1.0.0, 28/12/2026)
 -->
 # Capitolo 8: componenti in React
-
-> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai scrivere i componenti in React e TypeScript, con varianti e regole di accessibilità controllate dai tipi, e usarli in un'applicazione.
 

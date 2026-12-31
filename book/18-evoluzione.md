@@ -1,11 +1,9 @@
 <!--
 Livello: avanzato
 Dipendenze: capitoli 2, 16 e 17, Appendici A e B
-Stato: bozza del 23/12/2026 alle ore 09:21, da rivedere
+Stato: pubblicato nella prima edizione (v1.0.0, 28/12/2026)
 -->
 # Capitolo 18: evoluzione
-
-> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: avanzato.** Alla fine del capitolo saprai cambiare il design system senza rompere le applicazioni: aggiungere, rinominare, ritirare, avvisare e decidere chi approva.
 

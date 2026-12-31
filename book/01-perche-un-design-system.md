@@ -1,11 +1,9 @@
 <!--
 Livello: base
 Dipendenze: nessuna
-Stato: bozza del 24/12/2026 alle ore 19:50, da rivedere
+Stato: pubblicato nella prima edizione (v1.0.0, 28/12/2026)
 -->
 # Capitolo 1: perché un design system aiuta l'AI
-
-> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: base.** Alla fine del capitolo saprai spiegare perché un assistente AI produce interfacce generiche e quali tre parti di un design system gli danno il contesto che manca.
 

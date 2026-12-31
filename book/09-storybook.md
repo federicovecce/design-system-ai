@@ -1,11 +1,9 @@
 <!--
 Livello: intermedio
 Dipendenze: capitolo 8
-Stato: bozza del 23/12/2026 alle ore 10:31, da rivedere
+Stato: pubblicato nella prima edizione (v1.0.0, 28/12/2026)
 -->
 # Capitolo 9: Storybook
-
-> **BOZZA** del 25/12/2026 alle ore 17:48, da rivedere.
 
 **Livello: intermedio.** Alla fine del capitolo saprai documentare i componenti in Storybook con una storia per ogni stato, e provarne accessibilità e interazioni.
 
