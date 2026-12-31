@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Button with Tailwind</title>
+  <link rel="stylesheet" href="../dist/app.css">
+</head>
+<body class="flex flex-col items-start gap-lg bg-surface-default p-lg font-sans text-text-default">
+  <!-- Same look as the button component, written with the theme utilities:
+       twenty-five classes, against the component's two (button button--primary).
+       The disabled button shows why the disabled: variants are needed too. -->
+  <div class="flex gap-sm">
+    <button type="button"
+      class="inline-flex min-h-target-min items-center justify-center gap-sm rounded-md border border-transparent bg-action-primary px-md py-sm font-sans text-md leading-body font-medium text-text-on-action cursor-pointer hover:bg-action-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:border-border-default disabled:bg-surface-subtle disabled:text-text-muted">
+      Save
+    </button>
+    <button type="button" disabled
+      class="inline-flex min-h-target-min items-center justify-center gap-sm rounded-md border border-transparent bg-action-primary px-md py-sm font-sans text-md leading-body font-medium text-text-on-action cursor-pointer hover:bg-action-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:border-border-default disabled:bg-surface-subtle disabled:text-text-muted">
+      Save
+    </button>
+  </div>
+
+  <!-- Container: the class changes with the width of the container, not of the window. -->
+  <div class="@container w-full rounded-md border border-border-default p-md">
+    <p class="text-sm text-text-secondary @md:text-md">Text that changes with the width of the container.</p>
+  </div>
+
+  <!-- aria-invalid variant: the border changes with the attribute, as in the input component.
+       Even written with utilities, the field has a label and a linked message. -->
+  <div class="flex flex-col gap-xs">
+    <label class="text-sm font-medium" for="code">Discount code</label>
+    <input class="rounded-sm border border-border-input p-sm text-md aria-invalid:border-border-danger"
+      id="code" type="text" aria-invalid="true" aria-describedby="code-error">
+    <p class="text-sm text-text-danger" id="code-error">The code is not valid.</p>
+  </div>
+</body>
+</html>

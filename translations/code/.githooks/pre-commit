@@ -1,0 +1,13 @@
+#!/bin/sh
+# Check before the commit (chapter 17). Activate it once per copy of the repository:
+#   git config core.hooksPath .githooks
+# It runs the same checks that CLAUDE.md asks for before closing a piece of work.
+# It can be skipped with git commit --no-verify: that is why it does not replace a pipeline.
+# It checks the files as they are in the folder, not only the staged changes: a fix not yet
+# added to the commit makes it pass all the same.
+set -e
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root"
+node ai/check-rules.mjs
+cd design-system/chapter-15
+npm run check --silent

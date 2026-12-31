@@ -1,0 +1,26 @@
+/* Tailwind with the design system theme: the utilities come from the tokens. */
+@import "tailwindcss";
+@import "@federicovecce/design-system/theme.css";
+
+/* The page background and text are theme roles: in the dark theme without this rule
+   the light text would fall on the browser's white background (rule 15, contrast per theme). */
+body {
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+}
+
+/* Hierarchy of the page titles. The Tailwind reset removes size and weight from headings:
+   we put them back with the tokens. The component titles (for example .card__title) have their own class
+   and stay as they are. */
+@layer base {
+  h1 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-default);
+  }
+  h2 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-default);
+  }
+}

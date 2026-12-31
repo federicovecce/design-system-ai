@@ -1,0 +1,84 @@
+{
+  "name": "@federicovecce/design-system",
+  "version": "1.1.0",
+  "license": "GPL-3.0-only",
+  "description": "Design system of chapter 15: enterprise screens, checkbox and table selection",
+  "type": "module",
+  "files": [
+    "dist-lib",
+    "tokens/tokens.css",
+    "tokens/theme.css",
+    "tokens/tokens.json",
+    "docs/usage-rules.md",
+    "docs/breakpoint.md",
+    "docs/enterprise-screens.md",
+    "src/i18n/glossary.md"
+  ],
+  "types": "./dist-lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/types/index.d.ts",
+      "import": "./dist-lib/index.js",
+      "default": "./dist-lib/index.js"
+    },
+    "./components.css": "./dist-lib/components.css",
+    "./tokens.css": "./tokens/tokens.css",
+    "./theme.css": "./tokens/theme.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "validate:tokens": "node tokens/validate.mjs",
+    "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
+    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check && node tokens/usage.mjs && node tokens/fixed-colors.mjs && node tokens/contrast.mjs",
+    "build:css": "tailwindcss -i styles/app.css -o dist/app.css",
+    "lint:css": "npm run build:css && node styles/lint.mjs",
+    "dev": "vite",
+    "build:app": "vite build",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "prepack": "npm run build:lib",
+    "prepublishOnly": "npm run check",
+    "storybook": "storybook dev -p 6006",
+    "build:storybook": "storybook build -o storybook-static",
+    "typecheck": "tsc",
+    "check": "npm run check:tokens && npm run check:i18n && npm run check:formats && npm run check:dates && npm run check:timezones && npm run lint:css && npm run typecheck && npm run check:package && npm run build:app && npm run build:storybook",
+    "check:i18n": "node src/i18n/check.mjs",
+    "check:formats": "node src/i18n/check-formats.mjs && node --test src/i18n/formats.test.mjs",
+    "check:dates": "node src/date/check-dates.mjs && node --test src/date/iso.test.mjs",
+    "check:timezones": "node --test src/date/timezones.test.mjs",
+    "check:package": "npm run build:lib && node scripts/check-package.mjs"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=22.18",
+      "onFail": "error"
+    }
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/react-vite": "^11.0.5",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

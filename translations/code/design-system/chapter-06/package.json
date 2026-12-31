@@ -1,0 +1,20 @@
+{
+  "name": "design-system-chapter-06",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Design system of chapter 6: tokens generated from tokens.json",
+  "scripts": {
+    "validate:tokens": "node tokens/validate.mjs",
+    "build:tokens": "node tokens/validate.mjs && node tokens/build.mjs",
+    "check:tokens": "node tokens/validate.mjs && node tokens/build.mjs --check && node tokens/usage.mjs",
+    "typecheck": "tsc",
+    "check": "npm run check:tokens && npm run typecheck"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

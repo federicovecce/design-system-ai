@@ -1,0 +1,55 @@
+/*
+ * Component: Sidebar (main navigation).
+ * Colors: only semantic tokens from tokens.css. Spacing, radii and typography: scale tokens.
+ * States of the item: default, hover, focus-visible, current (aria-current="page").
+ * The width and the position in the page are decided by the application layout:
+ * the sidebar fills the container it receives (see README.md).
+ */
+.sidebar {
+  box-sizing: border-box;
+  min-block-size: 100%;
+  padding: var(--space-md) var(--space-sm);
+  border-inline-end: 1px solid var(--color-border-default);
+  background-color: var(--color-surface-subtle);
+  font-family: var(--font-family-sans);
+  line-height: var(--line-height-body);
+}
+
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar__item {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  padding-inline: var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text-default);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.sidebar__item:hover {
+  background-color: var(--color-surface-default);
+  text-decoration: underline;
+}
+
+.sidebar__item:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* The item of the current page: solid background, bolder text and a mark on the left
+   as wide as the smallest spacing. The mark is not the only cue: there is also the weight. */
+.sidebar__item[aria-current='page'] {
+  background-color: var(--color-surface-default);
+  box-shadow: inset var(--space-xs) 0 0 var(--color-action-primary);
+  font-weight: var(--font-weight-semibold);
+}

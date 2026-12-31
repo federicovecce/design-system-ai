@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Input - examples</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="input.css">
+</head>
+<body>
+  <!-- Normal field: visible label, placeholder only as an example -->
+  <div class="field">
+    <label class="field__label" for="email">Email</label>
+    <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="email-hint">
+    <p class="field__message" id="email-hint">We only write to you about the order.</p>
+  </div>
+
+  <!-- Field in error: aria-invalid, message linked with aria-describedby -->
+  <div class="field">
+    <label class="field__label" for="password">Password</label>
+    <input class="input" id="password" name="password" type="password" autocomplete="new-password" aria-invalid="true" aria-describedby="password-error">
+    <p class="field__message field__message--error" id="password-error">The password must have at least 8 characters.</p>
+  </div>
+
+  <!-- Read-only field: a value to read or copy, not to change -->
+  <div class="field">
+    <label class="field__label" for="customer-code">Customer code</label>
+    <input class="input" id="customer-code" name="customer-code" type="text" value="CL-0042" readonly>
+  </div>
+
+  <!-- Disabled field: not available right now, with the reason written below -->
+  <div class="field">
+    <label class="field__label" for="discount">Discount code</label>
+    <input class="input" id="discount" name="discount" type="text" disabled aria-describedby="discount-hint">
+    <p class="field__message" id="discount-hint">Not available for orders already paid.</p>
+  </div>
+</body>
+</html>

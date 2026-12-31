@@ -1,0 +1,42 @@
+/*
+ * Component: Card (container for a group of information).
+ * Colors: only semantic tokens from tokens.css. Spacing, radii and typography: scale tokens.
+ * No interactive states:
+ * the actions inside the card are buttons or links (see README.md).
+ */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-default);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-sans);
+  line-height: var(--line-height-body);
+}
+
+/* Danger tone: the confirmation of a destructive action. The border is the border.danger role. */
+.card--danger {
+  border-color: var(--color-border-danger);
+}
+
+.card__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-default);
+}
+
+.card__body {
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+/* The actions sit at the bottom of the card */
+.card__actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}

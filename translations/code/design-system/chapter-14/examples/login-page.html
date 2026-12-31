@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <!-- Utilities for the layout, components for the controls. tokens.css is for the components. -->
+  <link rel="stylesheet" href="../dist/app.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../components/input/input.css">
+  <link rel="stylesheet" href="../components/button/button.css">
+</head>
+<body class="bg-surface-subtle font-sans text-text-default">
+  <!-- max-w-(--container-sm): the system's sm width, 30rem.
+       Not max-w-sm, which with our theme takes the sm spacing (8px). -->
+  <main class="mx-auto flex min-h-screen max-w-(--container-sm) flex-col justify-center p-lg md:p-xl">
+    <div class="rounded-md border border-border-default bg-surface-default p-lg">
+      <h1 class="text-xl font-semibold">Sign in</h1>
+      <p class="mt-xs text-sm text-text-secondary">Enter your account details.</p>
+
+      <form class="mt-lg flex flex-col gap-md">
+        <div class="field">
+          <label class="field__label" for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password">
+        </div>
+        <button class="button button--primary" type="submit">Sign in</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

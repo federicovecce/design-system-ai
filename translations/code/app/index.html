@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application</title>
+    <!-- The browser knows that the page has a light and a dark theme: background and scroll bars
+         take the right one even before the CSS. -->
+    <meta name="color-scheme" content="light dark" />
+    <!-- Theme before React (step C12): without this script the page appears light and then turns
+         dark. It reads the same key and the same JSON as src/preferences/PreferencesProvider.tsx: if
+         they change there, they change here. A value that is not allowed, or blocked storage, leaves the
+         system theme. It is an inline script: with a strict CSP it needs its hash. -->
+    <script>
+      (function () {
+        var allowed = ['light', 'dark'];
+        var theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try {
+          var saved = JSON.parse(window.localStorage.getItem('orders.preferences') || 'null');
+          if (saved && allowed.indexOf(saved.theme) !== -1) theme = saved.theme;
+        } catch (e) {
+          // Blocked storage or broken JSON: the system theme stays.
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <!-- GitHub Pages, step C15: 404.html brings a direct address back here as ?/path.
+         It puts it back in the address bar before the router reads it. -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var path = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + path + l.hash);
+        }
+      })(window.location);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

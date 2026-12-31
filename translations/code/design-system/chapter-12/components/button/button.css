@@ -1,0 +1,67 @@
+/*
+ * Component: Button
+ * Colors: only semantic tokens from tokens.css (--color-action-*, --color-text-*, --color-surface-*, ...).
+ * Spacing, radii and typography: scale tokens (--space-*, --radius-*, --font-*), which have a single level.
+ * No fixed color, spacing or font values.
+ * Variants: primary, secondary, danger. States: default, hover, focus-visible, disabled.
+ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  /* Minimum height of touch controls: it grows with the text, it is not fixed */
+  min-height: var(--target-min);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-body);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Primary variant: main action of the screen */
+.button--primary {
+  background-color: var(--color-action-primary);
+  color: var(--color-text-on-action);
+}
+.button--primary:hover {
+  background-color: var(--color-action-primary-hover);
+}
+
+/* Secondary variant: secondary action, neutral border */
+.button--secondary {
+  background-color: var(--color-surface-default);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border-default);
+}
+.button--secondary:hover {
+  background-color: var(--color-surface-subtle);
+}
+
+/* Danger variant: destructive actions (delete, remove) */
+.button--danger {
+  background-color: var(--color-action-danger);
+  color: var(--color-text-on-action);
+}
+.button--danger:hover {
+  background-color: var(--color-action-danger-hover);
+}
+
+/* Keyboard focus: always visible */
+.button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Disabled: not clickable, reduced but readable contrast */
+.button:disabled,
+.button[aria-disabled="true"] {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  border-color: var(--color-border-default);
+  cursor: not-allowed;
+}

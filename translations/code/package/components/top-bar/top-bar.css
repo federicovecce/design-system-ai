@@ -1,0 +1,67 @@
+/*
+ * Component: TopBar (header of the application).
+ * Colors: only semantic tokens from tokens.css. Spacing, radii and typography: scale tokens.
+ * Parts: brand (link to the home page), session area (avatar, name, Sign out or Sign in).
+ * States of the brand: default, hover, focus-visible. The buttons have their own states.
+ */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  border-block-end: 1px solid var(--color-border-default);
+  background-color: var(--color-surface-default);
+  color: var(--color-text-default);
+  font-family: var(--font-family-sans);
+  line-height: var(--line-height-body);
+}
+
+.top-bar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-block-size: var(--target-min);
+  border-radius: var(--radius-md);
+  color: var(--color-text-default);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.top-bar__brand:hover {
+  text-decoration: underline;
+}
+
+.top-bar__brand:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.top-bar__session {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* The avatar is decorative: the name is written next to it. The initials sit on the action color,
+   the same pair as the primary button. */
+.top-bar__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--space-xl);
+  block-size: var(--space-xl);
+  border-radius: 50%;
+  background-color: var(--color-action-primary);
+  color: var(--color-text-on-action);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.top-bar__user {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}

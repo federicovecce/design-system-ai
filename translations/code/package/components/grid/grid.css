@@ -1,0 +1,26 @@
+/*
+ * Component: Grid (responsive column grid).
+ * Uses only tokens from tokens.css. The columns adapt to the available space:
+ * minimum column width in --layout-column-min, then they collapse to a single column.
+ * min(..., 100%) keeps the column from overflowing a container narrower than the minimum.
+ * Works on a <ul>: the list styles are reset.
+ * See README.md for when to use it and when not to.
+ */
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--layout-column-min), 100%), 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A grid item: keeps long content from widening the column */
+.ds-grid__item {
+  min-width: 0;
+}
+
+/* Item that spans the whole row, for example a section heading */
+.ds-grid__item--full {
+  grid-column: 1 / -1;
+}

@@ -1,0 +1,14 @@
+/*
+ * Component: Loading (placeholder). Colors: only semantic tokens.
+ * The bar has no animation: motion is excluded for those who ask for it in their preferences.
+ */
+.loading {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.loading__bar {
+  min-height: var(--space-md);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+}

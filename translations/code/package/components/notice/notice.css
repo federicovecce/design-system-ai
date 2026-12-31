@@ -1,0 +1,24 @@
+/*
+ * Component: Notice. Colors: only semantic tokens.
+ * The "error" tone also stands out by its text and border, not only by its color.
+ */
+.notice {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-default);
+  font-size: var(--font-size-md);
+}
+
+.notice--error {
+  border-color: var(--color-border-danger);
+  color: var(--color-text-danger);
+}
+
+/* Empty: the region stays in the page, and in the accessibility tree, but takes up no space.
+   display: none is not used, because it would also remove it from the screen reader. */
+.notice--empty {
+  padding: 0;
+  border: 0;
+}

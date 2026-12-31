@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table - examples</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="table.css">
+</head>
+<body>
+  <!-- Data table: headers with scope, right-aligned numeric column,
+       sorting declared with aria-sort on the header -->
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="orders-caption">
+    <table class="table">
+      <caption id="orders-caption" class="table__caption">Orders this month</caption>
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="ascending">
+            <button class="table__sort" type="button" data-sort="text">Order <span class="table__sort-mark" aria-hidden="true">▲</span></button>
+          </th>
+          <th scope="col">Customer</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="table__cell--num">
+            <button class="table__sort" type="button" data-sort="number">Total <span class="table__sort-mark" aria-hidden="true"></span></button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">1042</th>
+          <td>Northwind Ltd</td>
+          <td>Shipped</td>
+          <td class="table__cell--num">249,00 €</td>
+        </tr>
+        <tr>
+          <th scope="row">1043</th>
+          <td>Harper</td>
+          <td>In preparation</td>
+          <td class="table__cell--num">38,50 €</td>
+        </tr>
+        <tr>
+          <th scope="row">1044</th>
+          <td>Bluestone Inc</td>
+          <td>Delivered</td>
+          <td class="table__cell--num">1.120,00 €</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Page code, not component code: it sorts the rows and updates aria-sort.
+       The component only provides the contract (button in the header, aria-sort);
+       the logic depends on the data, and with data from the server the server would do the sorting. -->
+  <script>
+    document.querySelectorAll('.table').forEach(function (table) {
+      var body = table.tBodies[0];
+      var headers = Array.prototype.slice.call(table.tHead.rows[0].cells);
+
+      // "1.120,00 €" -> 1120: removes the thousands separators and uses the point for decimals
+      function toNumber(text) {
+        return parseFloat(text.replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.'));
+      }
+
+      headers.forEach(function (th, column) {
+        var button = th.querySelector('.table__sort');
+        if (!button) return;
+        button.addEventListener('click', function () {
+          var direction = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+          var numeric = button.getAttribute('data-sort') === 'number';
+          var rows = Array.prototype.slice.call(body.rows);
+          rows.sort(function (a, b) {
+            var x = a.cells[column].textContent.trim();
+            var y = b.cells[column].textContent.trim();
+            var result = numeric ? toNumber(x) - toNumber(y) : x.localeCompare(y, 'it', { numeric: true });
+            return direction === 'ascending' ? result : -result;
+          });
+          rows.forEach(function (row) { body.appendChild(row); });
+
+          // Only one sorted column at a time: aria-sort is removed from the others
+          headers.forEach(function (other) {
+            var mark = other.querySelector('.table__sort-mark');
+            if (other === th) {
+              other.setAttribute('aria-sort', direction);
+              if (mark) mark.textContent = direction === 'ascending' ? '▲' : '▼';
+            } else {
+              other.removeAttribute('aria-sort');
+              if (mark) mark.textContent = '';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

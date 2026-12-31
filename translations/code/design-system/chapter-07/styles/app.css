@@ -1,0 +1,7 @@
+/* Tailwind entry point: the utilities come from the theme generated from the tokens. */
+@import "tailwindcss";
+@import "../tokens/theme.css";
+
+/* Where Tailwind looks for the classes in use. */
+@source "../examples";
+@source "../components";

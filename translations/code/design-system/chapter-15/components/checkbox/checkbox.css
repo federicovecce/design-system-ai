@@ -1,0 +1,119 @@
+/*
+ * Component: Checkbox with a visible label.
+ * Colors: only semantic tokens from tokens.css. Spacing, radii and typography: scale tokens.
+ * The native field is visually hidden but stays reachable with Tab and read by the screen reader:
+ * the box (.checkbox__box) shows the state and carries the visible focus.
+ * States: default, checked, indeterminate, focus-visible, disabled (also checked).
+ * See README.md.
+ */
+
+/* Container: box and text on the same line; the clickable area is at least --target-min tall */
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-height: var(--target-min);
+  padding-block: var(--space-xs);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-body);
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+
+/* Native field: hidden from the graphics, but in the tab order and in the accessibility tree */
+.checkbox__input {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+/* Box: the visible state */
+.checkbox__box {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--space-lg);
+  height: var(--space-lg);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-default);
+}
+
+/* Checked: check mark drawn with a rotated border */
+.checkbox__input:checked + .checkbox__box {
+  background-color: var(--color-action-primary);
+  border-color: var(--color-action-primary);
+}
+
+.checkbox__input:checked + .checkbox__box::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--space-sm);
+  inset-block-start: var(--space-xs);
+  width: var(--space-xs);
+  height: var(--space-md);
+  border: solid var(--color-text-on-action);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Indeterminate: a horizontal bar instead of the check mark */
+.checkbox__input:indeterminate + .checkbox__box {
+  background-color: var(--color-action-primary);
+  border-color: var(--color-action-primary);
+}
+
+.checkbox__input:indeterminate + .checkbox__box::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--space-xs);
+  inset-inline-end: var(--space-xs);
+  inset-block-start: 50%;
+  height: 2px;
+  background-color: var(--color-text-on-action);
+  transform: translateY(-50%);
+}
+
+/* Keyboard focus: always visible, on the box */
+.checkbox__input:focus-visible + .checkbox__box {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Disabled: reduced contrast, cannot be pressed or reached with Tab */
+.checkbox__input:disabled + .checkbox__box {
+  background-color: var(--color-surface-subtle);
+  border-color: var(--color-border-default);
+}
+
+.checkbox__input:checked:disabled + .checkbox__box,
+.checkbox__input:indeterminate:disabled + .checkbox__box {
+  background-color: var(--color-border-default);
+}
+
+.checkbox:has(.checkbox__input:disabled) {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Text: wraps within the available column, even with long words */
+.checkbox__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Forced colors (for example Windows high contrast): the browser replaces the colors
+   with system colors and removes backgrounds. The bar of the indeterminate state is a background, and
+   would disappear: it is drawn with the system text color. The check mark is a border and stays. */
+@media (forced-colors: active) {
+  .checkbox__input:indeterminate + .checkbox__box::after {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

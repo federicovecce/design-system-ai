@@ -8,3 +8,5 @@ set -e
 radice=$(git rev-parse --show-toplevel)
 cd "$radice"
 node ai/controlla-controlli.mjs --messaggio "$1"
+# Edizioni tradotte: per gli script di controllo inglesi serve anche la riga "Check-modified:".
+sh translations/code/.githooks/commit-msg "$1"

@@ -1,0 +1,27 @@
+# Design system usage rules
+
+These rules apply to anyone who writes interfaces in this project, people or AI assistants. The same rules, in a concise form readable by the AI, are in `../../../CLAUDE.md`.
+
+## General rules
+
+1. **Tokens first.** Colors, spacing, fonts and radii come from `tokens/tokens.json` (copied into `tokens/tokens.css`). Do not write values like `#1f6f78`, `13px` or `Arial` directly in the components.
+2. **Components first.** If a component exists (e.g. `button`), use it. Do not recreate it with a styled `div`.
+3. **Variants, not new styles.** If you need a different look, choose an existing variant. Creating a new variant requires updating this documentation.
+4. **Basic accessibility.** Every interactive element must be reachable by keyboard, have a visible focus and an accessible name.
+
+## Cases to avoid
+
+| Avoid | Use instead |
+|---|---|
+| `style="color: #1f6f78"` | `class="button button--primary"` or a variable `var(--color-brand-600)` |
+| `<div onclick="...">` as a button | `<button type="button">` |
+| `font-size: 15px` | `var(--font-size-md)` |
+| Several `primary` buttons on the same screen | One `primary` and the others `secondary` |
+| A "Click here" or "OK" button | Text that describes the action: "Save", "Send" |
+| Removing `outline` on focus | Keeping the focus visible |
+
+## How to change the design system
+
+- Add or change a token in `tokens/tokens.json` and copy the same value into `tokens/tokens.css`.
+- Update the component documentation if you change variants or states.
+- Do not change an existing token without checking where it is used: the change spreads to the whole interface.

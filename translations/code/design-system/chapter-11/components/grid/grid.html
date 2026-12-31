@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid - examples</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="../card/card.css">
+  <link rel="stylesheet" href="grid.css">
+</head>
+<body>
+  <!-- Grid of cards as a list: the screen reader announces "list, 3 items".
+       Three columns on wide screens, one on narrow screens. -->
+  <section aria-labelledby="orders-title">
+    <h2 id="orders-title">Recent orders</h2>
+    <ul class="grid">
+      <li class="grid__item">
+        <article class="card">
+          <h3 class="card__title">Order no. 1042</h3>
+          <p class="card__body">Delivery expected on Thursday.</p>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card">
+          <h3 class="card__title">Order no. 1043</h3>
+          <p class="card__body">In preparation.</p>
+        </article>
+      </li>
+      <li class="grid__item">
+        <article class="card">
+          <h3 class="card__title">Order no. 1044</h3>
+          <p class="card__body">Shipped yesterday.</p>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Narrow grid: inside a container smaller than the minimum width
+       the column shrinks instead of overflowing the edges.
+       The inline style is only there to simulate the narrow container. -->
+  <section aria-labelledby="narrow-title" style="max-width: 12rem">
+    <h2 id="narrow-title">Narrow container</h2>
+    <ul class="grid">
+      <li class="grid__item">
+        <article class="card">
+          <h3 class="card__title">Order no. 1045</h3>
+          <p class="card__body">Awaiting payment.</p>
+        </article>
+      </li>
+    </ul>
+  </section>
+</body>
+</html>

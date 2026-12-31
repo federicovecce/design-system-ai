@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card - examples</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="../button/button.css">
+  <link rel="stylesheet" href="card.css">
+</head>
+<body>
+  <!-- Card with title, text and actions: the action is a button, not the whole card -->
+  <article class="card">
+    <h2 class="card__title">Order no. 1042</h2>
+    <p class="card__body">Delivery expected on Thursday. The payment has been received.</p>
+    <div class="card__actions">
+      <a class="button button--secondary" href="#">View details</a>
+      <button class="button button--secondary" type="button">Cancel</button>
+    </div>
+  </article>
+
+  <!-- Card without actions: information only -->
+  <article class="card">
+    <h2 class="card__title">Shipping</h2>
+    <p class="card__body">The parcel has left the Milan warehouse.</p>
+  </article>
+</body>
+</html>

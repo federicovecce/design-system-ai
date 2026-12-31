@@ -1,0 +1,109 @@
+/*
+ * Component: Combo box (text field with a list of suggestions).
+ * Colors: only semantic tokens from tokens.css. Spacing, radii, typography and layout: scale tokens.
+ * The field reuses the classes of input.css.
+ * The keyboard behavior is in combo-box.js. See README.md.
+ */
+.combo-box {
+  position: relative;
+}
+
+/* List of suggestions: it sits above the content, below the field */
+.combo-box__list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  margin: var(--space-xs) 0 0;
+  padding: var(--space-xs) 0;
+  max-height: var(--layout-list-max);
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-default);
+  font-family: var(--font-family-sans);
+}
+
+.combo-box__option {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-body);
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+
+/* Option highlighted with the arrow keys or the mouse.
+   The background alone barely stands out from white: the bar on the left in the focus
+   color makes the highlight visible even to people who perceive contrast poorly. */
+.combo-box__option--active {
+  background-color: var(--color-surface-subtle);
+  box-shadow: inset 3px 0 0 var(--color-focus);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Option already chosen, in multiple selection: the check mark is decorative,
+   the state is in aria-selected="true" */
+.combo-box__option--selected::after {
+  content: "✓";
+  float: right;
+  color: var(--color-text-secondary);
+}
+
+/* Message when no suggestion matches the text.
+   It is a role="status" region that is always present: when empty it takes no space. */
+.combo-box__empty:empty {
+  margin: 0;
+}
+
+.combo-box__empty {
+  margin: var(--space-xs) 0 0;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+}
+
+/* Multiple selection: the choices are chips below the field */
+.combo-box__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.combo-box__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-default);
+}
+
+.combo-box__chip-remove {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Touch target of at least 24 x 24 px (WCAG 2.2, success criterion 2.5.8) */
+  min-width: var(--space-lg);
+  min-height: var(--space-lg);
+  cursor: pointer;
+  color: var(--color-text-secondary);
+}
+
+.combo-box__chip-remove:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}

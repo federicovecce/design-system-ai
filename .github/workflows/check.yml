@@ -114,3 +114,51 @@ jobs:
       # si installa e si costruisce in un'applicazione vera.
       - run: npm ci
       - run: npm run check
+
+  # Edizioni tradotte: la base di codice inglese in translations/code/ ha gli stessi controlli.
+  inglese-regole:
+    name: Inglese, rimandi di CLAUDE.md
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node translations/code/ai/check-rules.mjs
+
+  inglese-controlli-modificati:
+    name: Inglese, commit che toccano i controlli
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node translations/code/ai/check-guards.mjs --from "origin/${{ github.base_ref }}"
+
+  inglese:
+    name: Inglese, ${{ matrix.progetto }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { progetto: design-system/chapter-15, os: ubuntu-latest }
+          - { progetto: package, os: ubuntu-latest }
+          - { progetto: package, os: windows-latest }
+          - { progetto: app, os: ubuntu-latest }
+    defaults:
+      run:
+        working-directory: translations/code/${{ matrix.progetto }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: translations/code/${{ matrix.progetto }}/package-lock.json
+      - run: npm ci
+      - run: npm run check

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Check of the commit message (chapter 17). Activate it together with pre-commit:
+#   git config core.hooksPath .githooks
+# If the commit changes a check script, the message must say so with a line
+# "Check-modified: <reason>". It can be skipped with git commit --no-verify: that is why
+# the same check also runs in the pipeline, on the commits of the pull request.
+set -e
+message=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root"
+node ai/check-guards.mjs --message "$message"

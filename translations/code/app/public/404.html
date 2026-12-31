@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application</title>
+    <!-- GitHub Pages, step C15: a direct address (for example /design-system-ai/orders/new)
+         does not exist as a file and arrives here. It brings it back to the root of the application as
+         /design-system-ai/?/orders/new, and index.html puts it back in the address.
+         baseSegments is the number of folders before the application in the address: 1 for a Pages
+         project site (/design-system-ai/), 0 with a custom domain, where the application
+         sits at the root. It must be changed together with the build:pages base in package.json. -->
+    <script>
+      (function (l) {
+        var baseSegments = 1;
+        var parts = l.pathname.split('/');
+        var base = parts.slice(0, 1 + baseSegments).join('/') + '/';
+        var rest = parts.slice(1 + baseSegments).join('/');
+        var query = l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '';
+        l.replace(l.protocol + '//' + l.host + base + '?/' + rest.replace(/&/g, '~and~') + query + l.hash);
+      })(window.location);
+    </script>
+  </head>
+  <body></body>
+</html>
