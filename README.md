@@ -7,6 +7,7 @@ Libro e repository di esempio, in italiano, per costruire un **design system** c
 ## Da dove cominciare
 
 - **Vuoi il libro in PDF:** [scarica il PDF](https://github.com/federicovecce/design-system-ai/releases/latest/download/design-system-ai-interno.pdf) (458 pagine, 17 × 24 cm), oppure vedi la [release](https://github.com/federicovecce/design-system-ai/releases/latest).
+- **Vuoi il libro cartaceo:** [compralo su Amazon](https://www.amazon.it/dp/B0HYDTHSCS).
 - **Hai cinque minuti:** leggi il [capitolo 1](book/01-perche-un-design-system.md), poi il [capitolo 16](book/16-regole-per-ai.md) sulle regole per l'assistente.
 - **Vuoi provare il codice:** vai a [Come iniziare](#come-iniziare).
 - **Vuoi seguire il libro:** parti dal [percorso di lettura](#percorso-di-lettura).
