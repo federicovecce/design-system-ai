@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 340" role="img" aria-labelledby="t56 d56">
+  <title id="t56">Daylight saving time in Rome: the jump of March 29 and the repeat of October 25, 2026</title>
+  <desc id="d56">Two timelines of the Rome clock. On March 29, 2026, at 02:00 the clock jumps to 03:00: the time 02:30 does not exist. On October 25, 2026, at 03:00 it goes back to 02:00: the time 02:30 exists twice, the first at 00:30 UTC and the second at 01:30 UTC.</desc>
+  <rect width="800" height="340" fill="#ffffff"/>
+  <text x="40" y="40" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">March 29, 2026: the clock jumps forward</text>
+  <line x1="60" y1="90" x2="740" y2="90" stroke="#64748b" stroke-width="2"/>
+  <text x="60" y="118" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">02:00</text>
+  <text x="740" y="118" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">03:00</text>
+  <rect x="200" y="76" width="400" height="28" fill="#fde68a" opacity="0.6"/>
+  <text x="400" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#7c2d12">02:30 does not exist: the calendar moves it to 03:30</text>
+  <text x="40" y="170" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">October 25, 2026: the clock goes back</text>
+  <line x1="60" y1="220" x2="740" y2="220" stroke="#64748b" stroke-width="2"/>
+  <text x="60" y="248" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">02:00</text>
+  <text x="740" y="248" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0f172a">03:00</text>
+  <rect x="200" y="206" width="400" height="28" fill="#bfdbfe" opacity="0.7"/>
+  <text x="400" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1e3a8a">02:30 exists twice: 00:30 UTC and 01:30 UTC</text>
+  <text x="400" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">A time being entered must be flagged if it does not exist; if it repeats, one of the two must be chosen.</text>
+</svg>

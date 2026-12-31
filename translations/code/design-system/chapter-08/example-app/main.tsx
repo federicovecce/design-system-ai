@@ -13,7 +13,7 @@ const orders: Order[] = [
 ];
 
 // Intl formats as Italian is written: decimal comma and symbol after the figure.
-// In Italian thousands are separated from 10.000 up: 1120,00 ?, but 12.500,00 ?.
+// In Italian thousands are separated from 10.000 up: 1120,00 €, but 12.500,00 €.
 const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
 
 const columns: Column<Order>[] = [

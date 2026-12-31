@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 320" role="img" aria-labelledby="t18 d18">
+  <title id="t18">Two paths for a breakpoint: container queries in components, media queries in pages</title>
+  <desc id="d18">Two boxes side by side. On the left, in components: a container query with the breakpoint in the component's CSS, so the component stays self-contained. On the right, in pages and layout: a media query with the breakpoint copied from docs/breakpoint.md.</desc>
+  <rect width="800" height="320" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Two paths for a breakpoint</text>
+
+  <rect x="40" y="60" width="360" height="230" rx="12" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+  <text x="220" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">In components</text>
+  <rect x="70" y="120" width="300" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="220" y="150" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#0f172a">@container (min-width: 28rem)</text>
+  <text x="220" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Breakpoint in the component's CSS</text>
+  <text x="220" y="230" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">The component stays self-contained</text>
+  <text x="220" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Card, button, field</text>
+
+  <rect x="420" y="60" width="340" height="230" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="590" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">In pages and layout</text>
+  <rect x="450" y="120" width="280" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="590" y="150" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#0f172a">@media (min-width: 48rem)</text>
+  <text x="590" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Breakpoint in docs/breakpoint.md</text>
+  <text x="590" y="230" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">and copied by hand into the CSS</text>
+  <text x="590" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Navigation, side columns</text>
+
+  <text x="40" y="312" font-family="system-ui, sans-serif" font-size="15" fill="#334155">CSS variables cannot be used inside @media: page breakpoints stay written by hand.</text>
+</svg>

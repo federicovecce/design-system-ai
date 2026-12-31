@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 880 300" role="img" aria-labelledby="t59 d59">
+  <title id="t59">Renaming in three steps: add, migrate, remove</title>
+  <desc id="d59">Three boxes in a row from left to right. First step: the new name appears next to the old one, with the same value, in the themes and brands too. Second step: the screens move from the old name to the new one, with the old one still present. Third step: the old name is removed, but only when the search finds no more uses. Below the third box a note warns that the third step does not go in the same commit as the first.</desc>
+  <rect width="880" height="300" fill="#ffffff"/>
+  <text x="30" y="34" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Renaming a token in three steps</text>
+
+  <rect x="24" y="56" width="264" height="180" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="156" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">1. Add the new one</text>
+  <rect x="48" y="104" width="216" height="34" rx="6" fill="#ffffff" stroke="#475569"/>
+  <text x="156" y="126" text-anchor="middle" font-family="monospace" font-size="11" fill="#0f172a">--color-action-main</text>
+  <rect x="48" y="150" width="216" height="34" rx="6" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="156" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#0f172a">--color-action-primary</text>
+  <text x="156" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">same value in every theme and brand</text>
+
+  <rect x="308" y="56" width="264" height="180" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="440" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">2. Migrate the screens</text>
+  <rect x="332" y="104" width="216" height="34" rx="6" fill="#ffffff" stroke="#475569" stroke-dasharray="4 3"/>
+  <text x="440" y="126" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">--color-action-main</text>
+  <rect x="332" y="150" width="216" height="34" rx="6" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="440" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#0f172a">--color-action-primary</text>
+  <text x="440" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">old and new coexist</text>
+
+  <rect x="592" y="56" width="264" height="180" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="724" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">3. Remove the old one</text>
+  <rect x="616" y="104" width="216" height="34" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-dasharray="4 3"/>
+  <text x="724" y="126" text-anchor="middle" font-family="monospace" font-size="11" fill="#b91c1c">--color-action-main</text>
+  <text x="724" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">only if the search finds no uses</text>
+  <text x="724" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">breaking version</text>
+
+  <text x="24" y="268" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Each step goes in a commit or version of its own: adding and removing in the same step erases the only signal of a forgotten use.</text>
+</svg>

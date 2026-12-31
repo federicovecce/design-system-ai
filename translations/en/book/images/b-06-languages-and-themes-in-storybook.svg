@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 400" role="img" aria-labelledby="tb05 db05">
+  <title id="tb05">Which combinations of language and theme to open in the catalog</title>
+  <desc id="db05">A table with three rows of languages from the reference folder (English, the source language; the other languages, Italian, Spanish, and French; German) and two columns, the light theme and the dark theme. Three cells are green, always to be opened: all the stories in English in the light theme, one dark story per component, and the LongText stories in German, the language with the longest texts. The other three cells are gray: they are opened with the toolbar selectors only when a role or a text changes.</desc>
+  <rect width="800" height="400" fill="#ffffff"/>
+  <!-- column headers -->
+  <text x="300" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Light theme</text>
+  <text x="520" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Dark theme</text>
+
+  <!-- row 1: English -->
+  <text x="110" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">English</text>
+  <text x="110" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">source language</text>
+  <rect x="200" y="58" width="200" height="72" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="300" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">All the stories</text>
+  <text x="300" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">keyboard, focus, accessibility</text>
+  <rect x="420" y="58" width="200" height="72" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="520" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">One dark story</text>
+  <text x="520" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">per component, on risky states</text>
+
+  <!-- row 2: other languages -->
+  <text x="110" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Other languages</text>
+  <text x="110" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Italiano, Español, Français</text>
+  <rect x="200" y="142" width="200" height="72" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="300" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">With the Language selector</text>
+  <text x="300" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">when a text changes</text>
+  <rect x="420" y="142" width="200" height="72" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="520" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">With both selectors</text>
+  <text x="520" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">only if needed</text>
+
+  <!-- row 3: German -->
+  <text x="110" y="266" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Deutsch</text>
+  <text x="110" y="284" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">the longest texts</text>
+  <rect x="200" y="226" width="200" height="72" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="300" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">The LongText stories</text>
+  <text x="300" y="278" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">the text stays inside the component</text>
+  <rect x="420" y="226" width="200" height="72" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="520" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a">With both selectors</text>
+  <text x="520" y="278" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">only if needed</text>
+
+  <!-- legend -->
+  <rect x="30" y="326" width="18" height="14" rx="3" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="56" y="338" font-family="system-ui, sans-serif" font-size="11" fill="#475569">always open</text>
+  <rect x="180" y="326" width="18" height="14" rx="3" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="206" y="338" font-family="system-ui, sans-serif" font-size="11" fill="#475569">open when a role or a text that the component uses changes</text>
+  <text x="30" y="372" font-family="system-ui, sans-serif" font-size="11" fill="#475569">You do not need every combination: five languages, two themes, and two brands make twenty screens per story.</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 880 360" role="img" aria-labelledby="t58 d58">
+  <title id="t58">The ten steps of npm run check and what they do not check</title>
+  <desc id="d58">A box contains ten steps in a row, from left to right: tokens, debts, translations, formats, dates, time zones, CSS classes, types, application, and catalog. The tokens step also covers hand-written colors and contrast per theme and brand; the debts step checks the deadlines and caps of docs/debts.md. Below the box, a dashed box lists what the command does not look at, or looks at only in part: play functions, accessibility in the browser, visual tests, fixed sizes in the components' CSS (counted by check:debts, not tokenized), and the references of CLAUDE.md, which have a separate check.</desc>
+  <rect width="880" height="360" fill="#ffffff"/>
+  <text x="30" y="34" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">npm run check, from the design-system/chapter-15 folder</text>
+  <rect x="24" y="50" width="832" height="120" rx="8" fill="#e6f0f1" stroke="#1f6f78" stroke-width="1.5"/>
+  <rect x="34" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="71" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Tokens</text>
+  <text x="71" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">check:tokens</text>
+  <rect x="116" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="153" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Debts</text>
+  <text x="153" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">check:debts</text>
+  <rect x="198" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="235" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Translations</text>
+  <text x="235" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">check:i18n</text>
+  <rect x="280" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="317" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Formats</text>
+  <text x="317" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">check:formats</text>
+  <rect x="362" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="399" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Dates</text>
+  <text x="399" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">check:dates</text>
+  <rect x="444" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="481" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Time zones</text>
+  <text x="481" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">check:timezones</text>
+  <rect x="526" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="563" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">CSS classes</text>
+  <text x="563" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">lint:css</text>
+  <rect x="608" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="645" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Types</text>
+  <text x="645" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">typecheck</text>
+  <rect x="690" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="727" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Application</text>
+  <text x="727" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">build:app</text>
+  <rect x="772" y="82" width="74" height="60" rx="6" fill="#ffffff" stroke="#1f6f78"/>
+  <text x="809" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Catalog</text>
+  <text x="809" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">build:storybook</text>
+  <text x="44" y="160" font-family="system-ui, sans-serif" font-size="11" fill="#33415a">The command stops at the first step that fails: the order matters. Tokens: hand-written colors and contrast. Debts: deadlines and caps.</text>
+  <rect x="24" y="196" width="832" height="140" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="44" y="224" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Not checked by npm run check, or checked only in part</text>
+  <text x="44" y="252" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Play functions: they run only when you open the story in the catalog.</text>
+  <text x="44" y="274" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Accessibility: the panel sees only the stories you open.</text>
+  <text x="44" y="296" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Visual tests: they do not exist in the repository.</text>
+  <text x="480" y="250" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">Fixed sizes (1px, 2px): check:debts counts them</text>
+  <text x="480" y="268" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">against a cap, without tokenizing them (chapter 18).</text>
+  <text x="480" y="292" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">References of CLAUDE.md: node ai/check-rules.mjs,</text>
+  <text x="480" y="310" font-family="system-ui, sans-serif" font-size="12" fill="#33415a">from the root, separately.</text>
+</svg>

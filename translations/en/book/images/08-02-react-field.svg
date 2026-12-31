@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 300" role="img" aria-labelledby="t27 d27">
+  <title id="t27">Anatomy of the Input component: label, field, hint, and error linked by useId</title>
+  <desc id="d27">A field with the label above, the field with aria-invalid, and the hint text and error message below. On the right, the rules the component applies: a unique id from useId, aria-describedby with hint and error, aria-invalid only with an error.</desc>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">Input</text>
+  <text x="40" y="66" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Email</text>
+  <rect x="40" y="76" width="360" height="44" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="58" y="104" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#64748b">aria-invalid="true"</text>
+  <text x="40" y="146" font-family="system-ui, sans-serif" font-size="12" fill="#334155">We only write to you about your order.   (id: …-hint)</text>
+  <text x="40" y="172" font-family="system-ui, sans-serif" font-size="13" fill="#7f1d1d">Enter a valid email address.   (id: …-error)</text>
+  <rect x="440" y="30" width="330" height="240" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="58" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#0f172a">The component links</text>
+  <text x="460" y="92" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">id = useId()  (unique per field)</text>
+  <text x="460" y="120" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">aria-describedby = hint error</text>
+  <text x="460" y="148" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#0f172a">aria-invalid = true only on error</text>
+  <text x="460" y="190" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Whoever uses the component writes</text>
+  <text x="460" y="210" font-family="system-ui, sans-serif" font-size="13" fill="#334155">only label, hint, and error.</text>
+</svg>

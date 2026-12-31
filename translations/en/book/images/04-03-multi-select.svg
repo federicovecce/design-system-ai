@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="t11 d11">
+  <title id="t11">Multi-select in the combo box: the choices appear as chips with a button to remove them</title>
+  <desc id="d11">A "Languages spoken" field with two chips below it, Italian and English, each with a small X to remove it. Under the field, a list with Italian and English marked with a check mark and French without one. On the right, the keys: Enter adds or removes, Backspace on an empty field removes the last chip.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <text x="40" y="32" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Languages spoken</text>
+  <rect x="40" y="48" width="380" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="58" y="78" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">Type to filter</text>
+
+  <rect x="40" y="108" width="120" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="56" y="131" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Italian  ×</text>
+  <rect x="172" y="108" width="110" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="186" y="131" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">English  ×</text>
+
+  <rect x="40" y="158" width="380" height="132" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="62" y="192" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Italian</text>
+  <text x="392" y="192" text-anchor="end" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">✓</text>
+  <text x="62" y="234" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">English</text>
+  <text x="392" y="234" text-anchor="end" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">✓</text>
+  <text x="62" y="276" font-family="system-ui, sans-serif" font-size="16" fill="#334155">French</text>
+
+  <text x="470" y="72" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Keys</text>
+  <rect x="470" y="88" width="290" height="50" rx="8" fill="#f1f5f9"/>
+  <text x="488" y="118" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">Enter: adds or removes</text>
+  <rect x="470" y="148" width="290" height="50" rx="8" fill="#f1f5f9"/>
+  <text x="488" y="178" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">Backspace on empty field:</text>
+  <text x="488" y="192" font-family="system-ui, sans-serif" font-size="15" fill="#0f172a">removes the last chip</text>
+
+  <text x="40" y="330" font-family="system-ui, sans-serif" font-size="16" fill="#334155">The choices stay visible as chips even when the list closes.</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 380" role="img" aria-labelledby="t54 d54">
+  <title id="t54">The conversions between text and data, in both directions</title>
+  <desc id="d54">Diagram with two paths. At the top, from the display to the data: the text typed by the user goes through parseDate with the region, becomes a Date at local midnight, then an ISO date that enters the system. At the bottom, from the data to the display: the ISO date becomes a Date at local midnight, then the region's formatter shows it as text, inside the time element with the datetime attribute. The dashed line in the middle marks the boundary between user and system.</desc>
+  <rect width="800" height="380" fill="#ffffff"/>
+  <text x="30" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">From typed text to data</text>
+  <rect x="30" y="44" width="170" height="56" rx="8" fill="#f8fafc" stroke="#64748b"/>
+  <text x="115" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">User's text</text>
+  <text x="115" y="86" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#475569">12/13/2026</text>
+  <line x1="200" y1="72" x2="240" y2="72" stroke="#1f6f78" stroke-width="2"/><polygon points="240,66 250,72 240,78" fill="#1f6f78"/>
+  <rect x="250" y="44" width="170" height="56" rx="8" fill="#e6f0f1" stroke="#1f6f78"/>
+  <text x="335" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">parseDate (region)</text>
+  <text x="335" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">null if it does not exist</text>
+  <line x1="420" y1="72" x2="460" y2="72" stroke="#1f6f78" stroke-width="2"/><polygon points="460,66 470,72 460,78" fill="#1f6f78"/>
+  <rect x="470" y="44" width="300" height="56" rx="8" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="620" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">isoDateFromDate(d)</text>
+  <text x="620" y="86" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0f172a">2026-12-13</text>
+  <line x1="30" y1="150" x2="770" y2="150" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+  <text x="400" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#64748b">boundary: user above, system below</text>
+  <text x="30" y="186" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">From data to display</text>
+  <rect x="30" y="200" width="170" height="56" rx="8" fill="#ffffff" stroke="#1f6f78" stroke-width="1.5"/>
+  <text x="115" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">ISO data</text>
+  <text x="115" y="242" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0f172a">2026-12-13</text>
+  <line x1="200" y1="228" x2="240" y2="228" stroke="#1f6f78" stroke-width="2"/><polygon points="240,222 250,228 240,234" fill="#1f6f78"/>
+  <rect x="250" y="200" width="170" height="56" rx="8" fill="#f8fafc" stroke="#64748b"/>
+  <text x="335" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">dateFromIsoDate</text>
+  <text x="335" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">local midnight</text>
+  <line x1="420" y1="228" x2="460" y2="228" stroke="#1f6f78" stroke-width="2"/><polygon points="460,222 470,228 460,234" fill="#1f6f78"/>
+  <rect x="470" y="200" width="300" height="56" rx="8" fill="#e6f0f1" stroke="#1f6f78"/>
+  <text x="620" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">formatters.date (region)</text>
+  <text x="620" y="242" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0f172a">&lt;time datetime="2026-12-13"&gt;</text>
+  <text x="30" y="320" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Each conversion goes through a single function per direction. No string is rewritten by hand.</text>
+</svg>

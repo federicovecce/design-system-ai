@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="tc01 dc01">
+  <title id="tc01">The steps of Appendix C in five phases</title>
+  <desc id="dc01">Five columns, from left to right. Foundations: C1 project, C2 the application's CLAUDE.md, C3 checks, C4 missing components in the package, C5 texts. Data and structure: C6 fake server and request states, C7 dates at the boundary, C8 header, sidebar, and sign-in. Screens: C9 list and detail, C10 form, C11 destructive actions, C12 preferences and themes. AI and verification: C13 complete request, C14 keyboard and tests. Release: C15 publishing, C16 package update, C17 closing and test with the assistant. Below, a band: before the phases, the decisions; C4 is the only step that goes back to the package, with version 1.1.0.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <rect x="20" y="20" width="760" height="34" rx="8" fill="#f1f5f9"/>
+  <text x="400" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Before you start: the decisions (package name and version, router, validation, server, publishing)</text>
+
+  <g font-family="system-ui, sans-serif">
+    <!-- column 1 -->
+    <text x="92" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">1. Foundations</text>
+    <rect x="20" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="34" y="124" font-size="12" fill="#0f172a">C1 Project</text>
+    <text x="34" y="152" font-size="12" fill="#0f172a">C2 CLAUDE.md</text>
+    <text x="34" y="180" font-size="12" fill="#0f172a">C3 Checks</text>
+    <rect x="28" y="190" width="128" height="26" rx="6" fill="#e0f2f1" stroke="#185a62"/>
+    <text x="34" y="208" font-size="12" fill="#0f172a">C4 Components</text>
+    <text x="34" y="236" font-size="12" fill="#0f172a">C5 Texts</text>
+
+    <!-- column 2 -->
+    <text x="246" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">2. Data and structure</text>
+    <rect x="174" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="188" y="124" font-size="12" fill="#0f172a">C6 Fake server</text>
+    <text x="188" y="152" font-size="12" fill="#0f172a">C7 Boundary dates</text>
+    <text x="188" y="180" font-size="12" fill="#0f172a">C8 Header and menu</text>
+
+    <!-- column 3 -->
+    <text x="400" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">3. Screens</text>
+    <rect x="328" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="342" y="124" font-size="11" fill="#0f172a">C9 List, detail</text>
+    <text x="342" y="152" font-size="12" fill="#0f172a">C10 Form</text>
+    <text x="342" y="180" font-size="12" fill="#0f172a">C11 Deletion</text>
+    <text x="342" y="208" font-size="12" fill="#0f172a">C12 Preferences</text>
+
+    <!-- column 4 -->
+    <text x="554" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">4. AI and verification</text>
+    <rect x="482" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="496" y="124" font-size="12" fill="#0f172a">C13 Full prompt</text>
+    <text x="496" y="152" font-size="12" fill="#0f172a">C14 Keyboard, tests</text>
+
+    <!-- column 5 -->
+    <text x="708" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">5. Release</text>
+    <rect x="636" y="96" width="144" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="650" y="124" font-size="12" fill="#0f172a">C15 Publishing</text>
+    <text x="650" y="152" font-size="12" fill="#0f172a">C16 Update</text>
+    <text x="650" y="180" font-size="12" fill="#0f172a">C17 Closing</text>
+
+    <!-- arrows between columns -->
+    <path d="M164 270 h10 M318 270 h10 M472 270 h10 M626 270 h10" stroke="#64748b" stroke-width="1.5"/>
+
+    <rect x="20" y="312" width="760" height="34" rx="8" fill="#e0f2f1"/>
+    <text x="400" y="334" text-anchor="middle" font-size="12" fill="#0f172a">In green the step that goes back to the package: C4, with version 1.1.0</text>
+  </g>
+</svg>

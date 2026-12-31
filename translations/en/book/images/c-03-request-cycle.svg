@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 320" role="img" aria-labelledby="tc02 dc02">
+  <title id="tc02">The cycle of every step</title>
+  <desc id="dc02">Six boxes in a row: the request with goal, files, and verification; the assistant reads the two CLAUDE.md files; it writes the code; it runs npm run check; a person reviews and tries the screen; the commit. From the code box a detour leads to a "User confirmation" box, for new dependencies, variants, properties, or components: the cycle stops until the user answers. From the review an arrow goes back to the request: a defect found becomes a sentence in the instructions.</desc>
+  <rect width="800" height="320" fill="#ffffff"/>
+  <defs>
+    <marker id="fc02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, sans-serif">
+    <rect x="20" y="110" width="110" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="75" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Request</text>
+    <text x="75" y="151" text-anchor="middle" font-size="11" fill="#475569">goal, files,</text>
+    <text x="75" y="165" text-anchor="middle" font-size="11" fill="#475569">verification</text>
+
+    <rect x="150" y="110" width="110" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="205" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Instructions</text>
+    <text x="205" y="151" text-anchor="middle" font-size="11" fill="#475569">the two</text>
+    <text x="205" y="165" text-anchor="middle" font-size="11" fill="#475569">CLAUDE.md files</text>
+
+    <rect x="280" y="110" width="110" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="335" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Code</text>
+    <text x="335" y="151" text-anchor="middle" font-size="11" fill="#475569">package and</text>
+    <text x="335" y="165" text-anchor="middle" font-size="11" fill="#475569">tokens only</text>
+
+    <rect x="410" y="110" width="110" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="465" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">npm run check</text>
+    <text x="465" y="151" text-anchor="middle" font-size="11" fill="#475569">result</text>
+    <text x="465" y="165" text-anchor="middle" font-size="11" fill="#475569">reported</text>
+
+    <rect x="540" y="110" width="110" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="595" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Review</text>
+    <text x="595" y="151" text-anchor="middle" font-size="11" fill="#475569">keyboard</text>
+    <text x="595" y="165" text-anchor="middle" font-size="11" fill="#475569">and browser</text>
+
+    <rect x="670" y="110" width="110" height="64" rx="8" fill="#e0f2f1" stroke="#185a62"/>
+    <text x="725" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Commit</text>
+    <text x="725" y="151" text-anchor="middle" font-size="11" fill="#475569">one per step</text>
+
+    <path d="M130 142 h18 M260 142 h18 M390 142 h18 M520 142 h18 M650 142 h18" stroke="#64748b" stroke-width="1.5" marker-end="url(#fc02)"/>
+
+    <!-- confirmation -->
+    <rect x="225" y="20" width="220" height="56" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="335" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">User confirmation</text>
+    <text x="335" y="62" text-anchor="middle" font-size="11" fill="#475569">dependency, variant, component</text>
+    <path d="M320 110 V78" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fc02)"/>
+    <path d="M350 78 V108" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fc02)"/>
+
+    <!-- return -->
+    <path d="M595 174 V236 H75 V176" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#fc02)"/>
+    <text x="335" y="256" text-anchor="middle" font-size="11" fill="#475569">A defect found in review becomes a sentence in the prompt or in CLAUDE.md,</text>
+    <text x="335" y="274" text-anchor="middle" font-size="11" fill="#475569">not just a fix by hand.</text>
+  </g>
+</svg>

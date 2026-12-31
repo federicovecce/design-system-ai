@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 800 360" role="img" aria-labelledby="t17 d17">
+  <title id="t17">The same card in two different containers</title>
+  <desc id="d17">Two boxes. On the left, a wide area with the card in two columns: image on the left and text on the right. On the right, a narrow side column with the same card stacked: image above and text below. The component changes based on the space of its container, not based on the screen.</desc>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <text x="40" y="34" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">Same card, two containers</text>
+
+  <rect x="40" y="60" width="350" height="230" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="215" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">Wide area (40 rem)</text>
+  <rect x="70" y="120" width="290" height="130" rx="8" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+  <rect x="86" y="136" width="100" height="98" rx="6" fill="#1f6f78" fill-opacity="0.2"/>
+  <rect x="206" y="152" width="130" height="14" rx="4" fill="#64748b"/>
+  <rect x="206" y="178" width="120" height="12" rx="4" fill="#cbd5e1"/>
+  <rect x="206" y="198" width="110" height="12" rx="4" fill="#cbd5e1"/>
+  <text x="215" y="278" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Image and text side by side</text>
+
+  <rect x="410" y="60" width="350" height="230" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="585" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">Side column (16 rem)</text>
+  <rect x="520" y="120" width="130" height="130" rx="8" fill="#ffffff" stroke="#1f6f78" stroke-width="2"/>
+  <rect x="532" y="132" width="106" height="50" rx="6" fill="#1f6f78" fill-opacity="0.2"/>
+  <rect x="532" y="196" width="100" height="12" rx="4" fill="#64748b"/>
+  <rect x="532" y="218" width="84" height="12" rx="4" fill="#cbd5e1"/>
+  <text x="585" y="278" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#334155">Image above, text below</text>
+
+  <text x="40" y="326" font-family="system-ui, sans-serif" font-size="16" fill="#334155">The card does not know the screen it is on: it reacts to the space of its container.</text>
+  <text x="40" y="350" font-family="system-ui, sans-serif" font-size="16" fill="#334155">A media query, which looks at the window, could not tell the two areas apart.</text>
+</svg>
